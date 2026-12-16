@@ -8,7 +8,7 @@ explains what happens when no backend is configured.
 - Java 25 or later
 - Spring Boot 4.x, for auto-configuration (the primitives also work without Spring; see
   [Without Spring Boot](#without-spring-boot))
-- A [Codec](https://jwcarman.github.io/codec/) backend. Substrate stores bytes, and Codec turns
+- A [Codec](https://jwcarman.org/codec/) backend. Substrate stores bytes, and Codec turns
   your values into those bytes.
 
 ## Dependencies

@@ -13,7 +13,7 @@ particular to each.
 - **Primitives** — `Atom`, `Journal`, `Mailbox` — are the typed API your code uses. They handle
   serialization, subscriptions, TTL checks and cross-node notification.
 - **Codec** turns your values into bytes and back. Substrate uses whichever
-  [Codec](https://jwcarman.github.io/codec/) backend you add: Jackson, Gson, Protobuf and others.
+  [Codec](https://jwcarman.org/codec/) backend you add: Jackson, Gson, Protobuf and others.
 - **`PayloadTransformer`** rewrites those bytes on their way to and from storage. It does
   nothing by default; [`substrate-crypto`](../guides/encryption.md) replaces it with AES-GCM
   encryption.

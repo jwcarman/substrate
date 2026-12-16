@@ -18,7 +18,7 @@ clustered Spring Boot application three small distributed data structures — **
 and **Mailbox** — that behave the same whether they are stored in Redis, PostgreSQL, NATS,
 DynamoDB or any of the other supported backends.
 
-**Documentation: <https://jwcarman.github.io/substrate/>**
+**Documentation: <https://jwcarman.org/substrate/>**
 
 - **Atom** — a distributed `AtomicReference` with a lease: one current value, compare-and-set and
   change notification.
@@ -32,7 +32,7 @@ over a callback, and handle every outcome as a case of a sealed `NextResult`.
 
 - Java 25+
 - Spring Boot 4.x for auto-configuration (the primitives also work without Spring)
-- [Codec](https://jwcarman.github.io/codec/) 0.10.0+
+- [Codec](https://jwcarman.org/codec/) 0.10.0+
 
 ## Quick start
 
@@ -88,7 +88,7 @@ journal.append(new OrderEvent("created"), Duration.ofDays(1));
 Mailbox<Approval> mailbox = mailboxes.create("approval:" + requestId, Approval.class, Duration.ofMinutes(5));
 ```
 
-[Getting Started](https://jwcarman.github.io/substrate/guides/getting-started/) walks through each
+[Getting Started](https://jwcarman.org/substrate/guides/getting-started/) walks through each
 one.
 
 ## Backends
@@ -112,14 +112,14 @@ warning.
 | In-memory | built into `substrate-core` | ✓ | ✓ | ✓ | ✓ |
 
 Backends differ in TTL precision and in how much of the Journal lifecycle they enforce;
-[Choosing a Backend](https://jwcarman.github.io/substrate/backends/) and each backend's page
+[Choosing a Backend](https://jwcarman.org/substrate/backends/) and each backend's page
 explain.
 
 ## More
 
-- [Documentation](https://jwcarman.github.io/substrate/) — concepts, each primitive, every
+- [Documentation](https://jwcarman.org/substrate/) — concepts, each primitive, every
   backend, encryption at rest, testing and operating.
-- [API reference](https://jwcarman.github.io/substrate/api/latest/)
+- [API reference](https://jwcarman.org/substrate/api/latest/)
 - [Changelog](CHANGELOG.md)
 
 ## License
