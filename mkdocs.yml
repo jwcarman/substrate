@@ -16,7 +16,7 @@
 
 site_name: Substrate
 site_description: Distributed primitives for Java, on the infrastructure you already run.
-site_url: https://jwcarman.github.io/substrate/
+site_url: https://jwcarman.org/substrate/
 repo_url: https://github.com/jwcarman/substrate
 repo_name: jwcarman/substrate
 edit_uri: edit/main/docs/
@@ -158,5 +158,5 @@ nav:
       - Configuration: reference/configuration.md
       - Exceptions: reference/exceptions.md
       - Design Principles: reference/design-principles.md
-      - API (Javadoc): https://jwcarman.github.io/substrate/api/latest/
+      - API (Javadoc): https://jwcarman.org/substrate/api/latest/
       - Changelog: https://github.com/jwcarman/substrate/blob/main/CHANGELOG.md

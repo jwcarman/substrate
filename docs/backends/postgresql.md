@@ -30,7 +30,7 @@ one extra connection per node.
 ## Tables
 
 Substrate's PostgreSQL tables come from a Liquibase changelog in the jar, which
-[migratory](https://jwcarman.github.io/migratory/) finds and runs at startup, before your
+[migratory](https://jwcarman.org/migratory/) finds and runs at startup, before your
 application's own Liquibase changelog:
 
 | Primitive | Tables |
