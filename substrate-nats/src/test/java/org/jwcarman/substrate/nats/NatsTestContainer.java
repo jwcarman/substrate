@@ -20,19 +20,26 @@ import io.nats.client.Nats;
 import java.io.IOException;
 import org.testcontainers.containers.GenericContainer;
 
-public final class NatsTestContainer {
+public final class NatsTestContainer extends GenericContainer<NatsTestContainer> {
 
-  public static final GenericContainer<?> INSTANCE =
-      new GenericContainer<>("nats:2.15.4").withCommand("--jetstream").withExposedPorts(4222);
+  public static final NatsTestContainer INSTANCE = new NatsTestContainer();
 
   static {
     INSTANCE.start();
   }
 
-  private NatsTestContainer() {}
+  public NatsTestContainer() {
+    super("nats:2.15.4");
+    withCommand("--jetstream");
+    withExposedPorts(4222);
+  }
 
   /** A connection for the caller to close. */
   public static Connection connect() throws IOException, InterruptedException {
-    return Nats.connect("nats://" + INSTANCE.getHost() + ":" + INSTANCE.getMappedPort(4222));
+    return Nats.connect(INSTANCE.url());
+  }
+
+  public String url() {
+    return "nats://" + getHost() + ":" + getMappedPort(4222);
   }
 }
