@@ -62,69 +62,66 @@ classPath:
   hierarchicalHash: 677bfbd}
 - {name: org.jwcarman.substrate.cassandra.journal.TimeUuidOrder, hash: 2387324893, hierarchicalHash: 8e4bafdd}
 - {name: org.jwcarman.substrate.core.atom.AbstractAtomSpi, hash: 1004090731, hierarchicalHash: 3bd9356b}
-- {name: org.jwcarman.substrate.core.atom.AtomContext, hash: 3584205392, hierarchicalHash: d5a2a250}
+- {name: org.jwcarman.substrate.core.atom.AtomContext, hash: 2220021899, hierarchicalHash: 8452d88b}
 - {name: org.jwcarman.substrate.core.atom.AtomSpi, hash: 3232176789, hierarchicalHash: c0a71a95}
 - {name: org.jwcarman.substrate.core.atom.CasResult, hash: 2988381700, hierarchicalHash: b21f1604}
-- {name: org.jwcarman.substrate.core.atom.DefaultAtom, hash: 55450457, hierarchicalHash: 34e1b59}
-- {name: org.jwcarman.substrate.core.atom.DefaultAtom$1, hash: 3701396549, hierarchicalHash: dfecef9e}
-- {name: org.jwcarman.substrate.core.atom.DefaultAtomFactory, hash: 1926896184, hierarchicalHash: 72da1a38}
+- {name: org.jwcarman.substrate.core.atom.DefaultAtom, hash: 881181563, hierarchicalHash: 3485c37b}
+- {name: org.jwcarman.substrate.core.atom.DefaultAtom$1, hash: 3686454338, hierarchicalHash: 1104097bd}
+- {name: org.jwcarman.substrate.core.atom.DefaultAtomFactory, hash: 75961412, hierarchicalHash: '4871444'}
 - {name: org.jwcarman.substrate.core.atom.RawAtom, hash: 982568714, hierarchicalHash: 3a90cf0a}
-- {name: org.jwcarman.substrate.core.autoconfigure.SubstrateAutoConfiguration, hash: 22061204,
-  hierarchicalHash: 150a094}
-- {name: org.jwcarman.substrate.core.autoconfigure.SubstrateProperties, hash: 1741832081,
-  hierarchicalHash: 67d23f91}
+- {name: org.jwcarman.substrate.core.autoconfigure.SubstrateAutoConfiguration, hash: 2378282668,
+  hierarchicalHash: 8dc1b6ac}
+- {name: org.jwcarman.substrate.core.autoconfigure.SubstrateProperties, hash: 1215119235,
+  hierarchicalHash: 486d3f83}
 - {name: org.jwcarman.substrate.core.autoconfigure.SubstrateProperties$AtomProperties,
-  hash: 3395958302, hierarchicalHash: 1323c75af}
+  hash: 3043505682, hierarchicalHash: fdd57595}
 - {name: org.jwcarman.substrate.core.autoconfigure.SubstrateProperties$FailureProperties,
-  hash: 503033772, hierarchicalHash: 85cdef3d}
+  hash: 3641618781, hierarchicalHash: 1217bf0e0}
 - {name: org.jwcarman.substrate.core.autoconfigure.SubstrateProperties$JournalProperties,
-  hash: 690991918, hierarchicalHash: 9101f2bf}
+  hash: 36287261, hierarchicalHash: 4a96f2a0}
 - {name: org.jwcarman.substrate.core.autoconfigure.SubstrateProperties$MailboxProperties,
-  hash: 1479557246, hierarchicalHash: c002800f}
+  hash: 1127104626, hierarchicalHash: 8b9b7ff5}
 - {name: org.jwcarman.substrate.core.autoconfigure.SubstrateProperties$PollingProperties,
-  hash: 1379868712, hierarchicalHash: ba115fb9}
+  hash: 2187993093, hierarchicalHash: cad75f88}
 - {name: org.jwcarman.substrate.core.autoconfigure.SubstrateProperties$SubscriptionProperties,
-  hash: 1325059223, hierarchicalHash: b6cd0c28}
+  hash: 1200868465, hierarchicalHash: 90010bf4}
 - {name: org.jwcarman.substrate.core.autoconfigure.SubstrateProperties$SweepProperties,
-  hash: 3513139078, hierarchicalHash: 139387f17}
+  hash: 3166453626, hierarchicalHash: 105297efd}
 - {name: org.jwcarman.substrate.core.journal.AbstractJournalSpi, hash: 58843262, hierarchicalHash: 381e07e}
 - {name: org.jwcarman.substrate.core.journal.DefaultJournal, hash: 3141962882, hierarchicalHash: bb468c82}
-- {name: org.jwcarman.substrate.core.journal.DefaultJournalFactory, hash: 2938734618,
-  hierarchicalHash: af29881a}
-- {name: org.jwcarman.substrate.core.journal.JournalContext, hash: 3455062299, hierarchicalHash: cdf0111b}
-- {name: org.jwcarman.substrate.core.journal.JournalFollower, hash: 1579901717, hierarchicalHash: 5e2b6315}
+- {name: org.jwcarman.substrate.core.journal.DefaultJournalFactory, hash: 947488727,
+  hierarchicalHash: 387987d7}
+- {name: org.jwcarman.substrate.core.journal.JournalContext, hash: 2866286852, hierarchicalHash: aad81104}
+- {name: org.jwcarman.substrate.core.journal.JournalFollower, hash: 3152757611, hierarchicalHash: bbeb436b}
 - {name: org.jwcarman.substrate.core.journal.JournalIdOrder, hash: 3417670380, hierarchicalHash: cbb582ec}
 - {name: org.jwcarman.substrate.core.journal.JournalLimits, hash: 3480697966, hierarchicalHash: cf773c6e}
-- {name: org.jwcarman.substrate.core.journal.JournalReader, hash: 3387146329, hierarchicalHash: c9e3c059}
-- {name: org.jwcarman.substrate.core.journal.JournalReader$Guarded, hash: 2451203447,
-  hierarchicalHash: 15bfe25d0}
-- {name: org.jwcarman.substrate.core.journal.JournalReader$Look, hash: 3260800121, hierarchicalHash: 18c3f9cd2}
-- {name: org.jwcarman.substrate.core.journal.JournalReader$Look$CaughtUp, hash: 3993016626,
-  hierarchicalHash: 1b05c75ab}
-- {name: org.jwcarman.substrate.core.journal.JournalReader$Look$Completed, hash: 4212697149,
-  hierarchicalHash: 1bd7484b6}
-- {name: org.jwcarman.substrate.core.journal.JournalReader$Look$Elsewhere, hash: 3215760470,
-  hierarchicalHash: 1820878cf}
-- {name: org.jwcarman.substrate.core.journal.JournalReader$Look$Entries, hash: 1903891860,
-  hierarchicalHash: 133d6f20d}
-- {name: org.jwcarman.substrate.core.journal.JournalReader$Look$GivenUp, hash: 2471270158,
-  hierarchicalHash: 155a87387}
-- {name: org.jwcarman.substrate.core.journal.JournalReader$Member, hash: 4259358136,
-  hierarchicalHash: 1c7c46611}
-- {name: org.jwcarman.substrate.core.journal.JournalReaders, hash: 505006382, hierarchicalHash: 1e19c92e}
+- {name: org.jwcarman.substrate.core.journal.JournalReader, hash: 1857264722, hierarchicalHash: 16bf2687f}
+- {name: org.jwcarman.substrate.core.journal.JournalReader$Look, hash: 3260800121, hierarchicalHash: 1310f78cb}
+- {name: org.jwcarman.substrate.core.journal.JournalReader$Look$CaughtUp, hash: 3005651178,
+  hierarchicalHash: '175827563'}
+- {name: org.jwcarman.substrate.core.journal.JournalReader$Look$Completed, hash: 2755831779,
+  hierarchicalHash: 1669e845c}
+- {name: org.jwcarman.substrate.core.journal.JournalReader$Look$Elsewhere, hash: 2228395022,
+  hierarchicalHash: '1472e7887'}
+- {name: org.jwcarman.substrate.core.journal.JournalReader$Look$Entries, hash: 321983802,
+  hierarchicalHash: d58cf1b3}
+- {name: org.jwcarman.substrate.core.journal.JournalReader$Look$GivenUp, hash: 1483904710,
+  hierarchicalHash: 11ace733f}
+- {name: org.jwcarman.substrate.core.journal.JournalReader$Member, hash: 1343792689,
+  hierarchicalHash: 1051d070c}
+- {name: org.jwcarman.substrate.core.journal.JournalReaders, hash: 1151054759, hierarchicalHash: 449bb3a7}
 - {name: org.jwcarman.substrate.core.journal.JournalReads, hash: 1748187082, hierarchicalHash: 683337ca}
 - {name: org.jwcarman.substrate.core.journal.JournalRun, hash: 194858029, hierarchicalHash: b9d4c2d}
 - {name: org.jwcarman.substrate.core.journal.JournalRun$Held, hash: 2037695081, hierarchicalHash: '85120e96'}
 - {name: org.jwcarman.substrate.core.journal.JournalSpi, hash: 3808131958, hierarchicalHash: e2fb7b76}
 - {name: org.jwcarman.substrate.core.journal.RawJournalEntry, hash: 815621011, hierarchicalHash: 309d6393}
-- {name: org.jwcarman.substrate.core.journal.ReaderTimings, hash: 789972845, hierarchicalHash: 2f16076d}
 - {name: org.jwcarman.substrate.core.lifecycle.ShutdownCoordinator, hash: 277454245,
   hierarchicalHash: 10899da5}
 - {name: org.jwcarman.substrate.core.mailbox.AbstractMailboxSpi, hash: 746209109, hierarchicalHash: 2c7a3f55}
-- {name: org.jwcarman.substrate.core.mailbox.DefaultMailbox, hash: 4138369106, hierarchicalHash: f6aa8052}
-- {name: org.jwcarman.substrate.core.mailbox.DefaultMailboxFactory, hash: 418153420,
-  hierarchicalHash: 18ec83cc}
-- {name: org.jwcarman.substrate.core.mailbox.MailboxContext, hash: 593972931, hierarchicalHash: 23674ec3}
+- {name: org.jwcarman.substrate.core.mailbox.DefaultMailbox, hash: 2909433673, hierarchicalHash: ad6a6f49}
+- {name: org.jwcarman.substrate.core.mailbox.DefaultMailboxFactory, hash: 2435480985,
+  hierarchicalHash: 912a7d99}
+- {name: org.jwcarman.substrate.core.mailbox.MailboxContext, hash: 3581036851, hierarchicalHash: d5724933}
 - {name: org.jwcarman.substrate.core.mailbox.MailboxSpi, hash: 4195134276, hierarchicalHash: fa0cab44}
 - {name: org.jwcarman.substrate.core.memory.ExpiringEntry, hash: 1454121817, hierarchicalHash: 56ac2359}
 - {name: org.jwcarman.substrate.core.memory.atom.InMemoryAtomSpi, hash: 149232604, hierarchicalHash: 44be5147}
@@ -170,19 +167,34 @@ classPath:
   hierarchicalHash: 6b90de12}
 - {name: org.jwcarman.substrate.core.subscription.ConfiguredSubscriber, hash: 2835851668,
   hierarchicalHash: a907a994}
+- {name: org.jwcarman.substrate.core.subscription.DecodingHandoff, hash: 3558880025,
+  hierarchicalHash: d4203319}
 - {name: org.jwcarman.substrate.core.subscription.DefaultBlockingSubscription, hash: 2278758189,
   hierarchicalHash: 87d3172d}
 - {name: org.jwcarman.substrate.core.subscription.DefaultSubscriberBuilder, hash: 860208998,
   hierarchicalHash: 3345bf66}
-- {name: org.jwcarman.substrate.core.subscription.FeederSupport, hash: 3588574368, hierarchicalHash: d5e54ca0}
-- {name: org.jwcarman.substrate.core.subscription.FeederSupport$FeederStep, hash: 3733238886,
-  hierarchicalHash: 1b46a0106}
-- {name: org.jwcarman.substrate.core.subscription.FeederSupport$StepResult, hash: 1560311412,
-  hierarchicalHash: 132e5c314}
 - {name: org.jwcarman.substrate.core.subscription.Handoff, hash: 4221607992, hierarchicalHash: fba0a038}
+- {name: org.jwcarman.substrate.core.subscription.Observed, hash: 4222266541, hierarchicalHash: fbaaacad}
+- {name: org.jwcarman.substrate.core.subscription.Observed$Current, hash: 881909328,
+  hierarchicalHash: 1303b8afd}
+- {name: org.jwcarman.substrate.core.subscription.Observed$Gone, hash: 3424827436, hierarchicalHash: 1c7cd64d9}
+- {name: org.jwcarman.substrate.core.subscription.Observed$Last, hash: 2229917021, hierarchicalHash: 18094820a}
+- {name: org.jwcarman.substrate.core.subscription.Observed$Nothing, hash: 213172519,
+  hierarchicalHash: 1085f6dd4}
 - {name: org.jwcarman.substrate.core.subscription.Outage, hash: 1724903863, hierarchicalHash: 66cff1b7}
+- {name: org.jwcarman.substrate.core.subscription.ReaderTimings, hash: 2748345343, hierarchicalHash: a3d06bff}
+- {name: org.jwcarman.substrate.core.subscription.SharedReader, hash: 4248751149, hierarchicalHash: fd3ecc2d}
+- {name: org.jwcarman.substrate.core.subscription.SharedReader$Member, hash: 1179698313,
+  hierarchicalHash: 1438f90b6}
+- {name: org.jwcarman.substrate.core.subscription.SharedReaders, hash: 3879916528, hierarchicalHash: e742d3f0}
 - {name: org.jwcarman.substrate.core.subscription.SingleSlotHandoff, hash: 3596312641,
   hierarchicalHash: f28e89e8}
+- {name: org.jwcarman.substrate.core.subscription.StateReader, hash: 2932792263, hierarchicalHash: 1ac0da7f4}
+- {name: org.jwcarman.substrate.core.subscription.StateReader$Member, hash: 4163377519,
+  hierarchicalHash: 1ed47b9bf}
+- {name: org.jwcarman.substrate.core.subscription.StateReaders, hash: 1700565516, hierarchicalHash: 655c920c}
+- {name: org.jwcarman.substrate.core.subscription.StateSubscription, hash: 2312112220,
+  hierarchicalHash: 89d0085c}
 - {name: org.jwcarman.substrate.core.sweep.Sweepable, hash: 2100834830, hierarchicalHash: 7d38320e}
 - {name: org.jwcarman.substrate.core.sweep.Sweeper, hash: 2430362637, hierarchicalHash: 90dc640d}
 - {name: org.jwcarman.substrate.core.transform.PayloadTransformer, hash: 3096022893,
