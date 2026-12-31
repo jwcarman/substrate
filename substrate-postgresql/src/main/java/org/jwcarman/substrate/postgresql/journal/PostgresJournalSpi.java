@@ -56,6 +56,9 @@ public class PostgresJournalSpi extends AbstractJournalSpi {
 
   private static final int TRIM_INTERVAL = 100;
 
+  /** How many entries one {@link #readAfter} returns at most. */
+  private static final int MAX_READ = 1000;
+
   /** Restricts a query to entries that have not passed their entry TTL. */
   private static final String LIVE_ENTRY = " AND (expires_at IS NULL OR expires_at > NOW())";
 
@@ -144,10 +147,11 @@ public class PostgresJournalSpi extends AbstractJournalSpi {
         "SELECT id, key, data, timestamp FROM substrate_journal_entries"
             + " WHERE key = ? AND id > ?"
             + LIVE_ENTRY
-            + " ORDER BY id",
+            + " ORDER BY id LIMIT ?",
         this::mapRow,
         key,
-        cursor);
+        cursor,
+        MAX_READ);
   }
 
   @Override

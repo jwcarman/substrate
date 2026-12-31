@@ -17,7 +17,10 @@ package org.jwcarman.substrate.nats.journal;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatIllegalArgumentException;
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
+import io.nats.client.Connection;
+import io.nats.client.Nats;
 import java.nio.charset.StandardCharsets;
 import java.time.Duration;
 import java.util.Comparator;
@@ -187,6 +190,53 @@ class NatsJournalSpiIT extends AbstractNatsIT {
     journal.delete(key);
 
     assertThat(journal.isComplete(key)).isFalse();
+  }
+
+  @Nested
+  @DisplayNameGeneration(ReplaceUnderscores.class)
+  class Once_the_connection_is_closed {
+
+    private String key;
+    private String id;
+    private NatsJournalSpi disconnected;
+
+    @BeforeEach
+    void close_the_connection() throws Exception {
+      key = journal.journalKey("closed-" + System.nanoTime());
+      id = journal.append(key, new byte[] {1}, Duration.ofHours(1));
+      Connection closing = Nats.connect(connection.getConnectedUrl());
+      disconnected =
+          new NatsJournalSpi(
+              closing,
+              "substrate:journal:",
+              "substrate-journal",
+              Duration.ofHours(1),
+              100000,
+              Duration.ofMillis(50),
+              10);
+      closing.close();
+    }
+
+    @Test
+    void read_after_throws() {
+      assertThatThrownBy(() -> disconnected.readAfter(key, id))
+          .isInstanceOf(RuntimeException.class);
+    }
+
+    @Test
+    void read_last_throws() {
+      assertThatThrownBy(() -> disconnected.readLast(key, 1)).isInstanceOf(RuntimeException.class);
+    }
+
+    @Test
+    void is_complete_throws() {
+      assertThatThrownBy(() -> disconnected.isComplete(key)).isInstanceOf(RuntimeException.class);
+    }
+
+    @Test
+    void exists_throws() {
+      assertThatThrownBy(() -> disconnected.exists(key)).isInstanceOf(RuntimeException.class);
+    }
   }
 
   @Nested

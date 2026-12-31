@@ -95,7 +95,8 @@ public class HazelcastJournalSpi extends AbstractJournalSpi {
 
   /**
    * Reads {@code count} entries from {@code from} on, in as many ringbuffer reads as that takes. If
-   * one fails, returns the entries read before it; the next read carries on from there.
+   * one fails, returns the entries read before it, and the next read carries on from there. Fails
+   * if there are none: an empty result would say that there is nothing to read.
    */
   private List<RawJournalEntry> readRange(
       Ringbuffer<String> ringbuffer, String key, long from, int count) {
@@ -112,7 +113,10 @@ public class HazelcastJournalSpi extends AbstractJournalSpi {
           entries.add(deserialize(resultSet.get(i), key, String.valueOf(start + i)));
         }
       }
-    } catch (Exception _) {
+    } catch (RuntimeException e) {
+      if (entries.isEmpty()) {
+        throw e;
+      }
       // Keep what was read before the failure.
     }
     return entries;
