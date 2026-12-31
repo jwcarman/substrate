@@ -114,7 +114,7 @@ public interface Mailbox<T> {
    * @param customizer lambda that configures the subscriber's handlers
    * @return a cancellable subscription handle
    */
-  Subscription subscribe(Consumer<SubscriberConfig<T>> customizer);
+  Subscription subscribeWith(Consumer<SubscriberConfig<T>> customizer);
 
   /**
    * Returns the unique key that identifies this mailbox within the backing store.

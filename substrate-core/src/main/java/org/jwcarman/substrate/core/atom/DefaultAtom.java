@@ -146,7 +146,7 @@ public class DefaultAtom<T> implements Atom<T> {
   }
 
   @Override
-  public Subscription subscribe(Consumer<SubscriberConfig<Snapshot<T>>> customizer) {
+  public Subscription subscribeWith(Consumer<SubscriberConfig<Snapshot<T>>> customizer) {
     ensureExists();
     return subscribe(DefaultSubscriberBuilder.from(customizer));
   }
@@ -158,7 +158,7 @@ public class DefaultAtom<T> implements Atom<T> {
   }
 
   @Override
-  public Subscription subscribe(
+  public Subscription subscribeWith(
       Snapshot<T> lastSeen, Consumer<SubscriberConfig<Snapshot<T>>> customizer) {
     ensureExists();
     return subscribe(lastSeen, DefaultSubscriberBuilder.from(customizer));

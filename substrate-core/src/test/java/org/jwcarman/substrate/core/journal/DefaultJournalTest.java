@@ -29,7 +29,6 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.jwcarman.codec.Codec;
 import org.jwcarman.substrate.BlockingSubscription;
-import org.jwcarman.substrate.SubscriberConfig;
 import org.jwcarman.substrate.Subscription;
 import org.jwcarman.substrate.core.lifecycle.ShutdownCoordinator;
 import org.jwcarman.substrate.core.notifier.Notifier;
@@ -254,7 +253,7 @@ class DefaultJournalTest {
   void subscribeCallbackReturnsActiveSubscription() {
     when(spi.readLast(KEY, 1)).thenReturn(List.of());
 
-    Subscription sub = journal.subscribe((JournalEntry<String> value) -> {});
+    Subscription sub = journal.subscribe(value -> {});
     try {
       assertNotNull(sub);
       assertTrue(sub.isActive());
@@ -267,8 +266,7 @@ class DefaultJournalTest {
   void subscribeCallbackWithCustomizerReturnsActiveSubscription() {
     when(spi.readLast(KEY, 1)).thenReturn(List.of());
 
-    Subscription sub =
-        journal.subscribe((SubscriberConfig<JournalEntry<String>> cfg) -> cfg.onNext(value -> {}));
+    Subscription sub = journal.subscribeWith(cfg -> cfg.onNext(value -> {}));
     try {
       assertNotNull(sub);
       assertTrue(sub.isActive());
@@ -279,7 +277,7 @@ class DefaultJournalTest {
 
   @Test
   void subscribeAfterCallbackReturnsActiveSubscription() {
-    Subscription sub = journal.subscribeAfter("entry-1", (JournalEntry<String> value) -> {});
+    Subscription sub = journal.subscribeAfter("entry-1", value -> {});
     try {
       assertNotNull(sub);
       assertTrue(sub.isActive());
@@ -290,9 +288,7 @@ class DefaultJournalTest {
 
   @Test
   void subscribeAfterCallbackWithCustomizerReturnsActiveSubscription() {
-    Subscription sub =
-        journal.subscribeAfter(
-            "entry-1", (SubscriberConfig<JournalEntry<String>> cfg) -> cfg.onNext(value -> {}));
+    Subscription sub = journal.subscribeAfterWith("entry-1", cfg -> cfg.onNext(value -> {}));
     try {
       assertNotNull(sub);
       assertTrue(sub.isActive());
@@ -305,7 +301,7 @@ class DefaultJournalTest {
   void subscribeLastCallbackReturnsActiveSubscription() {
     when(spi.readLast(KEY, 3)).thenReturn(List.of());
 
-    Subscription sub = journal.subscribeLast(3, (JournalEntry<String> value) -> {});
+    Subscription sub = journal.subscribeLast(3, value -> {});
     try {
       assertNotNull(sub);
       assertTrue(sub.isActive());
@@ -318,9 +314,7 @@ class DefaultJournalTest {
   void subscribeLastCallbackWithCustomizerReturnsActiveSubscription() {
     when(spi.readLast(KEY, 3)).thenReturn(List.of());
 
-    Subscription sub =
-        journal.subscribeLast(
-            3, (SubscriberConfig<JournalEntry<String>> cfg) -> cfg.onNext(value -> {}));
+    Subscription sub = journal.subscribeLastWith(3, cfg -> cfg.onNext(value -> {}));
     try {
       assertNotNull(sub);
       assertTrue(sub.isActive());

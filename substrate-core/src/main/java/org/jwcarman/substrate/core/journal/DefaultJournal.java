@@ -131,7 +131,7 @@ public class DefaultJournal<T> implements Journal<T> {
   }
 
   @Override
-  public Subscription subscribe(Consumer<SubscriberConfig<JournalEntry<T>>> customizer) {
+  public Subscription subscribeWith(Consumer<SubscriberConfig<JournalEntry<T>>> customizer) {
     ensureExists();
     return subscribe(DefaultSubscriberBuilder.from(customizer));
   }
@@ -143,7 +143,7 @@ public class DefaultJournal<T> implements Journal<T> {
   }
 
   @Override
-  public Subscription subscribeAfter(
+  public Subscription subscribeAfterWith(
       String afterId, Consumer<SubscriberConfig<JournalEntry<T>>> customizer) {
     ensureExists();
     return subscribeAfter(afterId, DefaultSubscriberBuilder.from(customizer));
@@ -158,7 +158,7 @@ public class DefaultJournal<T> implements Journal<T> {
   }
 
   @Override
-  public Subscription subscribeLast(
+  public Subscription subscribeLastWith(
       int count, Consumer<SubscriberConfig<JournalEntry<T>>> customizer) {
     ensureExists();
     return subscribeLast(count, DefaultSubscriberBuilder.from(customizer));

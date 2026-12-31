@@ -99,7 +99,7 @@ public class DefaultMailbox<T> implements Mailbox<T> {
   }
 
   @Override
-  public Subscription subscribe(Consumer<SubscriberConfig<T>> customizer) {
+  public Subscription subscribeWith(Consumer<SubscriberConfig<T>> customizer) {
     ensureExists();
     return subscribe(DefaultSubscriberBuilder.from(customizer));
   }

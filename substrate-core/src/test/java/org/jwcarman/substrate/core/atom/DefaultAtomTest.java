@@ -33,7 +33,6 @@ import org.jwcarman.codec.CodecFactory;
 import org.jwcarman.codec.jackson.JacksonCodecFactory;
 import org.jwcarman.substrate.BlockingSubscription;
 import org.jwcarman.substrate.NextResult;
-import org.jwcarman.substrate.SubscriberConfig;
 import org.jwcarman.substrate.Subscription;
 import org.jwcarman.substrate.atom.AtomExpiredException;
 import org.jwcarman.substrate.atom.Snapshot;
@@ -313,7 +312,7 @@ class DefaultAtomTest {
     Subscription sub =
         atom.subscribe(
             current,
-            (Snapshot<String> snap) -> {
+            snap -> {
               captured.set(snap);
               invoked.countDown();
             });
@@ -338,10 +337,8 @@ class DefaultAtomTest {
     AtomicBoolean deleteFired = new AtomicBoolean(false);
 
     Subscription sub =
-        atom.subscribe(
-            current,
-            (SubscriberConfig<Snapshot<String>> cfg) ->
-                cfg.onNext(snap -> {}).onDeleted(() -> deleteFired.set(true)));
+        atom.subscribeWith(
+            current, cfg -> cfg.onNext(snap -> {}).onDeleted(() -> deleteFired.set(true)));
     try {
       await().atMost(Duration.ofSeconds(2)).until(sub::isActive);
       atom.delete();
@@ -369,10 +366,8 @@ class DefaultAtomTest {
     AtomicBoolean expirationFired = new AtomicBoolean(false);
 
     Subscription sub =
-        shortAtom.subscribe(
-            current,
-            (SubscriberConfig<Snapshot<String>> cfg) ->
-                cfg.onNext(snap -> {}).onExpired(() -> expirationFired.set(true)));
+        shortAtom.subscribeWith(
+            current, cfg -> cfg.onNext(snap -> {}).onExpired(() -> expirationFired.set(true)));
     try {
       await()
           .atMost(Duration.ofSeconds(5))
@@ -387,9 +382,8 @@ class DefaultAtomTest {
     AtomicBoolean completeFired = new AtomicBoolean(false);
 
     Subscription sub =
-        atom.subscribe(
-            (SubscriberConfig<Snapshot<String>> cfg) ->
-                cfg.onNext(snap -> {}).onCompleted(() -> completeFired.set(true)));
+        atom.subscribeWith(
+            cfg -> cfg.onNext(snap -> {}).onCompleted(() -> completeFired.set(true)));
     try {
       await()
           .pollDelay(Duration.ofMillis(500))
@@ -407,7 +401,7 @@ class DefaultAtomTest {
 
     Subscription sub =
         atom.subscribe(
-            (Snapshot<String> snap) -> {
+            snap -> {
               captured.set(snap);
               invoked.countDown();
             });
@@ -608,9 +602,7 @@ class DefaultAtomTest {
     Snapshot<String> current = atom.get();
     var delivered = new CopyOnWriteArrayList<String>();
     Subscription sub =
-        atom.subscribe(
-            current,
-            (SubscriberConfig<Snapshot<String>> cfg) -> cfg.onNext(s -> delivered.add(s.value())));
+        atom.subscribeWith(current, cfg -> cfg.onNext(s -> delivered.add(s.value())));
     try {
       assertThat(atom.compareAndSet(current, "committed", TTL)).isTrue();
       await().atMost(Duration.ofSeconds(5)).until(() -> delivered.contains("committed"));

@@ -31,7 +31,6 @@ import org.jwcarman.codec.CodecFactory;
 import org.jwcarman.codec.jackson.JacksonCodecFactory;
 import org.jwcarman.substrate.BlockingSubscription;
 import org.jwcarman.substrate.NextResult;
-import org.jwcarman.substrate.SubscriberConfig;
 import org.jwcarman.substrate.Subscription;
 import org.jwcarman.substrate.core.lifecycle.ShutdownCoordinator;
 import org.jwcarman.substrate.core.memory.mailbox.InMemoryMailboxSpi;
@@ -250,7 +249,7 @@ class DefaultMailboxTest {
 
     Subscription sub =
         mailbox.subscribe(
-            (String value) -> {
+            value -> {
               captured.set(value);
               delivered.countDown();
             });
@@ -267,8 +266,8 @@ class DefaultMailboxTest {
     AtomicReference<String> order = new AtomicReference<>("");
 
     Subscription sub =
-        mailbox.subscribe(
-            (SubscriberConfig<String> cfg) ->
+        mailbox.subscribeWith(
+            cfg ->
                 cfg.onNext(
                         value -> {
                           order.updateAndGet(s -> s + "next,");
@@ -291,9 +290,8 @@ class DefaultMailboxTest {
     AtomicReference<Boolean> onNextFired = new AtomicReference<>(false);
 
     Subscription sub =
-        mailbox.subscribe(
-            (SubscriberConfig<String> cfg) ->
-                cfg.onNext(value -> onNextFired.set(true)).onDeleted(deleteLatch::countDown));
+        mailbox.subscribeWith(
+            cfg -> cfg.onNext(value -> onNextFired.set(true)).onDeleted(deleteLatch::countDown));
     await().atMost(Duration.ofSeconds(2)).until(sub::isActive);
     mailbox.delete();
     assertThat(deleteLatch.await(5, TimeUnit.SECONDS)).isTrue();
@@ -313,8 +311,8 @@ class DefaultMailboxTest {
     AtomicReference<Boolean> onNextFired = new AtomicReference<>(false);
 
     Subscription sub =
-        shortMailbox.subscribe(
-            (SubscriberConfig<String> cfg) ->
+        shortMailbox.subscribeWith(
+            cfg ->
                 cfg.onNext(value -> onNextFired.set(true)).onExpired(expirationLatch::countDown));
     assertThat(expirationLatch.await(5, TimeUnit.SECONDS)).isTrue();
     assertThat(onNextFired.get()).isFalse();

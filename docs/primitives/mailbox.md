@@ -84,7 +84,7 @@ that arrives after delivery still receives it, for as long as the mailbox lives.
 With callbacks, `onNext` runs once with the value, then `onCompleted`:
 
 ```java
-mailbox.subscribe((SubscriberConfig<Answer> cfg) -> cfg
+mailbox.subscribeWith(cfg -> cfg
     .onNext(this::proceed)
     .onExpired(() -> giveUp("mailbox expired"))
     .onDeleted(() -> giveUp("request cancelled")));
@@ -118,7 +118,7 @@ and any node about to deliver both find out.
 | `void deliver(T value)` | Stores the single value. |
 | `void delete()` | Removes the mailbox; safe to repeat. |
 | `BlockingSubscription<T> subscribe()` | Waits for the value, then completes. |
-| `Subscription subscribe(Subscriber<T>)` and `subscribe(Consumer<SubscriberConfig<T>>)` | The callback forms. |
+| `Subscription subscribe(Subscriber<T>)` and `subscribeWith(Consumer<SubscriberConfig<T>>)` | The callback forms. |
 | `String key()` | The backend key. |
 
 ## Example: asking the user a question

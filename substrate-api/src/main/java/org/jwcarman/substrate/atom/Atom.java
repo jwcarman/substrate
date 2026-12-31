@@ -181,7 +181,7 @@ public interface Atom<T> {
    * @param customizer a consumer that configures the subscriber's handlers
    * @return a {@link Subscription} that can be used to cancel the subscription
    */
-  Subscription subscribe(Consumer<SubscriberConfig<Snapshot<T>>> customizer);
+  Subscription subscribeWith(Consumer<SubscriberConfig<Snapshot<T>>> customizer);
 
   /**
    * Subscribes from a known baseline using a callback push model with a ready-made {@link
@@ -203,7 +203,8 @@ public interface Atom<T> {
    * @param customizer a consumer that configures the subscriber's handlers
    * @return a {@link Subscription} that can be used to cancel the subscription
    */
-  Subscription subscribe(Snapshot<T> lastSeen, Consumer<SubscriberConfig<Snapshot<T>>> customizer);
+  Subscription subscribeWith(
+      Snapshot<T> lastSeen, Consumer<SubscriberConfig<Snapshot<T>>> customizer);
 
   /**
    * Returns the backend key for this atom.

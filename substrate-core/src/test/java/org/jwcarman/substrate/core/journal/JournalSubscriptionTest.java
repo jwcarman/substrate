@@ -32,7 +32,6 @@ import org.jwcarman.codec.CodecFactory;
 import org.jwcarman.codec.jackson.JacksonCodecFactory;
 import org.jwcarman.substrate.BlockingSubscription;
 import org.jwcarman.substrate.NextResult;
-import org.jwcarman.substrate.SubscriberConfig;
 import org.jwcarman.substrate.Subscription;
 import org.jwcarman.substrate.core.lifecycle.ShutdownCoordinator;
 import org.jwcarman.substrate.core.memory.journal.InMemoryJournalSpi;
@@ -415,7 +414,7 @@ class JournalSubscriptionTest {
 
     Subscription sub =
         journal.subscribe(
-            (JournalEntry<String> entry) -> {
+            entry -> {
               received.add(entry.data());
               latch.countDown();
             });
@@ -437,8 +436,8 @@ class JournalSubscriptionTest {
     CountDownLatch latch = new CountDownLatch(1);
 
     Subscription sub =
-        journal.subscribe(
-            (SubscriberConfig<JournalEntry<String>> cfg) ->
+        journal.subscribeWith(
+            cfg ->
                 cfg.onNext(entry -> {})
                     .onCompleted(
                         () -> {
@@ -467,7 +466,7 @@ class JournalSubscriptionTest {
     Subscription sub =
         journal.subscribeAfter(
             id1,
-            (JournalEntry<String> entry) -> {
+            entry -> {
               received.add(entry.data());
               latch.countDown();
             });
@@ -491,7 +490,7 @@ class JournalSubscriptionTest {
     Subscription sub =
         journal.subscribeLast(
             2,
-            (JournalEntry<String> entry) -> {
+            entry -> {
               received.add(entry.data());
               latch.countDown();
             });
