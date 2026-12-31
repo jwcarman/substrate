@@ -172,4 +172,15 @@ class NatsJournalSpiIT extends AbstractNatsIT {
   void journalKeyUsesConfiguredPrefix() {
     assertThat(journal.journalKey("my-stream")).isEqualTo("substrate:journal:my-stream");
   }
+
+  @Test
+  void deleteForgetsThatTheJournalWasCompleted() {
+    String key = journal.journalKey("delete-completed-" + System.nanoTime());
+    journal.append(key, "data".getBytes(StandardCharsets.UTF_8), Duration.ofHours(1));
+    journal.complete(key, Duration.ofHours(1));
+
+    journal.delete(key);
+
+    assertThat(journal.isComplete(key)).isFalse();
+  }
 }

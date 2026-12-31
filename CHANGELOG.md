@@ -77,6 +77,20 @@ occur between minor versions. The 1.0.0 release will mark API stability.
   open to [GHSA-xxph-c9ww-hj94](https://github.com/advisories/GHSA-xxph-c9ww-hj94).
 - `Sweeper` and `DefaultBlockingSubscription` in `substrate-core` are final.
 
+### Fixed
+
+- Subscribing to an empty journal on DynamoDB or Cassandra ended the subscription
+  with `Errored`. The read behind it asked the database for a negative number of
+  entries, which both reject.
+- A journal subscriber on Hazelcast that was more than 1,000 entries behind
+  received nothing more, and no error. 1,000 is the most Hazelcast allows in one
+  read; Substrate now reads in as many steps as it takes. The same goes for
+  `subscribeLast` with more than 1,000 entries.
+- `subscribeLast` on DynamoDB left out older entries when the ones asked for came
+  to more than 1 MB.
+- Deleting a journal on NATS now removes its completion marker too. A new journal
+  with the same name started out completed.
+
 ### Requirements
 
 - Spring Boot 4.2.1 (was 4.1.1), the version codec 0.12.0 is built on.

@@ -19,6 +19,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 
 import java.nio.charset.StandardCharsets;
 import java.time.Duration;
+import java.util.ArrayList;
 import java.util.List;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -182,5 +183,34 @@ class HazelcastJournalSpiIT extends AbstractHazelcastIT {
   @Test
   void journalKeyUsesConfiguredPrefix() {
     assertThat(journal.journalKey("my-stream")).isEqualTo("substrate:journal:my-stream");
+  }
+
+  @Test
+  void readLastReturnsMoreEntriesThanOneRingbufferReadAllows() {
+    String key = journal.journalKey("large-" + System.nanoTime());
+    List<String> ids = appendMany(key, 2500);
+
+    assertThat(journal.readLast(key, Integer.MAX_VALUE))
+        .extracting(RawJournalEntry::id)
+        .containsExactlyElementsOf(ids);
+  }
+
+  @Test
+  void readAfterStillReadsWhenTheBatchSizeIsLargerThanOneRingbufferReadAllows() {
+    journal = new HazelcastJournalSpi(hazelcast, objectMapper, "substrate:journal:", 5000);
+    String key = journal.journalKey("large-batch-" + System.nanoTime());
+    List<String> ids = appendMany(key, 1500);
+
+    assertThat(journal.readAfter(key, ids.getFirst()))
+        .extracting(RawJournalEntry::id)
+        .containsExactlyElementsOf(ids.subList(1, ids.size()));
+  }
+
+  private List<String> appendMany(String key, int count) {
+    List<String> ids = new ArrayList<>();
+    for (int i = 0; i < count; i++) {
+      ids.add(journal.append(key, new byte[] {1}, Duration.ofHours(1)));
+    }
+    return ids;
   }
 }

@@ -187,6 +187,8 @@ public class NatsJournalSpi extends AbstractJournalSpi {
     String subject = toSubject(key);
     try {
       jsm.purgeStream(streamName, PurgeOptions.subject(subject));
+      ensureCompletedBucketExists();
+      connection.keyValue(COMPLETED_BUCKET).purge(key.replace(':', '.'));
     } catch (IOException | JetStreamApiException _) {
       // Stream or subject doesn't exist — safe to ignore
     }

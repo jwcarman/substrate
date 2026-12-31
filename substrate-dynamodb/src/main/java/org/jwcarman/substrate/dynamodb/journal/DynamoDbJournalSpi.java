@@ -142,27 +142,35 @@ public class DynamoDbJournalSpi extends AbstractJournalSpi {
 
   @Override
   public List<RawJournalEntry> readLast(String key, int count) {
-    // Request count + 1 to account for possible COMPLETED marker
-    QueryResponse response =
-        client.query(
-            QueryRequest.builder()
-                .tableName(tableName)
-                .keyConditionExpression(KEY_CONDITION_EXPRESSION)
-                .expressionAttributeNames(Map.of(EXPR_KEY_ALIAS, FIELD_KEY))
-                .expressionAttributeValues(
-                    Map.of(EXPR_KEY_PARAM, AttributeValue.builder().s(key).build()))
-                .scanIndexForward(false)
-                .limit(count + 1)
-                .build());
-
     List<RawJournalEntry> entries = new ArrayList<>();
-    for (Map<String, AttributeValue> item : response.items()) {
-      if (!COMPLETED_ENTRY_ID.equals(item.get(FIELD_ENTRY_ID).s())) {
-        entries.add(mapItem(item, key));
-      }
-    }
+    Map<String, AttributeValue> exclusiveStartKey = null;
 
-    // Take only last 'count' entries after filtering COMPLETED
+    // DynamoDB ends a page at 1 MB whatever the limit says, so keep reading until there are enough.
+    do {
+      QueryRequest.Builder queryBuilder =
+          QueryRequest.builder()
+              .tableName(tableName)
+              .keyConditionExpression(KEY_CONDITION_EXPRESSION)
+              .expressionAttributeNames(Map.of(EXPR_KEY_ALIAS, FIELD_KEY))
+              .expressionAttributeValues(
+                  Map.of(EXPR_KEY_PARAM, AttributeValue.builder().s(key).build()))
+              .scanIndexForward(false)
+              .limit(withRoomForMarker(count));
+
+      if (exclusiveStartKey != null) {
+        queryBuilder.exclusiveStartKey(exclusiveStartKey);
+      }
+
+      QueryResponse response = client.query(queryBuilder.build());
+      for (Map<String, AttributeValue> item : response.items()) {
+        if (!COMPLETED_ENTRY_ID.equals(item.get(FIELD_ENTRY_ID).s())) {
+          entries.add(mapItem(item, key));
+        }
+      }
+      exclusiveStartKey =
+          response.lastEvaluatedKey().isEmpty() ? null : response.lastEvaluatedKey();
+    } while (exclusiveStartKey != null && entries.size() < count);
+
     if (entries.size() > count) {
       entries = entries.subList(0, count);
     }
@@ -261,6 +269,11 @@ public class DynamoDbJournalSpi extends AbstractJournalSpi {
                 .limit(1)
                 .build());
     return !response.items().isEmpty();
+  }
+
+  /** One more than {@code count}, for the completion marker, without overflowing. */
+  private static int withRoomForMarker(int count) {
+    return count == Integer.MAX_VALUE ? count : count + 1;
   }
 
   private RawJournalEntry mapItem(Map<String, AttributeValue> item, String key) {

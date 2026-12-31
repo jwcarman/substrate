@@ -100,7 +100,7 @@ public class MongoDbJournalSpi extends AbstractJournalSpi {
     Query query =
         new Query(Criteria.where(FIELD_KEY).is(key))
             .with(Sort.by(Sort.Direction.DESC, FIELD_ENTRY_ID))
-            .limit(count + 1);
+            .limit(withRoomForMarker(count));
 
     List<Document> docs = mongoTemplate.find(query, Document.class, collectionName);
     List<RawJournalEntry> entries = new ArrayList<>();
@@ -152,6 +152,11 @@ public class MongoDbJournalSpi extends AbstractJournalSpi {
   public boolean exists(String key) {
     Query query = new Query(Criteria.where(FIELD_KEY).is(key));
     return mongoTemplate.exists(query, collectionName);
+  }
+
+  /** One more than {@code count}, for the completion marker, without overflowing. */
+  private static int withRoomForMarker(int count) {
+    return count == Integer.MAX_VALUE ? count : count + 1;
   }
 
   private RawJournalEntry mapDocument(Document doc) {
