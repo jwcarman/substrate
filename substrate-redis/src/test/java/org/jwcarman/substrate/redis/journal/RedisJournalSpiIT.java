@@ -16,6 +16,8 @@
 package org.jwcarman.substrate.redis.journal;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.mockito.Mockito.RETURNS_DEEP_STUBS;
+import static org.mockito.Mockito.mock;
 
 import io.lettuce.core.RedisClient;
 import io.lettuce.core.RedisURI;
@@ -24,11 +26,23 @@ import io.lettuce.core.api.sync.RedisCommands;
 import io.lettuce.core.codec.StringCodec;
 import java.nio.charset.StandardCharsets;
 import java.time.Duration;
+import java.util.ArrayList;
 import java.util.List;
+import java.util.stream.IntStream;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.jwcarman.codec.Codec;
+import org.jwcarman.substrate.BlockingSubscription;
+import org.jwcarman.substrate.NextResult;
+import org.jwcarman.substrate.core.journal.DefaultJournal;
+import org.jwcarman.substrate.core.journal.JournalContext;
+import org.jwcarman.substrate.core.journal.JournalLimits;
 import org.jwcarman.substrate.core.journal.RawJournalEntry;
+import org.jwcarman.substrate.core.lifecycle.ShutdownCoordinator;
+import org.jwcarman.substrate.core.notifier.Notifier;
+import org.jwcarman.substrate.core.transform.PayloadTransformer;
+import org.jwcarman.substrate.journal.JournalEntry;
 import org.jwcarman.substrate.redis.RedisTestContainer;
 
 class RedisJournalSpiIT {
@@ -145,4 +159,44 @@ class RedisJournalSpiIT {
   void journalKeyUsesConfiguredPrefix() {
     assertThat(journal.journalKey("my-stream")).isEqualTo("substrate:journal:my-stream");
   }
+
+  @Test
+  void a_subscriber_far_behind_gets_every_entry_of_a_completed_journal() {
+    String key = journal.journalKey("far-behind-" + System.nanoTime());
+    JournalContext context =
+        new JournalContext(
+            journal,
+            PayloadTransformer.IDENTITY,
+            mock(Notifier.class, RETURNS_DEEP_STUBS),
+            JournalLimits.defaults(),
+            new ShutdownCoordinator());
+    DefaultJournal<String> handle = new DefaultJournal<>(context, key, UTF_8_STRINGS, false);
+    String first = handle.append("first", Duration.ofHours(1));
+    List<String> expected = IntStream.range(0, 350).mapToObj(i -> "entry-" + i).toList();
+    expected.forEach(entry -> handle.append(entry, Duration.ofHours(1)));
+    handle.complete(Duration.ofHours(1));
+
+    List<String> received = new ArrayList<>();
+    try (BlockingSubscription<JournalEntry<String>> sub = handle.subscribeAfter(first)) {
+      while (sub.next(Duration.ofSeconds(5))
+          instanceof NextResult.Value<JournalEntry<String>>(var entry)) {
+        received.add(entry.data());
+      }
+    }
+
+    assertThat(received).containsExactlyElementsOf(expected);
+  }
+
+  private static final Codec<String> UTF_8_STRINGS =
+      new Codec<>() {
+        @Override
+        public byte[] encode(String value) {
+          return value.getBytes(StandardCharsets.UTF_8);
+        }
+
+        @Override
+        public String decode(byte[] bytes) {
+          return new String(bytes, StandardCharsets.UTF_8);
+        }
+      };
 }

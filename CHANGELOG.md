@@ -86,6 +86,10 @@ occur between minor versions. The 1.0.0 release will mark API stability.
   received nothing more, and no error. 1,000 is the most Hazelcast allows in one
   read; Substrate now reads in as many steps as it takes. The same goes for
   `subscribeLast` with more than 1,000 entries.
+- A subscriber that was far behind on a completed journal lost entries on Redis
+  and Hazelcast: it was given two batches (of 100 on Redis) and then `Completed`,
+  whatever was left. It now gets every entry first. On a journal still being
+  written, it also no longer waits up to a second between batches.
 - `subscribeLast` on DynamoDB left out older entries when the ones asked for came
   to more than 1 MB.
 - Deleting a journal on NATS now removes its completion marker too. A new journal
