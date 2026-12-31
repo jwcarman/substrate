@@ -85,6 +85,27 @@ class JournalMessageTest {
     }
 
     @Test
+    void no_longer_if_the_message_was_stored_too_late() {
+      JournalMessage entry = created(INACTIVITY).thenEntry(DATA, NONE);
+      JournalMessage end = created(INACTIVITY).thenCompleted(NONE, T0);
+      Instant late = T0.plus(INACTIVITY);
+      Instant inTime = late.minusMillis(1);
+
+      assertThat(new StoredMessage(8, 7, inTime, entry).isLive(inTime)).isTrue();
+      assertThat(new StoredMessage(8, 7, late, entry).isLive(late)).isFalse();
+      assertThat(new StoredMessage(8, 7, inTime, end).isLive(inTime)).isTrue();
+      assertThat(new StoredMessage(8, 7, late, end).isLive(late)).isFalse();
+    }
+
+    @Test
+    void no_longer_if_a_second_completion_came_after_the_retention_ttl() {
+      JournalMessage again = completed(NONE, SHORTER).thenCompleted(LONGER, T0);
+
+      assertThat(new StoredMessage(8, 7, T0.plus(SHORTER), again).isLive(T0.plus(SHORTER)))
+          .isFalse();
+    }
+
+    @Test
     void no_longer_once_deleted() {
       assertThat(stored(created(NONE).thenDeleted(T0)).isLive(T0)).isFalse();
     }
@@ -175,6 +196,7 @@ class JournalMessageTest {
     assertThat(read).isEqualTo(message);
     assertThat(read.kind()).isEqualTo(Kind.ENTRY);
     assertThat(read.start()).isEqualTo(7);
+    assertThat(read.deadline()).isEqualTo(T0.plus(INACTIVITY));
   }
 
   @Test

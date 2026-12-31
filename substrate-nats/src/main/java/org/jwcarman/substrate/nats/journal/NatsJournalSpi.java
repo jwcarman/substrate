@@ -94,13 +94,14 @@ public class NatsJournalSpi extends AbstractJournalSpi {
       }
       long expected = last.map(StoredMessage::sequence).orElse(0L);
       long sent = positions.now();
+      Instant deadline = deadlineFrom(clock.now(), created.inactivity());
       OptionalLong start = stream.publish(key, created, expected);
       if (start.isPresent()) {
         if (expected > 0) {
           discardBefore(key, start.getAsLong());
         }
         JournalRef journal = new JournalRef(key, Long.toString(start.getAsLong()));
-        positions.remember(journal, start.getAsLong(), created.inactivity(), sent);
+        positions.remember(journal, start.getAsLong(), created.inactivity(), sent, deadline);
         return journal;
       }
     }
@@ -126,7 +127,8 @@ public class NatsJournalSpi extends AbstractJournalSpi {
     if (known.isPresent()) {
       Position last = known.get();
       JournalMessage entry =
-          JournalMessage.entry(Long.parseLong(journal.token()), last.inactivity(), entryTtl, data);
+          JournalMessage.entry(
+              Long.parseLong(journal.token()), last.inactivity(), entryTtl, last.deadline(), data);
       OptionalLong id = publishEntry(journal, entry, last.sequence());
       if (id.isPresent()) {
         return Long.toString(id.getAsLong());
@@ -146,11 +148,26 @@ public class NatsJournalSpi extends AbstractJournalSpi {
 
   private OptionalLong publishEntry(JournalRef journal, JournalMessage entry, long expectedLast) {
     long sent = positions.now();
+    Instant deadline = deadlineFrom(clock.now(), entry.inactivity());
     OptionalLong id = stream.publish(journal.key(), entry, expectedLast);
     if (id.isPresent()) {
-      positions.remember(journal, id.getAsLong(), entry.inactivity(), sent);
+      requireInTime(journal, entry, id.getAsLong());
+      positions.remember(journal, id.getAsLong(), entry.inactivity(), sent, deadline);
     }
     return id;
+  }
+
+  /** The journal ends no earlier than that, since NATS stores a message after it was sent. */
+  private static Instant deadlineFrom(Instant sent, Duration inactivity) {
+    return inactivity.isZero() ? JournalMessage.NEVER : sent.plus(inactivity);
+  }
+
+  /** Makes sure that the journal hadn't expired by the time NATS stored a message. */
+  private void requireInTime(JournalRef journal, JournalMessage message, long sequence) {
+    if (!clock.now().isBefore(message.deadline())
+        && stream.get(sequence).filter(StoredMessage::isInTime).isEmpty()) {
+      throw new JournalExpiredException(journal.key());
+    }
   }
 
   @Override
@@ -261,12 +278,15 @@ public class NatsJournalSpi extends AbstractJournalSpi {
 
   @Override
   public void complete(JournalRef journal, Duration retentionTtl) {
-    StoredMessage last;
-    do {
-      last = lastOf(journal);
-    } while (stream
-        .publish(journal.key(), last.thenCompleted(retentionTtl, clock.now()), last.sequence())
-        .isEmpty());
+    while (true) {
+      StoredMessage last = lastOf(journal);
+      JournalMessage completed = last.thenCompleted(retentionTtl, clock.now());
+      OptionalLong sequence = stream.publish(journal.key(), completed, last.sequence());
+      if (sequence.isPresent()) {
+        requireInTime(journal, completed, sequence.getAsLong());
+        return;
+      }
+    }
   }
 
   @Override

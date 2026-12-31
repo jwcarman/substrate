@@ -19,6 +19,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatExceptionOfType;
 
 import java.time.Duration;
+import java.time.Instant;
 import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
@@ -32,12 +33,12 @@ import org.junit.jupiter.api.DisplayNameGeneration;
 import org.junit.jupiter.api.DisplayNameGenerator.ReplaceUnderscores;
 import org.junit.jupiter.api.Test;
 import org.jwcarman.substrate.core.journal.JournalRef;
-import org.jwcarman.substrate.nats.journal.JournalPositions.Position;
 
 @DisplayNameGeneration(ReplaceUnderscores.class)
 class JournalPositionsTest {
 
   private static final JournalRef JOURNAL = new JournalRef("a", "1");
+  private static final Instant DEADLINE = Instant.parse("2026-12-31T12:00:00Z");
   private static final Duration INACTIVITY = Duration.ofSeconds(10);
 
   private final AtomicLong nanos = new AtomicLong(-7);
@@ -45,10 +46,14 @@ class JournalPositionsTest {
 
   @Test
   void the_latest_message_is_remembered_until_half_the_inactivity_ttl_has_passed() {
-    positions.remember(JOURNAL, 5, INACTIVITY, positions.now());
+    positions.remember(JOURNAL, 5, INACTIVITY, positions.now(), DEADLINE);
 
     nanos.addAndGet(Duration.ofSeconds(5).toNanos() - 1);
-    assertThat(positions.of(JOURNAL)).map(Position::sequence).hasValue(5L);
+    assertThat(positions.of(JOURNAL))
+        .hasValueSatisfying(position -> {
+          assertThat(position.sequence()).isEqualTo(5);
+          assertThat(position.deadline()).isEqualTo(DEADLINE);
+        });
 
     nanos.addAndGet(1);
     assertThat(positions.of(JOURNAL)).isEmpty();
@@ -56,7 +61,7 @@ class JournalPositionsTest {
 
   @Test
   void without_an_inactivity_ttl_it_is_remembered_for_ever() {
-    positions.remember(JOURNAL, 5, Duration.ZERO, positions.now());
+    positions.remember(JOURNAL, 5, Duration.ZERO, positions.now(), DEADLINE);
 
     nanos.addAndGet(Duration.ofDays(365).toNanos());
 
@@ -65,7 +70,7 @@ class JournalPositionsTest {
 
   @Test
   void a_forgotten_one_is_gone() {
-    positions.remember(JOURNAL, 5, INACTIVITY, positions.now());
+    positions.remember(JOURNAL, 5, INACTIVITY, positions.now(), DEADLINE);
 
     positions.forget(JOURNAL);
 
@@ -76,11 +81,11 @@ class JournalPositionsTest {
   void only_the_journals_used_last_are_remembered() {
     JournalRef second = new JournalRef("b", "2");
     JournalRef third = new JournalRef("c", "3");
-    positions.remember(JOURNAL, 1, INACTIVITY, positions.now());
-    positions.remember(second, 2, INACTIVITY, positions.now());
+    positions.remember(JOURNAL, 1, INACTIVITY, positions.now(), DEADLINE);
+    positions.remember(second, 2, INACTIVITY, positions.now(), DEADLINE);
     positions.of(JOURNAL);
 
-    positions.remember(third, 3, INACTIVITY, positions.now());
+    positions.remember(third, 3, INACTIVITY, positions.now(), DEADLINE);
 
     assertThat(positions.of(JOURNAL)).isPresent();
     assertThat(positions.of(third)).isPresent();

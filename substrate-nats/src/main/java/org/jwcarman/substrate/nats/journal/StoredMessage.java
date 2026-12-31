@@ -40,24 +40,33 @@ record StoredMessage(long sequence, long previous, Instant time, JournalMessage 
 
   /** Whether the journal whose last message this is lives. */
   boolean isLive(Instant now) {
-    return switch (kind()) {
-      case CREATED, ENTRY -> isWithin(message.inactivity(), now);
-      case COMPLETED -> isWithin(message.ttl(), now);
-      case DELETED -> false;
-    };
+    return kind() != Kind.DELETED && isInTime() && now.isBefore(deadline());
+  }
+
+  /** Whether the journal still lived when NATS stored this. If not, this doesn't revive it. */
+  boolean isInTime() {
+    return time.isBefore(message.deadline());
+  }
+
+  /** When the journal ends if nothing follows this message. */
+  Instant deadline() {
+    Duration ttl = kind() == Kind.COMPLETED ? message.ttl() : message.inactivity();
+    return ttl.isZero() ? JournalMessage.NEVER : time.plus(ttl);
   }
 
   /** Whether this is an entry whose TTL hasn't run out. */
   boolean isReadable(Instant now) {
-    return kind() == Kind.ENTRY && isWithin(message.ttl(), now);
+    return kind() == Kind.ENTRY
+        && (message.ttl().isZero() || now.isBefore(time.plus(message.ttl())));
   }
 
   JournalMessage thenEntry(byte[] data, Duration ttl) {
-    return JournalMessage.entry(start(), message.inactivity(), ttl, data);
+    return JournalMessage.entry(start(), message.inactivity(), ttl, deadline(), data);
   }
 
   JournalMessage thenCompleted(Duration retention, Instant now) {
-    return JournalMessage.completed(start(), message.inactivity(), retention, keptFor(now));
+    return JournalMessage.completed(
+        start(), message.inactivity(), retention, keptFor(now), deadline());
   }
 
   JournalMessage thenDeleted(Instant now) {
@@ -77,9 +86,5 @@ record StoredMessage(long sequence, long previous, Instant time, JournalMessage 
     }
     Duration left = Duration.between(now, time.plus(message.serverTtl()));
     return left.isPositive() ? left : Duration.ofMillis(1);
-  }
-
-  private boolean isWithin(Duration ttl, Instant now) {
-    return ttl.isZero() || now.isBefore(time.plus(ttl));
   }
 }
