@@ -16,11 +16,23 @@
 package org.jwcarman.substrate.core.notifier;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.awaitility.Awaitility.await;
 
+import java.lang.ref.WeakReference;
+import java.time.Duration;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.UUID;
+import java.util.concurrent.CyclicBarrier;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+import java.util.concurrent.Future;
+import java.util.concurrent.atomic.AtomicInteger;
 import java.util.concurrent.atomic.AtomicReference;
 import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.DisplayNameGeneration;
+import org.junit.jupiter.api.DisplayNameGenerator.ReplaceUnderscores;
+import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
 import org.jwcarman.codec.CodecFactory;
 import org.jwcarman.codec.jackson.JacksonCodecFactory;
@@ -200,5 +212,82 @@ class DefaultNotifierTest {
     notifier.notifyAtomChanged("key-nobody-cares-about");
 
     assertThat(captured.get()).isNull();
+  }
+
+  @Nested
+  @DisplayNameGeneration(ReplaceUnderscores.class)
+  class When_subscriptions_end {
+
+    @Test
+    void forgets_a_key_once_its_last_subscription_is_cancelled() {
+      WeakReference<String> key = subscribeTwiceAndCancelBoth();
+
+      await()
+          .atMost(Duration.ofSeconds(10))
+          .untilAsserted(() -> {
+            System.gc();
+            assertThat(key.get()).isNull();
+          });
+    }
+
+    /** In a method of its own, so no local variable of the test keeps the key reachable. */
+    private WeakReference<String> subscribeTwiceAndCancelBoth() {
+      String key = UUID.randomUUID().toString();
+      NotifierSubscription first = notifier.subscribeToJournal(key, n -> {});
+      NotifierSubscription second = notifier.subscribeToJournal(key, n -> {});
+      first.cancel();
+      second.cancel();
+      return new WeakReference<>(key);
+    }
+
+    @Test
+    void still_delivers_to_the_subscriptions_that_remain() {
+      List<Notification> received = new ArrayList<>();
+      NotifierSubscription cancelled = notifier.subscribeToJournal("key1", n -> {});
+      notifier.subscribeToJournal("key1", received::add);
+
+      cancelled.cancel();
+      notifier.notifyJournalChanged("key1");
+
+      assertThat(received).hasSize(1);
+    }
+
+    @Test
+    void delivers_to_a_subscription_made_after_the_key_was_forgotten() {
+      List<Notification> received = new ArrayList<>();
+      NotifierSubscription cancelled = notifier.subscribeToJournal("key1", n -> {});
+      cancelled.cancel();
+      notifier.subscribeToJournal("key1", received::add);
+
+      cancelled.cancel();
+      notifier.notifyJournalChanged("key1");
+
+      assertThat(received).hasSize(1);
+    }
+
+    @Test
+    void never_loses_a_subscription_made_while_the_last_one_is_cancelled() throws Exception {
+      try (ExecutorService executor = Executors.newSingleThreadExecutor()) {
+        for (int i = 0; i < 20_000; i++) {
+          String key = "key" + i;
+          AtomicInteger received = new AtomicInteger();
+          NotifierSubscription last = notifier.subscribeToJournal(key, n -> {});
+          CyclicBarrier together = new CyclicBarrier(2);
+          Future<?> cancelling =
+              executor.submit(() -> {
+                together.await();
+                last.cancel();
+                return null;
+              });
+
+          together.await();
+          notifier.subscribeToJournal(key, n -> received.incrementAndGet());
+          cancelling.get();
+          notifier.notifyJournalChanged(key);
+
+          assertThat(received).as("deliveries for %s", key).hasValue(1);
+        }
+      }
+    }
   }
 }
