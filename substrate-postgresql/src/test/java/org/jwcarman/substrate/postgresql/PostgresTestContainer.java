@@ -15,6 +15,7 @@
  */
 package org.jwcarman.substrate.postgresql;
 
+import com.zaxxer.hikari.HikariDataSource;
 import org.testcontainers.postgresql.PostgreSQLContainer;
 
 public final class PostgresTestContainer {
@@ -26,4 +27,13 @@ public final class PostgresTestContainer {
   }
 
   private PostgresTestContainer() {}
+
+  /** A pool of ten connections, for the caller to close. */
+  public static HikariDataSource pool() {
+    HikariDataSource dataSource = new HikariDataSource();
+    dataSource.setJdbcUrl(INSTANCE.getJdbcUrl());
+    dataSource.setUsername(INSTANCE.getUsername());
+    dataSource.setPassword(INSTANCE.getPassword());
+    return dataSource;
+  }
 }

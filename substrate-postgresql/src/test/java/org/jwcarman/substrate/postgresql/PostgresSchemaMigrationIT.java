@@ -21,6 +21,7 @@ import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.SQLException;
 import java.sql.Statement;
+import java.time.Duration;
 import java.util.HexFormat;
 import java.util.List;
 import java.util.Set;
@@ -32,6 +33,8 @@ import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
 import org.jwcarman.migratory.autoconfigure.MigratoryAutoConfiguration;
 import org.jwcarman.migratory.autoconfigure.MigratoryLiquibase;
+import org.jwcarman.substrate.core.journal.JournalRef;
+import org.jwcarman.substrate.core.journal.RawJournalEntry;
 import org.jwcarman.substrate.postgresql.atom.PostgresAtomAutoConfiguration;
 import org.jwcarman.substrate.postgresql.atom.PostgresAtomSpi;
 import org.jwcarman.substrate.postgresql.journal.PostgresJournalAutoConfiguration;
@@ -60,7 +63,8 @@ class PostgresSchemaMigrationIT {
       List.of(
           "substrate-postgresql-create-atom",
           "substrate-postgresql-create-journal",
-          "substrate-postgresql-create-mailbox");
+          "substrate-postgresql-create-mailbox",
+          "substrate-postgresql-add-journal-token");
 
   /** The scripts substrate ran at startup before 0.12.0, kept as fixtures. */
   private static final String V1_SCRIPTS = "db/substrate/postgresql/legacy/";
@@ -69,7 +73,7 @@ class PostgresSchemaMigrationIT {
   class On_an_empty_database {
 
     @Test
-    void creates_every_table_and_records_three_changesets() {
+    void creates_every_table_and_records_every_changeset() {
       String url = freshDatabaseUrl();
 
       runner(url).run(context -> assertThat(context).hasNotFailed());
@@ -116,18 +120,44 @@ class PostgresSchemaMigrationIT {
                       Integer.class))
           .isEqualTo(1);
     }
+
+    @Test
+    void a_journal_from_before_the_upgrade_still_works() {
+      String url = freshDatabaseUrl();
+      applyV1Scripts(url);
+      jdbc(url)
+          .update(
+              "INSERT INTO substrate_journal (key, inactivity_ttl_millis, dies_at, completed)"
+                  + " VALUES ('old', 3600000, now() + interval '1 hour', FALSE)");
+      jdbc(url)
+          .update(
+              "INSERT INTO substrate_journal_entries (key, data, timestamp, expires_at)"
+                  + " VALUES ('old', '\\x01', now(), now() + interval '1 hour')");
+
+      runner(url)
+          .run(context -> {
+            PostgresJournalSpi journals = context.getBean(PostgresJournalSpi.class);
+            JournalRef journal = journals.find("old").orElseThrow();
+            journals.append(journal, new byte[] {2}, Duration.ofHours(1));
+
+            assertThat(journals.readLast(journal, 10))
+                .extracting(RawJournalEntry::data)
+                .containsExactly(new byte[] {1}, new byte[] {2});
+          });
+    }
   }
 
   @Nested
   class Compared_with_the_v1_scripts {
 
     @Test
-    void builds_the_same_columns_and_indexes() {
+    void an_upgrade_leads_to_the_same_columns_and_indexes() {
       String fromChangelog = freshDatabaseUrl();
       runner(fromChangelog).run(context -> assertThat(context).hasNotFailed());
 
       String fromScripts = freshDatabaseUrl();
       applyV1Scripts(fromScripts);
+      runner(fromScripts).run(context -> assertThat(context).hasNotFailed());
 
       assertThat(columns(fromChangelog)).isNotEmpty().isEqualTo(columns(fromScripts));
       assertThat(indexes(fromChangelog)).isNotEmpty().isEqualTo(indexes(fromScripts));
