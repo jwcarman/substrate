@@ -48,6 +48,8 @@ import org.jwcarman.substrate.core.memory.notifier.InMemoryNotifier;
 import org.jwcarman.substrate.core.notifier.DefaultNotifier;
 import org.jwcarman.substrate.core.notifier.Notifier;
 import org.jwcarman.substrate.core.transform.PayloadTransformer;
+import org.jwcarman.substrate.journal.JournalExpiredException;
+import org.jwcarman.substrate.mailbox.MailboxExpiredException;
 import tools.jackson.databind.json.JsonMapper;
 
 /**
@@ -73,8 +75,7 @@ class DeletionNoticeTest {
         }
       };
 
-  private final AtomicBoolean deleted = new AtomicBoolean();
-  private final AtomicBoolean readSinceDeleted = new AtomicBoolean();
+  private final AtomicBoolean foundNothing = new AtomicBoolean();
   private final ShutdownCoordinator coordinator = new ShutdownCoordinator();
   private final Notifier notifier =
       new DefaultNotifier(
@@ -86,8 +87,11 @@ class DeletionNoticeTest {
         new InMemoryAtomSpi() {
           @Override
           public Optional<RawAtom> read(String key) {
-            noteRead();
-            return super.read(key);
+            Optional<RawAtom> read = super.read(key);
+            if (read.isEmpty()) {
+              foundNothing.set(true);
+            }
+            return read;
           }
 
           @Override
@@ -116,8 +120,12 @@ class DeletionNoticeTest {
         new InMemoryMailboxSpi() {
           @Override
           public Optional<byte[]> get(String key) {
-            noteRead();
-            return super.get(key);
+            try {
+              return super.get(key);
+            } catch (MailboxExpiredException e) {
+              foundNothing.set(true);
+              throw e;
+            }
           }
 
           @Override
@@ -146,8 +154,12 @@ class DeletionNoticeTest {
         new InMemoryJournalSpi() {
           @Override
           public List<RawJournalEntry> readAfter(JournalRef journal, String afterId) {
-            noteRead();
-            return super.readAfter(journal, afterId);
+            try {
+              return super.readAfter(journal, afterId);
+            } catch (JournalExpiredException e) {
+              foundNothing.set(true);
+              throw e;
+            }
           }
 
           @Override
@@ -172,16 +184,9 @@ class DeletionNoticeTest {
     assertDeleted(subscription);
   }
 
-  private void noteRead() {
-    if (deleted.get()) {
-      readSinceDeleted.set(true);
-    }
-  }
-
   /** Returns a little after the read, by when the feeder has acted on it. */
   private void awaitReadAfterDelete() {
-    deleted.set(true);
-    await().atMost(Duration.ofSeconds(5)).untilTrue(readSinceDeleted);
+    await().atMost(Duration.ofSeconds(5)).untilTrue(foundNothing);
     await().pollDelay(Duration.ofMillis(50)).until(() -> true);
   }
 
