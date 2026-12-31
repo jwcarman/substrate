@@ -140,14 +140,10 @@ public class DynamoDbMailboxSpi extends AbstractMailboxSpi {
         && (ttl == null || Instant.now().getEpochSecond() < Long.parseLong(ttl.n()));
   }
 
-  /**
-   * Returns when a mailbox expires, in epoch seconds. Rounded up, so that a short TTL doesn't end
-   * in the second in which it began.
-   */
+  /** Returns when a mailbox expires, in epoch seconds. Rounded up, so that it is never early. */
   private static long expiresAt(Duration ttl) {
-    Instant now = Instant.now();
-    long nowCeiling = now.getNano() == 0 ? now.getEpochSecond() : now.getEpochSecond() + 1;
-    return nowCeiling + Math.max(1, ttl.toSeconds());
+    Instant deadline = Instant.now().plus(ttl);
+    return deadline.getNano() == 0 ? deadline.getEpochSecond() : deadline.getEpochSecond() + 1;
   }
 
   private static AttributeValue epochSecond(long value) {

@@ -56,6 +56,12 @@ final class StateReader<S> extends SharedReader<StateReader<S>.Member> {
     protected void giveUp() {
       subscription.moveFrom(this);
     }
+
+    /** Leaves whichever reader the subscription is at: it may be moving to the next one. */
+    @Override
+    protected void onEnded() {
+      subscription.leave();
+    }
   }
 
   /**

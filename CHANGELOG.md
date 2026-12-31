@@ -62,6 +62,8 @@ occur between minor versions. The 1.0.0 release will mark API stability.
 - A subscription no longer ends with `Errored` at the first read that fails. Reads are tried again, and it ends once they have failed for 30
   seconds. With
   `substrate.subscription.error-after=0s`, the first failure ends it, as before.
+- `subscribe` on an atom or a mailbox no longer throws when the notifier can't be
+  subscribed to. The subscription ends with `Errored`, as a journal's does.
 - `subscribeAfter` throws `IllegalArgumentException` at once for an ID that
   isn't in the backend's format. The subscription used to end with `Errored`,
   or with whatever the backend made of the ID.
@@ -152,7 +154,9 @@ occur between minor versions. The 1.0.0 release will mark API stability.
 - Mailboxes on DynamoDB expire on time. They used to last until DynamoDB deleted
   the item, days later or never: a late `deliver` succeeded, and subscribers
   waited instead of ending with `Expired`. A mailbox can now last up to a second
-  longer than asked for, because DynamoDB counts in whole seconds.
+  longer than asked for, because DynamoDB counts in whole seconds. Reads of a
+  mailbox are now strongly consistent, which DynamoDB charges at twice the read
+  capacity; one that has just been created could otherwise look expired.
 - Subscribing to an empty journal on DynamoDB or Cassandra ended the subscription
   with `Errored`. The read behind it asked the database for a negative number of
   entries, which both reject.

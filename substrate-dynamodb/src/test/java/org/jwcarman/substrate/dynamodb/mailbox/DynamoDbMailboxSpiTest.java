@@ -22,6 +22,8 @@ import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
 import java.nio.charset.StandardCharsets;
+import java.time.Duration;
+import java.time.Instant;
 import java.util.Map;
 import java.util.Optional;
 import org.junit.jupiter.api.BeforeEach;
@@ -39,6 +41,7 @@ import software.amazon.awssdk.services.dynamodb.model.ConditionalCheckFailedExce
 import software.amazon.awssdk.services.dynamodb.model.DeleteItemRequest;
 import software.amazon.awssdk.services.dynamodb.model.GetItemRequest;
 import software.amazon.awssdk.services.dynamodb.model.GetItemResponse;
+import software.amazon.awssdk.services.dynamodb.model.PutItemRequest;
 import software.amazon.awssdk.services.dynamodb.model.UpdateItemRequest;
 
 @ExtendWith(MockitoExtension.class)
@@ -56,6 +59,21 @@ class DynamoDbMailboxSpiTest {
   @Test
   void mailboxKeyUsesConfiguredPrefix() {
     assertThat(mailbox.mailboxKey("my-box")).isEqualTo("substrate:mailbox:my-box");
+  }
+
+  @Test
+  void aMailboxNeverExpiresEarly() {
+    Duration ttl = Duration.ofMillis(1999);
+    Instant before = Instant.now();
+
+    mailbox.create("substrate:mailbox:test", ttl);
+
+    ArgumentCaptor<PutItemRequest> captor = ArgumentCaptor.forClass(PutItemRequest.class);
+    verify(client).putItem(captor.capture());
+    Instant expiry = Instant.ofEpochSecond(Long.parseLong(captor.getValue().item().get("ttl").n()));
+    assertThat(expiry)
+        .isAfterOrEqualTo(before.plus(ttl))
+        .isBefore(Instant.now().plus(ttl).plusSeconds(1));
   }
 
   @Test
