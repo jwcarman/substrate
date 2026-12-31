@@ -30,6 +30,7 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.jwcarman.substrate.rabbitmq.RabbitMqTestContainer;
 import org.springframework.amqp.rabbit.connection.CachingConnectionFactory;
+import org.springframework.amqp.rabbit.core.RabbitAdmin;
 import org.springframework.amqp.rabbit.core.RabbitTemplate;
 
 class RabbitMqNotifierSpiIT {
@@ -180,5 +181,53 @@ class RabbitMqNotifierSpiIT {
     } finally {
       notifier2.stop();
     }
+  }
+
+  @Test
+  void delivers_again_after_the_connection_drops() throws Exception {
+    List<byte[]> received = new CopyOnWriteArrayList<>();
+    notifier.subscribe(received::add);
+    notifier.start();
+    notifier.notify("before".getBytes(UTF_8));
+    await().atMost(5, SECONDS).until(() -> !received.isEmpty());
+
+    RabbitMqTestContainer.INSTANCE.execInContainer(
+        "rabbitmqctl", "close_all_connections", "dropped by a test");
+    received.clear();
+
+    await()
+        .atMost(30, SECONDS)
+        .pollInterval(500, MILLISECONDS)
+        .ignoreExceptions()
+        .until(() -> {
+          notifier.notify("after".getBytes(UTF_8));
+          return !received.isEmpty();
+        });
+  }
+
+  @Test
+  void leaves_no_queue_behind_when_stopped() {
+    RabbitAdmin admin = new RabbitAdmin(connectionFactory);
+    notifier.start();
+    String queueName = notifier.queueName();
+    assertThat(admin.getQueueInfo(queueName)).isNotNull();
+
+    notifier.stop();
+
+    assertThat(admin.getQueueInfo(queueName)).isNull();
+  }
+
+  @Test
+  void delivers_each_notification_once_after_a_restart() {
+    List<byte[]> received = new CopyOnWriteArrayList<>();
+    notifier.subscribe(received::add);
+    notifier.start();
+    notifier.stop();
+    notifier.start();
+
+    notifier.notify("once".getBytes(UTF_8));
+
+    await().atMost(5, SECONDS).until(() -> !received.isEmpty());
+    await().during(300, MILLISECONDS).atMost(2, SECONDS).until(() -> received.size() == 1);
   }
 }

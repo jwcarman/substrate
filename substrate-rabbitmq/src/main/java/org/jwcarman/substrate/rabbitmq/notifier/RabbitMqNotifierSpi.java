@@ -16,12 +16,16 @@
 package org.jwcarman.substrate.rabbitmq.notifier;
 
 import java.util.List;
+import java.util.UUID;
 import java.util.concurrent.CopyOnWriteArrayList;
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.atomic.AtomicReference;
 import java.util.function.Consumer;
+import org.apache.commons.logging.Log;
+import org.apache.commons.logging.LogFactory;
 import org.jwcarman.substrate.core.notifier.NotifierSpi;
 import org.jwcarman.substrate.core.notifier.NotifierSubscription;
+import org.springframework.amqp.AmqpException;
 import org.springframework.amqp.core.BindingBuilder;
 import org.springframework.amqp.core.FanoutExchange;
 import org.springframework.amqp.core.Message;
@@ -35,9 +39,13 @@ import org.springframework.context.SmartLifecycle;
 
 public class RabbitMqNotifierSpi implements NotifierSpi, SmartLifecycle {
 
+  private static final Log log = LogFactory.getLog(RabbitMqNotifierSpi.class);
+
   private final RabbitTemplate rabbitTemplate;
   private final ConnectionFactory connectionFactory;
+  private final RabbitAdmin admin;
   private final String exchangeName;
+  private final String queueName;
   private final List<Consumer<byte[]>> handlers = new CopyOnWriteArrayList<>();
 
   private final AtomicBoolean running = new AtomicBoolean(false);
@@ -49,6 +57,9 @@ public class RabbitMqNotifierSpi implements NotifierSpi, SmartLifecycle {
     this.rabbitTemplate = rabbitTemplate;
     this.connectionFactory = connectionFactory;
     this.exchangeName = exchangeName;
+    this.queueName = exchangeName + "." + UUID.randomUUID();
+    this.admin = new RabbitAdmin(connectionFactory);
+    this.admin.setRedeclareManualDeclarations(true);
   }
 
   @Override
@@ -64,19 +75,24 @@ public class RabbitMqNotifierSpi implements NotifierSpi, SmartLifecycle {
 
   @Override
   public void start() {
-    RabbitAdmin admin = new RabbitAdmin(connectionFactory);
+    // Registers the admin with the connection factory, so that every new connection declares the
+    // queue and its binding again: the broker deletes an exclusive queue with its connection. The
+    // name is ours rather than the broker's, so the new queue is the one the container listens to.
+    admin.afterPropertiesSet();
 
     FanoutExchange exchange = new FanoutExchange(exchangeName, true, false);
     admin.declareExchange(exchange);
 
-    Queue queue = new Queue("", false, true, true);
-    String queueName = admin.declareQueue(queue);
+    Queue queue = new Queue(queueName, false, true, false);
+    admin.declareQueue(queue);
 
     admin.declareBinding(BindingBuilder.bind(queue).to(exchange));
 
     SimpleMessageListenerContainer container =
         new SimpleMessageListenerContainer(connectionFactory);
     container.setQueueNames(queueName);
+    // The queue is missing until the connection is back, however long that takes.
+    container.setMissingQueuesFatal(false);
     container.setMessageListener((MessageListener) this::handleMessage);
     container.start();
     listenerContainer.set(container);
@@ -90,12 +106,25 @@ public class RabbitMqNotifierSpi implements NotifierSpi, SmartLifecycle {
     SimpleMessageListenerContainer container = listenerContainer.getAndSet(null);
     if (container != null) {
       container.stop();
+      deleteQueue();
     }
   }
 
   @Override
   public boolean isRunning() {
     return running.get();
+  }
+
+  private void deleteQueue() {
+    try {
+      admin.deleteQueue(queueName);
+    } catch (AmqpException e) {
+      log.debug("Queue " + queueName + " goes when its connection closes", e);
+    }
+  }
+
+  String queueName() {
+    return queueName;
   }
 
   private void handleMessage(Message message) {
