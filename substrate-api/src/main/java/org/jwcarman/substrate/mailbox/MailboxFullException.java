@@ -24,6 +24,8 @@ package org.jwcarman.substrate.mailbox;
  */
 public class MailboxFullException extends RuntimeException {
 
+  private static final long serialVersionUID = 1L;
+
   /**
    * Construct a new instance for the given mailbox key.
    *

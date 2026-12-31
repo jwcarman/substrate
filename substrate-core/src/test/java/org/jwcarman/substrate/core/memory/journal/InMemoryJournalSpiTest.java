@@ -120,10 +120,9 @@ class InMemoryJournalSpiTest {
     Duration oneHour = Duration.ofHours(1);
     await()
         .atMost(Duration.ofSeconds(2))
-        .untilAsserted(
-            () ->
-                assertThatThrownBy(() -> journal.append(KEY, data, oneHour))
-                    .isInstanceOf(JournalExpiredException.class));
+        .untilAsserted(() ->
+            assertThatThrownBy(() -> journal.append(KEY, data, oneHour))
+                .isInstanceOf(JournalExpiredException.class));
   }
 
   @Test
@@ -325,10 +324,9 @@ class InMemoryJournalSpiTest {
 
     await()
         .atMost(Duration.ofSeconds(2))
-        .untilAsserted(
-            () ->
-                assertThatThrownBy(() -> journal.readAfter(KEY, "0-0"))
-                    .isInstanceOf(JournalExpiredException.class));
+        .untilAsserted(() ->
+            assertThatThrownBy(() -> journal.readAfter(KEY, "0-0"))
+                .isInstanceOf(JournalExpiredException.class));
   }
 
   @Test
@@ -340,10 +338,9 @@ class InMemoryJournalSpiTest {
     Duration oneHour = Duration.ofHours(1);
     await()
         .atMost(Duration.ofSeconds(2))
-        .untilAsserted(
-            () ->
-                assertThatThrownBy(() -> journal.append(KEY, data2, oneHour))
-                    .isInstanceOf(JournalExpiredException.class));
+        .untilAsserted(() ->
+            assertThatThrownBy(() -> journal.append(KEY, data2, oneHour))
+                .isInstanceOf(JournalExpiredException.class));
   }
 
   @Test
@@ -353,10 +350,9 @@ class InMemoryJournalSpiTest {
     Duration oneHour = Duration.ofHours(1);
     await()
         .atMost(Duration.ofSeconds(2))
-        .untilAsserted(
-            () ->
-                assertThatThrownBy(() -> journal.complete(KEY, oneHour))
-                    .isInstanceOf(JournalExpiredException.class));
+        .untilAsserted(() ->
+            assertThatThrownBy(() -> journal.complete(KEY, oneHour))
+                .isInstanceOf(JournalExpiredException.class));
   }
 
   @Test
@@ -404,11 +400,10 @@ class InMemoryJournalSpiTest {
 
     await()
         .atMost(Duration.ofSeconds(2))
-        .untilAsserted(
-            () -> {
-              List<RawJournalEntry> entries = journal.readAfter(KEY, "0-0");
-              assertTrue(entries.isEmpty());
-            });
+        .untilAsserted(() -> {
+          List<RawJournalEntry> entries = journal.readAfter(KEY, "0-0");
+          assertTrue(entries.isEmpty());
+        });
   }
 
   @Test
@@ -429,11 +424,10 @@ class InMemoryJournalSpiTest {
     await()
         .during(Duration.ofMillis(100))
         .atMost(Duration.ofSeconds(2))
-        .untilAsserted(
-            () -> {
-              assertThat(journal.isComplete(KEY)).isTrue();
-              assertThat(journal.readAfter(KEY, "0-0")).hasSize(1);
-            });
+        .untilAsserted(() -> {
+          assertThat(journal.isComplete(KEY)).isTrue();
+          assertThat(journal.readAfter(KEY, "0-0")).hasSize(1);
+        });
   }
 
   @Test
@@ -487,10 +481,9 @@ class InMemoryJournalSpiTest {
 
     await()
         .atMost(Duration.ofSeconds(2))
-        .untilAsserted(
-            () ->
-                assertThatThrownBy(() -> journal.readLast(KEY, 5))
-                    .isInstanceOf(JournalExpiredException.class));
+        .untilAsserted(() ->
+            assertThatThrownBy(() -> journal.readLast(KEY, 5))
+                .isInstanceOf(JournalExpiredException.class));
   }
 
   @Test
@@ -500,10 +493,9 @@ class InMemoryJournalSpiTest {
 
     await()
         .atMost(Duration.ofSeconds(2))
-        .untilAsserted(
-            () ->
-                assertThatThrownBy(() -> journal.readAfter(KEY, "0-0"))
-                    .isInstanceOf(JournalExpiredException.class));
+        .untilAsserted(() ->
+            assertThatThrownBy(() -> journal.readAfter(KEY, "0-0"))
+                .isInstanceOf(JournalExpiredException.class));
   }
 
   @Test

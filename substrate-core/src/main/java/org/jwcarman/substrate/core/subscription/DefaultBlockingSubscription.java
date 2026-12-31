@@ -27,7 +27,7 @@ import org.jwcarman.substrate.core.lifecycle.ShutdownCoordinator;
  *
  * @param <T> the type of values delivered to this subscription
  */
-public class DefaultBlockingSubscription<T> implements BlockingSubscription<T> {
+public final class DefaultBlockingSubscription<T> implements BlockingSubscription<T> {
 
   private final Handoff<T> handoff;
   private final Runnable canceller;

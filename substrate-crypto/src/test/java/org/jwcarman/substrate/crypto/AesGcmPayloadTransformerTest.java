@@ -92,7 +92,7 @@ class AesGcmPayloadTransformerTest {
     byte[] plaintext = "sensitive data".getBytes();
     byte[] ciphertext = transformer.encode(plaintext);
 
-    ciphertext[ciphertext.length - 1] ^= 0xFF;
+    ciphertext[ciphertext.length - 1] ^= (byte) 0xFF;
 
     byte[] tampered = ciphertext;
     assertThatThrownBy(() -> transformer.decode(tampered))

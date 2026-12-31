@@ -39,11 +39,10 @@ class DynamoDbMailboxAutoConfigurationTest {
             AutoConfigurations.of(
                 DynamoDbAutoConfiguration.class, DynamoDbMailboxAutoConfiguration.class))
         .withUserConfiguration(MockDynamoDbConfiguration.class)
-        .run(
-            context -> {
-              assertThat(context).hasSingleBean(DynamoDbMailboxSpi.class);
-              assertThat(context).hasSingleBean(MailboxSpi.class);
-            });
+        .run(context -> {
+          assertThat(context).hasSingleBean(DynamoDbMailboxSpi.class);
+          assertThat(context).hasSingleBean(MailboxSpi.class);
+        });
   }
 
   @Test
@@ -66,12 +65,11 @@ class DynamoDbMailboxAutoConfigurationTest {
                 DynamoDbMailboxAutoConfiguration.class,
                 SubstrateAutoConfiguration.class))
         .withUserConfiguration(MockDynamoDbConfiguration.class)
-        .run(
-            context -> {
-              assertThat(context).hasSingleBean(MailboxSpi.class);
-              assertThat(context.getBean(MailboxSpi.class)).isInstanceOf(DynamoDbMailboxSpi.class);
-              assertThat(context).doesNotHaveBean(InMemoryMailboxSpi.class);
-            });
+        .run(context -> {
+          assertThat(context).hasSingleBean(MailboxSpi.class);
+          assertThat(context.getBean(MailboxSpi.class)).isInstanceOf(DynamoDbMailboxSpi.class);
+          assertThat(context).doesNotHaveBean(InMemoryMailboxSpi.class);
+        });
   }
 
   @Configuration(proxyBeanMethods = false)

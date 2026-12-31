@@ -78,36 +78,34 @@ class ConsumerEscapeHatchTest {
     AtomicReference<NextResult<JournalEntry<String>>> expiredResult = new AtomicReference<>();
 
     Thread.ofVirtual()
-        .start(
-            () -> {
-              BlockingSubscription<JournalEntry<String>> sub = journal.subscribeAfter("0-0");
-              try {
-                loop:
-                while (sub.isActive()) {
-                  NextResult<JournalEntry<String>> result = sub.next(Duration.ofMillis(50));
-                  switch (result) {
-                    case NextResult.Expired<JournalEntry<String>> e -> {
-                      expiredResult.set(e);
-                      break loop;
-                    }
-                    default -> {
-                      /* not relevant to this test */
-                    }
-                  }
+        .start(() -> {
+          BlockingSubscription<JournalEntry<String>> sub = journal.subscribeAfter("0-0");
+          try {
+            loop:
+            while (sub.isActive()) {
+              NextResult<JournalEntry<String>> result = sub.next(Duration.ofMillis(50));
+              switch (result) {
+                case NextResult.Expired<JournalEntry<String>> e -> {
+                  expiredResult.set(e);
+                  break loop;
                 }
-              } finally {
-                sub.cancel();
+                default -> {
+                  /* not relevant to this test */
+                }
               }
-              consumerExited.set(true);
-            });
+            }
+          } finally {
+            sub.cancel();
+          }
+          consumerExited.set(true);
+        });
 
     await()
         .atMost(Duration.ofMillis(2000))
-        .untilAsserted(
-            () -> {
-              assertThat(consumerExited.get()).isTrue();
-              assertThat(expiredResult.get()).isNotNull();
-              assertThat(expiredResult.get()).isInstanceOf(NextResult.Expired.class);
-            });
+        .untilAsserted(() -> {
+          assertThat(consumerExited.get()).isTrue();
+          assertThat(expiredResult.get()).isNotNull();
+          assertThat(expiredResult.get()).isInstanceOf(NextResult.Expired.class);
+        });
   }
 }

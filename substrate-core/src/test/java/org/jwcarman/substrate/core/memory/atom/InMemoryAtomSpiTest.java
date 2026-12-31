@@ -86,11 +86,10 @@ class InMemoryAtomSpiTest {
 
     await()
         .atMost(Duration.ofSeconds(2))
-        .untilAsserted(
-            () -> {
-              spi.create("key", new byte[] {2}, "t2", Duration.ofSeconds(10));
-              assertThat(spi.read("key").get().token()).isEqualTo("t2");
-            });
+        .untilAsserted(() -> {
+          spi.create("key", new byte[] {2}, "t2", Duration.ofSeconds(10));
+          assertThat(spi.read("key").get().token()).isEqualTo("t2");
+        });
   }
 
   @Test
@@ -103,22 +102,18 @@ class InMemoryAtomSpiTest {
 
     for (int i = 0; i < threadCount; i++) {
       final int index = i;
-      executor.submit(
-          () -> {
-            try {
-              latch.await();
-              spi.create(
-                  "contested-key",
-                  new byte[] {(byte) index},
-                  "token-" + index,
-                  Duration.ofSeconds(10));
-              successes.incrementAndGet();
-            } catch (AtomAlreadyExistsException _) {
-              failures.incrementAndGet();
-            } catch (InterruptedException _) {
-              Thread.currentThread().interrupt();
-            }
-          });
+      executor.submit(() -> {
+        try {
+          latch.await();
+          spi.create(
+              "contested-key", new byte[] {(byte) index}, "token-" + index, Duration.ofSeconds(10));
+          successes.incrementAndGet();
+        } catch (AtomAlreadyExistsException _) {
+          failures.incrementAndGet();
+        } catch (InterruptedException _) {
+          Thread.currentThread().interrupt();
+        }
+      });
     }
 
     latch.countDown();
@@ -161,9 +156,8 @@ class InMemoryAtomSpiTest {
 
     await()
         .atMost(Duration.ofSeconds(2))
-        .untilAsserted(
-            () ->
-                assertThat(spi.set("key", new byte[] {2}, "t2", Duration.ofSeconds(10))).isFalse());
+        .untilAsserted(() ->
+            assertThat(spi.set("key", new byte[] {2}, "t2", Duration.ofSeconds(10))).isFalse());
   }
 
   @Test
@@ -234,11 +228,10 @@ class InMemoryAtomSpiTest {
 
     await()
         .atMost(Duration.ofSeconds(2))
-        .untilAsserted(
-            () -> {
-              int removed = spi.sweep(10);
-              assertThat(removed).isEqualTo(5);
-            });
+        .untilAsserted(() -> {
+          int removed = spi.sweep(10);
+          assertThat(removed).isEqualTo(5);
+        });
 
     for (int i = 0; i < 5; i++) {
       assertThat(spi.read("key-" + i)).isEmpty();
@@ -276,11 +269,10 @@ class InMemoryAtomSpiTest {
 
     assertThat(result).isEqualTo(CasResult.COMMITTED);
     assertThat(spi.read(key))
-        .hasValueSatisfying(
-            raw -> {
-              assertThat(raw.value()).isEqualTo("v2".getBytes(StandardCharsets.UTF_8));
-              assertThat(raw.token()).isEqualTo("tok-2");
-            });
+        .hasValueSatisfying(raw -> {
+          assertThat(raw.value()).isEqualTo("v2".getBytes(StandardCharsets.UTF_8));
+          assertThat(raw.token()).isEqualTo("tok-2");
+        });
   }
 
   @Test
@@ -294,11 +286,10 @@ class InMemoryAtomSpiTest {
 
     assertThat(result).isEqualTo(CasResult.TOKEN_MISMATCH);
     assertThat(spi.read(key))
-        .hasValueSatisfying(
-            raw -> {
-              assertThat(raw.value()).isEqualTo("v1".getBytes(StandardCharsets.UTF_8));
-              assertThat(raw.token()).isEqualTo("tok-1");
-            });
+        .hasValueSatisfying(raw -> {
+          assertThat(raw.value()).isEqualTo("v1".getBytes(StandardCharsets.UTF_8));
+          assertThat(raw.token()).isEqualTo("tok-1");
+        });
   }
 
   @Test
@@ -321,18 +312,17 @@ class InMemoryAtomSpiTest {
 
     await()
         .atMost(Duration.ofSeconds(2))
-        .untilAsserted(
-            () -> {
-              CasResult result =
-                  spi.compareAndSet(
-                      key,
-                      "tok-1",
-                      "v2".getBytes(StandardCharsets.UTF_8),
-                      "tok-2",
-                      Duration.ofMinutes(5));
+        .untilAsserted(() -> {
+          CasResult result =
+              spi.compareAndSet(
+                  key,
+                  "tok-1",
+                  "v2".getBytes(StandardCharsets.UTF_8),
+                  "tok-2",
+                  Duration.ofMinutes(5));
 
-              assertThat(result).isEqualTo(CasResult.ABSENT);
-            });
+          assertThat(result).isEqualTo(CasResult.ABSENT);
+        });
   }
 
   @Test
@@ -363,20 +353,19 @@ class InMemoryAtomSpiTest {
     ExecutorService pool = Executors.newFixedThreadPool(threads);
     for (int i = 0; i < threads; i++) {
       int n = i;
-      pool.submit(
-          () -> {
-            latch.await();
-            if (spi.compareAndSet(
-                    key,
-                    "tok-0",
-                    ("v" + n).getBytes(StandardCharsets.UTF_8),
-                    "tok-" + (n + 1),
-                    Duration.ofMinutes(5))
-                == CasResult.COMMITTED) {
-              committed.incrementAndGet();
-            }
-            return null;
-          });
+      pool.submit(() -> {
+        latch.await();
+        if (spi.compareAndSet(
+                key,
+                "tok-0",
+                ("v" + n).getBytes(StandardCharsets.UTF_8),
+                "tok-" + (n + 1),
+                Duration.ofMinutes(5))
+            == CasResult.COMMITTED) {
+          committed.incrementAndGet();
+        }
+        return null;
+      });
     }
     latch.countDown();
     pool.shutdown();

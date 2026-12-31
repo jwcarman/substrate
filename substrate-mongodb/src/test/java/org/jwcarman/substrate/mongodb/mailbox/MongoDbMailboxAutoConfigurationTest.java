@@ -42,11 +42,10 @@ class MongoDbMailboxAutoConfigurationTest {
             AutoConfigurations.of(
                 MongoDbAutoConfiguration.class, MongoDbMailboxAutoConfiguration.class))
         .withUserConfiguration(MockMongoConfiguration.class)
-        .run(
-            context -> {
-              assertThat(context).hasSingleBean(MongoDbMailboxSpi.class);
-              assertThat(context).hasSingleBean(MailboxSpi.class);
-            });
+        .run(context -> {
+          assertThat(context).hasSingleBean(MongoDbMailboxSpi.class);
+          assertThat(context).hasSingleBean(MailboxSpi.class);
+        });
   }
 
   @Test
@@ -58,12 +57,11 @@ class MongoDbMailboxAutoConfigurationTest {
                 MongoDbMailboxAutoConfiguration.class,
                 SubstrateAutoConfiguration.class))
         .withUserConfiguration(MockMongoConfiguration.class)
-        .run(
-            context -> {
-              assertThat(context).hasSingleBean(MailboxSpi.class);
-              assertThat(context.getBean(MailboxSpi.class)).isInstanceOf(MongoDbMailboxSpi.class);
-              assertThat(context).doesNotHaveBean(InMemoryMailboxSpi.class);
-            });
+        .run(context -> {
+          assertThat(context).hasSingleBean(MailboxSpi.class);
+          assertThat(context.getBean(MailboxSpi.class)).isInstanceOf(MongoDbMailboxSpi.class);
+          assertThat(context).doesNotHaveBean(InMemoryMailboxSpi.class);
+        });
   }
 
   @Configuration(proxyBeanMethods = false)

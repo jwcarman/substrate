@@ -117,13 +117,12 @@ public class RabbitMqJournalSpi extends AbstractJournalSpi implements AutoClosea
       consumer =
           environment.consumerBuilder().stream(streamName)
               .offset(OffsetSpecification.first())
-              .messageHandler(
-                  (ctx, msg) -> {
-                    var props = msg.getApplicationProperties();
-                    if (props != null && COMPLETED_MARKER.equals(props.get(FIELD_ENTRY_ID))) {
-                      result.add(Boolean.TRUE);
-                    }
-                  })
+              .messageHandler((ctx, msg) -> {
+                var props = msg.getApplicationProperties();
+                if (props != null && COMPLETED_MARKER.equals(props.get(FIELD_ENTRY_ID))) {
+                  result.add(Boolean.TRUE);
+                }
+              })
               .build();
     } catch (StreamException _) {
       return false;

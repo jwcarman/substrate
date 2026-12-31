@@ -41,11 +41,10 @@ class HazelcastJournalAutoConfigurationTest {
             AutoConfigurations.of(
                 HazelcastAutoConfiguration.class, HazelcastJournalAutoConfiguration.class))
         .withUserConfiguration(MockHazelcastConfiguration.class)
-        .run(
-            context -> {
-              assertThat(context).hasSingleBean(HazelcastJournalSpi.class);
-              assertThat(context).hasSingleBean(JournalSpi.class);
-            });
+        .run(context -> {
+          assertThat(context).hasSingleBean(HazelcastJournalSpi.class);
+          assertThat(context).hasSingleBean(JournalSpi.class);
+        });
   }
 
   @Test
@@ -57,12 +56,11 @@ class HazelcastJournalAutoConfigurationTest {
                 HazelcastJournalAutoConfiguration.class,
                 SubstrateAutoConfiguration.class))
         .withUserConfiguration(MockHazelcastConfiguration.class)
-        .run(
-            context -> {
-              assertThat(context).hasSingleBean(JournalSpi.class);
-              assertThat(context.getBean(JournalSpi.class)).isInstanceOf(HazelcastJournalSpi.class);
-              assertThat(context).doesNotHaveBean(InMemoryJournalSpi.class);
-            });
+        .run(context -> {
+          assertThat(context).hasSingleBean(JournalSpi.class);
+          assertThat(context.getBean(JournalSpi.class)).isInstanceOf(HazelcastJournalSpi.class);
+          assertThat(context).doesNotHaveBean(InMemoryJournalSpi.class);
+        });
   }
 
   @Configuration(proxyBeanMethods = false)

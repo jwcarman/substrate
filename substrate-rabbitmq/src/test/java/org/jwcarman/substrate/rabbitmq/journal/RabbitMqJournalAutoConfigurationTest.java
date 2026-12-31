@@ -38,11 +38,10 @@ class RabbitMqJournalAutoConfigurationTest {
             AutoConfigurations.of(
                 RabbitMqAutoConfiguration.class, RabbitMqJournalAutoConfiguration.class))
         .withUserConfiguration(MockRabbitMqConfiguration.class)
-        .run(
-            context -> {
-              assertThat(context).hasSingleBean(RabbitMqJournalSpi.class);
-              assertThat(context).hasSingleBean(JournalSpi.class);
-            });
+        .run(context -> {
+          assertThat(context).hasSingleBean(RabbitMqJournalSpi.class);
+          assertThat(context).hasSingleBean(JournalSpi.class);
+        });
   }
 
   @Test
@@ -54,12 +53,11 @@ class RabbitMqJournalAutoConfigurationTest {
                 RabbitMqJournalAutoConfiguration.class,
                 SubstrateAutoConfiguration.class))
         .withUserConfiguration(MockRabbitMqConfiguration.class)
-        .run(
-            context -> {
-              assertThat(context).hasSingleBean(JournalSpi.class);
-              assertThat(context.getBean(JournalSpi.class)).isInstanceOf(RabbitMqJournalSpi.class);
-              assertThat(context).doesNotHaveBean(InMemoryJournalSpi.class);
-            });
+        .run(context -> {
+          assertThat(context).hasSingleBean(JournalSpi.class);
+          assertThat(context.getBean(JournalSpi.class)).isInstanceOf(RabbitMqJournalSpi.class);
+          assertThat(context).doesNotHaveBean(InMemoryJournalSpi.class);
+        });
   }
 
   @Configuration(proxyBeanMethods = false)

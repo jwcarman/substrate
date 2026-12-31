@@ -41,11 +41,10 @@ class NatsNotifierAutoConfigurationTest {
         .withConfiguration(
             AutoConfigurations.of(NatsAutoConfiguration.class, NatsNotifierAutoConfiguration.class))
         .withUserConfiguration(MockNatsConfiguration.class)
-        .run(
-            context -> {
-              assertThat(context).hasSingleBean(NatsNotifierSpi.class);
-              assertThat(context).hasSingleBean(NotifierSpi.class);
-            });
+        .run(context -> {
+          assertThat(context).hasSingleBean(NatsNotifierSpi.class);
+          assertThat(context).hasSingleBean(NotifierSpi.class);
+        });
   }
 
   @Test
@@ -57,12 +56,11 @@ class NatsNotifierAutoConfigurationTest {
                 NatsNotifierAutoConfiguration.class,
                 SubstrateAutoConfiguration.class))
         .withUserConfiguration(MockNatsConfiguration.class)
-        .run(
-            context -> {
-              assertThat(context).hasSingleBean(NotifierSpi.class);
-              assertThat(context.getBean(NotifierSpi.class)).isInstanceOf(NatsNotifierSpi.class);
-              assertThat(context).doesNotHaveBean(InMemoryNotifier.class);
-            });
+        .run(context -> {
+          assertThat(context).hasSingleBean(NotifierSpi.class);
+          assertThat(context.getBean(NotifierSpi.class)).isInstanceOf(NatsNotifierSpi.class);
+          assertThat(context).doesNotHaveBean(InMemoryNotifier.class);
+        });
   }
 
   @Configuration(proxyBeanMethods = false)

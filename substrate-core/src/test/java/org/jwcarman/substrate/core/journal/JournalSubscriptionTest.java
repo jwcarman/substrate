@@ -84,13 +84,12 @@ class JournalSubscriptionTest {
     BlockingSubscription<JournalEntry<String>> sub = journal.subscribe();
     try {
       Thread.ofVirtual()
-          .start(
-              () -> {
-                for (int i = 0; i < count; i++) {
-                  journal.append("msg-" + i, Duration.ofHours(1));
-                }
-                journal.complete(Duration.ofDays(1));
-              });
+          .start(() -> {
+            for (int i = 0; i < count; i++) {
+              journal.append("msg-" + i, Duration.ofHours(1));
+            }
+            journal.complete(Duration.ofDays(1));
+          });
 
       loop:
       while (sub.isActive()) {
@@ -121,11 +120,10 @@ class JournalSubscriptionTest {
     BlockingSubscription<JournalEntry<String>> sub = journal.subscribe();
     try {
       Thread.ofVirtual()
-          .start(
-              () -> {
-                journal.append("data", Duration.ofHours(1));
-                journal.complete(Duration.ofDays(1));
-              });
+          .start(() -> {
+            journal.append("data", Duration.ofHours(1));
+            journal.complete(Duration.ofDays(1));
+          });
 
       loop:
       while (sub.isActive()) {
@@ -293,13 +291,12 @@ class JournalSubscriptionTest {
     try {
       Thread producer =
           Thread.ofVirtual()
-              .start(
-                  () -> {
-                    for (int i = 0; i < count; i++) {
-                      journal.append("bp-" + i, Duration.ofHours(1));
-                    }
-                    journal.complete(Duration.ofDays(1));
-                  });
+              .start(() -> {
+                for (int i = 0; i < count; i++) {
+                  journal.append("bp-" + i, Duration.ofHours(1));
+                }
+                journal.complete(Duration.ofDays(1));
+              });
 
       loop:
       while (sub.isActive()) {
@@ -365,11 +362,10 @@ class JournalSubscriptionTest {
 
       await()
           .atMost(Duration.ofSeconds(5))
-          .untilAsserted(
-              () -> {
-                NextResult<JournalEntry<String>> result = sub.next(Duration.ofMillis(100));
-                assertThat(result).isInstanceOf(NextResult.Deleted.class);
-              });
+          .untilAsserted(() -> {
+            NextResult<JournalEntry<String>> result = sub.next(Duration.ofMillis(100));
+            assertThat(result).isInstanceOf(NextResult.Deleted.class);
+          });
     } finally {
       sub.cancel();
     }
@@ -413,11 +409,10 @@ class JournalSubscriptionTest {
     CountDownLatch latch = new CountDownLatch(3);
 
     Subscription sub =
-        journal.subscribe(
-            entry -> {
-              received.add(entry.data());
-              latch.countDown();
-            });
+        journal.subscribe(entry -> {
+          received.add(entry.data());
+          latch.countDown();
+        });
     try {
       journal.append("a", Duration.ofHours(1));
       journal.append("b", Duration.ofHours(1));
@@ -436,14 +431,12 @@ class JournalSubscriptionTest {
     CountDownLatch latch = new CountDownLatch(1);
 
     Subscription sub =
-        journal.subscribeWith(
-            cfg ->
-                cfg.onNext(entry -> {})
-                    .onCompleted(
-                        () -> {
-                          completed.set(true);
-                          latch.countDown();
-                        }));
+        journal.subscribeWith(cfg ->
+            cfg.onNext(entry -> {})
+                .onCompleted(() -> {
+                  completed.set(true);
+                  latch.countDown();
+                }));
     try {
       journal.complete(Duration.ofDays(1));
 

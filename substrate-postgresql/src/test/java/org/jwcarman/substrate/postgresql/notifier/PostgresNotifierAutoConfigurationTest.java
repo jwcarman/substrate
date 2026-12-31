@@ -40,11 +40,10 @@ class PostgresNotifierAutoConfigurationTest {
             AutoConfigurations.of(
                 PostgresAutoConfiguration.class, PostgresNotifierAutoConfiguration.class))
         .withUserConfiguration(MockDataSourceConfiguration.class)
-        .run(
-            context -> {
-              assertThat(context).hasSingleBean(PostgresNotifierSpi.class);
-              assertThat(context).hasSingleBean(NotifierSpi.class);
-            });
+        .run(context -> {
+          assertThat(context).hasSingleBean(PostgresNotifierSpi.class);
+          assertThat(context).hasSingleBean(NotifierSpi.class);
+        });
   }
 
   @Test
@@ -56,13 +55,11 @@ class PostgresNotifierAutoConfigurationTest {
                 PostgresNotifierAutoConfiguration.class,
                 SubstrateAutoConfiguration.class))
         .withUserConfiguration(MockDataSourceConfiguration.class)
-        .run(
-            context -> {
-              assertThat(context).hasSingleBean(NotifierSpi.class);
-              assertThat(context.getBean(NotifierSpi.class))
-                  .isInstanceOf(PostgresNotifierSpi.class);
-              assertThat(context).doesNotHaveBean(InMemoryNotifier.class);
-            });
+        .run(context -> {
+          assertThat(context).hasSingleBean(NotifierSpi.class);
+          assertThat(context.getBean(NotifierSpi.class)).isInstanceOf(PostgresNotifierSpi.class);
+          assertThat(context).doesNotHaveBean(InMemoryNotifier.class);
+        });
   }
 
   @Configuration(proxyBeanMethods = false)

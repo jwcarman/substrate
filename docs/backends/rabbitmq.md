@@ -14,7 +14,7 @@ storage backend that has no notifier of its own, such as MongoDB or Cassandra.
 ## What it needs
 
 - **For the notifier:** Spring AMQP's `ConnectionFactory` and `RabbitTemplate`, which Spring Boot
-  creates from `spring.rabbitmq.*` (`substrate-rabbitmq` brings `spring-boot-starter-amqp`).
+  creates from `spring.rabbitmq.*` (`substrate-rabbitmq` brings `spring-boot-starter-rabbitmq`).
 - **For the Journal:** a RabbitMQ Stream client `com.rabbitmq.stream.Environment` bean, and the
   `rabbitmq_stream` plugin enabled on the broker. Define the bean yourself, or add
   `spring-rabbit-stream` so Spring Boot configures it from `spring.rabbitmq.stream.*`.

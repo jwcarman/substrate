@@ -24,6 +24,8 @@ package org.jwcarman.substrate.journal;
  */
 public class JournalExpiredException extends RuntimeException {
 
+  private static final long serialVersionUID = 1L;
+
   /**
    * Creates an exception indicating the journal with the given backend key has expired or been
    * deleted.

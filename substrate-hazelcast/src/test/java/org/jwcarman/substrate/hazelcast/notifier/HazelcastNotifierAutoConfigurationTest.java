@@ -41,11 +41,10 @@ class HazelcastNotifierAutoConfigurationTest {
             AutoConfigurations.of(
                 HazelcastAutoConfiguration.class, HazelcastNotifierAutoConfiguration.class))
         .withUserConfiguration(MockHazelcastConfiguration.class)
-        .run(
-            context -> {
-              assertThat(context).hasSingleBean(HazelcastNotifierSpi.class);
-              assertThat(context).hasSingleBean(NotifierSpi.class);
-            });
+        .run(context -> {
+          assertThat(context).hasSingleBean(HazelcastNotifierSpi.class);
+          assertThat(context).hasSingleBean(NotifierSpi.class);
+        });
   }
 
   @Test
@@ -57,13 +56,11 @@ class HazelcastNotifierAutoConfigurationTest {
                 HazelcastNotifierAutoConfiguration.class,
                 SubstrateAutoConfiguration.class))
         .withUserConfiguration(MockHazelcastConfiguration.class)
-        .run(
-            context -> {
-              assertThat(context).hasSingleBean(NotifierSpi.class);
-              assertThat(context.getBean(NotifierSpi.class))
-                  .isInstanceOf(HazelcastNotifierSpi.class);
-              assertThat(context).doesNotHaveBean(InMemoryNotifier.class);
-            });
+        .run(context -> {
+          assertThat(context).hasSingleBean(NotifierSpi.class);
+          assertThat(context.getBean(NotifierSpi.class)).isInstanceOf(HazelcastNotifierSpi.class);
+          assertThat(context).doesNotHaveBean(InMemoryNotifier.class);
+        });
   }
 
   @Configuration(proxyBeanMethods = false)

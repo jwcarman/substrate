@@ -41,11 +41,10 @@ class MongoDbJournalAutoConfigurationTest {
             AutoConfigurations.of(
                 MongoDbAutoConfiguration.class, MongoDbJournalAutoConfiguration.class))
         .withUserConfiguration(MockMongoConfiguration.class)
-        .run(
-            context -> {
-              assertThat(context).hasSingleBean(MongoDbJournalSpi.class);
-              assertThat(context).hasSingleBean(JournalSpi.class);
-            });
+        .run(context -> {
+          assertThat(context).hasSingleBean(MongoDbJournalSpi.class);
+          assertThat(context).hasSingleBean(JournalSpi.class);
+        });
   }
 
   @Test
@@ -57,12 +56,11 @@ class MongoDbJournalAutoConfigurationTest {
                 MongoDbJournalAutoConfiguration.class,
                 SubstrateAutoConfiguration.class))
         .withUserConfiguration(MockMongoConfiguration.class)
-        .run(
-            context -> {
-              assertThat(context).hasSingleBean(JournalSpi.class);
-              assertThat(context.getBean(JournalSpi.class)).isInstanceOf(MongoDbJournalSpi.class);
-              assertThat(context).doesNotHaveBean(InMemoryJournalSpi.class);
-            });
+        .run(context -> {
+          assertThat(context).hasSingleBean(JournalSpi.class);
+          assertThat(context.getBean(JournalSpi.class)).isInstanceOf(MongoDbJournalSpi.class);
+          assertThat(context).doesNotHaveBean(InMemoryJournalSpi.class);
+        });
   }
 
   @Configuration(proxyBeanMethods = false)

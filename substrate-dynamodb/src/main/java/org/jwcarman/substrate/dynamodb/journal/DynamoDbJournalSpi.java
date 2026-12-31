@@ -26,8 +26,10 @@ import org.jwcarman.substrate.core.journal.AbstractJournalSpi;
 import org.jwcarman.substrate.core.journal.RawJournalEntry;
 import software.amazon.awssdk.core.SdkBytes;
 import software.amazon.awssdk.services.dynamodb.DynamoDbClient;
+import software.amazon.awssdk.services.dynamodb.model.AttributeDefinition;
 import software.amazon.awssdk.services.dynamodb.model.AttributeValue;
 import software.amazon.awssdk.services.dynamodb.model.BatchWriteItemRequest;
+import software.amazon.awssdk.services.dynamodb.model.KeySchemaElement;
 import software.amazon.awssdk.services.dynamodb.model.KeyType;
 import software.amazon.awssdk.services.dynamodb.model.PutItemRequest;
 import software.amazon.awssdk.services.dynamodb.model.QueryRequest;
@@ -60,16 +62,24 @@ public class DynamoDbJournalSpi extends AbstractJournalSpi {
 
   public void createTable() {
     try {
-      client.createTable(
-          b ->
-              b.tableName(tableName)
-                  .keySchema(
-                      ks -> ks.attributeName(FIELD_KEY).keyType(KeyType.HASH),
-                      ks -> ks.attributeName(FIELD_ENTRY_ID).keyType(KeyType.RANGE))
-                  .attributeDefinitions(
-                      ad -> ad.attributeName(FIELD_KEY).attributeType(ScalarAttributeType.S),
-                      ad -> ad.attributeName(FIELD_ENTRY_ID).attributeType(ScalarAttributeType.S))
-                  .provisionedThroughput(pt -> pt.readCapacityUnits(5L).writeCapacityUnits(5L)));
+      client.createTable(b ->
+          b.tableName(tableName)
+              .keySchema(
+                  KeySchemaElement.builder().attributeName(FIELD_KEY).keyType(KeyType.HASH).build(),
+                  KeySchemaElement.builder()
+                      .attributeName(FIELD_ENTRY_ID)
+                      .keyType(KeyType.RANGE)
+                      .build())
+              .attributeDefinitions(
+                  AttributeDefinition.builder()
+                      .attributeName(FIELD_KEY)
+                      .attributeType(ScalarAttributeType.S)
+                      .build(),
+                  AttributeDefinition.builder()
+                      .attributeName(FIELD_ENTRY_ID)
+                      .attributeType(ScalarAttributeType.S)
+                      .build())
+              .provisionedThroughput(pt -> pt.readCapacityUnits(5L).writeCapacityUnits(5L)));
     } catch (ResourceInUseException _) {
       // table already exists
     }
@@ -218,16 +228,14 @@ public class DynamoDbJournalSpi extends AbstractJournalSpi {
       for (int i = 0; i < items.size(); i += BATCH_DELETE_SIZE) {
         List<WriteRequest> writeRequests =
             items.subList(i, Math.min(i + BATCH_DELETE_SIZE, items.size())).stream()
-                .map(
-                    item ->
-                        WriteRequest.builder()
-                            .deleteRequest(
-                                b ->
-                                    b.key(
-                                        Map.of(
-                                            FIELD_KEY, item.get(FIELD_KEY),
-                                            FIELD_ENTRY_ID, item.get(FIELD_ENTRY_ID))))
-                            .build())
+                .map(item ->
+                    WriteRequest.builder()
+                        .deleteRequest(b ->
+                            b.key(
+                                Map.of(
+                                    FIELD_KEY, item.get(FIELD_KEY),
+                                    FIELD_ENTRY_ID, item.get(FIELD_ENTRY_ID))))
+                        .build())
                 .toList();
 
         client.batchWriteItem(

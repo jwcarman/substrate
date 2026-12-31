@@ -104,10 +104,8 @@ class InMemoryMailboxSpiTest {
     byte[] latePayload = "late".getBytes(UTF_8);
     await()
         .atMost(Duration.ofSeconds(2))
-        .untilAsserted(
-            () ->
-                assertThrows(
-                    MailboxExpiredException.class, () -> mailbox.deliver(KEY, latePayload)));
+        .untilAsserted(() ->
+            assertThrows(MailboxExpiredException.class, () -> mailbox.deliver(KEY, latePayload)));
   }
 
   @Test
@@ -156,27 +154,24 @@ class InMemoryMailboxSpiTest {
     AtomicInteger failures = new AtomicInteger();
 
     IntStream.range(0, threadCount)
-        .mapToObj(
-            i ->
-                Thread.ofVirtual()
-                    .start(
-                        () -> {
-                          try {
-                            mailbox.deliver(KEY, ("payload-" + i).getBytes(UTF_8));
-                            successes.incrementAndGet();
-                          } catch (MailboxFullException _) {
-                            failures.incrementAndGet();
-                          }
-                        }))
+        .mapToObj(i ->
+            Thread.ofVirtual()
+                .start(() -> {
+                  try {
+                    mailbox.deliver(KEY, ("payload-" + i).getBytes(UTF_8));
+                    successes.incrementAndGet();
+                  } catch (MailboxFullException _) {
+                    failures.incrementAndGet();
+                  }
+                }))
         .toList()
-        .forEach(
-            t -> {
-              try {
-                t.join();
-              } catch (InterruptedException _) {
-                Thread.currentThread().interrupt();
-              }
-            });
+        .forEach(t -> {
+          try {
+            t.join();
+          } catch (InterruptedException _) {
+            Thread.currentThread().interrupt();
+          }
+        });
 
     assertEquals(1, successes.get());
     assertEquals(threadCount - 1, failures.get());
@@ -195,11 +190,10 @@ class InMemoryMailboxSpiTest {
 
     await()
         .atMost(Duration.ofSeconds(2))
-        .untilAsserted(
-            () -> {
-              int removed = mailbox.sweep(10);
-              assertThat(removed).isEqualTo(5);
-            });
+        .untilAsserted(() -> {
+          int removed = mailbox.sweep(10);
+          assertThat(removed).isEqualTo(5);
+        });
 
     for (int i = 0; i < 5; i++) {
       final int idx = i;

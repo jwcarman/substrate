@@ -38,11 +38,10 @@ class DynamoDbAtomAutoConfigurationTest {
             AutoConfigurations.of(
                 DynamoDbAutoConfiguration.class, DynamoDbAtomAutoConfiguration.class))
         .withUserConfiguration(MockDynamoDbConfiguration.class)
-        .run(
-            context -> {
-              assertThat(context).hasSingleBean(DynamoDbAtomSpi.class);
-              assertThat(context).hasSingleBean(AtomSpi.class);
-            });
+        .run(context -> {
+          assertThat(context).hasSingleBean(DynamoDbAtomSpi.class);
+          assertThat(context).hasSingleBean(AtomSpi.class);
+        });
   }
 
   @Test
@@ -65,12 +64,11 @@ class DynamoDbAtomAutoConfigurationTest {
                 DynamoDbAtomAutoConfiguration.class,
                 SubstrateAutoConfiguration.class))
         .withUserConfiguration(MockDynamoDbConfiguration.class)
-        .run(
-            context -> {
-              assertThat(context).hasSingleBean(AtomSpi.class);
-              assertThat(context.getBean(AtomSpi.class)).isInstanceOf(DynamoDbAtomSpi.class);
-              assertThat(context).doesNotHaveBean(InMemoryAtomSpi.class);
-            });
+        .run(context -> {
+          assertThat(context).hasSingleBean(AtomSpi.class);
+          assertThat(context.getBean(AtomSpi.class)).isInstanceOf(DynamoDbAtomSpi.class);
+          assertThat(context).doesNotHaveBean(InMemoryAtomSpi.class);
+        });
   }
 
   @Configuration(proxyBeanMethods = false)

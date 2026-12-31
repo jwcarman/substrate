@@ -160,20 +160,17 @@ class PostgresSchemaMigrationIT {
     @Test
     void spi_beans_wait_for_database_initialization() {
       runner(freshDatabaseUrl())
-          .run(
-              context -> {
-                String migratory = context.getBeanNamesForType(MigratoryLiquibase.class)[0];
-                for (Class<?> spi :
-                    List.of(
-                        PostgresAtomSpi.class,
-                        PostgresJournalSpi.class,
-                        PostgresMailboxSpi.class)) {
-                  String name = context.getBeanNamesForType(spi)[0];
-                  assertThat(context.getBeanFactory().getBeanDefinition(name).getDependsOn())
-                      .as(name)
-                      .contains(migratory);
-                }
-              });
+          .run(context -> {
+            String migratory = context.getBeanNamesForType(MigratoryLiquibase.class)[0];
+            for (Class<?> spi :
+                List.of(
+                    PostgresAtomSpi.class, PostgresJournalSpi.class, PostgresMailboxSpi.class)) {
+              String name = context.getBeanNamesForType(spi)[0];
+              assertThat(context.getBeanFactory().getBeanDefinition(name).getDependsOn())
+                  .as(name)
+                  .contains(migratory);
+            }
+          });
     }
   }
 
@@ -184,15 +181,14 @@ class PostgresSchemaMigrationIT {
     void fails_startup_naming_substrate_postgresql() {
       runner(freshDatabaseUrl())
           .withClassLoader(new FilteredClassLoader("liquibase."))
-          .run(
-              context -> {
-                assertThat(context).hasFailed();
-                assertThat(context.getStartupFailure())
-                    .rootCause()
-                    .message()
-                    .contains("substrate-postgresql")
-                    .contains("spring-boot-starter-liquibase");
-              });
+          .run(context -> {
+            assertThat(context).hasFailed();
+            assertThat(context.getStartupFailure())
+                .rootCause()
+                .message()
+                .contains("substrate-postgresql")
+                .contains("spring-boot-starter-liquibase");
+          });
     }
 
     @Test

@@ -42,11 +42,10 @@ class HazelcastMailboxAutoConfigurationTest {
             AutoConfigurations.of(
                 HazelcastAutoConfiguration.class, HazelcastMailboxAutoConfiguration.class))
         .withUserConfiguration(MockHazelcastConfiguration.class)
-        .run(
-            context -> {
-              assertThat(context).hasSingleBean(HazelcastMailboxSpi.class);
-              assertThat(context).hasSingleBean(MailboxSpi.class);
-            });
+        .run(context -> {
+          assertThat(context).hasSingleBean(HazelcastMailboxSpi.class);
+          assertThat(context).hasSingleBean(MailboxSpi.class);
+        });
   }
 
   @Test
@@ -58,12 +57,11 @@ class HazelcastMailboxAutoConfigurationTest {
                 HazelcastMailboxAutoConfiguration.class,
                 SubstrateAutoConfiguration.class))
         .withUserConfiguration(MockHazelcastConfiguration.class)
-        .run(
-            context -> {
-              assertThat(context).hasSingleBean(MailboxSpi.class);
-              assertThat(context.getBean(MailboxSpi.class)).isInstanceOf(HazelcastMailboxSpi.class);
-              assertThat(context).doesNotHaveBean(InMemoryMailboxSpi.class);
-            });
+        .run(context -> {
+          assertThat(context).hasSingleBean(MailboxSpi.class);
+          assertThat(context.getBean(MailboxSpi.class)).isInstanceOf(HazelcastMailboxSpi.class);
+          assertThat(context).doesNotHaveBean(InMemoryMailboxSpi.class);
+        });
   }
 
   @Configuration(proxyBeanMethods = false)

@@ -97,12 +97,11 @@ class BoundedQueueHandoffTest {
     var started = new CountDownLatch(1);
     var thread =
         Thread.ofVirtual()
-            .start(
-                () -> {
-                  started.countDown();
-                  h.deliver("second");
-                  blocked.set(false);
-                });
+            .start(() -> {
+              started.countDown();
+              h.deliver("second");
+              blocked.set(false);
+            });
 
     assertTimeout(
         Duration.ofSeconds(2),
@@ -123,11 +122,10 @@ class BoundedQueueHandoffTest {
     var done = new CountDownLatch(1);
     var consumer =
         Thread.ofVirtual()
-            .start(
-                () -> {
-                  result.set(h.poll(Duration.ofSeconds(5)));
-                  done.countDown();
-                });
+            .start(() -> {
+              result.set(h.poll(Duration.ofSeconds(5)));
+              done.countDown();
+            });
 
     awaitParked(consumer);
     h.markCompleted();
@@ -143,11 +141,10 @@ class BoundedQueueHandoffTest {
     var finished = new CountDownLatch(1);
     var producer =
         Thread.ofVirtual()
-            .start(
-                () -> {
-                  h.deliver("blocked");
-                  finished.countDown();
-                });
+            .start(() -> {
+              h.deliver("blocked");
+              finished.countDown();
+            });
 
     awaitParked(producer);
     h.markCompleted();
@@ -204,11 +201,10 @@ class BoundedQueueHandoffTest {
     var finished = new CountDownLatch(1);
     var thread =
         Thread.ofVirtual()
-            .start(
-                () -> {
-                  h.deliver("blocked");
-                  finished.countDown();
-                });
+            .start(() -> {
+              h.deliver("blocked");
+              finished.countDown();
+            });
 
     awaitParked(thread);
     thread.interrupt();
@@ -218,10 +214,9 @@ class BoundedQueueHandoffTest {
   private static void awaitParked(Thread t) {
     await()
         .atMost(Duration.ofSeconds(2))
-        .until(
-            () -> {
-              Thread.State state = t.getState();
-              return state == Thread.State.WAITING || state == Thread.State.TIMED_WAITING;
-            });
+        .until(() -> {
+          Thread.State state = t.getState();
+          return state == Thread.State.WAITING || state == Thread.State.TIMED_WAITING;
+        });
   }
 }

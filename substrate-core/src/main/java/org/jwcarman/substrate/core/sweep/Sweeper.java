@@ -31,7 +31,7 @@ import org.apache.commons.logging.LogFactory;
  * tick calls {@code sweep(batchSize)} repeatedly while the backend keeps returning full batches, so
  * a large backlog drains over several ticks rather than monopolising the thread.
  */
-public class Sweeper implements AutoCloseable {
+public final class Sweeper implements AutoCloseable {
 
   private static final Log log = LogFactory.getLog(Sweeper.class);
   static final int MAX_ITERATIONS_PER_TICK = 100;

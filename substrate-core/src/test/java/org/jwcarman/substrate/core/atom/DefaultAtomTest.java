@@ -183,11 +183,10 @@ class DefaultAtomTest {
       CountDownLatch threadStarted = new CountDownLatch(1);
       AtomicReference<NextResult<Snapshot<String>>> result = new AtomicReference<>();
       Thread.ofVirtual()
-          .start(
-              () -> {
-                threadStarted.countDown();
-                result.set(sub.next(Duration.ofSeconds(5)));
-              });
+          .start(() -> {
+            threadStarted.countDown();
+            result.set(sub.next(Duration.ofSeconds(5)));
+          });
 
       assertThat(threadStarted.await(5, TimeUnit.SECONDS)).isTrue();
 
@@ -195,14 +194,13 @@ class DefaultAtomTest {
 
       await()
           .atMost(Duration.ofSeconds(5))
-          .untilAsserted(
-              () -> {
-                assertThat(result.get()).isNotNull();
-                assertThat(result.get()).isInstanceOf(NextResult.Value.class);
-                NextResult.Value<Snapshot<String>> value =
-                    (NextResult.Value<Snapshot<String>>) result.get();
-                assertThat(value.value().value()).isEqualTo("changed");
-              });
+          .untilAsserted(() -> {
+            assertThat(result.get()).isNotNull();
+            assertThat(result.get()).isInstanceOf(NextResult.Value.class);
+            NextResult.Value<Snapshot<String>> value =
+                (NextResult.Value<Snapshot<String>>) result.get();
+            assertThat(value.value().value()).isEqualTo("changed");
+          });
     } finally {
       sub.cancel();
     }
@@ -231,11 +229,10 @@ class DefaultAtomTest {
       CountDownLatch threadStarted = new CountDownLatch(1);
       AtomicReference<NextResult<Snapshot<String>>> result = new AtomicReference<>();
       Thread.ofVirtual()
-          .start(
-              () -> {
-                threadStarted.countDown();
-                result.set(sub.next(Duration.ofSeconds(5)));
-              });
+          .start(() -> {
+            threadStarted.countDown();
+            result.set(sub.next(Duration.ofSeconds(5)));
+          });
 
       assertThat(threadStarted.await(5, TimeUnit.SECONDS)).isTrue();
 
@@ -266,11 +263,10 @@ class DefaultAtomTest {
     try {
       await()
           .atMost(Duration.ofSeconds(5))
-          .untilAsserted(
-              () -> {
-                NextResult<Snapshot<String>> result = sub.next(Duration.ofMillis(100));
-                assertThat(result).isInstanceOf(NextResult.Expired.class);
-              });
+          .untilAsserted(() -> {
+            NextResult<Snapshot<String>> result = sub.next(Duration.ofMillis(100));
+            assertThat(result).isInstanceOf(NextResult.Expired.class);
+          });
     } finally {
       sub.cancel();
     }
@@ -288,14 +284,12 @@ class DefaultAtomTest {
 
       await()
           .atMost(Duration.ofSeconds(5))
-          .untilAsserted(
-              () -> {
-                NextResult<Snapshot<String>> result = sub.next(Duration.ofSeconds(2));
-                assertThat(result).isInstanceOf(NextResult.Value.class);
-                NextResult.Value<Snapshot<String>> value =
-                    (NextResult.Value<Snapshot<String>>) result;
-                assertThat(value.value().value()).isEqualTo("v3");
-              });
+          .untilAsserted(() -> {
+            NextResult<Snapshot<String>> result = sub.next(Duration.ofSeconds(2));
+            assertThat(result).isInstanceOf(NextResult.Value.class);
+            NextResult.Value<Snapshot<String>> value = (NextResult.Value<Snapshot<String>>) result;
+            assertThat(value.value().value()).isEqualTo("v3");
+          });
     } finally {
       sub.cancel();
     }
@@ -321,11 +315,10 @@ class DefaultAtomTest {
 
       await()
           .atMost(Duration.ofSeconds(5))
-          .untilAsserted(
-              () -> {
-                assertThat(invoked.await(0, TimeUnit.MILLISECONDS)).isTrue();
-                assertThat(captured.get().value()).isEqualTo("callback-value");
-              });
+          .untilAsserted(() -> {
+            assertThat(invoked.await(0, TimeUnit.MILLISECONDS)).isTrue();
+            assertThat(captured.get().value()).isEqualTo("callback-value");
+          });
     } finally {
       sub.cancel();
     }
@@ -400,19 +393,17 @@ class DefaultAtomTest {
     CountDownLatch invoked = new CountDownLatch(1);
 
     Subscription sub =
-        atom.subscribe(
-            snap -> {
-              captured.set(snap);
-              invoked.countDown();
-            });
+        atom.subscribe(snap -> {
+          captured.set(snap);
+          invoked.countDown();
+        });
     try {
       await()
           .atMost(Duration.ofSeconds(5))
-          .untilAsserted(
-              () -> {
-                assertThat(invoked.await(0, TimeUnit.MILLISECONDS)).isTrue();
-                assertThat(captured.get().value()).isEqualTo("initial");
-              });
+          .untilAsserted(() -> {
+            assertThat(invoked.await(0, TimeUnit.MILLISECONDS)).isTrue();
+            assertThat(captured.get().value()).isEqualTo("initial");
+          });
     } finally {
       sub.cancel();
     }

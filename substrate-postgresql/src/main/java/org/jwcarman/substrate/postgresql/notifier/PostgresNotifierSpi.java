@@ -76,15 +76,14 @@ public class PostgresNotifierSpi implements NotifierSpi, SmartLifecycle {
   @Override
   public void notify(byte[] payload) {
     String encoded = Base64.getEncoder().encodeToString(payload);
-    jdbcTemplate.execute(
-        (Connection conn) -> {
-          try (PreparedStatement ps = conn.prepareStatement("SELECT pg_notify(?, ?)")) {
-            ps.setString(1, channel);
-            ps.setString(2, encoded);
-            ps.execute();
-            return null;
-          }
-        });
+    jdbcTemplate.execute((Connection conn) -> {
+      try (PreparedStatement ps = conn.prepareStatement("SELECT pg_notify(?, ?)")) {
+        ps.setString(1, channel);
+        ps.setString(2, encoded);
+        ps.execute();
+        return null;
+      }
+    });
   }
 
   @Override

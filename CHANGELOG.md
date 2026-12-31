@@ -49,8 +49,11 @@ occur between minor versions. The 1.0.0 release will mark API stability.
 
 ### Added
 
-- Every module publishes a CycloneDX SBOM (`-cyclonedx.json` and
-  `-cyclonedx.xml`) to Maven Central beside its jar, signed like the jar.
+- Every module publishes a CycloneDX SBOM (`-cyclonedx.json`) to Maven Central
+  beside its jar, signed like the jar.
+- Every push to `main` publishes the current `-SNAPSHOT` version to Maven
+  Central's snapshot repository,
+  `https://central.sonatype.com/repository/maven-snapshots/`.
 - Each release carries signed build provenance, a GitHub attestation of the
   commit and workflow that built every jar and SBOM. The GitHub Release has
   each module's jar, its GPG signature and the provenance bundle
@@ -65,6 +68,16 @@ occur between minor versions. The 1.0.0 release will mark API stability.
 - The `url` and `scm` of every published pom now point at the repository.
   Modules used to inherit them with the module name appended, which gave
   links that didn't exist.
+- `substrate-api` no longer depends on `codec-core`, whose `TypeRef` was all it
+  used. `substrate-core` still brings it.
+- `substrate-rabbitmq` brings `spring-boot-starter-rabbitmq` instead of
+  `spring-boot-starter-amqp`, which in Spring Boot 4.2 no longer includes the
+  RabbitMQ client.
+- `Sweeper` and `DefaultBlockingSubscription` in `substrate-core` are final.
+
+### Requirements
+
+- Spring Boot 4.2.1 (was 4.1.1), the version codec 0.12.0 is built on.
 
 ## [0.12.0] - 2026-11-27
 

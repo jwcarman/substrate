@@ -156,11 +156,10 @@ class EtcdAtomSpiIT {
     String key = atom.atomKey("delete-twice");
 
     assertThatNoException()
-        .isThrownBy(
-            () -> {
-              atom.delete(key);
-              atom.delete(key);
-            });
+        .isThrownBy(() -> {
+          atom.delete(key);
+          atom.delete(key);
+        });
   }
 
   @Test
@@ -182,31 +181,28 @@ class EtcdAtomSpiIT {
     AtomicInteger failures = new AtomicInteger();
 
     IntStream.range(0, threadCount)
-        .mapToObj(
-            i ->
-                Thread.ofVirtual()
-                    .start(
-                        () -> {
-                          try {
-                            atom.create(
-                                key,
-                                ("payload-" + i).getBytes(StandardCharsets.UTF_8),
-                                "tok-" + i,
-                                Duration.ofMinutes(5));
-                            successes.incrementAndGet();
-                          } catch (AtomAlreadyExistsException _) {
-                            failures.incrementAndGet();
-                          }
-                        }))
+        .mapToObj(i ->
+            Thread.ofVirtual()
+                .start(() -> {
+                  try {
+                    atom.create(
+                        key,
+                        ("payload-" + i).getBytes(StandardCharsets.UTF_8),
+                        "tok-" + i,
+                        Duration.ofMinutes(5));
+                    successes.incrementAndGet();
+                  } catch (AtomAlreadyExistsException _) {
+                    failures.incrementAndGet();
+                  }
+                }))
         .toList()
-        .forEach(
-            t -> {
-              try {
-                t.join();
-              } catch (InterruptedException _) {
-                Thread.currentThread().interrupt();
-              }
-            });
+        .forEach(t -> {
+          try {
+            t.join();
+          } catch (InterruptedException _) {
+            Thread.currentThread().interrupt();
+          }
+        });
 
     assertThat(successes.get()).isEqualTo(1);
     assertThat(failures.get()).isEqualTo(threadCount - 1);
@@ -220,24 +216,22 @@ class EtcdAtomSpiIT {
     int iterations = 200;
     Thread setter =
         Thread.ofVirtual()
-            .start(
-                () -> {
-                  for (int i = 1; i <= iterations; i++) {
-                    atom.set(
-                        key,
-                        ("v" + i).getBytes(StandardCharsets.UTF_8),
-                        "tok-" + i,
-                        Duration.ofMinutes(5));
-                  }
-                });
+            .start(() -> {
+              for (int i = 1; i <= iterations; i++) {
+                atom.set(
+                    key,
+                    ("v" + i).getBytes(StandardCharsets.UTF_8),
+                    "tok-" + i,
+                    Duration.ofMinutes(5));
+              }
+            });
     Thread toucher =
         Thread.ofVirtual()
-            .start(
-                () -> {
-                  for (int i = 0; i < iterations; i++) {
-                    atom.touch(key, Duration.ofMinutes(5));
-                  }
-                });
+            .start(() -> {
+              for (int i = 0; i < iterations; i++) {
+                atom.touch(key, Duration.ofMinutes(5));
+              }
+            });
     setter.join();
     toucher.join();
 
@@ -259,11 +253,10 @@ class EtcdAtomSpiIT {
 
     assertThat(result).isEqualTo(CasResult.COMMITTED);
     assertThat(atom.read(key))
-        .hasValueSatisfying(
-            raw -> {
-              assertThat(raw.value()).isEqualTo("v2".getBytes(StandardCharsets.UTF_8));
-              assertThat(raw.token()).isEqualTo("tok-2");
-            });
+        .hasValueSatisfying(raw -> {
+          assertThat(raw.value()).isEqualTo("v2".getBytes(StandardCharsets.UTF_8));
+          assertThat(raw.token()).isEqualTo("tok-2");
+        });
   }
 
   @Test
@@ -298,11 +291,10 @@ class EtcdAtomSpiIT {
 
     assertThat(result).isEqualTo(CasResult.TOKEN_MISMATCH);
     assertThat(atom.read(key))
-        .hasValueSatisfying(
-            raw -> {
-              assertThat(raw.value()).isEqualTo("v1".getBytes(StandardCharsets.UTF_8));
-              assertThat(raw.token()).isEqualTo("tok-1");
-            });
+        .hasValueSatisfying(raw -> {
+          assertThat(raw.value()).isEqualTo("v1".getBytes(StandardCharsets.UTF_8));
+          assertThat(raw.token()).isEqualTo("tok-1");
+        });
   }
 
   @Test

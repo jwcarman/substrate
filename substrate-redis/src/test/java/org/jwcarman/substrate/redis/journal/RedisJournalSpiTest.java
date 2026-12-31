@@ -17,6 +17,7 @@ package org.jwcarman.substrate.redis.journal;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.ArgumentMatchers.anyMap;
 import static org.mockito.ArgumentMatchers.argThat;
 import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.verify;
@@ -26,8 +27,10 @@ import io.lettuce.core.Limit;
 import io.lettuce.core.Range;
 import io.lettuce.core.StreamMessage;
 import io.lettuce.core.XAddArgs;
-import io.lettuce.core.XReadArgs;
 import io.lettuce.core.api.sync.RedisCommands;
+import io.lettuce.core.output.CommandOutput;
+import io.lettuce.core.protocol.CommandArgs;
+import io.lettuce.core.protocol.CommandType;
 import java.nio.charset.StandardCharsets;
 import java.time.Duration;
 import java.util.Base64;
@@ -37,8 +40,11 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.jwcarman.substrate.core.journal.RawJournalEntry;
+import org.mockito.ArgumentCaptor;
+import org.mockito.ArgumentMatchers;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
+import org.mockito.stubbing.OngoingStubbing;
 
 @ExtendWith(MockitoExtension.class)
 class RedisJournalSpiTest {
@@ -54,7 +60,7 @@ class RedisJournalSpiTest {
 
   @Test
   void appendPerformsXaddWithMaxlenTrimming() {
-    when(commands.xadd(eq("substrate:journal:test"), any(XAddArgs.class), any(Map.class)))
+    when(commands.xadd(eq("substrate:journal:test"), any(XAddArgs.class), anyMap()))
         .thenReturn("1712404800000-0");
     when(commands.expire("substrate:journal:test", 3600)).thenReturn(true);
 
@@ -70,17 +76,16 @@ class RedisJournalSpiTest {
         .xadd(
             eq("substrate:journal:test"),
             any(XAddArgs.class),
-            argThat(
-                (Map<String, String> body) ->
-                    Base64.getEncoder()
-                            .encodeToString("hello".getBytes(StandardCharsets.UTF_8))
-                            .equals(body.get("data"))
-                        && body.containsKey("timestamp")));
+            argThat((Map<String, String> body) ->
+                Base64.getEncoder()
+                        .encodeToString("hello".getBytes(StandardCharsets.UTF_8))
+                        .equals(body.get("data"))
+                    && body.containsKey("timestamp")));
   }
 
   @Test
   void appendRefreshesTtlViaExpire() {
-    when(commands.xadd(eq("substrate:journal:test"), any(XAddArgs.class), any(Map.class)))
+    when(commands.xadd(eq("substrate:journal:test"), any(XAddArgs.class), anyMap()))
         .thenReturn("1-0");
     when(commands.expire("substrate:journal:test", 3600)).thenReturn(true);
 
@@ -92,7 +97,7 @@ class RedisJournalSpiTest {
 
   @Test
   void appendWithCustomTtlUsesProvidedDuration() {
-    when(commands.xadd(eq("substrate:journal:test"), any(XAddArgs.class), any(Map.class)))
+    when(commands.xadd(eq("substrate:journal:test"), any(XAddArgs.class), anyMap()))
         .thenReturn("1-0");
     when(commands.expire("substrate:journal:test", 300)).thenReturn(true);
 
@@ -123,8 +128,7 @@ class RedisJournalSpiTest {
                 "timestamp",
                 "2026-04-06T12:01:00Z"));
 
-    when(commands.xread(any(XReadArgs.class), any(XReadArgs.StreamOffset[].class)))
-        .thenReturn(List.of(msg1, msg2));
+    whenXread().thenReturn(List.of(msg1, msg2));
 
     List<RawJournalEntry> entries = journal.readAfter("substrate:journal:test", "1-0");
 
@@ -138,8 +142,7 @@ class RedisJournalSpiTest {
 
   @Test
   void readAfterReturnsEmptyStreamWhenNoMessages() {
-    when(commands.xread(any(XReadArgs.class), any(XReadArgs.StreamOffset[].class)))
-        .thenReturn(null);
+    whenXread().thenReturn(null);
 
     List<RawJournalEntry> result = journal.readAfter("substrate:journal:test", "0-0");
 
@@ -148,8 +151,7 @@ class RedisJournalSpiTest {
 
   @Test
   void readAfterReturnsEmptyWhenMessagesListIsEmpty() {
-    when(commands.xread(any(XReadArgs.class), any(XReadArgs.StreamOffset[].class)))
-        .thenReturn(List.of());
+    whenXread().thenReturn(List.of());
 
     List<RawJournalEntry> result = journal.readAfter("substrate:journal:test", "0-0");
 
@@ -177,7 +179,8 @@ class RedisJournalSpiTest {
                 "timestamp",
                 "2026-04-06T12:00:00Z"));
 
-    when(commands.xrevrange(eq("substrate:journal:test"), any(Range.class), any(Limit.class)))
+    when(commands.xrevrange(
+            eq("substrate:journal:test"), ArgumentMatchers.<Range<String>>any(), any(Limit.class)))
         .thenReturn(List.of(msg2, msg1));
 
     List<RawJournalEntry> entries = journal.readLast("substrate:journal:test", 2);
@@ -218,8 +221,7 @@ class RedisJournalSpiTest {
             Base64.getEncoder().encodeToString("test-data".getBytes(StandardCharsets.UTF_8)));
     StreamMessage<String, String> msg = new StreamMessage<>("substrate:journal:test", "1-0", body);
 
-    when(commands.xread(any(XReadArgs.class), any(XReadArgs.StreamOffset[].class)))
-        .thenReturn(List.of(msg));
+    whenXread().thenReturn(List.of(msg));
 
     List<RawJournalEntry> entries = journal.readAfter("substrate:journal:test", "0-0");
 
@@ -227,5 +229,30 @@ class RedisJournalSpiTest {
     assertThat(entries.getFirst().timestamp()).isNotNull();
     assertThat(new String(entries.getFirst().data(), StandardCharsets.UTF_8))
         .isEqualTo("test-data");
+  }
+
+  @Test
+  void readAfterSendsXreadForTheStreamAndCheckpoint() {
+    whenXread().thenReturn(List.of());
+
+    journal.readAfter("substrate:journal:test", "1-0");
+
+    ArgumentCaptor<CommandArgs<String, String>> args = ArgumentCaptor.captor();
+    verify(commands).dispatch(eq(CommandType.XREAD), anyXreadOutput(), args.capture());
+    assertThat(args.getValue().toCommandString())
+        .isEqualTo("COUNT 100 STREAMS key<substrate:journal:test> 1-0");
+  }
+
+  private OngoingStubbing<List<StreamMessage<String, String>>> whenXread() {
+    return when(
+        commands.dispatch(
+            eq(CommandType.XREAD),
+            anyXreadOutput(),
+            ArgumentMatchers.<CommandArgs<String, String>>any()));
+  }
+
+  private static CommandOutput<String, String, List<StreamMessage<String, String>>>
+      anyXreadOutput() {
+    return ArgumentMatchers.any();
   }
 }

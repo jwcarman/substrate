@@ -41,11 +41,10 @@ class NatsMailboxAutoConfigurationTest {
         .withConfiguration(
             AutoConfigurations.of(NatsAutoConfiguration.class, NatsMailboxAutoConfiguration.class))
         .withUserConfiguration(MockNatsConfiguration.class)
-        .run(
-            context -> {
-              assertThat(context).hasSingleBean(NatsMailboxSpi.class);
-              assertThat(context).hasSingleBean(MailboxSpi.class);
-            });
+        .run(context -> {
+          assertThat(context).hasSingleBean(NatsMailboxSpi.class);
+          assertThat(context).hasSingleBean(MailboxSpi.class);
+        });
   }
 
   @Test
@@ -57,12 +56,11 @@ class NatsMailboxAutoConfigurationTest {
                 NatsMailboxAutoConfiguration.class,
                 SubstrateAutoConfiguration.class))
         .withUserConfiguration(MockNatsConfiguration.class)
-        .run(
-            context -> {
-              assertThat(context).hasSingleBean(MailboxSpi.class);
-              assertThat(context.getBean(MailboxSpi.class)).isInstanceOf(NatsMailboxSpi.class);
-              assertThat(context).doesNotHaveBean(InMemoryMailboxSpi.class);
-            });
+        .run(context -> {
+          assertThat(context).hasSingleBean(MailboxSpi.class);
+          assertThat(context.getBean(MailboxSpi.class)).isInstanceOf(NatsMailboxSpi.class);
+          assertThat(context).doesNotHaveBean(InMemoryMailboxSpi.class);
+        });
   }
 
   @Configuration(proxyBeanMethods = false)

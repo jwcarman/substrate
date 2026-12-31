@@ -114,14 +114,13 @@ public class ShutdownCoordinator implements SmartLifecycle {
   public void stop(Runnable callback) {
     Thread.ofVirtual()
         .name("substrate-shutdown-coordinator")
-        .start(
-            () -> {
-              try {
-                performShutdown();
-              } finally {
-                callback.run();
-              }
-            });
+        .start(() -> {
+          try {
+            performShutdown();
+          } finally {
+            callback.run();
+          }
+        });
   }
 
   private void performShutdown() {
@@ -142,14 +141,13 @@ public class ShutdownCoordinator implements SmartLifecycle {
       workers.add(
           Thread.ofVirtual()
               .name("substrate-shutdown-cancel")
-              .start(
-                  () -> {
-                    try {
-                      subscription.cancel();
-                    } catch (RuntimeException e) {
-                      log.warn("cancel() threw during shutdown", e);
-                    }
-                  }));
+              .start(() -> {
+                try {
+                  subscription.cancel();
+                } catch (RuntimeException e) {
+                  log.warn("cancel() threw during shutdown", e);
+                }
+              }));
     }
 
     // Fan in: wait for all workers to complete, bounded by a shared deadline.

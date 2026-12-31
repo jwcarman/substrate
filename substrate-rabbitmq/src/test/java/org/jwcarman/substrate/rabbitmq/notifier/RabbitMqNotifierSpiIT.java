@@ -64,11 +64,10 @@ class RabbitMqNotifierSpiIT {
     CountDownLatch latch = new CountDownLatch(1);
     List<byte[]> received = new CopyOnWriteArrayList<>();
 
-    notifier.subscribe(
-        payload -> {
-          received.add(payload);
-          latch.countDown();
-        });
+    notifier.subscribe(payload -> {
+      received.add(payload);
+      latch.countDown();
+    });
     notifier.start();
 
     byte[] payload = "test-payload".getBytes(UTF_8);
@@ -85,16 +84,14 @@ class RabbitMqNotifierSpiIT {
     List<byte[]> handler1Received = new CopyOnWriteArrayList<>();
     List<byte[]> handler2Received = new CopyOnWriteArrayList<>();
 
-    notifier.subscribe(
-        payload -> {
-          handler1Received.add(payload);
-          latch.countDown();
-        });
-    notifier.subscribe(
-        payload -> {
-          handler2Received.add(payload);
-          latch.countDown();
-        });
+    notifier.subscribe(payload -> {
+      handler1Received.add(payload);
+      latch.countDown();
+    });
+    notifier.subscribe(payload -> {
+      handler2Received.add(payload);
+      latch.countDown();
+    });
     notifier.start();
 
     byte[] payload = "value".getBytes(UTF_8);
@@ -110,11 +107,10 @@ class RabbitMqNotifierSpiIT {
     CountDownLatch latch = new CountDownLatch(3);
     List<byte[]> received = new CopyOnWriteArrayList<>();
 
-    notifier.subscribe(
-        payload -> {
-          received.add(payload);
-          latch.countDown();
-        });
+    notifier.subscribe(payload -> {
+      received.add(payload);
+      latch.countDown();
+    });
     notifier.start();
 
     byte[] p1 = "payload-1".getBytes(UTF_8);
@@ -133,11 +129,10 @@ class RabbitMqNotifierSpiIT {
     CountDownLatch latch = new CountDownLatch(1);
     List<byte[]> received = new CopyOnWriteArrayList<>();
 
-    notifier.subscribe(
-        payload -> {
-          received.add(payload);
-          latch.countDown();
-        });
+    notifier.subscribe(payload -> {
+      received.add(payload);
+      latch.countDown();
+    });
     notifier.start();
 
     byte[] first = "first".getBytes(UTF_8);
@@ -163,16 +158,14 @@ class RabbitMqNotifierSpiIT {
     List<byte[]> notifier1Received = new CopyOnWriteArrayList<>();
     List<byte[]> notifier2Received = new CopyOnWriteArrayList<>();
 
-    notifier.subscribe(
-        payload -> {
-          notifier1Received.add(payload);
-          latch.countDown();
-        });
-    notifier2.subscribe(
-        payload -> {
-          notifier2Received.add(payload);
-          latch.countDown();
-        });
+    notifier.subscribe(payload -> {
+      notifier1Received.add(payload);
+      latch.countDown();
+    });
+    notifier2.subscribe(payload -> {
+      notifier2Received.add(payload);
+      latch.countDown();
+    });
 
     notifier.start();
     notifier2.start();

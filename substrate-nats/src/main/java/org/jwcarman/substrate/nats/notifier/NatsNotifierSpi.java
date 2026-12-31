@@ -54,13 +54,12 @@ public class NatsNotifierSpi implements NotifierSpi, SmartLifecycle {
   @Override
   public void start() {
     Dispatcher d =
-        connection.createDispatcher(
-            message -> {
-              byte[] data = message.getData();
-              for (Consumer<byte[]> handler : handlers) {
-                handler.accept(data);
-              }
-            });
+        connection.createDispatcher(message -> {
+          byte[] data = message.getData();
+          for (Consumer<byte[]> handler : handlers) {
+            handler.accept(data);
+          }
+        });
     d.subscribe(subject);
     dispatcher.set(d);
     running.set(true);

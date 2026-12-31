@@ -114,22 +114,21 @@ class CassandraAtomSpiIT {
     try (ExecutorService executor = Executors.newFixedThreadPool(threads)) {
       for (int i = 0; i < threads; i++) {
         int idx = i;
-        executor.submit(
-            () -> {
-              try {
-                latch.await();
-                atom.create(
-                    key,
-                    ("val" + idx).getBytes(StandardCharsets.UTF_8),
-                    "tok" + idx,
-                    Duration.ofMinutes(5));
-                successes.incrementAndGet();
-              } catch (AtomAlreadyExistsException _) {
-                failures.incrementAndGet();
-              } catch (InterruptedException _) {
-                Thread.currentThread().interrupt();
-              }
-            });
+        executor.submit(() -> {
+          try {
+            latch.await();
+            atom.create(
+                key,
+                ("val" + idx).getBytes(StandardCharsets.UTF_8),
+                "tok" + idx,
+                Duration.ofMinutes(5));
+            successes.incrementAndGet();
+          } catch (AtomAlreadyExistsException _) {
+            failures.incrementAndGet();
+          } catch (InterruptedException _) {
+            Thread.currentThread().interrupt();
+          }
+        });
       }
       latch.countDown();
       executor.shutdown();
@@ -265,11 +264,10 @@ class CassandraAtomSpiIT {
 
     assertThat(result).isEqualTo(CasResult.COMMITTED);
     assertThat(atom.read(key))
-        .hasValueSatisfying(
-            raw -> {
-              assertThat(raw.value()).isEqualTo("v2".getBytes(StandardCharsets.UTF_8));
-              assertThat(raw.token()).isEqualTo("tok-2");
-            });
+        .hasValueSatisfying(raw -> {
+          assertThat(raw.value()).isEqualTo("v2".getBytes(StandardCharsets.UTF_8));
+          assertThat(raw.token()).isEqualTo("tok-2");
+        });
   }
 
   @Test
@@ -304,11 +302,10 @@ class CassandraAtomSpiIT {
 
     assertThat(result).isEqualTo(CasResult.TOKEN_MISMATCH);
     assertThat(atom.read(key))
-        .hasValueSatisfying(
-            raw -> {
-              assertThat(raw.value()).isEqualTo("v1".getBytes(StandardCharsets.UTF_8));
-              assertThat(raw.token()).isEqualTo("tok-1");
-            });
+        .hasValueSatisfying(raw -> {
+          assertThat(raw.value()).isEqualTo("v1".getBytes(StandardCharsets.UTF_8));
+          assertThat(raw.token()).isEqualTo("tok-1");
+        });
   }
 
   @Test
@@ -349,10 +346,9 @@ class CassandraAtomSpiIT {
   @Test
   void schemaAutoCreationHandlesExistingTable() {
     assertThatNoException()
-        .isThrownBy(
-            () -> {
-              atom.createSchema();
-              atom.createSchema();
-            });
+        .isThrownBy(() -> {
+          atom.createSchema();
+          atom.createSchema();
+        });
   }
 }

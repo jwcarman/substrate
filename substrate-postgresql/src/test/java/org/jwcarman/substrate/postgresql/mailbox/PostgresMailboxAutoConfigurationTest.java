@@ -41,11 +41,10 @@ class PostgresMailboxAutoConfigurationTest {
                 PostgresMailboxAutoConfiguration.class,
                 SubstrateAutoConfiguration.class))
         .withUserConfiguration(MockDataSourceConfiguration.class)
-        .run(
-            context -> {
-              assertThat(context).hasSingleBean(PostgresMailboxSpi.class);
-              assertThat(context).hasSingleBean(MailboxSpi.class);
-            });
+        .run(context -> {
+          assertThat(context).hasSingleBean(PostgresMailboxSpi.class);
+          assertThat(context).hasSingleBean(MailboxSpi.class);
+        });
   }
 
   @Test
@@ -68,12 +67,11 @@ class PostgresMailboxAutoConfigurationTest {
                 PostgresMailboxAutoConfiguration.class,
                 SubstrateAutoConfiguration.class))
         .withUserConfiguration(MockDataSourceConfiguration.class)
-        .run(
-            context -> {
-              assertThat(context).hasSingleBean(MailboxSpi.class);
-              assertThat(context.getBean(MailboxSpi.class)).isInstanceOf(PostgresMailboxSpi.class);
-              assertThat(context).doesNotHaveBean(InMemoryMailboxSpi.class);
-            });
+        .run(context -> {
+          assertThat(context).hasSingleBean(MailboxSpi.class);
+          assertThat(context.getBean(MailboxSpi.class)).isInstanceOf(PostgresMailboxSpi.class);
+          assertThat(context).doesNotHaveBean(InMemoryMailboxSpi.class);
+        });
   }
 
   @Configuration(proxyBeanMethods = false)

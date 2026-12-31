@@ -41,11 +41,10 @@ class CassandraAtomAutoConfigurationTest {
             AutoConfigurations.of(
                 CassandraAutoConfiguration.class, CassandraAtomAutoConfiguration.class))
         .withUserConfiguration(MockCqlSessionConfiguration.class)
-        .run(
-            context -> {
-              assertThat(context).hasSingleBean(CassandraAtomSpi.class);
-              assertThat(context).hasSingleBean(AtomSpi.class);
-            });
+        .run(context -> {
+          assertThat(context).hasSingleBean(CassandraAtomSpi.class);
+          assertThat(context).hasSingleBean(AtomSpi.class);
+        });
   }
 
   @Test
@@ -68,12 +67,11 @@ class CassandraAtomAutoConfigurationTest {
                 CassandraAtomAutoConfiguration.class,
                 SubstrateAutoConfiguration.class))
         .withUserConfiguration(MockCqlSessionConfiguration.class)
-        .run(
-            context -> {
-              assertThat(context).hasSingleBean(AtomSpi.class);
-              assertThat(context.getBean(AtomSpi.class)).isInstanceOf(CassandraAtomSpi.class);
-              assertThat(context).doesNotHaveBean(InMemoryAtomSpi.class);
-            });
+        .run(context -> {
+          assertThat(context).hasSingleBean(AtomSpi.class);
+          assertThat(context.getBean(AtomSpi.class)).isInstanceOf(CassandraAtomSpi.class);
+          assertThat(context).doesNotHaveBean(InMemoryAtomSpi.class);
+        });
   }
 
   @Configuration(proxyBeanMethods = false)
