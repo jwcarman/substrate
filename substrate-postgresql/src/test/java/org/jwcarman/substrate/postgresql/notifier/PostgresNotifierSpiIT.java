@@ -17,19 +17,26 @@ package org.jwcarman.substrate.postgresql.notifier;
 
 import static java.nio.charset.StandardCharsets.UTF_8;
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatCode;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.awaitility.Awaitility.await;
 
+import com.zaxxer.hikari.HikariDataSource;
 import java.time.Duration;
 import java.util.List;
 import java.util.concurrent.CopyOnWriteArrayList;
 import javax.sql.DataSource;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.DisplayNameGeneration;
+import org.junit.jupiter.api.DisplayNameGenerator.ReplaceUnderscores;
+import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
 import org.jwcarman.substrate.postgresql.PostgresTestContainer;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.jdbc.datasource.DriverManagerDataSource;
+import org.springframework.jdbc.support.JdbcTransactionManager;
+import org.springframework.transaction.support.TransactionTemplate;
 
 class PostgresNotifierSpiIT {
 
@@ -144,6 +151,63 @@ class PostgresNotifierSpiIT {
     await()
         .atMost(Duration.ofSeconds(5))
         .untilAsserted(() -> assertThat(received).hasSizeGreaterThanOrEqualTo(2));
+  }
+
+  @Nested
+  @DisplayNameGeneration(ReplaceUnderscores.class)
+  class In_a_transaction_that_rolls_back {
+
+    private final List<String> received = new CopyOnWriteArrayList<>();
+
+    @BeforeEach
+    void listen() {
+      notifier.subscribe(payload -> received.add(new String(payload, UTF_8)));
+    }
+
+    @Test
+    void what_is_sent_at_once_arrives_before_the_end() {
+      inTransaction()
+          .executeWithoutResult(status -> {
+            status.setRollbackOnly();
+            notifier.notifyAtOnce("stored".getBytes(UTF_8));
+            await().atMost(Duration.ofSeconds(5)).until(() -> received.size() == 1);
+          });
+
+      assertThat(received).containsExactly("stored");
+    }
+
+    @Test
+    void other_notices_are_rolled_back_too() {
+      inTransaction()
+          .executeWithoutResult(status -> {
+            status.setRollbackOnly();
+            notifier.notify("undone".getBytes(UTF_8));
+          });
+      notifier.notify("later".getBytes(UTF_8));
+
+      await().atMost(Duration.ofSeconds(5)).until(() -> !received.isEmpty());
+      assertThat(received).containsExactly("later");
+    }
+
+    private TransactionTemplate inTransaction() {
+      return new TransactionTemplate(new JdbcTransactionManager(dataSource));
+    }
+  }
+
+  @Nested
+  @DisplayNameGeneration(ReplaceUnderscores.class)
+  class Without_a_connection {
+
+    @Test
+    void a_notice_about_something_stored_is_dropped() {
+      HikariDataSource closed = PostgresTestContainer.pool();
+      var unconnected =
+          new PostgresNotifierSpi(new JdbcTemplate(closed), closed, "substrate_notify");
+      closed.close();
+      byte[] payload = "stored".getBytes(UTF_8);
+
+      assertThatCode(() -> unconnected.notifyAtOnce(payload)).doesNotThrowAnyException();
+    }
   }
 
   private DataSource createDataSource() {

@@ -76,11 +76,23 @@ occur between minor versions. The 1.0.0 release will mark API stability.
   thread's transaction and security context.
 - On `substrate-postgresql`, journal operations no longer take part in the
   caller's transaction. Each has a connection and a transaction of its own.
-  1. An entry stays when the transaction around `append` rolls back. If it should
-     exist only after a commit, append it then, for example from a
-     `@TransactionalEventListener`.
+  1. What is appended, created, completed or deleted stays when the transaction
+     around it rolls back. If an entry should exist only after a commit, append it
+     then, for example from a `@TransactionalEventListener`.
   2. A thread that uses a journal inside a transaction needs a second connection.
-     Make the pool larger than the number of threads that do so at once.
+     **Make the pool larger than the number of threads that can do so at once**,
+     and give it a timeout. Otherwise they can use up the pool and wait for each
+     other: with HikariCP's defaults, ten such threads stop everything that needs a
+     connection for 30 seconds, and then fail.
+- A rolling deploy from 0.12 on PostgreSQL works, but journals are worse off while
+  it lasts: notifications between old and new instances are lost for journals that
+  a new instance created, and a subscriber on an old instance doesn't learn that
+  one of those was deleted. Keep the deploy short.
+- A handle from `JournalFactory.connect` throws `JournalNotFoundException` until it
+  finds the journal, not only the first time. On Redis, NATS, Hazelcast, MongoDB,
+  DynamoDB and Cassandra a journal can't be found before its first entry, so
+  append that one through the handle from `create`, and let consumers that wait
+  for the journal use `subscribeLast`; `subscribe` would skip the entry.
 - On `substrate-postgresql` and the in-memory backend, a journal's handles and
   subscriptions belong to that journal, not to its name. When it has expired or
   been deleted and the name is used again, they throw `JournalExpiredException`

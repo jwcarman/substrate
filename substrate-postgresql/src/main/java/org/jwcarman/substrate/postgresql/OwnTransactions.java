@@ -13,7 +13,7 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-package org.jwcarman.substrate.postgresql.journal;
+package org.jwcarman.substrate.postgresql;
 
 import java.sql.Connection;
 import java.sql.PreparedStatement;
@@ -37,10 +37,22 @@ import org.springframework.jdbc.support.JdbcUtils;
  * be rolled back after its ID was returned, and its locks would hold up others until the caller is
  * done.
  */
-final class OwnTransactions {
+public final class OwnTransactions {
 
-  /** What happens in one transaction. */
-  interface Work<T> {
+  /**
+   * What happens in one transaction.
+   *
+   * @param <T> the type of its result
+   */
+  public interface Work<T> {
+
+    /**
+     * Runs the statements.
+     *
+     * @param statements runs them in the transaction
+     * @return the result
+     * @throws SQLException if one fails, which undoes them all
+     */
     T run(Statements statements) throws SQLException;
   }
 
@@ -48,12 +60,25 @@ final class OwnTransactions {
 
   private final JdbcTemplate jdbcTemplate;
 
-  OwnTransactions(JdbcTemplate jdbcTemplate) {
+  /**
+   * Takes the data source, and how to translate exceptions, from a template.
+   *
+   * @param jdbcTemplate the template
+   */
+  public OwnTransactions(JdbcTemplate jdbcTemplate) {
     this.jdbcTemplate = jdbcTemplate;
   }
 
-  /** Runs one statement, which is a transaction, and returns its rows. */
-  <T> List<T> query(String sql, RowMapper<T> mapper, Object... arguments) {
+  /**
+   * Runs one statement, which is a transaction.
+   *
+   * @param <T> the type of a row
+   * @param sql the statement
+   * @param mapper reads one row
+   * @param arguments the statement's parameters
+   * @return the rows
+   */
+  public <T> List<T> query(String sql, RowMapper<T> mapper, Object... arguments) {
     return onConnection(connection -> {
       List<T> rows = new Statements(connection).query(sql, mapper, arguments);
       commitUnlessAutomatic(connection);
@@ -61,8 +86,14 @@ final class OwnTransactions {
     });
   }
 
-  /** Runs one statement, which is a transaction, and returns how many rows it changed. */
-  int update(String sql, Object... arguments) {
+  /**
+   * Runs one statement, which is a transaction.
+   *
+   * @param sql the statement
+   * @param arguments its parameters
+   * @return how many rows it changed
+   */
+  public int update(String sql, Object... arguments) {
     return onConnection(connection -> {
       int changed = new Statements(connection).update(sql, arguments);
       commitUnlessAutomatic(connection);
@@ -70,8 +101,14 @@ final class OwnTransactions {
     });
   }
 
-  /** Runs several statements in one transaction. */
-  <T> T inTransaction(Work<T> work) {
+  /**
+   * Runs several statements in one transaction.
+   *
+   * @param <T> the type of the result
+   * @param work the statements
+   * @return what the work returns
+   */
+  public <T> T inTransaction(Work<T> work) {
     return onConnection(connection -> {
       boolean automatic = connection.getAutoCommit();
       connection.setAutoCommit(false);
@@ -130,17 +167,42 @@ final class OwnTransactions {
         : configured;
   }
 
-  /** Statements on one connection. */
-  record Statements(Connection connection) {
+  /** Statements in one transaction. */
+  public static final class Statements {
 
-    <T> List<T> query(String sql, RowMapper<T> mapper, Object... arguments) throws SQLException {
+    private final Connection connection;
+
+    private Statements(Connection connection) {
+      this.connection = connection;
+    }
+
+    /**
+     * Runs a statement that returns rows.
+     *
+     * @param <T> the type of a row
+     * @param sql the statement
+     * @param mapper reads one row
+     * @param arguments the statement's parameters
+     * @return the rows
+     * @throws SQLException if it fails
+     */
+    public <T> List<T> query(String sql, RowMapper<T> mapper, Object... arguments)
+        throws SQLException {
       try (PreparedStatement statement = prepare(sql, arguments);
           ResultSet rows = statement.executeQuery()) {
         return new RowMapperResultSetExtractor<>(mapper).extractData(rows);
       }
     }
 
-    int update(String sql, Object... arguments) throws SQLException {
+    /**
+     * Runs a statement that changes rows.
+     *
+     * @param sql the statement
+     * @param arguments its parameters
+     * @return how many rows it changed
+     * @throws SQLException if it fails
+     */
+    public int update(String sql, Object... arguments) throws SQLException {
       try (PreparedStatement statement = prepare(sql, arguments)) {
         return statement.executeUpdate();
       }

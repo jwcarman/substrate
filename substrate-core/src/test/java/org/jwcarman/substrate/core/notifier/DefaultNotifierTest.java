@@ -29,6 +29,7 @@ import java.util.concurrent.Executors;
 import java.util.concurrent.Future;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.concurrent.atomic.AtomicReference;
+import java.util.function.Consumer;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayNameGeneration;
 import org.junit.jupiter.api.DisplayNameGenerator.ReplaceUnderscores;
@@ -288,6 +289,51 @@ class DefaultNotifierTest {
           assertThat(received).as("deliveries for %s", key).hasValue(1);
         }
       }
+    }
+  }
+
+  @Nested
+  @DisplayNameGeneration(ReplaceUnderscores.class)
+  class In_the_callers_transaction {
+
+    private final List<String> sent = new ArrayList<>();
+    private final DefaultNotifier overRecordingTransport =
+        new DefaultNotifier(
+            new NotifierSpi() {
+              @Override
+              public void notify(byte[] payload) {
+                sent.add("with the transaction");
+              }
+
+              @Override
+              public void notifyAtOnce(byte[] payload) {
+                sent.add("at once");
+              }
+
+              @Override
+              public NotifierSubscription subscribe(Consumer<byte[]> handler) {
+                return () -> {};
+              }
+            },
+            CODEC_FACTORY);
+
+    @Test
+    void journal_notices_are_sent_at_once() {
+      overRecordingTransport.notifyJournalChanged("key");
+      overRecordingTransport.notifyJournalCompleted("key");
+      overRecordingTransport.notifyJournalDeleted("key");
+
+      assertThat(sent).containsExactly("at once", "at once", "at once");
+    }
+
+    @Test
+    void atom_and_mailbox_notices_go_with_the_transaction() {
+      overRecordingTransport.notifyAtomChanged("key");
+      overRecordingTransport.notifyAtomDeleted("key");
+      overRecordingTransport.notifyMailboxChanged("key");
+      overRecordingTransport.notifyMailboxDeleted("key");
+
+      assertThat(sent).hasSize(4).containsOnly("with the transaction");
     }
   }
 }

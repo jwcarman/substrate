@@ -102,7 +102,12 @@ public class DefaultNotifier implements Notifier {
   }
 
   private void publish(PrimitiveType type, String key, EventType event) {
-    spi.notify(codec.encode(new RawNotification(key, type, event)));
+    byte[] payload = codec.encode(new RawNotification(key, type, event));
+    if (type == PrimitiveType.JOURNAL) {
+      spi.notifyAtOnce(payload); // what a journal stores doesn't wait for the caller's transaction
+    } else {
+      spi.notify(payload);
+    }
   }
 
   private NotifierSubscription register(

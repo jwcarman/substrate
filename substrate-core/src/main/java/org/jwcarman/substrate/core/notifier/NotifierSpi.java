@@ -37,6 +37,17 @@ public interface NotifierSpi {
   void notify(byte[] payload);
 
   /**
+   * Broadcasts a payload about something that is stored already, whatever becomes of the caller's
+   * transaction. A transport that takes part in that transaction sends it outside of it, and drops
+   * the payload rather than throw. The others need not implement this.
+   *
+   * @param payload the encoded notification bytes
+   */
+  default void notifyAtOnce(byte[] payload) {
+    notify(payload);
+  }
+
+  /**
    * Registers a handler to receive all broadcast payloads. Returns a {@link NotifierSubscription}
    * that can be cancelled to stop receiving notifications.
    *
