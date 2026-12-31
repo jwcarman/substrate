@@ -21,10 +21,13 @@ import java.sql.Timestamp;
 import java.time.Duration;
 import java.time.Instant;
 import java.util.Collections;
+import java.util.Comparator;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 import java.util.concurrent.atomic.AtomicLong;
 import org.jwcarman.substrate.core.journal.AbstractJournalSpi;
+import org.jwcarman.substrate.core.journal.JournalIdOrder;
 import org.jwcarman.substrate.core.journal.RawJournalEntry;
 import org.jwcarman.substrate.journal.JournalAlreadyExistsException;
 import org.jwcarman.substrate.journal.JournalCompletedException;
@@ -126,6 +129,11 @@ public class PostgresJournalSpi extends AbstractJournalSpi {
     }
 
     return String.valueOf(id);
+  }
+
+  @Override
+  public Optional<Comparator<String>> idOrder() {
+    return Optional.of(JournalIdOrder.byNumber());
   }
 
   @Override

@@ -16,18 +16,25 @@
 package org.jwcarman.substrate.cassandra.journal;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatIllegalArgumentException;
 import static org.assertj.core.api.Assertions.assertThatNoException;
 
 import com.datastax.oss.driver.api.core.CqlIdentifier;
 import com.datastax.oss.driver.api.core.CqlSession;
 import java.net.InetSocketAddress;
+import java.nio.ByteBuffer;
 import java.nio.charset.StandardCharsets;
 import java.time.Duration;
+import java.time.Instant;
+import java.util.Comparator;
 import java.util.List;
 import java.util.UUID;
 import org.junit.jupiter.api.AfterAll;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.DisplayNameGeneration;
+import org.junit.jupiter.api.DisplayNameGenerator.ReplaceUnderscores;
+import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
 import org.jwcarman.substrate.cassandra.CassandraTestContainer;
 import org.jwcarman.substrate.core.journal.RawJournalEntry;
@@ -271,5 +278,58 @@ class CassandraJournalSpiIT {
     assertThat(journal.readLast(key, Integer.MAX_VALUE))
         .extracting(RawJournalEntry::id)
         .containsExactly(id1, id2);
+  }
+
+  @Nested
+  @DisplayNameGeneration(ReplaceUnderscores.class)
+  class Id_order {
+
+    @Test
+    void ids_compare_in_the_order_they_are_read() {
+      String key = journal.journalKey("id-order-" + System.nanoTime());
+      journal.create(key, Duration.ofHours(1));
+      for (int i = 0; i < 100; i++) {
+        journal.append(key, new byte[] {(byte) i}, Duration.ofHours(1));
+      }
+      List<String> ids = journal.readLast(key, 100).stream().map(RawJournalEntry::id).toList();
+
+      assertThat(ids).hasSize(100);
+      assertThat(ids.stream().sorted(journal.idOrder().orElseThrow()))
+          .containsExactlyElementsOf(ids);
+    }
+
+    @Test
+    void an_id_in_another_format_is_rejected() {
+      Comparator<String> order = journal.idOrder().orElseThrow();
+
+      assertThat(List.of("", "$", "-1", "not-an-id"))
+          .allSatisfy(
+              id -> assertThatIllegalArgumentException().isThrownBy(() -> order.compare(id, id)));
+    }
+
+    @Test
+    void ids_of_the_same_moment_compare_as_cassandra_sorts_them() {
+      String key = journal.journalKey("id-order-same-moment-" + System.nanoTime());
+      List<UUID> ids =
+          List.of(
+              UUID.fromString("5c1d3e90-c6f0-11f0-8f00-000000000001"),
+              UUID.fromString("5c1d3e90-c6f0-11f0-8f00-7f0000000001"),
+              UUID.fromString("5c1d3e90-c6f0-11f0-8f00-800000000001"),
+              UUID.fromString("5c1d3e90-c6f0-11f0-bf00-000000000001"));
+      ids.forEach(id ->
+          session.execute(
+              "INSERT INTO substrate_journal (key, entry_id, data, timestamp)"
+                  + " VALUES (?, ?, ?, ?)",
+              key,
+              id,
+              ByteBuffer.wrap(new byte[] {1}),
+              Instant.now()));
+
+      List<String> stored = journal.readLast(key, 10).stream().map(RawJournalEntry::id).toList();
+
+      assertThat(stored).hasSize(4);
+      assertThat(ids.stream().map(UUID::toString).sorted(journal.idOrder().orElseThrow()))
+          .containsExactlyElementsOf(stored);
+    }
   }
 }

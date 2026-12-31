@@ -25,7 +25,9 @@ import java.time.Duration;
 import java.time.Instant;
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.Comparator;
 import java.util.List;
+import java.util.Optional;
 import java.util.UUID;
 import org.jwcarman.substrate.core.journal.AbstractJournalSpi;
 import org.jwcarman.substrate.core.journal.RawJournalEntry;
@@ -166,6 +168,11 @@ public class CassandraJournalSpi extends AbstractJournalSpi {
     }
 
     return entryId.toString();
+  }
+
+  @Override
+  public Optional<Comparator<String>> idOrder() {
+    return Optional.of(TimeUuidOrder.INSTANCE);
   }
 
   @Override

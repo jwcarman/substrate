@@ -16,15 +16,20 @@
 package org.jwcarman.substrate.postgresql.journal;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatIllegalArgumentException;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.awaitility.Awaitility.await;
 
 import java.nio.charset.StandardCharsets;
 import java.time.Duration;
+import java.util.Comparator;
 import java.util.List;
 import java.util.concurrent.atomic.AtomicInteger;
 import javax.sql.DataSource;
 import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.DisplayNameGeneration;
+import org.junit.jupiter.api.DisplayNameGenerator.ReplaceUnderscores;
+import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
 import org.jwcarman.substrate.core.journal.RawJournalEntry;
 import org.jwcarman.substrate.journal.JournalAlreadyExistsException;
@@ -484,5 +489,33 @@ class PostgresJournalSpiIT {
     ds.setUsername(PostgresTestContainer.INSTANCE.getUsername());
     ds.setPassword(PostgresTestContainer.INSTANCE.getPassword());
     return ds;
+  }
+
+  @Nested
+  @DisplayNameGeneration(ReplaceUnderscores.class)
+  class Id_order {
+
+    @Test
+    void ids_compare_in_the_order_they_are_read() {
+      String key = journal.journalKey("id-order-" + System.nanoTime());
+      journal.create(key, Duration.ofHours(1));
+      for (int i = 0; i < 100; i++) {
+        journal.append(key, new byte[] {(byte) i}, Duration.ofHours(1));
+      }
+      List<String> ids = journal.readLast(key, 100).stream().map(RawJournalEntry::id).toList();
+
+      assertThat(ids).hasSize(100);
+      assertThat(ids.stream().sorted(journal.idOrder().orElseThrow()))
+          .containsExactlyElementsOf(ids);
+    }
+
+    @Test
+    void an_id_in_another_format_is_rejected() {
+      Comparator<String> order = journal.idOrder().orElseThrow();
+
+      assertThat(List.of("", "$", "-1", "not-an-id"))
+          .allSatisfy(
+              id -> assertThatIllegalArgumentException().isThrownBy(() -> order.compare(id, id)));
+    }
   }
 }

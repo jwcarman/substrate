@@ -28,10 +28,13 @@ import io.lettuce.core.protocol.CommandType;
 import java.time.Duration;
 import java.time.Instant;
 import java.util.Base64;
+import java.util.Comparator;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 import org.jwcarman.substrate.core.journal.AbstractJournalSpi;
+import org.jwcarman.substrate.core.journal.JournalIdOrder;
 import org.jwcarman.substrate.core.journal.RawJournalEntry;
 
 public class RedisJournalSpi extends AbstractJournalSpi {
@@ -68,6 +71,11 @@ public class RedisJournalSpi extends AbstractJournalSpi {
     }
 
     return entryId;
+  }
+
+  @Override
+  public Optional<Comparator<String>> idOrder() {
+    return Optional.of(JournalIdOrder.byNumberAndSequence());
   }
 
   @Override

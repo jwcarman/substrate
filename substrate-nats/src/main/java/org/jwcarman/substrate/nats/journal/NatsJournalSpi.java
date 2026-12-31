@@ -38,8 +38,11 @@ import java.nio.charset.StandardCharsets;
 import java.time.Duration;
 import java.time.Instant;
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.List;
+import java.util.Optional;
 import org.jwcarman.substrate.core.journal.AbstractJournalSpi;
+import org.jwcarman.substrate.core.journal.JournalIdOrder;
 import org.jwcarman.substrate.core.journal.RawJournalEntry;
 
 public class NatsJournalSpi extends AbstractJournalSpi {
@@ -98,6 +101,11 @@ public class NatsJournalSpi extends AbstractJournalSpi {
     } catch (JetStreamApiException e) {
       throw new IllegalStateException("Failed to publish to NATS JetStream", e);
     }
+  }
+
+  @Override
+  public Optional<Comparator<String>> idOrder() {
+    return Optional.of(JournalIdOrder.byNumber());
   }
 
   @Override

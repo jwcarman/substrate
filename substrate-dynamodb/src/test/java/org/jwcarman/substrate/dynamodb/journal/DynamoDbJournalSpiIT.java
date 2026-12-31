@@ -16,13 +16,18 @@
 package org.jwcarman.substrate.dynamodb.journal;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatIllegalArgumentException;
 import static org.assertj.core.api.Assertions.assertThatNoException;
 
 import java.nio.charset.StandardCharsets;
 import java.time.Duration;
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.List;
 import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.DisplayNameGeneration;
+import org.junit.jupiter.api.DisplayNameGenerator.ReplaceUnderscores;
+import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
 import org.jwcarman.substrate.core.journal.RawJournalEntry;
 import org.jwcarman.substrate.dynamodb.AbstractDynamoDbIT;
@@ -289,5 +294,33 @@ class DynamoDbJournalSpiIT extends AbstractDynamoDbIT {
     assertThat(journal.readLast(key, 7))
         .extracting(RawJournalEntry::id)
         .containsExactlyElementsOf(ids.subList(1, 8));
+  }
+
+  @Nested
+  @DisplayNameGeneration(ReplaceUnderscores.class)
+  class Id_order {
+
+    @Test
+    void ids_compare_in_the_order_they_are_read() {
+      String key = journal.journalKey("id-order-" + System.nanoTime());
+      journal.create(key, Duration.ofHours(1));
+      for (int i = 0; i < 100; i++) {
+        journal.append(key, new byte[] {(byte) i}, Duration.ofHours(1));
+      }
+      List<String> ids = journal.readLast(key, 100).stream().map(RawJournalEntry::id).toList();
+
+      assertThat(ids).hasSize(100);
+      assertThat(ids.stream().sorted(journal.idOrder().orElseThrow()))
+          .containsExactlyElementsOf(ids);
+    }
+
+    @Test
+    void an_id_in_another_format_is_rejected() {
+      Comparator<String> order = journal.idOrder().orElseThrow();
+
+      assertThat(List.of("", "$", "-1", "not-an-id"))
+          .allSatisfy(
+              id -> assertThatIllegalArgumentException().isThrownBy(() -> order.compare(id, id)));
+    }
   }
 }
