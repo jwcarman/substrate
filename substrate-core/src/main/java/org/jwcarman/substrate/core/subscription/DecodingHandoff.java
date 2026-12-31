@@ -16,6 +16,7 @@
 package org.jwcarman.substrate.core.subscription;
 
 import java.time.Duration;
+import java.util.concurrent.atomic.AtomicReference;
 import java.util.function.Function;
 import org.apache.commons.logging.Log;
 import org.apache.commons.logging.LogFactory;
@@ -38,7 +39,7 @@ public final class DecodingHandoff<S, T> implements Handoff<T> {
   private final Function<S, T> decode;
   private final Runnable leave;
 
-  private volatile NextResult<T> failure;
+  private final AtomicReference<NextResult<T>> failure = new AtomicReference<>();
 
   /**
    * Creates a handoff on top of the one that states are delivered to.
@@ -61,8 +62,8 @@ public final class DecodingHandoff<S, T> implements Handoff<T> {
    */
   @Override
   public NextResult<T> poll(Duration timeout) {
-    if (failure != null) {
-      return failure;
+    if (failure.get() != null) {
+      return failure.get();
     }
     return switch (raw.poll(timeout)) {
       case NextResult.Value<S>(S state) -> decode(state);
@@ -86,10 +87,10 @@ public final class DecodingHandoff<S, T> implements Handoff<T> {
               + " could not be decoded ("
               + e.getClass().getName()
               + "); the subscription ends");
-      failure = new NextResult.Errored<>(e);
+      failure.set(new NextResult.Errored<>(e));
       leave.run();
       raw.error(e);
-      return failure;
+      return failure.get();
     }
   }
 
