@@ -38,7 +38,7 @@ final class StateSubscription<S> {
   private final long registeredAtNanos = System.nanoTime();
   private final AtomicReference<StateReader<S>.Member> place = new AtomicReference<>();
 
-  private volatile Object lastVersion;
+  private final AtomicReference<Object> lastVersion;
   private volatile boolean left;
 
   StateSubscription(
@@ -50,7 +50,7 @@ final class StateSubscription<S> {
     this.key = key;
     this.readers = readers;
     this.version = version;
-    this.lastVersion = lastVersion;
+    this.lastVersion = new AtomicReference<>(lastVersion);
     this.handoff = handoff;
   }
 
@@ -96,8 +96,8 @@ final class StateSubscription<S> {
   /** Called by the thread of the reader that this subscription is at. */
   void offer(S state) {
     Object offered = version.apply(state);
-    if (!Objects.equals(offered, lastVersion)) {
-      lastVersion = offered;
+    if (!Objects.equals(offered, lastVersion.get())) {
+      lastVersion.set(offered);
       handoff.deliver(state);
     }
   }
