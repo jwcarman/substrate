@@ -133,7 +133,8 @@ calling thread is in a `@Transactional` method:
     default of ten connections. Or use the journal before or after the transaction. Give the pool a
     timeout: some, such as DBCP and c3p0, wait forever by default.
 
-Atoms and mailboxes do take part in the caller's transaction.
+Atoms and mailboxes do take part in the caller's transaction. Without one, each write is committed at
+once, also when the pool has auto-commit turned off.
 
 ## Expiry and sweeping
 

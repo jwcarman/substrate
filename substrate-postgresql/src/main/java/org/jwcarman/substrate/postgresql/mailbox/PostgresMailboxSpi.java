@@ -24,21 +24,24 @@ import java.util.Optional;
 import org.jwcarman.substrate.core.mailbox.AbstractMailboxSpi;
 import org.jwcarman.substrate.mailbox.MailboxExpiredException;
 import org.jwcarman.substrate.mailbox.MailboxFullException;
+import org.jwcarman.substrate.postgresql.CallersTransaction;
 import org.springframework.jdbc.core.JdbcTemplate;
 
 public class PostgresMailboxSpi extends AbstractMailboxSpi {
 
   private final JdbcTemplate jdbcTemplate;
+  private final CallersTransaction writes;
 
   public PostgresMailboxSpi(JdbcTemplate jdbcTemplate, String prefix) {
     super(prefix);
     this.jdbcTemplate = jdbcTemplate;
+    this.writes = new CallersTransaction(jdbcTemplate);
   }
 
   @Override
   public void create(String key, Duration ttl) {
     Instant expiresAt = Instant.now().plus(ttl);
-    jdbcTemplate.update(
+    writes.update(
         "INSERT INTO substrate_mailbox (key, value, expires_at) VALUES (?, NULL, ?)"
             + " ON CONFLICT (key) DO UPDATE SET value = NULL, expires_at = EXCLUDED.expires_at",
         key,
@@ -48,7 +51,7 @@ public class PostgresMailboxSpi extends AbstractMailboxSpi {
   @Override
   public void deliver(String key, byte[] value) {
     int updated =
-        jdbcTemplate.update(
+        writes.update(
             "UPDATE substrate_mailbox SET value = ? WHERE key = ? AND expires_at > NOW()"
                 + " AND value IS NULL",
             value,
@@ -78,7 +81,7 @@ public class PostgresMailboxSpi extends AbstractMailboxSpi {
 
   @Override
   public void delete(String key) {
-    jdbcTemplate.update("DELETE FROM substrate_mailbox WHERE key = ?", key);
+    writes.update("DELETE FROM substrate_mailbox WHERE key = ?", key);
   }
 
   @Override
@@ -96,7 +99,7 @@ public class PostgresMailboxSpi extends AbstractMailboxSpi {
     // SKIP LOCKED allows concurrent sweepers on multiple nodes to grab
     // disjoint batches without blocking each other. ARRAY(...) runs the subquery exactly once;
     // with IN, some query plans run it again for every row, and the limit no longer holds.
-    return jdbcTemplate.update(
+    return writes.update(
         "DELETE FROM substrate_mailbox WHERE ctid = ANY (ARRAY("
             + " SELECT ctid FROM substrate_mailbox"
             + " WHERE expires_at < NOW()"

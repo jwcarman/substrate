@@ -15,6 +15,8 @@
  */
 package org.jwcarman.substrate.postgresql.atom;
 
+import java.sql.ResultSet;
+import java.sql.SQLException;
 import java.sql.Timestamp;
 import java.time.Duration;
 import java.time.Instant;
@@ -25,21 +27,24 @@ import org.jwcarman.substrate.atom.AtomAlreadyExistsException;
 import org.jwcarman.substrate.core.atom.AbstractAtomSpi;
 import org.jwcarman.substrate.core.atom.CasResult;
 import org.jwcarman.substrate.core.atom.RawAtom;
+import org.jwcarman.substrate.postgresql.CallersTransaction;
 import org.springframework.jdbc.core.JdbcTemplate;
 
 public class PostgresAtomSpi extends AbstractAtomSpi {
 
   private final JdbcTemplate jdbcTemplate;
+  private final CallersTransaction writes;
 
   public PostgresAtomSpi(JdbcTemplate jdbcTemplate, String prefix) {
     super(prefix);
     this.jdbcTemplate = jdbcTemplate;
+    this.writes = new CallersTransaction(jdbcTemplate);
   }
 
   @Override
   public void create(String key, byte[] value, String token, Duration ttl) {
     int rowCount =
-        jdbcTemplate.update(
+        writes.update(
             "INSERT INTO substrate_atom (key, value, token, expires_at) VALUES (?, ?, ?, ?)"
                 + " ON CONFLICT (key) DO NOTHING",
             key,
@@ -66,7 +71,7 @@ public class PostgresAtomSpi extends AbstractAtomSpi {
 
   @Override
   public boolean set(String key, byte[] value, String token, Duration ttl) {
-    return jdbcTemplate.update(
+    return writes.update(
             "UPDATE substrate_atom SET value = ?, token = ?, expires_at = ?"
                 + " WHERE key = ? AND expires_at > NOW()",
             value,
@@ -89,8 +94,8 @@ public class PostgresAtomSpi extends AbstractAtomSpi {
   @Override
   public CasResult compareAndSet(
       String key, String expectedToken, byte[] value, String newToken, Duration ttl) {
-    Map<String, Object> row =
-        jdbcTemplate.queryForMap(
+    return writes
+        .query(
             "WITH current AS ("
                 + " SELECT token FROM substrate_atom WHERE key = ? AND expires_at > NOW()"
                 + "), updated AS ("
@@ -99,23 +104,26 @@ public class PostgresAtomSpi extends AbstractAtomSpi {
                 + " RETURNING 1"
                 + ") SELECT (SELECT COUNT(*) FROM updated) AS updated_count,"
                 + " (SELECT COUNT(*) FROM current) AS present_count",
+            (row, _) -> resultOf(row),
             key,
             value,
             newToken,
             Timestamp.from(Instant.now().plus(ttl)),
             key,
-            expectedToken);
-    if (((Number) row.get("updated_count")).longValue() > 0) {
+            expectedToken)
+        .getFirst();
+  }
+
+  private static CasResult resultOf(ResultSet row) throws SQLException {
+    if (row.getLong("updated_count") > 0) {
       return CasResult.COMMITTED;
     }
-    return ((Number) row.get("present_count")).longValue() > 0
-        ? CasResult.TOKEN_MISMATCH
-        : CasResult.ABSENT;
+    return row.getLong("present_count") > 0 ? CasResult.TOKEN_MISMATCH : CasResult.ABSENT;
   }
 
   @Override
   public boolean touch(String key, Duration ttl) {
-    return jdbcTemplate.update(
+    return writes.update(
             "UPDATE substrate_atom SET expires_at = ? WHERE key = ? AND expires_at > NOW()",
             Timestamp.from(Instant.now().plus(ttl)),
             key)
@@ -124,7 +132,7 @@ public class PostgresAtomSpi extends AbstractAtomSpi {
 
   @Override
   public void delete(String key) {
-    jdbcTemplate.update("DELETE FROM substrate_atom WHERE key = ?", key);
+    writes.update("DELETE FROM substrate_atom WHERE key = ?", key);
   }
 
   @Override
@@ -142,7 +150,7 @@ public class PostgresAtomSpi extends AbstractAtomSpi {
     // SKIP LOCKED allows concurrent sweepers on multiple nodes to grab
     // disjoint batches without blocking each other. ARRAY(...) runs the subquery exactly once;
     // with IN, some query plans run it again for every row, and the limit no longer holds.
-    return jdbcTemplate.update(
+    return writes.update(
         "DELETE FROM substrate_atom WHERE ctid = ANY (ARRAY("
             + " SELECT ctid FROM substrate_atom"
             + " WHERE expires_at < NOW()"
