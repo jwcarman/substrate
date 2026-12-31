@@ -18,12 +18,15 @@ package org.jwcarman.substrate.core.memory.journal;
 import java.time.Duration;
 import java.time.Instant;
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.LinkedList;
 import java.util.List;
+import java.util.Optional;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.ConcurrentMap;
 import java.util.concurrent.atomic.AtomicLong;
 import org.jwcarman.substrate.core.journal.AbstractJournalSpi;
+import org.jwcarman.substrate.core.journal.JournalIdOrder;
 import org.jwcarman.substrate.core.journal.RawJournalEntry;
 import org.jwcarman.substrate.journal.JournalAlreadyExistsException;
 import org.jwcarman.substrate.journal.JournalCompletedException;
@@ -122,6 +125,11 @@ public class InMemoryJournalSpi extends AbstractJournalSpi {
         });
 
     return entryId;
+  }
+
+  @Override
+  public Optional<Comparator<String>> idOrder() {
+    return Optional.of(JournalIdOrder.byNumberAndSequence());
   }
 
   @Override

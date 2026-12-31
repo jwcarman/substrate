@@ -16,7 +16,9 @@
 package org.jwcarman.substrate.core.journal;
 
 import java.time.Duration;
+import java.util.Comparator;
 import java.util.List;
+import java.util.Optional;
 import org.jwcarman.substrate.core.sweep.Sweepable;
 import org.jwcarman.substrate.journal.JournalAlreadyExistsException;
 import org.jwcarman.substrate.journal.JournalCompletedException;
@@ -126,4 +128,16 @@ public interface JournalSpi extends Sweepable {
    * @return the fully-qualified backend key
    */
   String journalKey(String name);
+
+  /**
+   * Returns the order of this backend's entry IDs: exactly the order in which {@link #readAfter}
+   * returns them. With it, subscribers whose positions differ can share what is read for one of
+   * them. Its {@code compare} throws {@link IllegalArgumentException} for an ID that is not in this
+   * backend's format, so that a malformed ID is refused when a subscription is opened.
+   *
+   * @return the order, or empty if this backend can't tell
+   */
+  default Optional<Comparator<String>> idOrder() {
+    return Optional.empty();
+  }
 }

@@ -22,8 +22,11 @@ import java.time.Duration;
 import java.time.Instant;
 import java.util.ArrayList;
 import java.util.Base64;
+import java.util.Comparator;
 import java.util.List;
+import java.util.Optional;
 import org.jwcarman.substrate.core.journal.AbstractJournalSpi;
+import org.jwcarman.substrate.core.journal.JournalIdOrder;
 import org.jwcarman.substrate.core.journal.RawJournalEntry;
 import tools.jackson.databind.ObjectMapper;
 
@@ -52,6 +55,11 @@ public class HazelcastJournalSpi extends AbstractJournalSpi {
     String json = serialize(data);
     long sequence = ringbuffer.add(json);
     return String.valueOf(sequence);
+  }
+
+  @Override
+  public Optional<Comparator<String>> idOrder() {
+    return Optional.of(JournalIdOrder.byNumber());
   }
 
   @Override
