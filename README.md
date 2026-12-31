@@ -1,4 +1,9 @@
-# Substrate
+<h1>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/logo/lockup-dark.svg">
+    <img alt="Substrate" src="docs/assets/logo/lockup.svg" width="420">
+  </picture>
+</h1>
 
 [![CI](https://github.com/jwcarman/substrate/actions/workflows/maven.yml/badge.svg)](https://github.com/jwcarman/substrate/actions/workflows/maven.yml)
 [![Maven Central](https://img.shields.io/maven-central/v/org.jwcarman.substrate/substrate-core)](https://central.sonatype.com/namespace/org.jwcarman.substrate)

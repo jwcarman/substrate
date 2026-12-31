@@ -3,6 +3,11 @@
  * title, three bands for the three primitives resting on one foundation.
  */
 
+.md-typeset .jw-hero__logo {
+  margin: 0 0 0.25rem;
+  line-height: 0;
+}
+
 .jw-strata {
   display: grid;
   gap: 0.3rem;
