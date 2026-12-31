@@ -206,21 +206,41 @@ final class JournalStream {
     return seconds > Integer.MAX_VALUE ? 0 : (int) seconds;
   }
 
-  /** A journal's messages from one sequence to another, or only the first of them. */
+  /**
+   * A journal's messages from one sequence to another, or only the first of them.
+   *
+   * @throws IllegalStateException if the last one is there, but doesn't arrive. The consumer can be
+   *     on a replica that is behind.
+   */
   List<StoredMessage> read(String key, long from, long to, int atMost) {
+    List<StoredMessage> read = new ArrayList<>();
+    long next = from;
+    long began = System.nanoTime();
+    while (true) {
+      readInto(read, key, next, to, atMost);
+      next = read.isEmpty() ? from : read.getLast().sequence() + 1;
+      if (next > to || read.size() >= atMost || get(to).isEmpty()) {
+        return read;
+      }
+      requireInTime(began);
+    }
+  }
+
+  private void readInto(List<StoredMessage> read, String key, long from, long to, int atMost) {
     ConsumerConfiguration.Builder consumer =
         ConsumerConfiguration.builder()
             .deliverPolicy(DeliverPolicy.ByStartSequence)
             .startSequence(from);
-    List<StoredMessage> read = new ArrayList<>();
     consume(
         subjectOf(key),
         consumer,
         message -> {
-          read.add(stored(message));
-          return read.size() < atMost && read.getLast().sequence() < to;
+          StoredMessage stored = stored(message);
+          if (stored.sequence() <= to) {
+            read.add(stored);
+          }
+          return read.size() < atMost && stored.sequence() < to;
         });
-    return read;
   }
 
   /** The last message of every journal, by its subject and without the data. */
@@ -272,6 +292,9 @@ final class JournalStream {
 
   private void consume(JetStreamSubscription subscription, Predicate<Message> more)
       throws IOException, JetStreamApiException, InterruptedException {
+    if (subscription.getConsumerInfo().getNumPending() == 0) {
+      return; // The client would log a warning if it asked for messages now.
+    }
     long received = 0;
     long lastArrival = System.nanoTime();
     while (true) {

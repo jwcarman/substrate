@@ -28,6 +28,11 @@ final class ServerClock {
 
   private static final Duration ASK_AGAIN_AFTER = Duration.ofMinutes(1);
 
+  /** The time can be off by half of what the answer took, so a slow one is worth another try. */
+  private static final Duration SLOW = Duration.ofMillis(100);
+
+  private static final int TRIES = 3;
+
   private final Supplier<Instant> server;
   private final LongSupplier nanos;
   private volatile Answer answer;
@@ -45,16 +50,24 @@ final class ServerClock {
 
   Instant now() {
     Answer latest = answer;
-    long asked = nanos.getAsLong();
-    if (latest == null || asked - latest.nanos() > ASK_AGAIN_AFTER.toNanos()) {
-      Instant time = server.get();
-      long answered = nanos.getAsLong();
-      latest = new Answer(time, asked + (answered - asked) / 2);
+    if (latest == null || nanos.getAsLong() - latest.nanos() > ASK_AGAIN_AFTER.toNanos()) {
+      latest = ask();
+      for (int tried = 1; tried < TRIES && latest.took() > SLOW.toNanos(); tried++) {
+        Answer another = ask();
+        latest = another.took() < latest.took() ? another : latest;
+      }
       answer = latest;
     }
     return latest.time().plusNanos(nanos.getAsLong() - latest.nanos());
   }
 
-  /** What NATS said its time was at {@code nanos}. */
-  private record Answer(Instant time, long nanos) {}
+  private Answer ask() {
+    long asked = nanos.getAsLong();
+    Instant time = server.get();
+    long took = nanos.getAsLong() - asked;
+    return new Answer(time, asked + took / 2, took);
+  }
+
+  /** What NATS said its time was at about {@code nanos}, and how long it took to say so. */
+  private record Answer(Instant time, long nanos, long took) {}
 }

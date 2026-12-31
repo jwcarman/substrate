@@ -17,6 +17,7 @@ package org.jwcarman.substrate.nats.journal;
 
 import io.nats.client.impl.Headers;
 import java.time.Duration;
+import java.time.Instant;
 import java.util.Locale;
 
 /**
@@ -30,10 +31,18 @@ import java.util.Locale;
  * @param serverTtl after how long NATS removes the message, or zero if it never does. That must not
  *     be before the journal's earlier messages have lost their effect: the last of them becomes the
  *     journal's last message then.
+ * @param deadline when the journal ends unless this is stored before. NATS doesn't look at the
+ *     time, so it also takes a message that the network has held up for too long.
  * @param data the entry
  */
 record JournalMessage(
-    Kind kind, long start, Duration inactivity, Duration ttl, Duration serverTtl, byte[] data) {
+    Kind kind,
+    long start,
+    Duration inactivity,
+    Duration ttl,
+    Duration serverTtl,
+    Instant deadline,
+    byte[] data) {
 
   enum Kind {
     CREATED,
@@ -48,6 +57,11 @@ record JournalMessage(
   private static final String TTL = "Substrate-Ttl";
   private static final String SERVER_TTL = "Substrate-Server-Ttl";
 
+  private static final String DEADLINE = "Substrate-Deadline";
+
+  /** The deadline of a journal that never ends. */
+  static final Instant NEVER = Instant.ofEpochMilli(Long.MAX_VALUE);
+
   private static final byte[] NOTHING = {};
 
   /** Longer TTLs are as good as this one, and would only overflow. */
@@ -55,12 +69,14 @@ record JournalMessage(
 
   static JournalMessage created(Duration inactivity) {
     Duration kept = kept(inactivity);
-    return new JournalMessage(Kind.CREATED, 0, kept, Duration.ZERO, kept, NOTHING);
+    return new JournalMessage(Kind.CREATED, 0, kept, Duration.ZERO, kept, NEVER, NOTHING);
   }
 
-  static JournalMessage entry(long start, Duration inactivity, Duration ttl, byte[] data) {
+  static JournalMessage entry(
+      long start, Duration inactivity, Duration ttl, Instant deadline, byte[] data) {
     Duration kept = kept(ttl);
-    return new JournalMessage(Kind.ENTRY, start, inactivity, kept, longest(kept, inactivity), data);
+    return new JournalMessage(
+        Kind.ENTRY, start, inactivity, kept, longest(kept, inactivity), deadline, data);
   }
 
   /**
@@ -69,7 +85,7 @@ record JournalMessage(
    * @param earlier how much longer NATS keeps an earlier end of them, or zero if for ever
    */
   static JournalMessage completed(
-      long start, Duration inactivity, Duration retention, Duration earlier) {
+      long start, Duration inactivity, Duration retention, Duration earlier, Instant deadline) {
     Duration kept = kept(retention);
     return new JournalMessage(
         Kind.COMPLETED,
@@ -77,12 +93,19 @@ record JournalMessage(
         inactivity,
         kept,
         longest(kept, longest(inactivity, earlier)),
+        deadline,
         NOTHING);
   }
 
   static JournalMessage deleted(long start, Duration inactivity, Duration earlier) {
     return new JournalMessage(
-        Kind.DELETED, start, inactivity, Duration.ZERO, longest(inactivity, earlier), NOTHING);
+        Kind.DELETED,
+        start,
+        inactivity,
+        Duration.ZERO,
+        longest(inactivity, earlier),
+        NEVER,
+        NOTHING);
   }
 
   static JournalMessage from(Headers headers, byte[] data) {
@@ -92,6 +115,7 @@ record JournalMessage(
         millis(headers, INACTIVITY),
         millis(headers, TTL),
         millis(headers, SERVER_TTL),
+        Instant.ofEpochMilli(Long.parseLong(headers.getFirst(DEADLINE))),
         data == null ? NOTHING : data);
   }
 
@@ -101,7 +125,8 @@ record JournalMessage(
         .add(START, Long.toString(start))
         .add(INACTIVITY, Long.toString(inactivity.toMillis()))
         .add(TTL, Long.toString(ttl.toMillis()))
-        .add(SERVER_TTL, Long.toString(serverTtl.toMillis()));
+        .add(SERVER_TTL, Long.toString(serverTtl.toMillis()))
+        .add(DEADLINE, Long.toString(deadline.toEpochMilli()));
   }
 
   private static Duration millis(Headers headers, String name) {

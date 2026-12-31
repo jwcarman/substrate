@@ -22,7 +22,8 @@ core NATS subject. It suits applications that already run NATS with JetStream.
     ```
 
 - **JetStream enabled on the server** (`nats-server -js`), with permission to create key-value
-  buckets, and to create, update and purge a stream.
+  buckets, and to create, update, inspect and purge a stream, read its messages, and create and
+  delete consumers on it.
 - **NATS Server 2.11 or later,** for journals. Older servers ignore the TTL of a message, so an
   application with journals doesn't start on them.
 

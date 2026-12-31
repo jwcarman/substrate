@@ -16,6 +16,7 @@
 package org.jwcarman.substrate.nats.journal;
 
 import java.time.Duration;
+import java.time.Instant;
 import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.Optional;
@@ -83,8 +84,9 @@ final class JournalPositions {
   }
 
   /** Remembers a message of a journal that isn't completed. */
-  void remember(JournalRef journal, long sequence, Duration inactivity, long sent) {
-    placeOf(journal).position = new Position(sequence, inactivity, sent);
+  void remember(
+      JournalRef journal, long sequence, Duration inactivity, long sent, Instant deadline) {
+    placeOf(journal).position = new Position(sequence, inactivity, sent, deadline);
   }
 
   void forget(JournalRef journal) {
@@ -114,8 +116,9 @@ final class JournalPositions {
    * @param sequence its sequence
    * @param inactivity the journal's inactivity TTL, or zero if it has none
    * @param sent when it was sent
+   * @param deadline when the journal ends if nothing follows it
    */
-  record Position(long sequence, Duration inactivity, long sent) {}
+  record Position(long sequence, Duration inactivity, long sent, Instant deadline) {}
 
   private static final class Place {
     private final ReentrantLock turn = new ReentrantLock(true); // Whoever waits longest is next.

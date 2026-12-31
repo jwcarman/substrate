@@ -20,17 +20,22 @@ import static org.assertj.core.api.Assertions.assertThatExceptionOfType;
 import static org.awaitility.Awaitility.await;
 
 import io.nats.client.Connection;
+import io.nats.client.ErrorListener;
 import io.nats.client.JetStreamApiException;
 import io.nats.client.JetStreamManagement;
+import io.nats.client.JetStreamSubscription;
 import io.nats.client.Nats;
+import io.nats.client.Options;
 import io.nats.client.api.StreamConfiguration;
 import io.nats.client.api.StreamInfoOptions;
 import io.nats.client.api.Subject;
+import io.nats.client.support.Status;
 import java.io.IOException;
 import java.time.Duration;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
+import java.util.concurrent.atomic.AtomicInteger;
 import java.util.stream.IntStream;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
@@ -146,6 +151,31 @@ class NatsJournalStorageIT extends AbstractNatsIT {
     }
 
     @Test
+    void do_not_end_early_without_an_error() {
+      JournalStream stream = stream(Duration.ofMillis(300));
+      JournalRef journal = journals.create("early", LONG);
+      append(journal, 3, LONG);
+      long elsewhere =
+          Long.parseLong(append(journals.create("elsewhere", LONG), 1, LONG).getFirst());
+
+      // As from a replica that is behind: the last message is there, but the consumer lacks it.
+      assertThatExceptionOfType(IllegalStateException.class)
+          .isThrownBy(() -> stream.read("early", 1, elsewhere, 1_000))
+          .withMessageContaining("no message came");
+    }
+
+    @Test
+    void leave_out_what_came_later() throws Exception {
+      JournalRef journal = journals.create("later", LONG);
+      List<Long> ids = append(journal, 4, LONG).stream().map(Long::parseLong).toList();
+      management.deleteMessage(streamName, ids.get(2));
+
+      assertThat(stream(TIMEOUT).read("later", ids.get(0), ids.get(2), 1_000))
+          .extracting(StoredMessage::sequence)
+          .containsExactly(ids.get(0), ids.get(1));
+    }
+
+    @Test
     void leave_no_consumers() throws Exception {
       JournalRef journal = journals.create("consumers", LONG);
       append(journal, 20, LONG);
@@ -191,6 +221,35 @@ class NatsJournalStorageIT extends AbstractNatsIT {
     assertThat(messages("ended")).isZero();
     assertThat(journals.readLast(living, 10)).hasSize(3);
     assertThat(journals.sweep(10)).isZero();
+  }
+
+  @Test
+  void a_sweep_of_an_empty_stream_logs_no_warning() throws Exception {
+    AtomicInteger warnings = new AtomicInteger();
+    ErrorListener listener =
+        new ErrorListener() {
+          @Override
+          public void pullStatusWarning(
+              Connection connection, JetStreamSubscription subscription, Status status) {
+            warnings.incrementAndGet();
+          }
+        };
+    Connection listening =
+        Nats.connect(
+            Options.builder()
+                .server(NatsTestContainer.INSTANCE.url())
+                .errorListener(listener)
+                .build());
+    try {
+      NatsJournalSpi idle =
+          new NatsJournalSpi(listening, "storage:", streamName, 100_000, TIMEOUT, 100);
+
+      assertThat(idle.sweep(10)).isZero();
+    } finally {
+      listening.close();
+    }
+
+    assertThat(warnings).hasValue(0);
   }
 
   @Test
@@ -281,6 +340,10 @@ class NatsJournalStorageIT extends AbstractNatsIT {
         old.close();
       }
     }
+  }
+
+  private JournalStream stream(Duration timeout) {
+    return new JournalStream(connection, streamName, 100_000, timeout, 100);
   }
 
   private List<String> append(JournalRef journal, int count, Duration ttl) {

@@ -19,6 +19,8 @@ import static org.assertj.core.api.Assertions.assertThat;
 
 import java.time.Duration;
 import java.time.Instant;
+import java.util.Iterator;
+import java.util.List;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.concurrent.atomic.AtomicLong;
 import org.junit.jupiter.api.DisplayNameGeneration;
@@ -64,5 +66,35 @@ class ServerClockTest {
 
     assertThat(clock.now()).isEqualTo(SERVER.plusNanos(50));
     assertThat(asked).hasValue(2);
+  }
+
+  @Test
+  void prefers_a_quick_answer_to_a_slow_one() {
+    Iterator<Duration> trips =
+        List.of(Duration.ofSeconds(2), Duration.ofMillis(10), Duration.ofSeconds(9)).iterator();
+    ServerClock patient =
+        new ServerClock(
+            () -> {
+              nanos.addAndGet(trips.next().toNanos());
+              return SERVER;
+            },
+            nanos::get);
+
+    assertThat(patient.now()).isEqualTo(SERVER.plusMillis(5));
+  }
+
+  @Test
+  void takes_the_best_of_three_slow_answers() {
+    Iterator<Duration> trips =
+        List.of(Duration.ofSeconds(4), Duration.ofSeconds(2), Duration.ofSeconds(8)).iterator();
+    ServerClock patient =
+        new ServerClock(
+            () -> {
+              nanos.addAndGet(trips.next().toNanos());
+              return SERVER;
+            },
+            nanos::get);
+
+    assertThat(patient.now()).isEqualTo(SERVER.plusSeconds(1).plusSeconds(8));
   }
 }
