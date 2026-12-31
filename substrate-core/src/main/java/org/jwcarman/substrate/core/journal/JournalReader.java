@@ -201,12 +201,9 @@ final class JournalReader {
       }
     }
 
-    /**
-     * Waits for the notice that the journal was deleted, which ends the handoff. A delete removes
-     * the data before it sends its notice, so a read in between finds nothing.
-     */
-    void awaitDeletionNotice() throws InterruptedException {
-      long left = timings.deletionWait().toNanos();
+    /** Waits until the reader has ended this member's subscription, a wake, or the time. */
+    void awaitEnd(Duration atMost) throws InterruptedException {
+      long left = atMost.toNanos();
       lock.lockInterruptibly();
       try {
         while (!ended && !woken && left > 0) {

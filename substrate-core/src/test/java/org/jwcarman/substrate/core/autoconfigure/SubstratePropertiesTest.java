@@ -125,7 +125,7 @@ class SubstratePropertiesTest {
 
   @Test
   void poll_interval_falls_back_to_one_second_without_the_defaults_file() {
-    var props = new SubstrateProperties(null, null, null);
+    var props = new SubstrateProperties(null, null, null, null);
     assertEquals(Duration.ofSeconds(1), props.atom().subscription().pollInterval());
     assertEquals(Duration.ofSeconds(1), props.journal().subscription().pollInterval());
     assertEquals(Duration.ofSeconds(1), props.mailbox().subscription().pollInterval());

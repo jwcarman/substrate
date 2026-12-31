@@ -413,7 +413,8 @@ class DefaultJournalTest {
         new RawJournalEntry("entry-1", KEY, "data".getBytes(UTF_8), java.time.Instant.now());
     when(spi.readLast(KEY, 1)).thenReturn(List.of(initial));
     when(spi.readAfter(KEY, "entry-1"))
-        .thenReturn(List.of())
+        .thenReturn(List.of()) // the subscription's own read
+        .thenReturn(List.of()) // the shared reader's first
         .thenThrow(new org.jwcarman.substrate.journal.JournalExpiredException(KEY));
     when(spi.isComplete(KEY)).thenReturn(true);
 

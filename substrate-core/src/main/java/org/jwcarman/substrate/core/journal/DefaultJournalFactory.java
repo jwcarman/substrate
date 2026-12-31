@@ -57,6 +57,7 @@ public class DefaultJournalFactory implements JournalFactory {
         notifier,
         limits,
         FeederSupport.DEFAULT_POLL_INTERVAL,
+        JournalReaders.DEFAULT_ERROR_AFTER,
         shutdownCoordinator);
   }
 
@@ -68,8 +69,10 @@ public class DefaultJournalFactory implements JournalFactory {
    * @param transformer applied to payload bytes on the way to and from the backend
    * @param notifier announces changes to subscribers
    * @param limits the subscription and TTL ceilings callers may request
-   * @param pollInterval how long an idle subscription waits before it reads the backend again
-   *     without having been notified
+   * @param pollInterval how long the reader of an idle journal waits before it reads the backend
+   *     again without having been notified
+   * @param errorAfter how long the backend's reads may keep failing before subscriptions end with
+   *     an error; zero ends them at the first failure
    * @param shutdownCoordinator cancels this factory's subscriptions at context shutdown
    */
   public DefaultJournalFactory(
@@ -79,11 +82,17 @@ public class DefaultJournalFactory implements JournalFactory {
       Notifier notifier,
       JournalLimits limits,
       Duration pollInterval,
+      Duration errorAfter,
       ShutdownCoordinator shutdownCoordinator) {
     this.codecFactory = codecFactory;
     this.context =
         new JournalContext(
-            journalSpi, transformer, notifier, limits, pollInterval, shutdownCoordinator);
+            journalSpi,
+            transformer,
+            notifier,
+            limits,
+            new JournalReaders(journalSpi, notifier, pollInterval, errorAfter),
+            shutdownCoordinator);
   }
 
   @Override

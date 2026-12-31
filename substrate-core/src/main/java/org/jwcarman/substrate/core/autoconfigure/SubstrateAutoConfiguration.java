@@ -165,6 +165,7 @@ public class SubstrateAutoConfiguration {
         notifier,
         limits,
         jp.subscription().pollInterval(),
+        properties.subscription().errorAfter(),
         shutdownCoordinator);
   }
 

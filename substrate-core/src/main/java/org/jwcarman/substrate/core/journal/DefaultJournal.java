@@ -18,7 +18,6 @@ package org.jwcarman.substrate.core.journal;
 import java.time.Duration;
 import java.util.List;
 import java.util.concurrent.atomic.AtomicBoolean;
-import java.util.concurrent.atomic.AtomicReference;
 import java.util.function.Consumer;
 import org.jwcarman.codec.Codec;
 import org.jwcarman.substrate.BlockingSubscription;
@@ -29,12 +28,9 @@ import org.jwcarman.substrate.core.subscription.BoundedQueueHandoff;
 import org.jwcarman.substrate.core.subscription.CallbackPumpSubscription;
 import org.jwcarman.substrate.core.subscription.DefaultBlockingSubscription;
 import org.jwcarman.substrate.core.subscription.DefaultSubscriberBuilder;
-import org.jwcarman.substrate.core.subscription.FeederSupport;
-import org.jwcarman.substrate.core.subscription.FeederSupport.StepResult;
 import org.jwcarman.substrate.core.ttl.TtlBounds;
 import org.jwcarman.substrate.journal.Journal;
 import org.jwcarman.substrate.journal.JournalEntry;
-import org.jwcarman.substrate.journal.JournalExpiredException;
 import org.jwcarman.substrate.journal.JournalNotFoundException;
 
 /**
@@ -112,6 +108,7 @@ public class DefaultJournal<T> implements Journal<T> {
   @Override
   public BlockingSubscription<JournalEntry<T>> subscribeAfter(String afterId) {
     ensureExists();
+    requireWellFormed(afterId);
     return buildBlockingSubscription(afterId, List.of());
   }
 
@@ -140,6 +137,7 @@ public class DefaultJournal<T> implements Journal<T> {
   @Override
   public Subscription subscribeAfter(String afterId, Subscriber<JournalEntry<T>> subscriber) {
     ensureExists();
+    requireWellFormed(afterId);
     return buildCallbackSubscription(afterId, List.of(), subscriber);
   }
 
@@ -174,7 +172,7 @@ public class DefaultJournal<T> implements Journal<T> {
       String startingCheckpoint, List<RawJournalEntry> preload) {
     BoundedQueueHandoff<JournalEntry<T>> handoff =
         new BoundedQueueHandoff<>(context.limits().subscriptionQueueCapacity());
-    Runnable canceller = startFeeder(handoff, startingCheckpoint, preload);
+    Runnable canceller = follow(handoff, startingCheckpoint, preload);
     return new DefaultBlockingSubscription<>(handoff, canceller, context.shutdownCoordinator());
   }
 
@@ -184,84 +182,25 @@ public class DefaultJournal<T> implements Journal<T> {
       Subscriber<JournalEntry<T>> subscriber) {
     BoundedQueueHandoff<JournalEntry<T>> handoff =
         new BoundedQueueHandoff<>(context.limits().subscriptionQueueCapacity());
-    Runnable canceller = startFeeder(handoff, startingCheckpoint, preload);
+    Runnable canceller = follow(handoff, startingCheckpoint, preload);
     var source =
         new DefaultBlockingSubscription<>(handoff, canceller, context.shutdownCoordinator());
     return new CallbackPumpSubscription<>(source, subscriber);
   }
 
-  private Runnable startFeeder(
+  private Runnable follow(
       BoundedQueueHandoff<JournalEntry<T>> handoff,
       String startingCheckpoint,
       List<RawJournalEntry> preload) {
-    AtomicReference<String> checkpoint = new AtomicReference<>(startingCheckpoint);
-    AtomicBoolean preloaded = new AtomicBoolean(false);
-
-    return FeederSupport.start(
-        key,
-        context.notifier()::subscribeToJournal,
-        handoff,
-        "substrate-journal-feeder",
-        context.pollInterval(),
-        () -> runOneIteration(handoff, checkpoint, preloaded, preload));
+    return JournalFollower.start(
+        key, context.spi(), context.readers(), handoff, this::decode, startingCheckpoint, preload);
   }
 
-  private StepResult runOneIteration(
-      BoundedQueueHandoff<JournalEntry<T>> handoff,
-      AtomicReference<String> checkpoint,
-      AtomicBoolean preloaded,
-      List<RawJournalEntry> preload) {
-    pushPreloadIfNeeded(handoff, checkpoint, preloaded, preload);
-    try {
-      // A backend may return only part of what there is. More than one entry means this subscriber
-      // is behind, so read on at once; a single entry is the usual case for one that has caught up,
-      // and is not worth a second read.
-      while (readBatchAndPush(handoff, checkpoint) > 1 && !handoff.isTerminated()) {
-        // keep reading
-      }
-      if (!context.spi().isComplete(key)) {
-        return StepResult.CONTINUE;
-      }
-      // Nothing can be appended any more, so the first empty read is the end of the journal.
-      while (readBatchAndPush(handoff, checkpoint) > 0 && !handoff.isTerminated()) {
-        // keep reading
-      }
-      handoff.markCompleted();
-      return StepResult.DONE;
-    } catch (JournalExpiredException _) {
-      return StepResult.GONE;
+  /** Refuses an ID in another backend's format now, rather than when the entries are read. */
+  private void requireWellFormed(String afterId) {
+    if (afterId != null) {
+      context.spi().idOrder().ifPresent(order -> order.compare(afterId, afterId));
     }
-  }
-
-  private void pushPreloadIfNeeded(
-      BoundedQueueHandoff<JournalEntry<T>> handoff,
-      AtomicReference<String> checkpoint,
-      AtomicBoolean preloaded,
-      List<RawJournalEntry> preload) {
-    if (!preloaded.compareAndSet(false, true)) {
-      return;
-    }
-    for (RawJournalEntry raw : preload) {
-      handoff.deliver(decode(raw));
-      checkpoint.set(raw.id());
-    }
-  }
-
-  private int readBatchAndPush(
-      BoundedQueueHandoff<JournalEntry<T>> handoff, AtomicReference<String> checkpoint) {
-    List<RawJournalEntry> batch = readAfterCheckpoint(checkpoint.get());
-    for (RawJournalEntry raw : batch) {
-      handoff.deliver(decode(raw));
-      checkpoint.set(raw.id());
-    }
-    return batch.size();
-  }
-
-  private List<RawJournalEntry> readAfterCheckpoint(String cp) {
-    if (cp != null) {
-      return context.spi().readAfter(key, cp);
-    }
-    return context.spi().readLast(key, Integer.MAX_VALUE);
   }
 
   private JournalEntry<T> decode(RawJournalEntry raw) {

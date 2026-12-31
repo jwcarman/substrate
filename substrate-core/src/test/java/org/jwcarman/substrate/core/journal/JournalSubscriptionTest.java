@@ -632,7 +632,8 @@ class JournalSubscriptionTest {
     @Test
     void reads_once_for_each_entry_that_arrives_when_caught_up() {
       try (BlockingSubscription<JournalEntry<String>> sub = batched.subscribe()) {
-        await().atMost(Duration.ofSeconds(5)).until(() -> reads.get() == 1);
+        // The subscription's own read, and the first of the reader that it starts.
+        await().atMost(Duration.ofSeconds(5)).until(() -> reads.get() == 2);
 
         batched.append("live", Duration.ofHours(1));
 
@@ -640,7 +641,7 @@ class JournalSubscriptionTest {
         await()
             .during(Duration.ofMillis(300))
             .atMost(Duration.ofMillis(900))
-            .until(() -> reads.get() == 2);
+            .until(() -> reads.get() == 3);
       }
     }
 
