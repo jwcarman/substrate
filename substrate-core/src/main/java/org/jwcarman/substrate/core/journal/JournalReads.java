@@ -27,7 +27,9 @@ final class JournalReads {
    *
    * @param position the ID of the last entry already read, or {@code null} for the beginning
    */
-  static List<RawJournalEntry> after(JournalSpi spi, String key, String position) {
-    return position == null ? spi.readLast(key, Integer.MAX_VALUE) : spi.readAfter(key, position);
+  static List<RawJournalEntry> after(JournalSpi spi, JournalRef journal, String position) {
+    return position == null
+        ? spi.readLast(journal, Integer.MAX_VALUE)
+        : spi.readAfter(journal, position);
   }
 }

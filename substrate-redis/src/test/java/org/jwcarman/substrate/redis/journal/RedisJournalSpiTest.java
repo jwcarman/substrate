@@ -39,6 +39,7 @@ import java.util.Map;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
+import org.jwcarman.substrate.core.journal.JournalRef;
 import org.jwcarman.substrate.core.journal.RawJournalEntry;
 import org.mockito.ArgumentCaptor;
 import org.mockito.ArgumentMatchers;
@@ -66,7 +67,7 @@ class RedisJournalSpiTest {
 
     String entryId =
         journal.append(
-            "substrate:journal:test",
+            JournalRef.untold("substrate:journal:test"),
             "hello".getBytes(StandardCharsets.UTF_8),
             Duration.ofHours(1));
 
@@ -90,7 +91,9 @@ class RedisJournalSpiTest {
     when(commands.expire("substrate:journal:test", 3600)).thenReturn(true);
 
     journal.append(
-        "substrate:journal:test", "data".getBytes(StandardCharsets.UTF_8), Duration.ofHours(1));
+        JournalRef.untold("substrate:journal:test"),
+        "data".getBytes(StandardCharsets.UTF_8),
+        Duration.ofHours(1));
 
     verify(commands).expire("substrate:journal:test", 3600);
   }
@@ -102,7 +105,9 @@ class RedisJournalSpiTest {
     when(commands.expire("substrate:journal:test", 300)).thenReturn(true);
 
     journal.append(
-        "substrate:journal:test", "data".getBytes(StandardCharsets.UTF_8), Duration.ofMinutes(5));
+        JournalRef.untold("substrate:journal:test"),
+        "data".getBytes(StandardCharsets.UTF_8),
+        Duration.ofMinutes(5));
 
     verify(commands).expire("substrate:journal:test", 300);
   }
@@ -130,7 +135,8 @@ class RedisJournalSpiTest {
 
     whenXread().thenReturn(List.of(msg1, msg2));
 
-    List<RawJournalEntry> entries = journal.readAfter("substrate:journal:test", "1-0");
+    List<RawJournalEntry> entries =
+        journal.readAfter(JournalRef.untold("substrate:journal:test"), "1-0");
 
     assertThat(entries).hasSize(2);
     assertThat(entries.get(0).id()).isEqualTo("2-0");
@@ -144,7 +150,8 @@ class RedisJournalSpiTest {
   void readAfterReturnsEmptyStreamWhenNoMessages() {
     whenXread().thenReturn(null);
 
-    List<RawJournalEntry> result = journal.readAfter("substrate:journal:test", "0-0");
+    List<RawJournalEntry> result =
+        journal.readAfter(JournalRef.untold("substrate:journal:test"), "0-0");
 
     assertThat(result).isEmpty();
   }
@@ -153,7 +160,8 @@ class RedisJournalSpiTest {
   void readAfterReturnsEmptyWhenMessagesListIsEmpty() {
     whenXread().thenReturn(List.of());
 
-    List<RawJournalEntry> result = journal.readAfter("substrate:journal:test", "0-0");
+    List<RawJournalEntry> result =
+        journal.readAfter(JournalRef.untold("substrate:journal:test"), "0-0");
 
     assertThat(result).isEmpty();
   }
@@ -183,7 +191,8 @@ class RedisJournalSpiTest {
             eq("substrate:journal:test"), ArgumentMatchers.<Range<String>>any(), any(Limit.class)))
         .thenReturn(List.of(msg2, msg1));
 
-    List<RawJournalEntry> entries = journal.readLast("substrate:journal:test", 2);
+    List<RawJournalEntry> entries =
+        journal.readLast(JournalRef.untold("substrate:journal:test"), 2);
 
     assertThat(entries).hasSize(2);
     assertThat(entries.get(0).id()).isEqualTo("1-0");
@@ -194,7 +203,7 @@ class RedisJournalSpiTest {
 
   @Test
   void completeSetsCompletionFlag() {
-    journal.complete("substrate:journal:test", Duration.ofHours(1));
+    journal.complete(JournalRef.untold("substrate:journal:test"), Duration.ofHours(1));
 
     verify(commands).set("substrate:journal:test:completed", "true");
   }
@@ -203,7 +212,7 @@ class RedisJournalSpiTest {
   void deleteRemovesStreamAndCompletionFlag() {
     when(commands.del("substrate:journal:test", "substrate:journal:test:completed")).thenReturn(2L);
 
-    journal.delete("substrate:journal:test");
+    journal.delete(JournalRef.untold("substrate:journal:test"));
 
     verify(commands).del("substrate:journal:test", "substrate:journal:test:completed");
   }
@@ -223,7 +232,8 @@ class RedisJournalSpiTest {
 
     whenXread().thenReturn(List.of(msg));
 
-    List<RawJournalEntry> entries = journal.readAfter("substrate:journal:test", "0-0");
+    List<RawJournalEntry> entries =
+        journal.readAfter(JournalRef.untold("substrate:journal:test"), "0-0");
 
     assertThat(entries).hasSize(1);
     assertThat(entries.getFirst().timestamp()).isNotNull();
@@ -235,7 +245,7 @@ class RedisJournalSpiTest {
   void readAfterSendsXreadForTheStreamAndCheckpoint() {
     whenXread().thenReturn(List.of());
 
-    journal.readAfter("substrate:journal:test", "1-0");
+    journal.readAfter(JournalRef.untold("substrate:journal:test"), "1-0");
 
     ArgumentCaptor<CommandArgs<String, String>> args = ArgumentCaptor.captor();
     verify(commands).dispatch(eq(CommandType.XREAD), anyXreadOutput(), args.capture());

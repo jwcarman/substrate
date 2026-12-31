@@ -29,7 +29,9 @@ import org.jwcarman.substrate.core.subscription.SharedReaders;
  */
 public final class JournalReaders {
 
-  private final SharedReaders<Member, JournalReader> readers;
+  private final SharedReaders<Member, JournalReader> readers = new SharedReaders<>();
+  private final JournalSpi spi;
+  private final Notifier notifier;
   private final ReaderTimings timings;
 
   /**
@@ -47,24 +49,26 @@ public final class JournalReaders {
   }
 
   JournalReaders(JournalSpi spi, Notifier notifier, ReaderTimings timings) {
+    this.spi = spi;
+    this.notifier = notifier;
     this.timings = timings;
-    this.readers =
-        new SharedReaders<>(
-            (key, registry) -> new JournalReader(key, spi, notifier, timings, registry));
   }
 
   ReaderTimings timings() {
     return timings;
   }
 
-  /** Joins the reader of the key, starting one if there is none. */
-  Member join(String key, Handoff<?> handoff) {
-    return readers.join(key, reader -> reader.newMember(handoff));
+  /** Joins the reader of the journal, starting one if there is none. */
+  Member join(JournalRef journal, Handoff<?> handoff) {
+    return readers.join(
+        journal.channel(),
+        () -> new JournalReader(journal, spi, notifier, timings, readers),
+        reader -> reader.newMember(handoff));
   }
 
-  /** The ID of the newest entry held for the key, if there is one. */
-  Optional<String> newest(String key) {
-    return readers.find(key).flatMap(JournalReader::newest);
+  /** The ID of the newest entry held for the journal, if there is one. */
+  Optional<String> newest(JournalRef journal) {
+    return readers.find(journal.channel()).flatMap(JournalReader::newest);
   }
 
   /** How many journals have a reader. */

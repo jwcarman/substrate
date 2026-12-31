@@ -16,10 +16,9 @@
 package org.jwcarman.substrate.core.journal;
 
 import java.time.Duration;
-import java.util.Comparator;
 import java.util.List;
 import java.util.Optional;
-import java.util.concurrent.atomic.AtomicBoolean;
+import java.util.concurrent.atomic.AtomicReference;
 import java.util.function.Consumer;
 import org.jwcarman.codec.Codec;
 import org.jwcarman.substrate.BlockingSubscription;
@@ -46,124 +45,146 @@ public class DefaultJournal<T> implements Journal<T> {
   private final JournalContext context;
   private final String key;
   private final Codec<T> codec;
-  private final AtomicBoolean connected;
+
+  /** The journal, or {@code null} as long as a connected handle hasn't found one. */
+  private final AtomicReference<JournalRef> found;
 
   /**
-   * Creates a handle on the journal stored at the given key.
+   * Creates a handle on a journal.
+   *
+   * @param context the shared backend, codec and notifier wiring
+   * @param journal the journal
+   * @param codec encodes and decodes this journal's values
+   */
+  public DefaultJournal(JournalContext context, JournalRef journal, Codec<T> codec) {
+    this(context, journal.key(), journal, codec);
+  }
+
+  /**
+   * Creates a handle on the journal that the first operation finds at the given key. From then on
+   * it belongs to that journal, and not to a later one at the same key.
    *
    * @param context the shared backend, codec and notifier wiring
    * @param key the backend storage key
    * @param codec encodes and decodes this journal's values
-   * @param connected whether this handle attached to an existing journal rather than creating it
    */
-  public DefaultJournal(JournalContext context, String key, Codec<T> codec, boolean connected) {
+  public DefaultJournal(JournalContext context, String key, Codec<T> codec) {
+    this(context, key, null, codec);
+  }
+
+  private DefaultJournal(JournalContext context, String key, JournalRef journal, Codec<T> codec) {
     this.context = context;
     this.key = key;
     this.codec = codec;
-    this.connected = new AtomicBoolean(connected);
+    this.found = new AtomicReference<>(journal);
   }
 
-  private void ensureExists() {
-    if (connected.compareAndSet(true, false) && !context.spi().exists(key)) {
-      throw new JournalNotFoundException(key);
+  private JournalRef journal() {
+    return find().orElseThrow(() -> new JournalNotFoundException(key));
+  }
+
+  private Optional<JournalRef> find() {
+    if (found.get() == null) {
+      context.spi().find(key).ifPresent(journal -> found.compareAndSet(null, journal));
     }
+    return Optional.ofNullable(found.get());
   }
 
   @Override
   public String append(T data, Duration ttl) {
-    ensureExists();
+    JournalRef journal = journal();
     // Duration.ZERO is a supported entry TTL meaning "no TTL"; negatives are rejected because they
     // are destructive on several backends — see TtlBounds.
     TtlBounds.requireAtMost("Journal entry TTL", ttl, context.limits().maxEntryTtl());
     byte[] bytes = codec.encode(data);
-    String entryId = context.spi().append(key, context.transformer().encode(bytes), ttl);
-    context.notifier().notifyJournalChanged(key);
+    String entryId = context.spi().append(journal, context.transformer().encode(bytes), ttl);
+    context.notifier().notifyJournalChanged(journal.channel());
     return entryId;
   }
 
   @Override
   public void complete(Duration retentionTtl) {
-    ensureExists();
+    JournalRef journal = journal();
     // Duration.ZERO is a supported retention TTL meaning "no TTL"; negatives are rejected because
     // they are destructive on several backends — see TtlBounds.
     TtlBounds.requireAtMost(
         "Journal retention TTL", retentionTtl, context.limits().maxRetentionTtl());
-    context.spi().complete(key, retentionTtl);
-    context.notifier().notifyJournalCompleted(key);
+    context.spi().complete(journal, retentionTtl);
+    context.notifier().notifyJournalCompleted(journal.channel());
   }
 
   @Override
   public void delete() {
-    // delete() is idempotent — no existence probe, even for connected handles
-    context.spi().delete(key);
-    context.notifier().notifyJournalDeleted(key);
+    // delete() is idempotent, so a handle that finds no journal doesn't throw. A backend that can't
+    // tell journals apart may not find one that is still empty, but can delete it all the same.
+    JournalRef journal = find().orElseGet(() -> JournalRef.untold(key));
+    if (context.spi().delete(journal)) {
+      context.notifier().notifyJournalDeleted(journal.channel());
+    }
   }
 
   @Override
   public BlockingSubscription<JournalEntry<T>> subscribe() {
-    ensureExists();
-    Optional<String> held = context.readers().newest(key);
-    String startingCheckpoint = endOf(context.spi().readLast(key, 1), held);
-    return buildBlockingSubscription(startingCheckpoint, List.of());
+    JournalRef journal = journal();
+    Optional<String> held = context.readers().newest(journal);
+    String startingCheckpoint = endOf(context.spi().readLast(journal, 1), held);
+    return buildBlockingSubscription(journal, startingCheckpoint, List.of());
   }
 
   @Override
   public BlockingSubscription<JournalEntry<T>> subscribeAfter(String afterId) {
-    ensureExists();
+    JournalRef journal = journal();
     requireWellFormed(afterId);
-    return buildBlockingSubscription(afterId, List.of());
+    return buildBlockingSubscription(journal, afterId, List.of());
   }
 
   @Override
   public BlockingSubscription<JournalEntry<T>> subscribeLast(int count) {
-    ensureExists();
-    Optional<String> held = context.readers().newest(key);
-    List<RawJournalEntry> preload = context.spi().readLast(key, count);
+    JournalRef journal = journal();
+    Optional<String> held = context.readers().newest(journal);
+    List<RawJournalEntry> preload = context.spi().readLast(journal, count);
     String startingCheckpoint = endOf(preload, held);
-    return buildBlockingSubscription(startingCheckpoint, preload);
+    return buildBlockingSubscription(journal, startingCheckpoint, preload);
   }
 
   @Override
   public Subscription subscribe(Subscriber<JournalEntry<T>> subscriber) {
-    ensureExists();
-    Optional<String> held = context.readers().newest(key);
-    String startingCheckpoint = endOf(context.spi().readLast(key, 1), held);
-    return buildCallbackSubscription(startingCheckpoint, List.of(), subscriber);
+    JournalRef journal = journal();
+    Optional<String> held = context.readers().newest(journal);
+    String startingCheckpoint = endOf(context.spi().readLast(journal, 1), held);
+    return buildCallbackSubscription(journal, startingCheckpoint, List.of(), subscriber);
   }
 
   @Override
   public Subscription subscribeWith(Consumer<SubscriberConfig<JournalEntry<T>>> customizer) {
-    ensureExists();
     return subscribe(DefaultSubscriberBuilder.from(customizer));
   }
 
   @Override
   public Subscription subscribeAfter(String afterId, Subscriber<JournalEntry<T>> subscriber) {
-    ensureExists();
+    JournalRef journal = journal();
     requireWellFormed(afterId);
-    return buildCallbackSubscription(afterId, List.of(), subscriber);
+    return buildCallbackSubscription(journal, afterId, List.of(), subscriber);
   }
 
   @Override
   public Subscription subscribeAfterWith(
       String afterId, Consumer<SubscriberConfig<JournalEntry<T>>> customizer) {
-    ensureExists();
     return subscribeAfter(afterId, DefaultSubscriberBuilder.from(customizer));
   }
 
   @Override
   public Subscription subscribeLast(int count, Subscriber<JournalEntry<T>> subscriber) {
-    ensureExists();
-    Optional<String> held = context.readers().newest(key);
-    List<RawJournalEntry> preload = context.spi().readLast(key, count);
+    JournalRef journal = journal();
+    Optional<String> held = context.readers().newest(journal);
+    List<RawJournalEntry> preload = context.spi().readLast(journal, count);
     String startingCheckpoint = endOf(preload, held);
-    return buildCallbackSubscription(startingCheckpoint, preload, subscriber);
+    return buildCallbackSubscription(journal, startingCheckpoint, preload, subscriber);
   }
 
   @Override
   public Subscription subscribeLastWith(
       int count, Consumer<SubscriberConfig<JournalEntry<T>>> customizer) {
-    ensureExists();
     return subscribeLast(count, DefaultSubscriberBuilder.from(customizer));
   }
 
@@ -173,31 +194,39 @@ public class DefaultJournal<T> implements Journal<T> {
   }
 
   private BlockingSubscription<JournalEntry<T>> buildBlockingSubscription(
-      String startingCheckpoint, List<RawJournalEntry> preload) {
+      JournalRef journal, String startingCheckpoint, List<RawJournalEntry> preload) {
     BoundedQueueHandoff<JournalEntry<T>> handoff =
         new BoundedQueueHandoff<>(context.limits().subscriptionQueueCapacity());
-    Runnable canceller = follow(handoff, startingCheckpoint, preload);
+    Runnable canceller = follow(journal, handoff, startingCheckpoint, preload);
     return new DefaultBlockingSubscription<>(handoff, canceller, context.shutdownCoordinator());
   }
 
   private Subscription buildCallbackSubscription(
+      JournalRef journal,
       String startingCheckpoint,
       List<RawJournalEntry> preload,
       Subscriber<JournalEntry<T>> subscriber) {
     BoundedQueueHandoff<JournalEntry<T>> handoff =
         new BoundedQueueHandoff<>(context.limits().subscriptionQueueCapacity());
-    Runnable canceller = follow(handoff, startingCheckpoint, preload);
+    Runnable canceller = follow(journal, handoff, startingCheckpoint, preload);
     var source =
         new DefaultBlockingSubscription<>(handoff, canceller, context.shutdownCoordinator());
     return new CallbackPumpSubscription<>(source, subscriber);
   }
 
   private Runnable follow(
+      JournalRef journal,
       BoundedQueueHandoff<JournalEntry<T>> handoff,
       String startingCheckpoint,
       List<RawJournalEntry> preload) {
     return JournalFollower.start(
-        key, context.spi(), context.readers(), handoff, this::decode, startingCheckpoint, preload);
+        journal,
+        context.spi(),
+        context.readers(),
+        handoff,
+        this::decode,
+        startingCheckpoint,
+        preload);
   }
 
   /**
@@ -210,17 +239,17 @@ public class DefaultJournal<T> implements Journal<T> {
    */
   private String endOf(List<RawJournalEntry> last, Optional<String> held) {
     String stored = last.isEmpty() ? null : last.getLast().id();
-    Optional<Comparator<String>> order = context.spi().idOrder();
-    if (held.isEmpty() || order.isEmpty()) {
+    if (held.isEmpty()) {
       return stored;
     }
-    return stored == null || order.get().compare(held.get(), stored) > 0 ? held.get() : stored;
+    boolean heldIsNewer = stored == null || context.spi().idOrder().compare(held.get(), stored) > 0;
+    return heldIsNewer ? held.get() : stored;
   }
 
   /** Refuses an ID in another backend's format now, rather than when the entries are read. */
   private void requireWellFormed(String afterId) {
     if (afterId != null) {
-      context.spi().idOrder().ifPresent(order -> order.compare(afterId, afterId));
+      context.spi().idOrder().compare(afterId, afterId);
     }
   }
 

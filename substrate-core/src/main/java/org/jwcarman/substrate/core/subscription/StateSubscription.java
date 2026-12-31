@@ -33,6 +33,7 @@ final class StateSubscription<S> {
 
   private final String key;
   private final SharedReaders<StateReader<S>.Member, StateReader<S>> readers;
+  private final Function<String, StateReader<S>> newReader;
   private final Function<S, Object> version;
   private final Handoff<S> handoff;
   private final long registeredAtNanos = System.nanoTime();
@@ -44,11 +45,13 @@ final class StateSubscription<S> {
   StateSubscription(
       String key,
       SharedReaders<StateReader<S>.Member, StateReader<S>> readers,
+      Function<String, StateReader<S>> newReader,
       Function<S, Object> version,
       Object lastVersion,
       Handoff<S> handoff) {
     this.key = key;
     this.readers = readers;
+    this.newReader = newReader;
     this.version = version;
     this.lastVersion = new AtomicReference<>(lastVersion);
     this.handoff = handoff;
@@ -65,6 +68,7 @@ final class StateSubscription<S> {
   void join() {
     readers.join(
         key,
+        () -> newReader.apply(key),
         reader -> {
           StateReader<S>.Member member = reader.newMember(this);
           // Right here, because the reader may give this member up before join returns.

@@ -43,14 +43,27 @@ public interface JournalSpi extends Sweepable {
    *
    * @param key the backend storage key for the journal
    * @param inactivityTtl how long the journal may go without an append before it expires
+   * @return refers to the new journal, and to no other that has had or will have this key
    * @throws JournalAlreadyExistsException if a live journal already exists at this key
    */
-  void create(String key, Duration inactivityTtl);
+  JournalRef create(String key, Duration inactivityTtl);
+
+  /**
+   * Finds the live journal at a key.
+   *
+   * <p>A journal is "live" if it was created and has not expired. Completed journals within their
+   * retention window are live too: they can be attached to and read, even though they no longer
+   * accept appends.
+   *
+   * @param key the backend storage key
+   * @return refers to the journal, or empty if there is no live one
+   */
+  Optional<JournalRef> find(String key);
 
   /**
    * Append an entry, resetting the journal's inactivity timer atomically.
    *
-   * @param key the backend storage key for the journal
+   * @param journal the journal
    * @param data the encoded entry payload
    * @param entryTtl how long this entry remains readable; {@code Duration.ZERO} stores it without a
    *     TTL
@@ -58,68 +71,57 @@ public interface JournalSpi extends Sweepable {
    * @throws JournalCompletedException if the journal is completed
    * @throws JournalExpiredException if the journal is expired
    */
-  String append(String key, byte[] data, Duration entryTtl);
+  String append(JournalRef journal, byte[] data, Duration entryTtl);
 
   /**
    * Read entries strictly after the given id, oldest first. An implementation may return only the
    * first part of a long run of entries, and callers read again from the last id they were given;
    * it must return at least one entry whenever there is one.
    *
-   * @param key the backend storage key for the journal
+   * @param journal the journal
    * @param afterId the exclusive lower bound cursor
    * @return the entries after the cursor in append order, empty if there are none
    * @throws JournalExpiredException if the journal is expired
    */
-  List<RawJournalEntry> readAfter(String key, String afterId);
+  List<RawJournalEntry> readAfter(JournalRef journal, String afterId);
 
   /**
    * Read the last {@code count} entries in chronological order.
    *
-   * @param key the backend storage key for the journal
+   * @param journal the journal
    * @param count the maximum number of entries to return
    * @return up to {@code count} of the most recent entries, oldest first
    * @throws JournalExpiredException if the journal is expired
    */
-  List<RawJournalEntry> readLast(String key, int count);
+  List<RawJournalEntry> readLast(JournalRef journal, int count);
 
   /**
    * Mark the journal as completed with a retention TTL. Calling on an already-completed journal
    * updates the retention TTL (latest call wins).
    *
-   * @param key the backend storage key for the journal
+   * @param journal the journal
    * @param retentionTtl how long the completed journal stays readable; {@code Duration.ZERO}
    *     retains it without a TTL
    * @throws JournalExpiredException if the journal is already expired
    */
-  void complete(String key, Duration retentionTtl);
+  void complete(JournalRef journal, Duration retentionTtl);
 
   /**
-   * Removes the journal and all of its entries. This operation is idempotent — deleting a
-   * non-existent journal is a no-op.
+   * Removes the journal and all of its entries. This operation is idempotent — deleting a journal
+   * that is gone is a no-op.
    *
-   * @param key the backend storage key for the journal
+   * @param journal the journal
+   * @return whether this call removed it; a backend that can't tell returns {@code true}
    */
-  void delete(String key);
-
-  /**
-   * Returns whether a live journal exists at the given key.
-   *
-   * <p>A journal is "live" if it was created and has not expired. Completed journals within their
-   * retention window still count as existing — they can be attached to and read, even though they
-   * no longer accept appends.
-   *
-   * @param key the backend storage key
-   * @return {@code true} if a live journal exists at this key
-   */
-  boolean exists(String key);
+  boolean delete(JournalRef journal);
 
   /**
    * Returns whether the journal has been marked as completed.
    *
-   * @param key the backend storage key for the journal
+   * @param journal the journal
    * @return {@code true} if the journal has been completed; {@code false} otherwise
    */
-  boolean isComplete(String key);
+  boolean isComplete(JournalRef journal);
 
   /**
    * Builds a backend storage key from a logical journal name.
@@ -135,9 +137,7 @@ public interface JournalSpi extends Sweepable {
    * them. Its {@code compare} throws {@link IllegalArgumentException} for an ID that is not in this
    * backend's format, so that a malformed ID is refused when a subscription is opened.
    *
-   * @return the order, or empty if this backend can't tell
+   * @return the order
    */
-  default Optional<Comparator<String>> idOrder() {
-    return Optional.empty();
-  }
+  Comparator<String> idOrder();
 }

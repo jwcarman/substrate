@@ -30,6 +30,7 @@ import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 import org.jwcarman.substrate.core.journal.AbstractJournalSpi;
+import org.jwcarman.substrate.core.journal.JournalRef;
 import org.jwcarman.substrate.core.journal.RawJournalEntry;
 
 public class CassandraJournalSpi extends AbstractJournalSpi {
@@ -152,8 +153,15 @@ public class CassandraJournalSpi extends AbstractJournalSpi {
             + " ASC)");
   }
 
+  /** Does nothing: a journal exists from its first entry. */
   @Override
-  public String append(String key, byte[] data, Duration ttl) {
+  public JournalRef create(String key, Duration inactivityTtl) {
+    return JournalRef.untold(key);
+  }
+
+  @Override
+  public String append(JournalRef journal, byte[] data, Duration ttl) {
+    String key = journal.key();
     UUID entryId = Uuids.timeBased();
     Instant now = Instant.now();
     ByteBuffer dataBuffer = ByteBuffer.wrap(data);
@@ -171,12 +179,13 @@ public class CassandraJournalSpi extends AbstractJournalSpi {
   }
 
   @Override
-  public Optional<Comparator<String>> idOrder() {
-    return Optional.of(TimeUuidOrder.INSTANCE);
+  public Comparator<String> idOrder() {
+    return TimeUuidOrder.INSTANCE;
   }
 
   @Override
-  public List<RawJournalEntry> readAfter(String key, String afterId) {
+  public List<RawJournalEntry> readAfter(JournalRef journal, String afterId) {
+    String key = journal.key();
     UUID afterUuid = UUID.fromString(afterId);
     ResultSet rs = session.execute(readAfterStatement.bind(key, afterUuid));
 
@@ -190,7 +199,8 @@ public class CassandraJournalSpi extends AbstractJournalSpi {
   }
 
   @Override
-  public List<RawJournalEntry> readLast(String key, int count) {
+  public List<RawJournalEntry> readLast(JournalRef journal, int count) {
+    String key = journal.key();
     // Request extra to account for possible completion marker
     ResultSet rs = session.execute(readLastStatement.bind(key, withRoomForMarker(count)));
 
@@ -209,7 +219,8 @@ public class CassandraJournalSpi extends AbstractJournalSpi {
   }
 
   @Override
-  public void complete(String key, Duration retentionTtl) {
+  public void complete(JournalRef journal, Duration retentionTtl) {
+    String key = journal.key();
     UUID entryId = Uuids.timeBased();
     Instant now = Instant.now();
     ByteBuffer completedMarker = COMPLETED_DATA.duplicate();
@@ -225,7 +236,8 @@ public class CassandraJournalSpi extends AbstractJournalSpi {
   }
 
   @Override
-  public boolean isComplete(String key) {
+  public boolean isComplete(JournalRef journal) {
+    String key = journal.key();
     ResultSet rs =
         session.execute(SELECT + FIELD_DATA + FROM + tableName + WHERE + FIELD_KEY + " = ?", key);
     for (Row row : rs) {
@@ -237,12 +249,18 @@ public class CassandraJournalSpi extends AbstractJournalSpi {
   }
 
   @Override
-  public void delete(String key) {
+  public boolean delete(JournalRef journal) {
+    String key = journal.key();
     session.execute(deleteStatement.bind(key));
+    return true;
   }
 
   @Override
-  public boolean exists(String key) {
+  public Optional<JournalRef> find(String key) {
+    return exists(key) ? Optional.of(JournalRef.untold(key)) : Optional.empty();
+  }
+
+  private boolean exists(String key) {
     return session.execute(existsStatement.bind(key)).one() != null;
   }
 

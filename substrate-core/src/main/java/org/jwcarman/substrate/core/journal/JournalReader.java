@@ -65,6 +65,7 @@ final class JournalReader extends SharedReader<JournalReader.Member> {
     record GivenUp() implements Look {}
   }
 
+  private final JournalRef journal;
   private final JournalSpi spi;
   private final ReaderTimings timings;
 
@@ -80,12 +81,13 @@ final class JournalReader extends SharedReader<JournalReader.Member> {
   private String lastReadFrom;
 
   JournalReader(
-      String key,
+      JournalRef journal,
       JournalSpi spi,
       Notifier notifier,
       ReaderTimings timings,
       SharedReaders<Member, JournalReader> registry) {
-    super("journal", key, timings, registry, notifier::subscribeToJournal);
+    super("journal", journal.channel(), timings, registry, notifier::subscribeToJournal);
+    this.journal = journal;
     this.spi = spi;
     this.timings = timings;
   }
@@ -154,7 +156,7 @@ final class JournalReader extends SharedReader<JournalReader.Member> {
      * @return whether the reader now starts there
      */
     boolean seed(String position) {
-      Comparator<String> order = spi.idOrder().orElse(null);
+      Comparator<String> order = spi.idOrder();
       return locked(() -> {
         if (isClosedLocked() || (run != null && !run.startEarlier(position))) {
           return false;
@@ -258,7 +260,7 @@ final class JournalReader extends SharedReader<JournalReader.Member> {
     while (readAndPublish() > 1 && !locked(this::isClosedLocked)) {
       // keep reading
     }
-    if (!spi.isComplete(key())) {
+    if (!spi.isComplete(journal)) {
       return false;
     }
     // Nothing can be appended any more, so the first empty read is the end of the journal.
@@ -271,7 +273,7 @@ final class JournalReader extends SharedReader<JournalReader.Member> {
   private int readAndPublish() {
     while (true) {
       String position = locked(run::position);
-      List<RawJournalEntry> batch = JournalReads.after(spi, key(), position);
+      List<RawJournalEntry> batch = JournalReads.after(spi, journal, position);
       boolean fits =
           locked(() -> {
             if (!Objects.equals(run.position(), position)) {

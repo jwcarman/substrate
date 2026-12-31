@@ -56,9 +56,11 @@ class JournalReaderTest {
   private final ControlledJournalSpi spi = new ControlledJournalSpi();
   private final CountingNotifier notifier = new CountingNotifier();
 
+  private JournalRef journal;
+
   @BeforeEach
   void create_the_journal() {
-    spi.create(KEY, TTL);
+    journal = spi.create(KEY, TTL);
   }
 
   @Test
@@ -84,7 +86,7 @@ class JournalReaderTest {
     int before = spi.reads.get();
 
     String id = append("one");
-    notifier.notifyJournalChanged(KEY);
+    notifier.notifyJournalChanged(journal.channel());
 
     subscribers.forEach(subscriber -> assertThat(subscriber.nextIds()).containsExactly(id));
     assertThat(spi.reads.get() - before).isBetween(1, 2);
@@ -131,7 +133,7 @@ class JournalReaderTest {
     long seen = subscriber.member.publications();
 
     append("one");
-    notifier.notifyJournalChanged(KEY);
+    notifier.notifyJournalChanged(journal.channel());
     await().atMost(SOON).until(() -> subscriber.member.publications() != seen);
 
     subscriber.member.await(seen, LONG);
@@ -145,7 +147,7 @@ class JournalReaderTest {
     subscriber.seed();
     awaitReads(1);
     append("one");
-    notifier.notifyJournalChanged(KEY);
+    notifier.notifyJournalChanged(journal.channel());
     subscriber.nextIds();
     subscriber.position = null;
     int before = spi.reads.get();
@@ -209,7 +211,7 @@ class JournalReaderTest {
       left.join();
 
       last = append("round " + round);
-      notifier.notifyJournalChanged(KEY);
+      notifier.notifyJournalChanged(journal.channel());
 
       assertThat(joined.nextIds()).containsExactly(last);
       leaving = joined;
@@ -221,13 +223,13 @@ class JournalReaderTest {
   void late_members_survive_an_expiry() throws InterruptedException {
     var readers = readers(LONG);
     var early = join(readers);
-    spi.delete(KEY);
+    spi.delete(journal);
     var hold = spi.holdNextRead();
     early.seed();
     hold.reached.await();
 
     var late = join(readers);
-    spi.create(KEY, TTL);
+    journal = spi.create(KEY, TTL);
     hold.release();
 
     assertThat(early.end()).isInstanceOf(NextResult.Expired.class);
@@ -244,7 +246,7 @@ class JournalReaderTest {
     var readers = readers(LONG);
     var early = join(readers);
     String id = append("last");
-    spi.complete(KEY, TTL);
+    spi.complete(journal, TTL);
     var hold = spi.holdNextRead();
     early.seed();
     hold.reached.await();
@@ -267,7 +269,7 @@ class JournalReaderTest {
     var first = join(readers);
     append("one");
     first.position = append("two");
-    spi.complete(KEY, TTL);
+    spi.complete(journal, TTL);
 
     first.seed();
 
@@ -291,7 +293,7 @@ class JournalReaderTest {
     assertThat(normal.look()).isInstanceOf(Look.CaughtUp.class);
     assertThat(ahead.look()).isInstanceOf(Look.CaughtUp.class);
     String id = append("one");
-    notifier.notifyJournalChanged(KEY);
+    notifier.notifyJournalChanged(journal.channel());
     assertThat(normal.nextIds()).containsExactly(id);
   }
 
@@ -306,7 +308,7 @@ class JournalReaderTest {
     ahead.seed();
     firstRead.reached.await();
     String id = append("one");
-    spi.complete(KEY, TTL);
+    spi.complete(journal, TTL);
     var lastRead = spi.holdNextRead();
     firstRead.release();
     lastRead.reached.await();
@@ -356,10 +358,10 @@ class JournalReaderTest {
     first.seed();
     awaitReads(1);
 
-    spi.delete(KEY);
-    notifier.notifyJournalDeleted(KEY);
+    spi.delete(journal);
+    notifier.notifyJournalDeleted(journal.channel());
     assertThat(readers.size()).isZero();
-    spi.create(KEY, TTL);
+    journal = spi.create(KEY, TTL);
 
     var third = join(readers);
     String id = append("one");
@@ -378,9 +380,9 @@ class JournalReaderTest {
     first.seed();
     awaitReads(1);
 
-    spi.delete(KEY);
+    spi.delete(journal);
     await().atMost(SOON).until(() -> readers.size() == 0);
-    notifier.notifyJournalDeleted(KEY);
+    notifier.notifyJournalDeleted(journal.channel());
 
     assertThat(first.end()).isInstanceOf(NextResult.Deleted.class);
     assertThat(second.end()).isInstanceOf(NextResult.Deleted.class);
@@ -413,7 +415,7 @@ class JournalReaderTest {
     hold.reached.await();
 
     String id = append("one");
-    notifier.notifyJournalChanged(KEY);
+    notifier.notifyJournalChanged(journal.channel());
     hold.release();
 
     assertThat(subscriber.nextIds()).containsExactly(id);
@@ -487,7 +489,7 @@ class JournalReaderTest {
   }
 
   private String append(String value) {
-    return spi.append(KEY, value.getBytes(UTF_8), TTL);
+    return spi.append(journal, value.getBytes(UTF_8), TTL);
   }
 
   private void awaitReads(int count) {
@@ -498,25 +500,25 @@ class JournalReaderTest {
     await().pollDelay(duration).atMost(duration.plus(SOON)).until(() -> true);
   }
 
-  private static Subscriber join(JournalReaders readers) {
+  private Subscriber join(JournalReaders readers) {
     return new Subscriber(readers);
   }
 
-  private static List<Subscriber> join(JournalReaders readers, int count) {
+  private List<Subscriber> join(JournalReaders readers, int count) {
     return IntStream.range(0, count).mapToObj(_ -> join(readers)).toList();
   }
 
-  private static final class Subscriber {
+  private final class Subscriber {
     private final SingleSlotHandoff<String> handoff = new SingleSlotHandoff<>();
     private Member member;
     private String position;
 
     Subscriber(JournalReaders readers) {
-      member = readers.join(KEY, handoff);
+      member = readers.join(journal, handoff);
     }
 
     void rejoin(JournalReaders readers) {
-      member = readers.join(KEY, handoff);
+      member = readers.join(journal, handoff);
     }
 
     void seed() {

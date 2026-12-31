@@ -19,8 +19,8 @@ import java.util.Optional;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.ConcurrentMap;
 import java.util.concurrent.atomic.AtomicReference;
-import java.util.function.BiFunction;
 import java.util.function.Function;
+import java.util.function.Supplier;
 
 /**
  * The readers of the keys that have subscribers on this node: one for each key, however many
@@ -32,26 +32,22 @@ import java.util.function.Function;
 public final class SharedReaders<M extends SharedReader.Member, R extends SharedReader<M>> {
 
   private final ConcurrentMap<String, R> readers = new ConcurrentHashMap<>();
-  private final BiFunction<String, SharedReaders<M, R>, R> create;
 
-  /**
-   * Creates a registry without any readers.
-   *
-   * @param create creates the reader of a key, which gives up that key at the registry it is passed
-   */
-  public SharedReaders(BiFunction<String, SharedReaders<M, R>, R> create) {
-    this.create = create;
+  /** Creates a registry without any readers. */
+  public SharedReaders() {
+    // nothing to set up
   }
 
   /**
    * Joins the reader of a key, starting one if there is none.
    *
-   * @param key the backend key
+   * @param key what the reader is found by
+   * @param create creates the reader of the key, which has to give up that key at this registry
    * @param newMember creates the member for the reader it joins; called with that reader's lock
    *     held
    * @return the member
    */
-  public M join(String key, Function<R, M> newMember) {
+  public M join(String key, Supplier<R> create, Function<R, M> newMember) {
     AtomicReference<M> joined = new AtomicReference<>();
     R reader =
         readers.compute(
@@ -60,7 +56,7 @@ public final class SharedReaders<M extends SharedReader.Member, R extends Shared
               if (current != null && add(current, newMember, joined)) {
                 return current;
               }
-              R created = create.apply(key, this);
+              R created = create.get();
               add(created, newMember, joined);
               return created;
             });

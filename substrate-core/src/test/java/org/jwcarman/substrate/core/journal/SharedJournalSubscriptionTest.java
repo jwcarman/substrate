@@ -17,22 +17,20 @@ package org.jwcarman.substrate.core.journal;
 
 import static java.nio.charset.StandardCharsets.UTF_8;
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatExceptionOfType;
 import static org.assertj.core.api.Assertions.assertThatIllegalArgumentException;
 import static org.awaitility.Awaitility.await;
 
 import java.time.Duration;
 import java.time.temporal.ChronoUnit;
 import java.util.ArrayList;
-import java.util.Comparator;
 import java.util.List;
-import java.util.Optional;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.ThreadLocalRandom;
 import java.util.function.Consumer;
 import java.util.stream.IntStream;
-import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayNameGeneration;
 import org.junit.jupiter.api.DisplayNameGenerator.ReplaceUnderscores;
 import org.junit.jupiter.api.Nested;
@@ -49,6 +47,8 @@ import org.jwcarman.substrate.core.notifier.Notifier;
 import org.jwcarman.substrate.core.subscription.ReaderTimings;
 import org.jwcarman.substrate.core.transform.PayloadTransformer;
 import org.jwcarman.substrate.journal.JournalEntry;
+import org.jwcarman.substrate.journal.JournalExpiredException;
+import org.jwcarman.substrate.journal.JournalNotFoundException;
 import org.springframework.boot.test.system.CapturedOutput;
 import org.springframework.boot.test.system.OutputCaptureExtension;
 import tools.jackson.databind.json.JsonMapper;
@@ -69,10 +69,7 @@ class SharedJournalSubscriptionTest {
           new InMemoryNotifier(), new JacksonCodecFactory(JsonMapper.builder().build()));
   private final ShutdownCoordinator coordinator = new ShutdownCoordinator();
 
-  @BeforeEach
-  void create_the_journal() {
-    spi.create(KEY, TTL);
-  }
+  private final JournalRef created = spi.create(KEY, TTL);
 
   @Test
   void accepts_times_too_long_to_count_in_nanoseconds() {
@@ -116,26 +113,9 @@ class SharedJournalSubscriptionTest {
 
   @Test
   void everyone_gets_everything_once_in_order() {
-    everyone_gets_everything(spi);
-  }
-
-  @Test
-  void a_backend_without_an_order_still_works() {
-    var unordered =
-        new ControlledJournalSpi() {
-          @Override
-          public Optional<Comparator<String>> idOrder() {
-            return Optional.empty();
-          }
-        };
-    unordered.create(KEY, TTL);
-    everyone_gets_everything(unordered);
-  }
-
-  private void everyone_gets_everything(ControlledJournalSpi backend) {
     int entries = 5_000;
-    var journal = journal(backend, readers(backend, POLL), 1024);
-    var smallQueue = journal(backend, journal.readers(), 2);
+    var journal = journal(spi, readers(POLL), 1024);
+    var smallQueue = journal(spi, journal.readers(), 2);
     List<String> ids = new ArrayList<>();
     List<CompletableFuture<Void>> done = new ArrayList<>();
     try (ExecutorService threads = Executors.newVirtualThreadPerTaskExecutor()) {
@@ -264,7 +244,7 @@ class SharedJournalSubscriptionTest {
   @Test
   void one_failed_decoding_ends_one_subscription() {
     var readers = readers(LONG);
-    var failing = new DefaultJournal<>(context(spi, readers, 10), KEY, codec(true), false);
+    var failing = new DefaultJournal<>(context(spi, readers, 10), created, codec(true));
     var journal = journal(readers);
     var unlucky = failing.subscribe();
     var lucky = journal.subscribe();
@@ -278,7 +258,7 @@ class SharedJournalSubscriptionTest {
   @Test
   void a_failed_decoding_is_logged_without_content(CapturedOutput output) {
     var readers = readers(LONG);
-    var failing = new DefaultJournal<>(context(spi, readers, 10), KEY, codec(true), false);
+    var failing = new DefaultJournal<>(context(spi, readers, 10), created, codec(true));
     var subscription = failing.subscribe();
 
     String id = failing.append("one", TTL);
@@ -332,24 +312,7 @@ class SharedJournalSubscriptionTest {
 
   @Test
   void a_subscriber_ahead_of_the_journal_delays_nobody() {
-    a_subscriber_ahead_delays_nobody(spi);
-  }
-
-  @Test
-  void a_subscriber_ahead_delays_nobody_without_an_order_either() {
-    var unordered =
-        new ControlledJournalSpi() {
-          @Override
-          public Optional<Comparator<String>> idOrder() {
-            return Optional.empty();
-          }
-        };
-    unordered.create(KEY, TTL);
-    a_subscriber_ahead_delays_nobody(unordered);
-  }
-
-  private void a_subscriber_ahead_delays_nobody(ControlledJournalSpi backend) {
-    var journal = journal(backend, readers(backend, LONG), 1024).handle();
+    var journal = journal(readers(LONG));
     journal.append("zero", TTL);
     var ahead = journal.subscribeAfter("999999999-0");
     pause(Duration.ofMillis(300));
@@ -441,7 +404,7 @@ class SharedJournalSubscriptionTest {
 
     @Test
     void expiry() {
-      expectReleaseAfter(_ -> spi.delete(KEY));
+      expectReleaseAfter(_ -> spi.delete(created));
     }
 
     @Test
@@ -465,7 +428,7 @@ class SharedJournalSubscriptionTest {
 
     @Test
     void a_failed_decoding() {
-      var failing = new DefaultJournal<>(context(spi, readers, 10), KEY, codec(true), false);
+      var failing = new DefaultJournal<>(context(spi, readers, 10), created, codec(true));
       failing.subscribe();
       assertThat(readers.size()).isEqualTo(1);
 
@@ -481,6 +444,82 @@ class SharedJournalSubscriptionTest {
       end.accept(subscription);
 
       await().atMost(SOON).until(() -> readers.size() == 0);
+    }
+  }
+
+  @Nested
+  @DisplayNameGeneration(ReplaceUnderscores.class)
+  class A_name_that_is_used_again {
+
+    private final JournalReaders readers = readers(LONG);
+    private final DefaultJournal<String> old = journal(readers);
+
+    @Test
+    void an_old_handle_does_not_touch_the_new_journal() {
+      var current = replaced();
+
+      assertThatExceptionOfType(JournalExpiredException.class)
+          .isThrownBy(() -> old.append("old", TTL));
+      assertThatExceptionOfType(JournalExpiredException.class).isThrownBy(() -> old.complete(TTL));
+      assertThatExceptionOfType(JournalExpiredException.class).isThrownBy(old::subscribe);
+      old.delete();
+
+      String id = current.append("new", TTL);
+      assertThat(nextId(current.subscribeLast(10))).isEqualTo(id);
+    }
+
+    @Test
+    void an_old_subscription_ends_without_an_entry_of_the_new_journal() {
+      var polling = journal(readers(POLL));
+      String before = polling.append("old", TTL);
+      var subscription = polling.subscribeLast(1);
+      assertThat(nextId(subscription)).isEqualTo(before);
+
+      replaced().append("new", TTL);
+
+      assertThat(subscription.next(SOON)).isInstanceOf(NextResult.Expired.class);
+    }
+
+    @Test
+    void a_late_deletion_notice_spares_the_new_journal() {
+      var current = replaced();
+      var subscription = current.subscribe();
+
+      notifier.notifyJournalDeleted(created.channel());
+
+      assertThat(subscription.next(Duration.ofMillis(200))).isInstanceOf(NextResult.Timeout.class);
+      String id = current.append("new", TTL);
+      assertThat(nextId(subscription)).isEqualTo(id);
+    }
+
+    @Test
+    void old_and_new_subscribers_have_readers_of_their_own() {
+      old.subscribe();
+
+      replaced().subscribe();
+
+      assertThat(readers.size()).isEqualTo(2);
+    }
+
+    @Test
+    void a_connected_handle_finds_a_journal_that_is_created_later() {
+      spi.delete(created);
+      var connected = new DefaultJournal<>(context(spi, readers, 10), KEY, codec(false));
+      assertThatExceptionOfType(JournalNotFoundException.class)
+          .isThrownBy(() -> connected.append("too early", TTL));
+      assertThatExceptionOfType(JournalNotFoundException.class).isThrownBy(connected::subscribe);
+
+      spi.create(KEY, TTL);
+
+      String id = connected.append("one", TTL);
+      assertThat(nextId(connected.subscribeLast(1))).isEqualTo(id);
+    }
+
+    /** Deletes the journal without a notice, and creates another one with its name. */
+    private DefaultJournal<String> replaced() {
+      spi.delete(created);
+      var current = spi.create(KEY, TTL);
+      return new DefaultJournal<>(context(spi, readers, 10), current, codec(false));
     }
   }
 
@@ -513,11 +552,7 @@ class SharedJournalSubscriptionTest {
   }
 
   private JournalReaders readers(Duration pollInterval) {
-    return readers(spi, pollInterval);
-  }
-
-  private JournalReaders readers(JournalSpi backend, Duration pollInterval) {
-    return new JournalReaders(backend, notifier, pollInterval, LONG);
+    return new JournalReaders(spi, notifier, pollInterval, LONG);
   }
 
   private DefaultJournal<String> journal(JournalReaders readers) {
@@ -528,7 +563,7 @@ class SharedJournalSubscriptionTest {
 
   private Setup journal(JournalSpi backend, JournalReaders readers, int queueCapacity) {
     return new Setup(
-        new DefaultJournal<>(context(backend, readers, queueCapacity), KEY, codec(false), false),
+        new DefaultJournal<>(context(backend, readers, queueCapacity), created, codec(false)),
         readers);
   }
 

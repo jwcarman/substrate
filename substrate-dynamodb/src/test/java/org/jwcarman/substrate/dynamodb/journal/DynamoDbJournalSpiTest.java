@@ -27,6 +27,7 @@ import java.util.Map;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
+import org.jwcarman.substrate.core.journal.JournalRef;
 import org.mockito.ArgumentCaptor;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
@@ -51,7 +52,9 @@ class DynamoDbJournalSpiTest {
   @Test
   void appendPutsItemWithCorrectFields() {
     journal.append(
-        "substrate:journal:test", "hello".getBytes(StandardCharsets.UTF_8), Duration.ofHours(1));
+        JournalRef.untold("substrate:journal:test"),
+        "hello".getBytes(StandardCharsets.UTF_8),
+        Duration.ofHours(1));
 
     ArgumentCaptor<PutItemRequest> captor = ArgumentCaptor.forClass(PutItemRequest.class);
     verify(client).putItem(captor.capture());
@@ -73,7 +76,7 @@ class DynamoDbJournalSpiTest {
   void appendReturnsUuidV7Id() {
     String id =
         journal.append(
-            "substrate:journal:test",
+            JournalRef.untold("substrate:journal:test"),
             "hello".getBytes(StandardCharsets.UTF_8),
             Duration.ofHours(1));
     assertThat(id).matches("[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}");
@@ -84,7 +87,9 @@ class DynamoDbJournalSpiTest {
     DynamoDbJournalSpi noTtlJournal =
         new DynamoDbJournalSpi(client, "substrate:journal:", "substrate_journal");
     noTtlJournal.append(
-        "substrate:journal:test", "data".getBytes(StandardCharsets.UTF_8), Duration.ZERO);
+        JournalRef.untold("substrate:journal:test"),
+        "data".getBytes(StandardCharsets.UTF_8),
+        Duration.ZERO);
 
     ArgumentCaptor<PutItemRequest> captor = ArgumentCaptor.forClass(PutItemRequest.class);
     verify(client).putItem(captor.capture());
@@ -94,7 +99,7 @@ class DynamoDbJournalSpiTest {
 
   @Test
   void completePutsCompletionMarker() {
-    journal.complete("substrate:journal:test", Duration.ofHours(1));
+    journal.complete(JournalRef.untold("substrate:journal:test"), Duration.ofHours(1));
 
     ArgumentCaptor<PutItemRequest> captor = ArgumentCaptor.forClass(PutItemRequest.class);
     verify(client).putItem(captor.capture());
@@ -109,7 +114,8 @@ class DynamoDbJournalSpiTest {
     when(client.query(any(QueryRequest.class)))
         .thenReturn(QueryResponse.builder().items(List.of()).build());
 
-    journal.readAfter("substrate:journal:test", "00000000-0000-0000-0000-000000000000");
+    journal.readAfter(
+        JournalRef.untold("substrate:journal:test"), "00000000-0000-0000-0000-000000000000");
 
     ArgumentCaptor<QueryRequest> captor = ArgumentCaptor.forClass(QueryRequest.class);
     verify(client).query(captor.capture());
@@ -125,7 +131,7 @@ class DynamoDbJournalSpiTest {
     when(client.query(any(QueryRequest.class)))
         .thenReturn(QueryResponse.builder().items(List.of()).build());
 
-    journal.readLast("substrate:journal:test", 5);
+    journal.readLast(JournalRef.untold("substrate:journal:test"), 5);
 
     ArgumentCaptor<QueryRequest> captor = ArgumentCaptor.forClass(QueryRequest.class);
     verify(client).query(captor.capture());

@@ -32,6 +32,7 @@ import org.junit.jupiter.api.DisplayNameGeneration;
 import org.junit.jupiter.api.DisplayNameGenerator.ReplaceUnderscores;
 import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
+import org.jwcarman.substrate.core.journal.JournalRef;
 import org.jwcarman.substrate.core.journal.RawJournalEntry;
 import org.jwcarman.substrate.journal.JournalAlreadyExistsException;
 import org.jwcarman.substrate.journal.JournalCompletedException;
@@ -48,28 +49,33 @@ class InMemoryJournalSpiTest {
     journal = new InMemoryJournalSpi(100);
   }
 
+  /** The live journal at a key, or one that isn't there. */
+  private static JournalRef ref(InMemoryJournalSpi spi, String key) {
+    return spi.find(key).orElseGet(() -> JournalRef.untold(key));
+  }
+
   @Test
   void existsReturnsFalseForNeverCreatedKey() {
-    assertThat(journal.exists(KEY)).isFalse();
+    assertThat(journal.find(KEY)).isEmpty();
   }
 
   @Test
   void existsReturnsTrueForCreatedKey() {
     journal.create(KEY, Duration.ofHours(1));
-    assertThat(journal.exists(KEY)).isTrue();
+    assertThat(journal.find(KEY)).isPresent();
   }
 
   @Test
   void existsReturnsFalseAfterExpiry() {
     journal.create(KEY, Duration.ofMillis(1));
-    await().atMost(Duration.ofSeconds(2)).until(() -> !journal.exists(KEY));
+    await().atMost(Duration.ofSeconds(2)).until(() -> !journal.find(KEY).isPresent());
   }
 
   @Test
   void createMakesJournalAvailableForAppends() {
     journal.create(KEY, Duration.ofHours(1));
 
-    String id = journal.append(KEY, "data".getBytes(UTF_8), Duration.ofHours(1));
+    String id = journal.append(ref(journal, KEY), "data".getBytes(UTF_8), Duration.ofHours(1));
 
     assertNotNull(id);
   }
@@ -95,9 +101,9 @@ class InMemoryJournalSpiTest {
   @Test
   void appendReturnsMonotonicallyIncreasingIds() {
     journal.create(KEY, Duration.ofHours(1));
-    String id1 = journal.append(KEY, "data1".getBytes(UTF_8), Duration.ofHours(1));
-    String id2 = journal.append(KEY, "data2".getBytes(UTF_8), Duration.ofHours(1));
-    String id3 = journal.append(KEY, "data3".getBytes(UTF_8), Duration.ofHours(1));
+    String id1 = journal.append(ref(journal, KEY), "data1".getBytes(UTF_8), Duration.ofHours(1));
+    String id2 = journal.append(ref(journal, KEY), "data2".getBytes(UTF_8), Duration.ofHours(1));
+    String id3 = journal.append(ref(journal, KEY), "data3".getBytes(UTF_8), Duration.ofHours(1));
 
     assertTrue(parseId(id1) < parseId(id2));
     assertTrue(parseId(id2) < parseId(id3));
@@ -106,15 +112,16 @@ class InMemoryJournalSpiTest {
   @Test
   void appendResetsInactivityTimer() throws InterruptedException {
     journal.create(KEY, Duration.ofMillis(200));
-    journal.append(KEY, "data1".getBytes(UTF_8), Duration.ofHours(1));
+    journal.append(ref(journal, KEY), "data1".getBytes(UTF_8), Duration.ofHours(1));
 
     // Wait a bit, then append again to reset the timer
     new CountDownLatch(1).await(100, TimeUnit.MILLISECONDS);
-    journal.append(KEY, "data2".getBytes(UTF_8), Duration.ofHours(1));
+    journal.append(ref(journal, KEY), "data2".getBytes(UTF_8), Duration.ofHours(1));
 
     // Wait a bit more — journal should still be alive because append reset the timer
     new CountDownLatch(1).await(100, TimeUnit.MILLISECONDS);
-    assertDoesNotThrow(() -> journal.append(KEY, "data3".getBytes(UTF_8), Duration.ofHours(1)));
+    assertDoesNotThrow(
+        () -> journal.append(ref(journal, KEY), "data3".getBytes(UTF_8), Duration.ofHours(1)));
   }
 
   @Test
@@ -126,7 +133,7 @@ class InMemoryJournalSpiTest {
     await()
         .atMost(Duration.ofSeconds(2))
         .untilAsserted(() ->
-            assertThatThrownBy(() -> journal.append(KEY, data, oneHour))
+            assertThatThrownBy(() -> journal.append(ref(journal, KEY), data, oneHour))
                 .isInstanceOf(JournalExpiredException.class));
   }
 
@@ -134,30 +141,30 @@ class InMemoryJournalSpiTest {
   void appendOnNonExistentJournalThrowsJournalExpiredException() {
     byte[] data = "data".getBytes(UTF_8);
     Duration oneHour = Duration.ofHours(1);
-    assertThatThrownBy(() -> journal.append(KEY, data, oneHour))
+    assertThatThrownBy(() -> journal.append(ref(journal, KEY), data, oneHour))
         .isInstanceOf(JournalExpiredException.class);
   }
 
   @Test
   void appendOnCompletedJournalThrowsJournalCompletedException() {
     journal.create(KEY, Duration.ofHours(1));
-    journal.append(KEY, "data1".getBytes(UTF_8), Duration.ofHours(1));
-    journal.complete(KEY, Duration.ofHours(1));
+    journal.append(ref(journal, KEY), "data1".getBytes(UTF_8), Duration.ofHours(1));
+    journal.complete(ref(journal, KEY), Duration.ofHours(1));
 
     byte[] data2 = "data2".getBytes(UTF_8);
     Duration oneHour = Duration.ofHours(1);
-    assertThatThrownBy(() -> journal.append(KEY, data2, oneHour))
+    assertThatThrownBy(() -> journal.append(ref(journal, KEY), data2, oneHour))
         .isInstanceOf(JournalCompletedException.class);
   }
 
   @Test
   void appendAndReadAfterReturnsEntriesAfterCursor() {
     journal.create(KEY, Duration.ofHours(1));
-    String id1 = journal.append(KEY, "data1".getBytes(UTF_8), Duration.ofHours(1));
-    String id2 = journal.append(KEY, "data2".getBytes(UTF_8), Duration.ofHours(1));
-    String id3 = journal.append(KEY, "data3".getBytes(UTF_8), Duration.ofHours(1));
+    String id1 = journal.append(ref(journal, KEY), "data1".getBytes(UTF_8), Duration.ofHours(1));
+    String id2 = journal.append(ref(journal, KEY), "data2".getBytes(UTF_8), Duration.ofHours(1));
+    String id3 = journal.append(ref(journal, KEY), "data3".getBytes(UTF_8), Duration.ofHours(1));
 
-    List<RawJournalEntry> entries = journal.readAfter(KEY, id1);
+    List<RawJournalEntry> entries = journal.readAfter(ref(journal, KEY), id1);
 
     assertEquals(2, entries.size());
     assertEquals(id2, entries.get(0).id());
@@ -167,28 +174,28 @@ class InMemoryJournalSpiTest {
   @Test
   void readAfterWithZeroCursorReturnsAllEntries() {
     journal.create(KEY, Duration.ofHours(1));
-    journal.append(KEY, "data1".getBytes(UTF_8), Duration.ofHours(1));
-    journal.append(KEY, "data2".getBytes(UTF_8), Duration.ofHours(1));
+    journal.append(ref(journal, KEY), "data1".getBytes(UTF_8), Duration.ofHours(1));
+    journal.append(ref(journal, KEY), "data2".getBytes(UTF_8), Duration.ofHours(1));
 
-    List<RawJournalEntry> entries = journal.readAfter(KEY, "0-0");
+    List<RawJournalEntry> entries = journal.readAfter(ref(journal, KEY), "0-0");
 
     assertEquals(2, entries.size());
   }
 
   @Test
   void readAfterOnNonExistentKeyReturnsEmpty() {
-    assertThat(journal.readAfter("nonexistent", "0-0")).isEmpty();
+    assertThat(journal.readAfter(ref(journal, "nonexistent"), "0-0")).isEmpty();
   }
 
   @Test
   void readLastReturnsLastNEntriesInOrder() {
     journal.create(KEY, Duration.ofHours(1));
-    journal.append(KEY, "data1".getBytes(UTF_8), Duration.ofHours(1));
-    journal.append(KEY, "data2".getBytes(UTF_8), Duration.ofHours(1));
-    journal.append(KEY, "data3".getBytes(UTF_8), Duration.ofHours(1));
-    journal.append(KEY, "data4".getBytes(UTF_8), Duration.ofHours(1));
+    journal.append(ref(journal, KEY), "data1".getBytes(UTF_8), Duration.ofHours(1));
+    journal.append(ref(journal, KEY), "data2".getBytes(UTF_8), Duration.ofHours(1));
+    journal.append(ref(journal, KEY), "data3".getBytes(UTF_8), Duration.ofHours(1));
+    journal.append(ref(journal, KEY), "data4".getBytes(UTF_8), Duration.ofHours(1));
 
-    List<RawJournalEntry> entries = journal.readLast(KEY, 2);
+    List<RawJournalEntry> entries = journal.readLast(ref(journal, KEY), 2);
 
     assertEquals(2, entries.size());
     assertArrayEquals("data3".getBytes(UTF_8), entries.get(0).data());
@@ -198,17 +205,17 @@ class InMemoryJournalSpiTest {
   @Test
   void readLastWithCountExceedingSizeReturnsAll() {
     journal.create(KEY, Duration.ofHours(1));
-    journal.append(KEY, "data1".getBytes(UTF_8), Duration.ofHours(1));
-    journal.append(KEY, "data2".getBytes(UTF_8), Duration.ofHours(1));
+    journal.append(ref(journal, KEY), "data1".getBytes(UTF_8), Duration.ofHours(1));
+    journal.append(ref(journal, KEY), "data2".getBytes(UTF_8), Duration.ofHours(1));
 
-    List<RawJournalEntry> entries = journal.readLast(KEY, 10);
+    List<RawJournalEntry> entries = journal.readLast(ref(journal, KEY), 10);
 
     assertEquals(2, entries.size());
   }
 
   @Test
   void readLastOnNonExistentKeyReturnsEmpty() {
-    assertThat(journal.readLast("nonexistent", 5)).isEmpty();
+    assertThat(journal.readLast(ref(journal, "nonexistent"), 5)).isEmpty();
   }
 
   @Test
@@ -216,13 +223,13 @@ class InMemoryJournalSpiTest {
     InMemoryJournalSpi smallJournal = new InMemoryJournalSpi(3);
     smallJournal.create(KEY, Duration.ofHours(1));
 
-    smallJournal.append(KEY, "data1".getBytes(UTF_8), Duration.ofHours(1));
-    smallJournal.append(KEY, "data2".getBytes(UTF_8), Duration.ofHours(1));
-    smallJournal.append(KEY, "data3".getBytes(UTF_8), Duration.ofHours(1));
-    smallJournal.append(KEY, "data4".getBytes(UTF_8), Duration.ofHours(1));
-    smallJournal.append(KEY, "data5".getBytes(UTF_8), Duration.ofHours(1));
+    smallJournal.append(ref(smallJournal, KEY), "data1".getBytes(UTF_8), Duration.ofHours(1));
+    smallJournal.append(ref(smallJournal, KEY), "data2".getBytes(UTF_8), Duration.ofHours(1));
+    smallJournal.append(ref(smallJournal, KEY), "data3".getBytes(UTF_8), Duration.ofHours(1));
+    smallJournal.append(ref(smallJournal, KEY), "data4".getBytes(UTF_8), Duration.ofHours(1));
+    smallJournal.append(ref(smallJournal, KEY), "data5".getBytes(UTF_8), Duration.ofHours(1));
 
-    List<RawJournalEntry> entries = smallJournal.readAfter(KEY, "0-0");
+    List<RawJournalEntry> entries = smallJournal.readAfter(ref(smallJournal, KEY), "0-0");
 
     assertEquals(3, entries.size());
     assertArrayEquals("data3".getBytes(UTF_8), entries.get(0).data());
@@ -233,20 +240,20 @@ class InMemoryJournalSpiTest {
   @Test
   void deleteRemovesJournal() {
     journal.create(KEY, Duration.ofHours(1));
-    journal.append(KEY, "data1".getBytes(UTF_8), Duration.ofHours(1));
+    journal.append(ref(journal, KEY), "data1".getBytes(UTF_8), Duration.ofHours(1));
 
-    journal.delete(KEY);
+    journal.delete(ref(journal, KEY));
 
-    assertThatThrownBy(() -> journal.readAfter(KEY, "0-0"))
+    assertThatThrownBy(() -> journal.readAfter(ref(journal, KEY), "0-0"))
         .isInstanceOf(JournalExpiredException.class);
   }
 
   @Test
   void appendPreservesEntryFields() {
     journal.create(KEY, Duration.ofHours(1));
-    String id = journal.append(KEY, "myData".getBytes(UTF_8), Duration.ofHours(1));
+    String id = journal.append(ref(journal, KEY), "myData".getBytes(UTF_8), Duration.ofHours(1));
 
-    List<RawJournalEntry> entries = journal.readAfter(KEY, "0-0");
+    List<RawJournalEntry> entries = journal.readAfter(ref(journal, KEY), "0-0");
 
     assertEquals(1, entries.size());
     RawJournalEntry stored = entries.getFirst();
@@ -259,9 +266,9 @@ class InMemoryJournalSpiTest {
   @Test
   void readAfterHandlesIdWithoutDash() {
     journal.create(KEY, Duration.ofHours(1));
-    journal.append(KEY, "data1".getBytes(UTF_8), Duration.ofHours(1));
+    journal.append(ref(journal, KEY), "data1".getBytes(UTF_8), Duration.ofHours(1));
 
-    List<RawJournalEntry> entries = journal.readAfter(KEY, "0");
+    List<RawJournalEntry> entries = journal.readAfter(ref(journal, KEY), "0");
 
     assertEquals(1, entries.size());
   }
@@ -274,77 +281,78 @@ class InMemoryJournalSpiTest {
     journal.create(key1, Duration.ofHours(1));
     journal.create(key2, Duration.ofHours(1));
 
-    journal.append(key1, "data1".getBytes(UTF_8), Duration.ofHours(1));
-    journal.append(key2, "data2".getBytes(UTF_8), Duration.ofHours(1));
+    journal.append(ref(journal, key1), "data1".getBytes(UTF_8), Duration.ofHours(1));
+    journal.append(ref(journal, key2), "data2".getBytes(UTF_8), Duration.ofHours(1));
 
-    assertEquals(1, journal.readAfter(key1, "0-0").size());
-    assertEquals(1, journal.readAfter(key2, "0-0").size());
+    assertEquals(1, journal.readAfter(ref(journal, key1), "0-0").size());
+    assertEquals(1, journal.readAfter(ref(journal, key2), "0-0").size());
 
-    journal.delete(key1);
+    journal.delete(ref(journal, key1));
 
-    assertThatThrownBy(() -> journal.readAfter(key1, "0-0"))
+    assertThatThrownBy(() -> journal.readAfter(ref(journal, key1), "0-0"))
         .isInstanceOf(JournalExpiredException.class);
-    assertEquals(1, journal.readAfter(key2, "0-0").size());
+    assertEquals(1, journal.readAfter(ref(journal, key2), "0-0").size());
   }
 
   @Test
   void completeBlocksFurtherAppends() {
     journal.create(KEY, Duration.ofHours(1));
-    journal.append(KEY, "data1".getBytes(UTF_8), Duration.ofHours(1));
-    journal.complete(KEY, Duration.ofHours(1));
+    journal.append(ref(journal, KEY), "data1".getBytes(UTF_8), Duration.ofHours(1));
+    journal.complete(ref(journal, KEY), Duration.ofHours(1));
 
     byte[] data2 = "data2".getBytes(UTF_8);
     Duration oneHour = Duration.ofHours(1);
-    assertThrows(JournalCompletedException.class, () -> journal.append(KEY, data2, oneHour));
+    assertThrows(
+        JournalCompletedException.class, () -> journal.append(ref(journal, KEY), data2, oneHour));
   }
 
   @Test
   void completeUpdatesRetentionOnSecondCall() {
     journal.create(KEY, Duration.ofHours(1));
-    journal.append(KEY, "data1".getBytes(UTF_8), Duration.ofHours(1));
-    journal.complete(KEY, Duration.ofMillis(50));
+    journal.append(ref(journal, KEY), "data1".getBytes(UTF_8), Duration.ofHours(1));
+    journal.complete(ref(journal, KEY), Duration.ofMillis(50));
 
     // Update with longer retention — should still be readable
-    journal.complete(KEY, Duration.ofHours(1));
+    journal.complete(ref(journal, KEY), Duration.ofHours(1));
 
-    List<RawJournalEntry> entries = journal.readAfter(KEY, "0-0");
+    List<RawJournalEntry> entries = journal.readAfter(ref(journal, KEY), "0-0");
     assertThat(entries).hasSize(1);
   }
 
   @Test
   void completedJournalReadsStillWork() {
     journal.create(KEY, Duration.ofHours(1));
-    journal.append(KEY, "data1".getBytes(UTF_8), Duration.ofHours(1));
-    journal.complete(KEY, Duration.ofHours(1));
+    journal.append(ref(journal, KEY), "data1".getBytes(UTF_8), Duration.ofHours(1));
+    journal.complete(ref(journal, KEY), Duration.ofHours(1));
 
-    List<RawJournalEntry> entries = journal.readAfter(KEY, "0-0");
+    List<RawJournalEntry> entries = journal.readAfter(ref(journal, KEY), "0-0");
     assertThat(entries).hasSize(1);
   }
 
   @Test
   void completedJournalExpiresAfterRetentionTtl() {
     journal.create(KEY, Duration.ofHours(1));
-    journal.append(KEY, "data1".getBytes(UTF_8), Duration.ofHours(1));
-    journal.complete(KEY, Duration.ofMillis(50));
+    journal.append(ref(journal, KEY), "data1".getBytes(UTF_8), Duration.ofHours(1));
+    journal.complete(ref(journal, KEY), Duration.ofMillis(50));
 
     await()
         .atMost(Duration.ofSeconds(2))
         .untilAsserted(() ->
-            assertThatThrownBy(() -> journal.readAfter(KEY, "0-0"))
+            assertThatThrownBy(() -> journal.readAfter(ref(journal, KEY), "0-0"))
                 .isInstanceOf(JournalExpiredException.class));
   }
 
   @Test
   void activeJournalExpiresViaInactivityTimeout() {
     journal.create(KEY, Duration.ofMillis(50));
-    journal.append(KEY, "data1".getBytes(UTF_8), Duration.ofHours(1));
+    journal.append(ref(journal, KEY), "data1".getBytes(UTF_8), Duration.ofHours(1));
 
     byte[] data2 = "data2".getBytes(UTF_8);
     Duration oneHour = Duration.ofHours(1);
     await()
         .atMost(Duration.ofSeconds(2))
         .untilAsserted(() ->
-            assertThatThrownBy(() -> journal.append(KEY, data2, oneHour))
+            assertThatThrownBy(() -> journal.append(ref(journal, KEY), data2, oneHour))
                 .isInstanceOf(JournalExpiredException.class));
   }
 
@@ -356,57 +364,60 @@ class InMemoryJournalSpiTest {
     await()
         .atMost(Duration.ofSeconds(2))
         .untilAsserted(() ->
-            assertThatThrownBy(() -> journal.complete(KEY, oneHour))
+            assertThatThrownBy(() -> journal.complete(ref(journal, KEY), oneHour))
                 .isInstanceOf(JournalExpiredException.class));
   }
 
   @Test
   void deleteRemovesCompletedStatus() {
     journal.create(KEY, Duration.ofHours(1));
-    journal.append(KEY, "data1".getBytes(UTF_8), Duration.ofHours(1));
-    journal.complete(KEY, Duration.ofHours(1));
+    journal.append(ref(journal, KEY), "data1".getBytes(UTF_8), Duration.ofHours(1));
+    journal.complete(ref(journal, KEY), Duration.ofHours(1));
 
-    journal.delete(KEY);
+    journal.delete(ref(journal, KEY));
 
     journal.create(KEY, Duration.ofHours(1));
-    assertDoesNotThrow(() -> journal.append(KEY, "data3".getBytes(UTF_8), Duration.ofHours(1)));
+    assertDoesNotThrow(
+        () -> journal.append(ref(journal, KEY), "data3".getBytes(UTF_8), Duration.ofHours(1)));
   }
 
   @Test
   void isCompleteReturnsTrueForCompletedJournal() {
     journal.create(KEY, Duration.ofHours(1));
-    journal.append(KEY, "data1".getBytes(UTF_8), Duration.ofHours(1));
-    journal.complete(KEY, Duration.ofHours(1));
+    journal.append(ref(journal, KEY), "data1".getBytes(UTF_8), Duration.ofHours(1));
+    journal.complete(ref(journal, KEY), Duration.ofHours(1));
 
-    assertTrue(journal.isComplete(KEY));
+    assertTrue(journal.isComplete(ref(journal, KEY)));
   }
 
   @Test
   void isCompleteReturnsFalseForActiveJournal() {
     journal.create(KEY, Duration.ofHours(1));
-    journal.append(KEY, "data1".getBytes(UTF_8), Duration.ofHours(1));
+    journal.append(ref(journal, KEY), "data1".getBytes(UTF_8), Duration.ofHours(1));
 
-    assertFalse(journal.isComplete(KEY));
+    assertFalse(journal.isComplete(ref(journal, KEY)));
   }
 
   @Test
   void isCompleteReturnsFalseForExpiredJournal() {
     journal.create(KEY, Duration.ofMillis(50));
-    journal.append(KEY, "data1".getBytes(UTF_8), Duration.ofHours(1));
-    journal.complete(KEY, Duration.ofMillis(50));
+    journal.append(ref(journal, KEY), "data1".getBytes(UTF_8), Duration.ofHours(1));
+    journal.complete(ref(journal, KEY), Duration.ofMillis(50));
 
-    await().atMost(Duration.ofSeconds(2)).untilAsserted(() -> assertFalse(journal.isComplete(KEY)));
+    await()
+        .atMost(Duration.ofSeconds(2))
+        .untilAsserted(() -> assertFalse(journal.isComplete(ref(journal, KEY))));
   }
 
   @Test
   void expiredEntriesAreExcludedFromReads() {
     journal.create(KEY, Duration.ofHours(1));
-    journal.append(KEY, "short-lived".getBytes(UTF_8), Duration.ofMillis(50));
+    journal.append(ref(journal, KEY), "short-lived".getBytes(UTF_8), Duration.ofMillis(50));
 
     await()
         .atMost(Duration.ofSeconds(2))
         .untilAsserted(() -> {
-          List<RawJournalEntry> entries = journal.readAfter(KEY, "0-0");
+          List<RawJournalEntry> entries = journal.readAfter(ref(journal, KEY), "0-0");
           assertTrue(entries.isEmpty());
         });
   }
@@ -414,31 +425,31 @@ class InMemoryJournalSpiTest {
   @Test
   void zeroEntryTtlStoresEntryWithoutExpiry() {
     journal.create(KEY, Duration.ofHours(1));
-    journal.append(KEY, "no-ttl".getBytes(UTF_8), Duration.ZERO);
+    journal.append(ref(journal, KEY), "no-ttl".getBytes(UTF_8), Duration.ZERO);
 
-    assertThat(journal.readAfter(KEY, "0-0")).hasSize(1);
-    assertThat(journal.readLast(KEY, 10)).hasSize(1);
+    assertThat(journal.readAfter(ref(journal, KEY), "0-0")).hasSize(1);
+    assertThat(journal.readLast(ref(journal, KEY), 10)).hasSize(1);
   }
 
   @Test
   void zeroRetentionTtlKeepsCompletedJournalReadable() {
     journal.create(KEY, Duration.ofHours(1));
-    journal.append(KEY, "data1".getBytes(UTF_8), Duration.ofHours(1));
-    journal.complete(KEY, Duration.ZERO);
+    journal.append(ref(journal, KEY), "data1".getBytes(UTF_8), Duration.ofHours(1));
+    journal.complete(ref(journal, KEY), Duration.ZERO);
 
     await()
         .during(Duration.ofMillis(100))
         .atMost(Duration.ofSeconds(2))
         .untilAsserted(() -> {
-          assertThat(journal.isComplete(KEY)).isTrue();
-          assertThat(journal.readAfter(KEY, "0-0")).hasSize(1);
+          assertThat(journal.isComplete(ref(journal, KEY))).isTrue();
+          assertThat(journal.readAfter(ref(journal, KEY), "0-0")).hasSize(1);
         });
   }
 
   @Test
   void sweepRemovesDeadJournals() {
     journal.create(KEY, Duration.ofMillis(50));
-    journal.append(KEY, "data".getBytes(UTF_8), Duration.ofHours(1));
+    journal.append(ref(journal, KEY), "data".getBytes(UTF_8), Duration.ofHours(1));
 
     await()
         .atMost(Duration.ofSeconds(2))
@@ -462,7 +473,7 @@ class InMemoryJournalSpiTest {
   @Test
   void sweepReturnsZeroWhenNothingExpired() {
     journal.create(KEY, Duration.ofHours(1));
-    journal.append(KEY, "alive".getBytes(UTF_8), Duration.ofSeconds(10));
+    journal.append(ref(journal, KEY), "alive".getBytes(UTF_8), Duration.ofSeconds(10));
 
     assertThat(journal.sweep(1000)).isZero();
   }
@@ -472,34 +483,36 @@ class InMemoryJournalSpiTest {
     InMemoryJournalSpi defaultJournal = new InMemoryJournalSpi();
     defaultJournal.create(KEY, Duration.ofHours(1));
 
-    String id = defaultJournal.append(KEY, "data".getBytes(UTF_8), Duration.ofHours(1));
+    String id =
+        defaultJournal.append(
+            ref(defaultJournal, KEY), "data".getBytes(UTF_8), Duration.ofHours(1));
 
     assertNotNull(id);
-    List<RawJournalEntry> entries = defaultJournal.readAfter(KEY, "0-0");
+    List<RawJournalEntry> entries = defaultJournal.readAfter(ref(defaultJournal, KEY), "0-0");
     assertEquals(1, entries.size());
   }
 
   @Test
   void readLastOnExpiredActiveJournalThrowsJournalExpiredException() {
     journal.create(KEY, Duration.ofMillis(50));
-    journal.append(KEY, "data1".getBytes(UTF_8), Duration.ofHours(1));
+    journal.append(ref(journal, KEY), "data1".getBytes(UTF_8), Duration.ofHours(1));
 
     await()
         .atMost(Duration.ofSeconds(2))
         .untilAsserted(() ->
-            assertThatThrownBy(() -> journal.readLast(KEY, 5))
+            assertThatThrownBy(() -> journal.readLast(ref(journal, KEY), 5))
                 .isInstanceOf(JournalExpiredException.class));
   }
 
   @Test
   void readAfterOnExpiredActiveJournalThrowsJournalExpiredException() {
     journal.create(KEY, Duration.ofMillis(50));
-    journal.append(KEY, "data1".getBytes(UTF_8), Duration.ofHours(1));
+    journal.append(ref(journal, KEY), "data1".getBytes(UTF_8), Duration.ofHours(1));
 
     await()
         .atMost(Duration.ofSeconds(2))
         .untilAsserted(() ->
-            assertThatThrownBy(() -> journal.readAfter(KEY, "0-0"))
+            assertThatThrownBy(() -> journal.readAfter(ref(journal, KEY), "0-0"))
                 .isInstanceOf(JournalExpiredException.class));
   }
 
@@ -553,18 +566,18 @@ class InMemoryJournalSpiTest {
       String key = journal.journalKey("id-order-" + System.nanoTime());
       journal.create(key, Duration.ofHours(1));
       for (int i = 0; i < 100; i++) {
-        journal.append(key, new byte[] {(byte) i}, Duration.ofHours(1));
+        journal.append(ref(journal, key), new byte[] {(byte) i}, Duration.ofHours(1));
       }
-      List<String> ids = journal.readLast(key, 100).stream().map(RawJournalEntry::id).toList();
+      List<String> ids =
+          journal.readLast(ref(journal, key), 100).stream().map(RawJournalEntry::id).toList();
 
       assertThat(ids).hasSize(100);
-      assertThat(ids.stream().sorted(journal.idOrder().orElseThrow()))
-          .containsExactlyElementsOf(ids);
+      assertThat(ids.stream().sorted(journal.idOrder())).containsExactlyElementsOf(ids);
     }
 
     @Test
     void an_id_in_another_format_is_rejected() {
-      Comparator<String> order = journal.idOrder().orElseThrow();
+      Comparator<String> order = journal.idOrder();
 
       assertThat(List.of("", "$", "-1", "not-an-id"))
           .allSatisfy(

@@ -22,11 +22,13 @@ import java.util.Comparator;
 import java.util.LinkedList;
 import java.util.List;
 import java.util.Optional;
+import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.ConcurrentMap;
 import java.util.concurrent.atomic.AtomicLong;
 import org.jwcarman.substrate.core.journal.AbstractJournalSpi;
 import org.jwcarman.substrate.core.journal.JournalIdOrder;
+import org.jwcarman.substrate.core.journal.JournalRef;
 import org.jwcarman.substrate.core.journal.RawJournalEntry;
 import org.jwcarman.substrate.journal.JournalAlreadyExistsException;
 import org.jwcarman.substrate.journal.JournalCompletedException;
@@ -43,12 +45,15 @@ public class InMemoryJournalSpi extends AbstractJournalSpi {
   private static final int DEFAULT_MAX_LEN = 100_000;
 
   private sealed interface State permits Active, Completed {
+    String token();
+
     boolean isDead(Instant now);
 
     BoundedEntryList entries();
   }
 
-  private record Active(Instant lastAppendAt, Duration inactivityTtl, BoundedEntryList entries)
+  private record Active(
+      String token, Instant lastAppendAt, Duration inactivityTtl, BoundedEntryList entries)
       implements State {
     @Override
     public boolean isDead(Instant now) {
@@ -56,7 +61,8 @@ public class InMemoryJournalSpi extends AbstractJournalSpi {
     }
   }
 
-  private record Completed(Instant completedAt, Duration retentionTtl, BoundedEntryList entries)
+  private record Completed(
+      String token, Instant completedAt, Duration retentionTtl, BoundedEntryList entries)
       implements State {
     @Override
     public boolean isDead(Instant now) {
@@ -89,9 +95,10 @@ public class InMemoryJournalSpi extends AbstractJournalSpi {
   }
 
   @Override
-  public void create(String key, Duration inactivityTtl) {
+  public JournalRef create(String key, Duration inactivityTtl) {
     Instant now = Instant.now();
-    State newState = new Active(now, inactivityTtl, new BoundedEntryList(maxLen));
+    String token = UUID.randomUUID().toString();
+    State newState = new Active(token, now, inactivityTtl, new BoundedEntryList(maxLen));
     State existing = store.putIfAbsent(key, newState);
     if (existing != null) {
       if (!existing.isDead(now)) {
@@ -100,10 +107,12 @@ public class InMemoryJournalSpi extends AbstractJournalSpi {
       // Dead journal — replace it
       store.put(key, newState);
     }
+    return new JournalRef(key, token);
   }
 
   @Override
-  public String append(String key, byte[] data, Duration entryTtl) {
+  public String append(JournalRef journal, byte[] data, Duration entryTtl) {
+    String key = journal.key();
     Instant now = Instant.now();
     String entryId = counter.incrementAndGet() + "-0";
     Instant expiresAt = expiryOf(now, entryTtl);
@@ -112,13 +121,13 @@ public class InMemoryJournalSpi extends AbstractJournalSpi {
     store.compute(
         key,
         (k, state) -> {
-          if (state == null || state.isDead(now)) {
+          if (state == null || !isAt(journal, state) || state.isDead(now)) {
             throw new JournalExpiredException(k);
           }
           return switch (state) {
             case Active active -> {
               active.entries().add(entry, expiresAt);
-              yield new Active(now, active.inactivityTtl(), active.entries());
+              yield new Active(active.token(), now, active.inactivityTtl(), active.entries());
             }
             case Completed _ -> throw new JournalCompletedException(k);
           };
@@ -128,17 +137,21 @@ public class InMemoryJournalSpi extends AbstractJournalSpi {
   }
 
   @Override
-  public Optional<Comparator<String>> idOrder() {
-    return Optional.of(JournalIdOrder.byNumberAndSequence());
+  public Comparator<String> idOrder() {
+    return JournalIdOrder.byNumberAndSequence();
   }
 
   @Override
-  public List<RawJournalEntry> readAfter(String key, String afterId) {
+  public List<RawJournalEntry> readAfter(JournalRef journal, String afterId) {
+    String key = journal.key();
     Instant now = Instant.now();
     State state = store.get(key);
     if (state == null) {
       throwIfTombstoned(key, now);
       return List.of();
+    }
+    if (!isAt(journal, state)) {
+      throw new JournalExpiredException(key);
     }
     if (state.isDead(now)) {
       tombstone(key, now);
@@ -153,12 +166,16 @@ public class InMemoryJournalSpi extends AbstractJournalSpi {
   }
 
   @Override
-  public List<RawJournalEntry> readLast(String key, int count) {
+  public List<RawJournalEntry> readLast(JournalRef journal, int count) {
+    String key = journal.key();
     Instant now = Instant.now();
     State state = store.get(key);
     if (state == null) {
       throwIfTombstoned(key, now);
       return List.of();
+    }
+    if (!isAt(journal, state)) {
+      throw new JournalExpiredException(key);
     }
     if (state.isDead(now)) {
       tombstone(key, now);
@@ -191,34 +208,38 @@ public class InMemoryJournalSpi extends AbstractJournalSpi {
   }
 
   @Override
-  public void complete(String key, Duration retentionTtl) {
+  public void complete(JournalRef journal, Duration retentionTtl) {
+    String key = journal.key();
     Instant now = Instant.now();
     store.compute(
         key,
         (k, state) -> {
-          if (state == null || state.isDead(now)) {
+          if (state == null || !isAt(journal, state) || state.isDead(now)) {
             throw new JournalExpiredException(k);
           }
           return switch (state) {
-            case Active active -> new Completed(now, retentionTtl, active.entries());
+            case Active active ->
+                new Completed(active.token(), now, retentionTtl, active.entries());
             case Completed completed ->
-                new Completed(completed.completedAt(), retentionTtl, completed.entries());
+                new Completed(
+                    completed.token(), completed.completedAt(), retentionTtl, completed.entries());
           };
         });
   }
 
   @Override
-  public boolean exists(String key) {
+  public Optional<JournalRef> find(String key) {
     Instant now = Instant.now();
-    State state = store.get(key);
-    return state != null && !state.isDead(now);
+    return Optional.ofNullable(store.get(key))
+        .filter(state -> !state.isDead(now))
+        .map(state -> new JournalRef(key, state.token()));
   }
 
   @Override
-  public boolean isComplete(String key) {
+  public boolean isComplete(JournalRef journal) {
     Instant now = Instant.now();
-    State state = store.get(key);
-    return state instanceof Completed && !state.isDead(now);
+    State state = store.get(journal.key());
+    return state instanceof Completed && isAt(journal, state) && !state.isDead(now);
   }
 
   @Override
@@ -245,10 +266,14 @@ public class InMemoryJournalSpi extends AbstractJournalSpi {
   }
 
   @Override
-  public void delete(String key) {
-    if (store.remove(key) != null) {
-      tombstone(key, Instant.now());
+  public boolean delete(JournalRef journal) {
+    String key = journal.key();
+    State state = store.get(key);
+    if (state == null || !isAt(journal, state) || !store.remove(key, state)) {
+      return false;
     }
+    tombstone(key, Instant.now());
+    return true;
   }
 
   /**
@@ -258,6 +283,10 @@ public class InMemoryJournalSpi extends AbstractJournalSpi {
    */
   private static Instant expiryOf(Instant now, Duration entryTtl) {
     return entryTtl.isZero() ? Instant.MAX : now.plus(entryTtl);
+  }
+
+  private static boolean isAt(JournalRef journal, State state) {
+    return state.token().equals(journal.token());
   }
 
   private static long parseId(String id) {

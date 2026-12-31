@@ -58,22 +58,22 @@ class ControlledJournalSpi extends InMemoryJournalSpi {
   }
 
   @Override
-  public List<RawJournalEntry> readAfter(String key, String afterId) {
+  public List<RawJournalEntry> readAfter(JournalRef journal, String afterId) {
     reads.incrementAndGet();
     failIfAsked();
     try {
-      return super.readAfter(key, afterId);
+      return super.readAfter(journal, afterId);
     } finally {
       holdIfAsked();
     }
   }
 
   @Override
-  public List<RawJournalEntry> readLast(String key, int count) {
+  public List<RawJournalEntry> readLast(JournalRef journal, int count) {
     reads.incrementAndGet();
     failIfAsked();
     try {
-      return super.readLast(key, count);
+      return super.readLast(journal, count);
     } finally {
       holdIfAsked();
     }

@@ -29,7 +29,9 @@ import org.jwcarman.substrate.core.notifier.NotifierSubscription;
  */
 public final class StateReaders<S> {
 
-  private final SharedReaders<StateReader<S>.Member, StateReader<S>> readers;
+  private final SharedReaders<StateReader<S>.Member, StateReader<S>> readers =
+      new SharedReaders<>();
+  private final Function<String, StateReader<S>> create;
   private final Function<S, Object> version;
 
   /**
@@ -61,9 +63,7 @@ public final class StateReaders<S> {
       Function<S, Object> version,
       ReaderTimings timings) {
     this.version = version;
-    this.readers =
-        new SharedReaders<>(
-            (key, registry) -> new StateReader<>(kind, key, timings, registry, subscribe, read));
+    this.create = key -> new StateReader<>(kind, key, timings, readers, subscribe, read);
   }
 
   /**
@@ -76,7 +76,7 @@ public final class StateReaders<S> {
    * @return ends the subscription without waiting for a read; may be run more than once
    */
   public Runnable join(String key, Object lastSeen, Handoff<S> handoff) {
-    var subscription = new StateSubscription<>(key, readers, version, lastSeen, handoff);
+    var subscription = new StateSubscription<>(key, readers, create, version, lastSeen, handoff);
     subscription.join();
     return subscription::leave;
   }

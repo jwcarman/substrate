@@ -31,6 +31,7 @@ import org.junit.jupiter.api.DisplayNameGeneration;
 import org.junit.jupiter.api.DisplayNameGenerator.ReplaceUnderscores;
 import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
+import org.jwcarman.substrate.core.journal.JournalRef;
 import org.jwcarman.substrate.core.journal.RawJournalEntry;
 import org.jwcarman.substrate.journal.JournalAlreadyExistsException;
 import org.jwcarman.substrate.journal.JournalCompletedException;
@@ -62,27 +63,33 @@ class PostgresJournalSpiIT {
 
   @Test
   void existsReturnsFalseForNeverCreatedKey() {
-    assertThat(journal.exists(journal.journalKey("never"))).isFalse();
+    assertThat(journal.find(journal.journalKey("never"))).isEmpty();
   }
 
   @Test
   void existsReturnsTrueAfterAppend() {
     String key = journal.journalKey("exists-test");
     journal.create(key, Duration.ofHours(1));
-    journal.append(key, "data".getBytes(StandardCharsets.UTF_8), Duration.ofHours(1));
-    assertThat(journal.exists(key)).isTrue();
+    journal.append(
+        JournalRef.untold(key), "data".getBytes(StandardCharsets.UTF_8), Duration.ofHours(1));
+    assertThat(journal.find(key)).isPresent();
   }
 
   @Test
   void appendAndReadAfterFullLifecycle() {
     String key = journal.journalKey("test-stream");
     journal.create(key, Duration.ofHours(1));
-    String id1 = journal.append(key, "first".getBytes(StandardCharsets.UTF_8), Duration.ofHours(1));
+    String id1 =
+        journal.append(
+            JournalRef.untold(key), "first".getBytes(StandardCharsets.UTF_8), Duration.ofHours(1));
     String id2 =
-        journal.append(key, "second".getBytes(StandardCharsets.UTF_8), Duration.ofHours(1));
-    String id3 = journal.append(key, "third".getBytes(StandardCharsets.UTF_8), Duration.ofHours(1));
+        journal.append(
+            JournalRef.untold(key), "second".getBytes(StandardCharsets.UTF_8), Duration.ofHours(1));
+    String id3 =
+        journal.append(
+            JournalRef.untold(key), "third".getBytes(StandardCharsets.UTF_8), Duration.ofHours(1));
 
-    List<RawJournalEntry> entries = journal.readAfter(key, id1);
+    List<RawJournalEntry> entries = journal.readAfter(JournalRef.untold(key), id1);
 
     assertThat(entries).hasSize(2);
     assertThat(entries.get(0).id()).isEqualTo(id2);
@@ -97,11 +104,14 @@ class PostgresJournalSpiIT {
   void readLastReturnsEntriesInChronologicalOrder() {
     String key = journal.journalKey("last-test");
     journal.create(key, Duration.ofHours(1));
-    journal.append(key, "a".getBytes(StandardCharsets.UTF_8), Duration.ofHours(1));
-    journal.append(key, "b".getBytes(StandardCharsets.UTF_8), Duration.ofHours(1));
-    journal.append(key, "c".getBytes(StandardCharsets.UTF_8), Duration.ofHours(1));
+    journal.append(
+        JournalRef.untold(key), "a".getBytes(StandardCharsets.UTF_8), Duration.ofHours(1));
+    journal.append(
+        JournalRef.untold(key), "b".getBytes(StandardCharsets.UTF_8), Duration.ofHours(1));
+    journal.append(
+        JournalRef.untold(key), "c".getBytes(StandardCharsets.UTF_8), Duration.ofHours(1));
 
-    List<RawJournalEntry> entries = journal.readLast(key, 2);
+    List<RawJournalEntry> entries = journal.readLast(JournalRef.untold(key), 2);
 
     assertThat(entries).hasSize(2);
     assertThat(new String(entries.get(0).data(), StandardCharsets.UTF_8)).isEqualTo("b");
@@ -110,7 +120,7 @@ class PostgresJournalSpiIT {
 
   @Test
   void readAfterReturnsEmptyForNonexistentStream() {
-    List<RawJournalEntry> entries = journal.readAfter("nonexistent:key", "0");
+    List<RawJournalEntry> entries = journal.readAfter(JournalRef.untold("nonexistent:key"), "0");
     assertThat(entries).isEmpty();
   }
 
@@ -118,10 +128,11 @@ class PostgresJournalSpiIT {
   void deleteRemovesAllEntries() {
     String key = journal.journalKey("delete-test");
     journal.create(key, Duration.ofHours(1));
-    journal.append(key, "data".getBytes(StandardCharsets.UTF_8), Duration.ofHours(1));
-    journal.delete(key);
+    journal.append(
+        JournalRef.untold(key), "data".getBytes(StandardCharsets.UTF_8), Duration.ofHours(1));
+    journal.delete(JournalRef.untold(key));
 
-    List<RawJournalEntry> entries = journal.readLast(key, 100);
+    List<RawJournalEntry> entries = journal.readLast(JournalRef.untold(key), 100);
     assertThat(entries).isEmpty();
   }
 
@@ -129,22 +140,24 @@ class PostgresJournalSpiIT {
   void completeMarksTheJournalComplete() {
     String key = journal.journalKey("complete-test");
     journal.create(key, Duration.ofHours(1));
-    journal.append(key, "data".getBytes(StandardCharsets.UTF_8), Duration.ofHours(1));
-    journal.complete(key, Duration.ofHours(1));
+    journal.append(
+        JournalRef.untold(key), "data".getBytes(StandardCharsets.UTF_8), Duration.ofHours(1));
+    journal.complete(JournalRef.untold(key), Duration.ofHours(1));
 
-    assertThat(journal.isComplete(key)).isTrue();
+    assertThat(journal.isComplete(JournalRef.untold(key))).isTrue();
   }
 
   @Test
   void deleteRemovesCompletionState() {
     String key = journal.journalKey("complete-delete-test");
     journal.create(key, Duration.ofHours(1));
-    journal.append(key, "data".getBytes(StandardCharsets.UTF_8), Duration.ofHours(1));
-    journal.complete(key, Duration.ofHours(1));
-    journal.delete(key);
+    journal.append(
+        JournalRef.untold(key), "data".getBytes(StandardCharsets.UTF_8), Duration.ofHours(1));
+    journal.complete(JournalRef.untold(key), Duration.ofHours(1));
+    journal.delete(JournalRef.untold(key));
 
-    assertThat(journal.isComplete(key)).isFalse();
-    assertThat(journal.exists(key)).isFalse();
+    assertThat(journal.isComplete(JournalRef.untold(key))).isFalse();
+    assertThat(journal.find(key)).isEmpty();
   }
 
   @Test
@@ -153,22 +166,31 @@ class PostgresJournalSpiIT {
     String stream2 = journal.journalKey("stream-b");
     journal.create(stream1, Duration.ofHours(1));
     journal.create(stream2, Duration.ofHours(1));
-    journal.append(stream1, "a-event".getBytes(StandardCharsets.UTF_8), Duration.ofHours(1));
-    journal.append(stream2, "b-event".getBytes(StandardCharsets.UTF_8), Duration.ofHours(1));
+    journal.append(
+        JournalRef.untold(stream1),
+        "a-event".getBytes(StandardCharsets.UTF_8),
+        Duration.ofHours(1));
+    journal.append(
+        JournalRef.untold(stream2),
+        "b-event".getBytes(StandardCharsets.UTF_8),
+        Duration.ofHours(1));
 
-    journal.delete(stream1);
+    journal.delete(JournalRef.untold(stream1));
 
-    assertThat(journal.readLast(stream1, 100)).isEmpty();
-    assertThat(journal.readLast(stream2, 100)).hasSize(1);
+    assertThat(journal.readLast(JournalRef.untold(stream1), 100)).isEmpty();
+    assertThat(journal.readLast(JournalRef.untold(stream2), 100)).hasSize(1);
   }
 
   @Test
   void appendReturnsMonotonicId() {
     String key = journal.journalKey("monotonic-test");
     journal.create(key, Duration.ofHours(1));
-    String id1 = journal.append(key, "first".getBytes(StandardCharsets.UTF_8), Duration.ofHours(1));
+    String id1 =
+        journal.append(
+            JournalRef.untold(key), "first".getBytes(StandardCharsets.UTF_8), Duration.ofHours(1));
     String id2 =
-        journal.append(key, "second".getBytes(StandardCharsets.UTF_8), Duration.ofHours(1));
+        journal.append(
+            JournalRef.untold(key), "second".getBytes(StandardCharsets.UTF_8), Duration.ofHours(1));
 
     assertThat(Long.parseLong(id1)).isPositive();
     assertThat(Long.parseLong(id2)).isGreaterThan(Long.parseLong(id1));
@@ -187,11 +209,13 @@ class PostgresJournalSpiIT {
     smallJournal.create(key, Duration.ofHours(1));
     for (int i = 0; i < 10; i++) {
       smallJournal.append(
-          key, ("event-" + i).getBytes(StandardCharsets.UTF_8), Duration.ofHours(1));
+          JournalRef.untold(key),
+          ("event-" + i).getBytes(StandardCharsets.UTF_8),
+          Duration.ofHours(1));
     }
 
     // All 10 events exist because trim only fires every 100 appends
-    List<RawJournalEntry> allEntries = smallJournal.readLast(key, 100);
+    List<RawJournalEntry> allEntries = smallJournal.readLast(JournalRef.untold(key), 100);
     assertThat(allEntries).hasSize(10);
   }
 
@@ -199,30 +223,32 @@ class PostgresJournalSpiIT {
   void completeIsIdempotentAndTheLatestRetentionTtlWins() {
     String key = journal.journalKey("idempotent-complete");
     journal.create(key, Duration.ofHours(1));
-    journal.complete(key, Duration.ofMillis(50));
-    journal.complete(key, Duration.ofHours(1));
+    journal.complete(JournalRef.untold(key), Duration.ofMillis(50));
+    journal.complete(JournalRef.untold(key), Duration.ofHours(1));
 
-    assertThat(journal.isComplete(key)).isTrue();
-    assertThat(journal.exists(key)).isTrue();
+    assertThat(journal.isComplete(JournalRef.untold(key))).isTrue();
+    assertThat(journal.find(key)).isPresent();
   }
 
   @Test
   void isCompleteReturnsFalseForNonCompletedJournal() {
     String key = journal.journalKey("incomplete-test");
     journal.create(key, Duration.ofHours(1));
-    journal.append(key, "data".getBytes(StandardCharsets.UTF_8), Duration.ofHours(1));
+    journal.append(
+        JournalRef.untold(key), "data".getBytes(StandardCharsets.UTF_8), Duration.ofHours(1));
 
-    assertThat(journal.isComplete(key)).isFalse();
+    assertThat(journal.isComplete(JournalRef.untold(key))).isFalse();
   }
 
   @Test
   void isCompleteReturnsTrueAfterComplete() {
     String key = journal.journalKey("is-complete-test");
     journal.create(key, Duration.ofHours(1));
-    journal.append(key, "data".getBytes(StandardCharsets.UTF_8), Duration.ofHours(1));
-    journal.complete(key, Duration.ofHours(1));
+    journal.append(
+        JournalRef.untold(key), "data".getBytes(StandardCharsets.UTF_8), Duration.ofHours(1));
+    journal.complete(JournalRef.untold(key), Duration.ofHours(1));
 
-    assertThat(journal.isComplete(key)).isTrue();
+    assertThat(journal.isComplete(JournalRef.untold(key))).isTrue();
   }
 
   @Test
@@ -234,10 +260,12 @@ class PostgresJournalSpiIT {
     smallJournal.create(key, Duration.ofHours(1));
     for (int i = 0; i < 100; i++) {
       smallJournal.append(
-          key, ("event-" + i).getBytes(StandardCharsets.UTF_8), Duration.ofHours(1));
+          JournalRef.untold(key),
+          ("event-" + i).getBytes(StandardCharsets.UTF_8),
+          Duration.ofHours(1));
     }
 
-    List<RawJournalEntry> entries = smallJournal.readLast(key, 100);
+    List<RawJournalEntry> entries = smallJournal.readLast(JournalRef.untold(key), 100);
     assertThat(entries).hasSizeLessThanOrEqualTo(10);
     assertThat(new String(entries.getLast().data(), StandardCharsets.UTF_8)).isEqualTo("event-99");
   }
@@ -246,13 +274,17 @@ class PostgresJournalSpiIT {
   void readLastOmitsEntriesPastTheirEntryTtl() {
     String key = journal.journalKey("entry-ttl-read");
     journal.create(key, Duration.ofHours(1));
-    journal.append(key, "ephemeral".getBytes(StandardCharsets.UTF_8), Duration.ofMillis(50));
-    journal.append(key, "durable".getBytes(StandardCharsets.UTF_8), Duration.ofHours(1));
+    journal.append(
+        JournalRef.untold(key),
+        "ephemeral".getBytes(StandardCharsets.UTF_8),
+        Duration.ofMillis(50));
+    journal.append(
+        JournalRef.untold(key), "durable".getBytes(StandardCharsets.UTF_8), Duration.ofHours(1));
 
     await()
         .atMost(Duration.ofSeconds(2))
         .untilAsserted(() ->
-            assertThat(journal.readLast(key, 100))
+            assertThat(journal.readLast(JournalRef.untold(key), 100))
                 .extracting(e -> new String(e.data(), StandardCharsets.UTF_8))
                 .containsExactly("durable"));
   }
@@ -262,7 +294,10 @@ class PostgresJournalSpiIT {
     String key = journal.journalKey("entry-ttl-sweep");
     journal.create(key, Duration.ofHours(1));
     for (int i = 0; i < 10; i++) {
-      journal.append(key, ("event-" + i).getBytes(StandardCharsets.UTF_8), Duration.ofMillis(50));
+      journal.append(
+          JournalRef.untold(key),
+          ("event-" + i).getBytes(StandardCharsets.UTF_8),
+          Duration.ofMillis(50));
     }
 
     await()
@@ -279,10 +314,11 @@ class PostgresJournalSpiIT {
   void sweepLeavesEntriesWithinTheirEntryTtl() {
     String key = journal.journalKey("entry-ttl-sweep-live");
     journal.create(key, Duration.ofHours(1));
-    journal.append(key, "durable".getBytes(StandardCharsets.UTF_8), Duration.ofHours(1));
+    journal.append(
+        JournalRef.untold(key), "durable".getBytes(StandardCharsets.UTF_8), Duration.ofHours(1));
 
     assertThat(journal.sweep(100)).isZero();
-    assertThat(journal.readLast(key, 100)).hasSize(1);
+    assertThat(journal.readLast(JournalRef.untold(key), 100)).hasSize(1);
   }
 
   @Test
@@ -290,7 +326,10 @@ class PostgresJournalSpiIT {
     String key = journal.journalKey("entry-ttl-sweep-limit");
     journal.create(key, Duration.ofHours(1));
     for (int i = 0; i < 10; i++) {
-      journal.append(key, ("event-" + i).getBytes(StandardCharsets.UTF_8), Duration.ofMillis(50));
+      journal.append(
+          JournalRef.untold(key),
+          ("event-" + i).getBytes(StandardCharsets.UTF_8),
+          Duration.ofMillis(50));
     }
 
     await()
@@ -302,11 +341,12 @@ class PostgresJournalSpiIT {
   void existsReturnsFalseOnceTheInactivityTtlElapses() {
     String key = journal.journalKey("inactivity-expiry");
     journal.create(key, Duration.ofMillis(50));
-    journal.append(key, "data".getBytes(StandardCharsets.UTF_8), Duration.ofHours(1));
+    journal.append(
+        JournalRef.untold(key), "data".getBytes(StandardCharsets.UTF_8), Duration.ofHours(1));
 
     await()
         .atMost(Duration.ofSeconds(2))
-        .untilAsserted(() -> assertThat(journal.exists(key)).isFalse());
+        .untilAsserted(() -> assertThat(journal.find(key)).isEmpty());
   }
 
   @Test
@@ -323,12 +363,14 @@ class PostgresJournalSpiIT {
         .atMost(Duration.ofSeconds(5))
         .until(() -> {
           journal.append(
-              key, ("event-" + appended.get()).getBytes(StandardCharsets.UTF_8), ONE_HOUR);
+              JournalRef.untold(key),
+              ("event-" + appended.get()).getBytes(StandardCharsets.UTF_8),
+              ONE_HOUR);
           return appended.incrementAndGet() == 4;
         });
 
-    assertThat(journal.exists(key)).isTrue();
-    assertThat(journal.readLast(key, 100)).hasSize(4);
+    assertThat(journal.find(key)).isPresent();
+    assertThat(journal.readLast(JournalRef.untold(key), 100)).hasSize(4);
   }
 
   @Test
@@ -340,7 +382,7 @@ class PostgresJournalSpiIT {
     await()
         .atMost(Duration.ofSeconds(2))
         .untilAsserted(() ->
-            assertThatThrownBy(() -> journal.append(key, late, ONE_HOUR))
+            assertThatThrownBy(() -> journal.append(JournalRef.untold(key), late, ONE_HOUR))
                 .isInstanceOf(JournalExpiredException.class));
   }
 
@@ -349,7 +391,7 @@ class PostgresJournalSpiIT {
     String key = journal.journalKey("never-created");
     byte[] data = "data".getBytes(StandardCharsets.UTF_8);
 
-    assertThatThrownBy(() -> journal.append(key, data, ONE_HOUR))
+    assertThatThrownBy(() -> journal.append(JournalRef.untold(key), data, ONE_HOUR))
         .isInstanceOf(JournalExpiredException.class);
   }
 
@@ -357,12 +399,13 @@ class PostgresJournalSpiIT {
   void readLastThrowsOnceTheJournalIsDead() {
     String key = journal.journalKey("read-after-death");
     journal.create(key, Duration.ofMillis(50));
-    journal.append(key, "data".getBytes(StandardCharsets.UTF_8), Duration.ofHours(1));
+    journal.append(
+        JournalRef.untold(key), "data".getBytes(StandardCharsets.UTF_8), Duration.ofHours(1));
 
     await()
         .atMost(Duration.ofSeconds(2))
         .untilAsserted(() ->
-            assertThatThrownBy(() -> journal.readLast(key, 100))
+            assertThatThrownBy(() -> journal.readLast(JournalRef.untold(key), 100))
                 .isInstanceOf(JournalExpiredException.class));
   }
 
@@ -370,12 +413,14 @@ class PostgresJournalSpiIT {
   void readAfterThrowsOnceTheJournalIsDead() {
     String key = journal.journalKey("read-after-cursor-death");
     journal.create(key, Duration.ofMillis(50));
-    String id = journal.append(key, "data".getBytes(StandardCharsets.UTF_8), Duration.ofHours(1));
+    String id =
+        journal.append(
+            JournalRef.untold(key), "data".getBytes(StandardCharsets.UTF_8), Duration.ofHours(1));
 
     await()
         .atMost(Duration.ofSeconds(2))
         .untilAsserted(() ->
-            assertThatThrownBy(() -> journal.readAfter(key, id))
+            assertThatThrownBy(() -> journal.readAfter(JournalRef.untold(key), id))
                 .isInstanceOf(JournalExpiredException.class));
   }
 
@@ -392,13 +437,14 @@ class PostgresJournalSpiIT {
   void createReplacesADeadJournalAndDiscardsItsEntries() {
     String key = journal.journalKey("recreate-dead");
     journal.create(key, Duration.ofMillis(50));
-    journal.append(key, "stale".getBytes(StandardCharsets.UTF_8), Duration.ofHours(1));
+    journal.append(
+        JournalRef.untold(key), "stale".getBytes(StandardCharsets.UTF_8), Duration.ofHours(1));
 
     await()
         .atMost(Duration.ofSeconds(2))
         .untilAsserted(() -> {
           journal.create(key, Duration.ofHours(1));
-          assertThat(journal.readLast(key, 100)).isEmpty();
+          assertThat(journal.readLast(JournalRef.untold(key), 100)).isEmpty();
         });
   }
 
@@ -406,12 +452,13 @@ class PostgresJournalSpiIT {
   void appendThrowsOnceTheJournalIsCompleted() {
     String key = journal.journalKey("append-after-complete");
     journal.create(key, Duration.ofHours(1));
-    journal.append(key, "data".getBytes(StandardCharsets.UTF_8), Duration.ofHours(1));
-    journal.complete(key, Duration.ofHours(1));
+    journal.append(
+        JournalRef.untold(key), "data".getBytes(StandardCharsets.UTF_8), Duration.ofHours(1));
+    journal.complete(JournalRef.untold(key), Duration.ofHours(1));
 
     byte[] late = "late".getBytes(StandardCharsets.UTF_8);
 
-    assertThatThrownBy(() -> journal.append(key, late, ONE_HOUR))
+    assertThatThrownBy(() -> journal.append(JournalRef.untold(key), late, ONE_HOUR))
         .isInstanceOf(JournalCompletedException.class);
   }
 
@@ -419,26 +466,28 @@ class PostgresJournalSpiIT {
   void completedJournalStaysReadableWithinItsRetentionTtl() {
     String key = journal.journalKey("retention-live");
     journal.create(key, Duration.ofMillis(50));
-    journal.append(key, "data".getBytes(StandardCharsets.UTF_8), Duration.ofHours(1));
-    journal.complete(key, Duration.ofHours(1));
+    journal.append(
+        JournalRef.untold(key), "data".getBytes(StandardCharsets.UTF_8), Duration.ofHours(1));
+    journal.complete(JournalRef.untold(key), Duration.ofHours(1));
 
-    assertThat(journal.exists(key)).isTrue();
-    assertThat(journal.isComplete(key)).isTrue();
-    assertThat(journal.readLast(key, 100)).hasSize(1);
+    assertThat(journal.find(key)).isPresent();
+    assertThat(journal.isComplete(JournalRef.untold(key))).isTrue();
+    assertThat(journal.readLast(JournalRef.untold(key), 100)).hasSize(1);
   }
 
   @Test
   void completedJournalDiesOnceItsRetentionTtlElapses() {
     String key = journal.journalKey("retention-expiry");
     journal.create(key, Duration.ofHours(1));
-    journal.append(key, "data".getBytes(StandardCharsets.UTF_8), Duration.ofHours(1));
-    journal.complete(key, Duration.ofMillis(50));
+    journal.append(
+        JournalRef.untold(key), "data".getBytes(StandardCharsets.UTF_8), Duration.ofHours(1));
+    journal.complete(JournalRef.untold(key), Duration.ofMillis(50));
 
     await()
         .atMost(Duration.ofSeconds(2))
         .untilAsserted(() -> {
-          assertThat(journal.exists(key)).isFalse();
-          assertThat(journal.isComplete(key)).isFalse();
+          assertThat(journal.find(key)).isEmpty();
+          assertThat(journal.isComplete(JournalRef.untold(key))).isFalse();
         });
   }
 
@@ -446,11 +495,12 @@ class PostgresJournalSpiIT {
   void completeWithZeroRetentionRetainsTheJournalIndefinitely() {
     String key = journal.journalKey("retention-forever");
     journal.create(key, Duration.ofMillis(50));
-    journal.append(key, "data".getBytes(StandardCharsets.UTF_8), Duration.ofHours(1));
-    journal.complete(key, Duration.ZERO);
+    journal.append(
+        JournalRef.untold(key), "data".getBytes(StandardCharsets.UTF_8), Duration.ofHours(1));
+    journal.complete(JournalRef.untold(key), Duration.ZERO);
 
-    assertThat(journal.exists(key)).isTrue();
-    assertThat(journal.isComplete(key)).isTrue();
+    assertThat(journal.find(key)).isPresent();
+    assertThat(journal.isComplete(JournalRef.untold(key))).isTrue();
     assertThat(journal.sweep(100)).isZero();
   }
 
@@ -462,7 +512,7 @@ class PostgresJournalSpiIT {
     await()
         .atMost(Duration.ofSeconds(2))
         .untilAsserted(() ->
-            assertThatThrownBy(() -> journal.complete(key, ONE_HOUR))
+            assertThatThrownBy(() -> journal.complete(JournalRef.untold(key), ONE_HOUR))
                 .isInstanceOf(JournalExpiredException.class));
   }
 
@@ -470,7 +520,8 @@ class PostgresJournalSpiIT {
   void sweepDeletesDeadJournalsAndTheirEntries() {
     String key = journal.journalKey("sweep-dead-journal");
     journal.create(key, Duration.ofMillis(50));
-    journal.append(key, "data".getBytes(StandardCharsets.UTF_8), Duration.ofHours(1));
+    journal.append(
+        JournalRef.untold(key), "data".getBytes(StandardCharsets.UTF_8), Duration.ofHours(1));
 
     await()
         .atMost(Duration.ofSeconds(2))
@@ -480,7 +531,7 @@ class PostgresJournalSpiIT {
         jdbcTemplate.queryForObject(
             "SELECT COUNT(*) FROM substrate_journal_entries WHERE key = ?", Integer.class, key);
     assertThat(entries).isZero();
-    assertThat(journal.exists(key)).isFalse();
+    assertThat(journal.find(key)).isEmpty();
   }
 
   private DataSource createDataSource() {
@@ -495,18 +546,18 @@ class PostgresJournalSpiIT {
   void readAfterReturnsAThousandEntriesAtATime() {
     String key = journal.journalKey("read-in-parts");
     journal.create(key, ONE_HOUR);
-    String first = journal.append(key, new byte[] {0}, ONE_HOUR);
+    String first = journal.append(JournalRef.untold(key), new byte[] {0}, ONE_HOUR);
     jdbcTemplate.update(
         "INSERT INTO substrate_journal_entries (key, data, timestamp)"
             + " SELECT ?, decode('01', 'hex'), NOW() FROM generate_series(1, 1001)",
         key);
 
-    List<RawJournalEntry> part = journal.readAfter(key, first);
-    List<RawJournalEntry> rest = journal.readAfter(key, part.getLast().id());
+    List<RawJournalEntry> part = journal.readAfter(JournalRef.untold(key), first);
+    List<RawJournalEntry> rest = journal.readAfter(JournalRef.untold(key), part.getLast().id());
 
     assertThat(part).hasSize(1000);
     assertThat(rest).hasSize(1);
-    assertThat(journal.readAfter(key, rest.getLast().id())).isEmpty();
+    assertThat(journal.readAfter(JournalRef.untold(key), rest.getLast().id())).isEmpty();
   }
 
   @Nested
@@ -518,18 +569,18 @@ class PostgresJournalSpiIT {
       String key = journal.journalKey("id-order-" + System.nanoTime());
       journal.create(key, Duration.ofHours(1));
       for (int i = 0; i < 100; i++) {
-        journal.append(key, new byte[] {(byte) i}, Duration.ofHours(1));
+        journal.append(JournalRef.untold(key), new byte[] {(byte) i}, Duration.ofHours(1));
       }
-      List<String> ids = journal.readLast(key, 100).stream().map(RawJournalEntry::id).toList();
+      List<String> ids =
+          journal.readLast(JournalRef.untold(key), 100).stream().map(RawJournalEntry::id).toList();
 
       assertThat(ids).hasSize(100);
-      assertThat(ids.stream().sorted(journal.idOrder().orElseThrow()))
-          .containsExactlyElementsOf(ids);
+      assertThat(ids.stream().sorted(journal.idOrder())).containsExactlyElementsOf(ids);
     }
 
     @Test
     void an_id_in_another_format_is_rejected() {
-      Comparator<String> order = journal.idOrder().orElseThrow();
+      Comparator<String> order = journal.idOrder();
 
       assertThat(List.of("", "$", "-1", "not-an-id"))
           .allSatisfy(

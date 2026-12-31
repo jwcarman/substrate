@@ -35,6 +35,7 @@ import java.util.Map;
 import java.util.Optional;
 import org.jwcarman.substrate.core.journal.AbstractJournalSpi;
 import org.jwcarman.substrate.core.journal.JournalIdOrder;
+import org.jwcarman.substrate.core.journal.JournalRef;
 import org.jwcarman.substrate.core.journal.RawJournalEntry;
 
 public class RedisJournalSpi extends AbstractJournalSpi {
@@ -56,8 +57,15 @@ public class RedisJournalSpi extends AbstractJournalSpi {
     this.defaultTtl = defaultTtl;
   }
 
+  /** Does nothing: a journal exists from its first entry. */
   @Override
-  public String append(String key, byte[] data, Duration ttl) {
+  public JournalRef create(String key, Duration inactivityTtl) {
+    return JournalRef.untold(key);
+  }
+
+  @Override
+  public String append(JournalRef journal, byte[] data, Duration ttl) {
+    String key = journal.key();
     Map<String, String> body = new LinkedHashMap<>();
     body.put(FIELD_DATA, Base64.getEncoder().encodeToString(data));
     body.put(FIELD_TIMESTAMP, Instant.now().toString());
@@ -74,12 +82,13 @@ public class RedisJournalSpi extends AbstractJournalSpi {
   }
 
   @Override
-  public Optional<Comparator<String>> idOrder() {
-    return Optional.of(JournalIdOrder.byNumberAndSequence());
+  public Comparator<String> idOrder() {
+    return JournalIdOrder.byNumberAndSequence();
   }
 
   @Override
-  public List<RawJournalEntry> readAfter(String key, String afterId) {
+  public List<RawJournalEntry> readAfter(JournalRef journal, String afterId) {
+    String key = journal.key();
     List<StreamMessage<String, String>> messages = xread(key, afterId);
     if (messages == null || messages.isEmpty()) {
       return List.of();
@@ -88,14 +97,16 @@ public class RedisJournalSpi extends AbstractJournalSpi {
   }
 
   @Override
-  public List<RawJournalEntry> readLast(String key, int count) {
+  public List<RawJournalEntry> readLast(JournalRef journal, int count) {
+    String key = journal.key();
     List<StreamMessage<String, String>> messages =
         commands.xrevrange(key, Range.unbounded(), Limit.create(0, count));
     return messages.reversed().stream().map(msg -> toJournalEntry(key, msg)).toList();
   }
 
   @Override
-  public void complete(String key, Duration retentionTtl) {
+  public void complete(JournalRef journal, Duration retentionTtl) {
+    String key = journal.key();
     commands.set(key + COMPLETED_SUFFIX, "true");
     if (retentionTtl != null && !retentionTtl.isZero()) {
       commands.expire(key + COMPLETED_SUFFIX, retentionTtl.toSeconds());
@@ -104,17 +115,24 @@ public class RedisJournalSpi extends AbstractJournalSpi {
   }
 
   @Override
-  public boolean isComplete(String key) {
+  public boolean isComplete(JournalRef journal) {
+    String key = journal.key();
     return commands.get(key + COMPLETED_SUFFIX) != null;
   }
 
   @Override
-  public void delete(String key) {
+  public boolean delete(JournalRef journal) {
+    String key = journal.key();
     commands.del(key, key + COMPLETED_SUFFIX);
+    return true;
   }
 
   @Override
-  public boolean exists(String key) {
+  public Optional<JournalRef> find(String key) {
+    return exists(key) ? Optional.of(JournalRef.untold(key)) : Optional.empty();
+  }
+
+  private boolean exists(String key) {
     return commands.exists(key) > 0;
   }
 

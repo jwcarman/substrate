@@ -26,6 +26,7 @@ import org.bson.Document;
 import org.bson.types.Binary;
 import org.jwcarman.substrate.core.journal.AbstractJournalSpi;
 import org.jwcarman.substrate.core.journal.JournalIdOrder;
+import org.jwcarman.substrate.core.journal.JournalRef;
 import org.jwcarman.substrate.core.journal.RawJournalEntry;
 import org.springframework.data.domain.Sort;
 import org.springframework.data.mongodb.core.MongoTemplate;
@@ -66,8 +67,15 @@ public class MongoDbJournalSpi extends AbstractJournalSpi {
     }
   }
 
+  /** Does nothing: a journal exists from its first entry. */
   @Override
-  public String append(String key, byte[] data, Duration ttl) {
+  public JournalRef create(String key, Duration inactivityTtl) {
+    return JournalRef.untold(key);
+  }
+
+  @Override
+  public String append(JournalRef journal, byte[] data, Duration ttl) {
+    String key = journal.key();
     String entryId = generateEntryId();
 
     Document doc = new Document();
@@ -85,12 +93,13 @@ public class MongoDbJournalSpi extends AbstractJournalSpi {
   }
 
   @Override
-  public Optional<Comparator<String>> idOrder() {
-    return Optional.of(JournalIdOrder.byUuidText());
+  public Comparator<String> idOrder() {
+    return JournalIdOrder.byUuidText();
   }
 
   @Override
-  public List<RawJournalEntry> readAfter(String key, String afterId) {
+  public List<RawJournalEntry> readAfter(JournalRef journal, String afterId) {
+    String key = journal.key();
     Query query =
         new Query(Criteria.where(FIELD_KEY).is(key).and(FIELD_ENTRY_ID).gt(afterId))
             .with(Sort.by(Sort.Direction.ASC, FIELD_ENTRY_ID));
@@ -103,7 +112,8 @@ public class MongoDbJournalSpi extends AbstractJournalSpi {
   }
 
   @Override
-  public List<RawJournalEntry> readLast(String key, int count) {
+  public List<RawJournalEntry> readLast(JournalRef journal, int count) {
+    String key = journal.key();
     // Request extra to account for possible COMPLETED marker
     Query query =
         new Query(Criteria.where(FIELD_KEY).is(key))
@@ -125,7 +135,8 @@ public class MongoDbJournalSpi extends AbstractJournalSpi {
   }
 
   @Override
-  public void complete(String key, Duration retentionTtl) {
+  public void complete(JournalRef journal, Duration retentionTtl) {
+    String key = journal.key();
     Document doc = new Document();
     doc.put(FIELD_KEY, key);
     doc.put(FIELD_ENTRY_ID, COMPLETED_ENTRY_ID);
@@ -144,20 +155,27 @@ public class MongoDbJournalSpi extends AbstractJournalSpi {
   }
 
   @Override
-  public boolean isComplete(String key) {
+  public boolean isComplete(JournalRef journal) {
+    String key = journal.key();
     Query query =
         new Query(Criteria.where(FIELD_KEY).is(key).and(FIELD_ENTRY_ID).is(COMPLETED_ENTRY_ID));
     return mongoTemplate.exists(query, collectionName);
   }
 
   @Override
-  public void delete(String key) {
+  public boolean delete(JournalRef journal) {
+    String key = journal.key();
     Query query = new Query(Criteria.where(FIELD_KEY).is(key));
     mongoTemplate.remove(query, collectionName);
+    return true;
   }
 
   @Override
-  public boolean exists(String key) {
+  public Optional<JournalRef> find(String key) {
+    return exists(key) ? Optional.of(JournalRef.untold(key)) : Optional.empty();
+  }
+
+  private boolean exists(String key) {
     Query query = new Query(Criteria.where(FIELD_KEY).is(key));
     return mongoTemplate.exists(query, collectionName);
   }

@@ -36,6 +36,7 @@ import org.jwcarman.substrate.core.atom.RawAtom;
 import org.jwcarman.substrate.core.journal.DefaultJournal;
 import org.jwcarman.substrate.core.journal.JournalContext;
 import org.jwcarman.substrate.core.journal.JournalLimits;
+import org.jwcarman.substrate.core.journal.JournalRef;
 import org.jwcarman.substrate.core.journal.RawJournalEntry;
 import org.jwcarman.substrate.core.lifecycle.ShutdownCoordinator;
 import org.jwcarman.substrate.core.mailbox.DefaultMailbox;
@@ -144,15 +145,16 @@ class DeletionNoticeTest {
     var spi =
         new InMemoryJournalSpi() {
           @Override
-          public List<RawJournalEntry> readAfter(String key, String afterId) {
+          public List<RawJournalEntry> readAfter(JournalRef journal, String afterId) {
             noteRead();
-            return super.readAfter(key, afterId);
+            return super.readAfter(journal, afterId);
           }
 
           @Override
-          public void delete(String key) {
-            super.delete(key);
+          public boolean delete(JournalRef journal) {
+            boolean removed = super.delete(journal);
             awaitReadAfterDelete();
+            return removed;
           }
         };
     spi.create(KEY, TTL);
@@ -161,8 +163,7 @@ class DeletionNoticeTest {
             new JournalContext(
                 spi, PayloadTransformer.IDENTITY, notifier, JournalLimits.defaults(), coordinator),
             KEY,
-            STRINGS,
-            false);
+            STRINGS);
     journal.append("entry", TTL);
     var subscription = journal.subscribe();
 

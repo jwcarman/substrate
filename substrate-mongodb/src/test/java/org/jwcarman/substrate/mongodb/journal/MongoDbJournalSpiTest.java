@@ -30,6 +30,7 @@ import org.bson.types.Binary;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
+import org.jwcarman.substrate.core.journal.JournalRef;
 import org.jwcarman.substrate.core.journal.RawJournalEntry;
 import org.mockito.ArgumentCaptor;
 import org.mockito.Mock;
@@ -54,7 +55,9 @@ class MongoDbJournalSpiTest {
   @Test
   void appendInsertsDocumentWithCorrectFields() {
     journal.append(
-        "substrate:journal:test", "hello".getBytes(StandardCharsets.UTF_8), Duration.ofHours(1));
+        JournalRef.untold("substrate:journal:test"),
+        "hello".getBytes(StandardCharsets.UTF_8),
+        Duration.ofHours(1));
 
     ArgumentCaptor<Document> captor = ArgumentCaptor.forClass(Document.class);
     verify(mongoTemplate).insert(captor.capture(), eq("substrate_journal"));
@@ -73,7 +76,7 @@ class MongoDbJournalSpiTest {
   void appendReturnsUuidV7Id() {
     String id =
         journal.append(
-            "substrate:journal:test",
+            JournalRef.untold("substrate:journal:test"),
             "hello".getBytes(StandardCharsets.UTF_8),
             Duration.ofHours(1));
     assertThat(id).matches("[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}");
@@ -85,7 +88,9 @@ class MongoDbJournalSpiTest {
         new MongoDbJournalSpi(
             mongoTemplate, "substrate:journal:", "substrate_journal", Duration.ZERO);
     noTtlJournal.append(
-        "substrate:journal:test", "data".getBytes(StandardCharsets.UTF_8), Duration.ZERO);
+        JournalRef.untold("substrate:journal:test"),
+        "data".getBytes(StandardCharsets.UTF_8),
+        Duration.ZERO);
 
     ArgumentCaptor<Document> captor = ArgumentCaptor.forClass(Document.class);
     verify(mongoTemplate).insert(captor.capture(), eq("substrate_journal"));
@@ -95,7 +100,7 @@ class MongoDbJournalSpiTest {
 
   @Test
   void completeInsertsCompletionMarker() {
-    journal.complete("substrate:journal:test", Duration.ofHours(1));
+    journal.complete(JournalRef.untold("substrate:journal:test"), Duration.ofHours(1));
 
     ArgumentCaptor<Document> captor = ArgumentCaptor.forClass(Document.class);
     verify(mongoTemplate).insert(captor.capture(), eq("substrate_journal"));
@@ -110,7 +115,8 @@ class MongoDbJournalSpiTest {
     when(mongoTemplate.find(any(Query.class), eq(Document.class), eq("substrate_journal")))
         .thenReturn(List.of());
 
-    journal.readAfter("substrate:journal:test", "00000000-0000-0000-0000-000000000000");
+    journal.readAfter(
+        JournalRef.untold("substrate:journal:test"), "00000000-0000-0000-0000-000000000000");
 
     verify(mongoTemplate).find(any(Query.class), eq(Document.class), eq("substrate_journal"));
   }
@@ -120,14 +126,14 @@ class MongoDbJournalSpiTest {
     when(mongoTemplate.find(any(Query.class), eq(Document.class), eq("substrate_journal")))
         .thenReturn(List.of());
 
-    journal.readLast("substrate:journal:test", 5);
+    journal.readLast(JournalRef.untold("substrate:journal:test"), 5);
 
     verify(mongoTemplate).find(any(Query.class), eq(Document.class), eq("substrate_journal"));
   }
 
   @Test
   void deleteRemovesMatchingDocuments() {
-    journal.delete("substrate:journal:test");
+    journal.delete(JournalRef.untold("substrate:journal:test"));
 
     verify(mongoTemplate).remove(any(Query.class), eq("substrate_journal"));
   }
@@ -149,7 +155,8 @@ class MongoDbJournalSpiTest {
         .thenReturn(List.of(doc));
 
     List<RawJournalEntry> entries =
-        journal.readAfter("substrate:journal:test", "00000000-0000-0000-0000-000000000000");
+        journal.readAfter(
+            JournalRef.untold("substrate:journal:test"), "00000000-0000-0000-0000-000000000000");
 
     assertThat(entries).hasSize(1);
     assertThat(entries.getFirst().timestamp()).isNull();
@@ -167,7 +174,8 @@ class MongoDbJournalSpiTest {
         .thenReturn(List.of(doc));
 
     List<RawJournalEntry> entries =
-        journal.readAfter("substrate:journal:test", "00000000-0000-0000-0000-000000000000");
+        journal.readAfter(
+            JournalRef.untold("substrate:journal:test"), "00000000-0000-0000-0000-000000000000");
 
     assertThat(entries).hasSize(1);
     assertThat(entries.getFirst().data()).isEmpty();

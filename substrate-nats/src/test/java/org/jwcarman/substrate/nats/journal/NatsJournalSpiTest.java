@@ -48,6 +48,7 @@ import java.nio.charset.StandardCharsets;
 import java.time.Duration;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
+import org.jwcarman.substrate.core.journal.JournalRef;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 
@@ -68,7 +69,7 @@ class NatsJournalSpiTest {
     NatsJournalSpi journal = createJournal();
     String id =
         journal.append(
-            "substrate:journal:test",
+            JournalRef.untold("substrate:journal:test"),
             "hello".getBytes(StandardCharsets.UTF_8),
             Duration.ofHours(1));
 
@@ -83,7 +84,7 @@ class NatsJournalSpiTest {
     NatsJournalSpi journal = createJournal();
     byte[] data = "data".getBytes(StandardCharsets.UTF_8);
     Duration ttl = Duration.ofHours(1);
-    assertThatThrownBy(() -> journal.append("substrate:journal:test", data, ttl))
+    assertThatThrownBy(() -> journal.append(JournalRef.untold("substrate:journal:test"), data, ttl))
         .isInstanceOf(UncheckedIOException.class);
   }
 
@@ -124,7 +125,7 @@ class NatsJournalSpiTest {
     NatsJournalSpi journal = createJournal();
     byte[] data = "data".getBytes(StandardCharsets.UTF_8);
     Duration ttl = Duration.ofHours(1);
-    assertThatThrownBy(() -> journal.append("substrate:journal:test", data, ttl))
+    assertThatThrownBy(() -> journal.append(JournalRef.untold("substrate:journal:test"), data, ttl))
         .isInstanceOf(IllegalStateException.class)
         .hasMessageContaining("Failed to publish to NATS JetStream");
   }
@@ -136,7 +137,7 @@ class NatsJournalSpiTest {
 
     NatsJournalSpi journal = createJournal();
     Duration ttl = Duration.ofHours(1);
-    assertThatThrownBy(() -> journal.complete("substrate:journal:test", ttl))
+    assertThatThrownBy(() -> journal.complete(JournalRef.untold("substrate:journal:test"), ttl))
         .isInstanceOf(UncheckedIOException.class)
         .hasMessageContaining("Failed to mark journal as complete");
   }
@@ -155,7 +156,7 @@ class NatsJournalSpiTest {
 
     NatsJournalSpi journal = createJournal();
     Duration ttl = Duration.ofHours(1);
-    assertThatThrownBy(() -> journal.complete("substrate:journal:test", ttl))
+    assertThatThrownBy(() -> journal.complete(JournalRef.untold("substrate:journal:test"), ttl))
         .isInstanceOf(IllegalStateException.class)
         .hasMessageContaining("Failed to mark journal as complete");
   }
@@ -166,7 +167,7 @@ class NatsJournalSpiTest {
     when(connection.keyValueManagement()).thenThrow(new IOException("kv failed"));
 
     NatsJournalSpi journal = createJournal();
-    assertThatThrownBy(() -> journal.isComplete("substrate:journal:test"))
+    assertThatThrownBy(() -> journal.isComplete(JournalRef.untold("substrate:journal:test")))
         .isInstanceOf(UncheckedIOException.class);
   }
 
@@ -181,7 +182,7 @@ class NatsJournalSpiTest {
     when(kvm.create(any())).thenThrow(createException);
 
     NatsJournalSpi journal = createJournal();
-    assertThatThrownBy(() -> journal.isComplete("substrate:journal:test"))
+    assertThatThrownBy(() -> journal.isComplete(JournalRef.untold("substrate:journal:test")))
         .isInstanceOf(IllegalStateException.class);
   }
 
@@ -192,7 +193,8 @@ class NatsJournalSpiTest {
         .thenThrow(new IOException("purge failed"));
 
     NatsJournalSpi journal = createJournal();
-    assertThatNoException().isThrownBy(() -> journal.delete("substrate:journal:test"));
+    assertThatNoException()
+        .isThrownBy(() -> journal.delete(JournalRef.untold("substrate:journal:test")));
   }
 
   @Test
@@ -202,7 +204,8 @@ class NatsJournalSpiTest {
     when(jsm.purgeStream(anyString(), any(PurgeOptions.class))).thenThrow(apiException);
 
     NatsJournalSpi journal = createJournal();
-    assertThatNoException().isThrownBy(() -> journal.delete("substrate:journal:test"));
+    assertThatNoException()
+        .isThrownBy(() -> journal.delete(JournalRef.untold("substrate:journal:test")));
     // No exception thrown — JetStreamApiException is silently ignored
   }
 
@@ -213,7 +216,7 @@ class NatsJournalSpiTest {
         .thenThrow(new IOException("stream info failed"));
 
     NatsJournalSpi journal = createJournal();
-    assertThatThrownBy(() -> journal.readAfter("substrate:journal:test", "1"))
+    assertThatThrownBy(() -> journal.readAfter(JournalRef.untold("substrate:journal:test"), "1"))
         .isInstanceOf(UncheckedIOException.class);
   }
 
@@ -224,7 +227,7 @@ class NatsJournalSpiTest {
     when(jsm.getLastMessage(anyString(), anyString())).thenThrow(apiException);
 
     NatsJournalSpi journal = createJournal();
-    assertThatThrownBy(() -> journal.readAfter("substrate:journal:test", "1"))
+    assertThatThrownBy(() -> journal.readAfter(JournalRef.untold("substrate:journal:test"), "1"))
         .isInstanceOf(IllegalStateException.class);
   }
 
@@ -235,7 +238,7 @@ class NatsJournalSpiTest {
         .thenThrow(new IOException("stream info failed"));
 
     NatsJournalSpi journal = createJournal();
-    assertThatThrownBy(() -> journal.readLast("substrate:journal:test", 10))
+    assertThatThrownBy(() -> journal.readLast(JournalRef.untold("substrate:journal:test"), 10))
         .isInstanceOf(UncheckedIOException.class);
   }
 
@@ -246,7 +249,7 @@ class NatsJournalSpiTest {
     when(jsm.getLastMessage(anyString(), anyString())).thenThrow(apiException);
 
     NatsJournalSpi journal = createJournal();
-    assertThatThrownBy(() -> journal.readLast("substrate:journal:test", 10))
+    assertThatThrownBy(() -> journal.readLast(JournalRef.untold("substrate:journal:test"), 10))
         .isInstanceOf(IllegalStateException.class);
   }
 
@@ -256,7 +259,7 @@ class NatsJournalSpiTest {
     when(jsm.getStreamInfo(anyString(), any())).thenThrow(new IOException("stream info failed"));
 
     NatsJournalSpi journal = createJournal();
-    assertThatThrownBy(() -> journal.exists("substrate:journal:test"))
+    assertThatThrownBy(() -> journal.find("substrate:journal:test"))
         .isInstanceOf(UncheckedIOException.class);
   }
 
@@ -267,8 +270,8 @@ class NatsJournalSpiTest {
     when(jsm.getLastMessage(anyString(), anyString())).thenThrow(noMessage);
 
     NatsJournalSpi journal = createJournal();
-    assertThat(journal.readAfter("substrate:journal:test", "1")).isEmpty();
-    assertThat(journal.readLast("substrate:journal:test", 10)).isEmpty();
+    assertThat(journal.readAfter(JournalRef.untold("substrate:journal:test"), "1")).isEmpty();
+    assertThat(journal.readLast(JournalRef.untold("substrate:journal:test"), 10)).isEmpty();
   }
 
   @Test
@@ -277,7 +280,7 @@ class NatsJournalSpiTest {
     lastMessageIs(7);
 
     NatsJournalSpi journal = createJournal();
-    assertThat(journal.readAfter("substrate:journal:test", "7")).isEmpty();
+    assertThat(journal.readAfter(JournalRef.untold("substrate:journal:test"), "7")).isEmpty();
     verify(jetStream, never()).subscribe(anyString(), any(PullSubscribeOptions.class));
   }
 
@@ -291,7 +294,7 @@ class NatsJournalSpiTest {
     when(consumer.nextMessage(any(Duration.class))).thenReturn(eighth).thenReturn(null);
 
     NatsJournalSpi journal = createJournal();
-    assertThatThrownBy(() -> journal.readAfter("substrate:journal:test", "7"))
+    assertThatThrownBy(() -> journal.readAfter(JournalRef.untold("substrate:journal:test"), "7"))
         .isInstanceOf(IllegalStateException.class)
         .hasMessageContaining("8 of 9");
     verify(consumer).unsubscribe();
@@ -365,7 +368,7 @@ class NatsJournalSpiTest {
     when(kv.get(anyString())).thenReturn(entry);
 
     NatsJournalSpi journal = createJournal();
-    assertThat(journal.isComplete("substrate:journal:test")).isTrue();
+    assertThat(journal.isComplete(JournalRef.untold("substrate:journal:test"))).isTrue();
   }
 
   @Test
@@ -380,7 +383,8 @@ class NatsJournalSpiTest {
 
     NatsJournalSpi journal = createJournal();
     assertThatNoException()
-        .isThrownBy(() -> journal.complete("substrate:journal:test", Duration.ofHours(1)));
+        .isThrownBy(() ->
+            journal.complete(JournalRef.untold("substrate:journal:test"), Duration.ofHours(1)));
     verify(kv).put(anyString(), any(byte[].class));
   }
 
@@ -399,7 +403,7 @@ class NatsJournalSpiTest {
     when(kv.get(anyString())).thenReturn(entry);
 
     NatsJournalSpi journal = createJournal();
-    assertThat(journal.isComplete("substrate:journal:test")).isTrue();
+    assertThat(journal.isComplete(JournalRef.untold("substrate:journal:test"))).isTrue();
     verify(kvm).create(any());
   }
 
