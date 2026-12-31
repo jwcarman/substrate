@@ -19,8 +19,8 @@ encryption and notifications live in the core, once, so every backend gets them 
 a new backend is a storage adapter, not a framework.
 
 **Notifications are hints.** Nodes tell each other about changes so subscribers react at once, but
-correctness never depends on a notification arriving: every subscription also re-reads on its
-own.
+correctness never depends on a notification arriving: what is subscribed to is also re-read
+regularly.
 
 **Use what you already run.** Each backend is one module, auto-configured from the client your
 application already has. Modules can be mixed — Redis for Atom, PostgreSQL for Journal — and

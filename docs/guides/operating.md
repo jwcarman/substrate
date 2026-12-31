@@ -6,19 +6,31 @@ cleans up, how it fails and how it shuts down — so you can size and watch it.
 ## What each subscription costs
 
 Subscriptions read when a notification arrives and, regardless, **once every poll interval**, one
-second by default. What that costs depends on the primitive:
+second by default. All of a node's subscriptions to the same atom, journal or mailbox share those
+reads:
 
 | | Backend reads when idle | Virtual threads |
 |---|---|---|
-| Atom, Mailbox | one per interval **for each subscription** | one for each subscription |
-| Journal | two small ones per interval **for each journal on each node** | one for each subscription, and one for each journal |
+| Atom, Mailbox | one per interval **for each atom or mailbox on each node** | one for each atom or mailbox |
+| Journal | two small ones per interval **for each journal on each node** | one for each journal, and one for each subscription |
 
 A callback subscription has one more virtual thread, which calls your `Subscriber`.
 
-A thousand idle subscribers to one journal on a node therefore cost about two reads per second, and
-a thousand idle subscribers to atoms about a thousand. A thousand journals with one subscriber each
-cost about two thousand. Size the backend — and, for PostgreSQL, the connection pool — for your peak,
-or raise the interval.
+A thousand idle subscribers to one atom on a node therefore cost about one read per second. A
+thousand atoms with one subscriber each cost about a thousand, and a thousand journals about two
+thousand. Size the backend — and, for PostgreSQL, the connection pool — for your peak, or raise the
+interval.
+
+### How atom and mailbox subscriptions share reads
+
+One *reader* for each atom or mailbox on a node reads the current value and hands it to every
+subscription that hasn't had it yet. Each new subscription causes one read, so that it starts with
+the current value; subscriptions opened at the same moment can share it.
+
+A value is decoded on the thread that calls `next`, or on the callback's own thread, and once for
+each subscription. A slow codec or
+[payload transformer](encryption.md) therefore holds up only its own subscription, and one that
+fails ends only its own. The time it takes isn't part of the timeout you pass to `next`.
 
 ### How journal subscriptions share reads
 
@@ -127,15 +139,14 @@ Sweep failures are logged as warnings and retried on the next tick.
   notifies other nodes after storing, so a failed notification can make a write throw after the
   data was saved: a retried `append` then stores the entry twice, and a retried `deliver` throws
   `MailboxFullException`.
-- **Journal subscriptions** carry on through a short outage. Reads are tried again after 1, 2 and 4
+- **Subscriptions** carry on through a short outage. Reads are tried again after 1, 2 and 4
   seconds, and then every 5, while `next` returns `Timeout`. If they still fail 30 seconds after
   the first failure
   ([`substrate.subscription.error-after`](../reference/configuration.md#when-reads-fail)), the
   subscription ends with `Errored` (or `onError`) carrying the cause. Because reads are only tried
-  every few seconds, this can come up to five seconds later. To keep watching, resume with
-  `subscribeAfter` and the last ID you processed; nothing is missed that the backend still holds.
-- **Atom and Mailbox subscriptions** end with `Errored` at the first read that fails. Open a new
-  one once the backend is back.
+  every few seconds, this can come up to five seconds later. To keep watching, open a new one. For
+  a journal, use `subscribeAfter` with the last ID you processed; nothing is missed that the
+  backend still holds.
 - **Notifiers** reconnect where their client does. Notifications missed meanwhile don't lose
   changes: subscriptions still re-read every
   [poll interval](#choosing-a-poll-interval).
@@ -171,7 +182,8 @@ Substrate publishes no metrics of its own. What it logs:
 | Logger | Level | When |
 |---|---|---|
 | `…core.autoconfigure.SubstrateAutoConfiguration` | `WARN` | A primitive fell back to the in-memory backend. In a cluster, treat this as a misconfiguration. |
-| `…core.subscription.FeederSupport` | `WARN` | An Atom or Mailbox subscription ended with an error. |
+| `…core.subscription.StateReader` | `WARN` / `ERROR` | Reads of an atom or a mailbox started to fail / its reader ended unexpectedly. |
+| `…core.subscription.DecodingHandoff` | `WARN` | A value of an atom or a mailbox could not be decoded, which ended one subscription. Names the exception only; the subscriber gets all of it. |
 | `…core.journal.JournalReader` | `WARN` / `ERROR` | Reads of a journal started to fail / its reader ended unexpectedly. |
 | `…core.journal.JournalFollower` | `WARN` | Reads for one Journal subscription started to fail, or it ended with an error. |
 | `…core.subscription.CallbackPumpSubscription` | `WARN` | Your callback threw. |

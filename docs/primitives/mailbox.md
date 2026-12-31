@@ -27,12 +27,6 @@ The `Duration` is the mailbox's lifetime. It must be greater than zero and at mo
 `substrate.mailbox.max-ttl` (30 minutes by default), and it is never renewed: after five minutes
 this mailbox is gone, delivered or not.
 
-!!! warning "DynamoDB mailboxes do not expire on read"
-    The DynamoDB backend does not check a mailbox's lifetime when reading or delivering. Its
-    mailboxes last until DynamoDB's TTL deletes the item, typically days later, or forever if
-    [TTL is not enabled](../backends/dynamodb.md#enable-ttl-on-every-table). Until then a late
-    `deliver` succeeds and subscribers wait instead of ending with `Expired`.
-
 Unlike the other factories, `MailboxFactory.create` does not fail when the name is taken. It
 replaces the existing mailbox, discarding any value it held, and starts the new lifetime. Use
 names that are unique per exchange, such as a request ID.
@@ -79,7 +73,9 @@ it waits for delivery. After the value, the subscription ends with `Completed`. 
 `next` is usually all you need.
 
 Every subscriber gets the value: several nodes can wait on the same mailbox, and a subscriber
-that arrives after delivery still receives it, for as long as the mailbox lives.
+that arrives after delivery still receives it, for as long as the mailbox lives. Subscribers on the
+same node share their reads; see
+[What each subscription costs](../guides/operating.md#what-each-subscription-costs).
 
 With callbacks, `onNext` runs once with the value, then `onCompleted`:
 
