@@ -25,16 +25,43 @@ import org.jwcarman.substrate.journal.JournalCompletedException;
 import org.jwcarman.substrate.journal.JournalExpiredException;
 
 /**
- * Backend SPI for Journal storage operations.
+ * What a backend does to store journals. It owns no threads and no callbacks: it stores bytes, and
+ * throws when it can't.
  *
- * <p>Implementations must provide ordered append, cursor-based reads, completion lifecycle
- * management, and expiry semantics. The {@link #append append} and {@link #readAfter readAfter}
- * methods may be called concurrently from multiple threads. {@link
- * org.jwcarman.substrate.core.sweep.Sweepable#sweep sweep} may run concurrently with {@link #append
- * append}.
+ * <p>Every journal keeps these rules, whichever nodes and threads use it:
  *
- * @see AbstractJournalSpi
- * @see RawJournalEntry
+ * <ol>
+ *   <li><strong>Create.</strong> Of several creators of one name, one gets it. The others get
+ *       {@link JournalAlreadyExistsException}. A name is free again once its journal has expired or
+ *       been deleted, whether or not it has been swept.
+ *   <li><strong>Inactivity.</strong> A journal that isn't completed expires when nothing has been
+ *       appended for its inactivity TTL. Every append starts the time again, and nothing else does.
+ *   <li><strong>Entry TTL.</strong> An entry isn't read once its own TTL has run out. {@code
+ *       Duration.ZERO} means that it has none.
+ *   <li><strong>Complete.</strong> A completed journal takes no more entries, and can be read for
+ *       its retention TTL. Completing it again replaces that TTL, counted from the later call.
+ *   <li><strong>Append and complete.</strong> They take turns: an append either is part of the
+ *       completed journal, or throws {@link JournalCompletedException}.
+ *   <li><strong>Gone.</strong> Every operation on a journal that has expired, been deleted or been
+ *       swept throws {@link JournalExpiredException}, except {@link #delete}, which does nothing.
+ *       That is so even if another journal has the name by then: a {@link JournalRef} never reaches
+ *       a journal other than its own.
+ *   <li><strong>Order.</strong> Entries become visible in the order of their IDs. A reader that has
+ *       seen an entry has seen, or can still read, all those before it, and none appears there
+ *       later.
+ *   <li><strong>IDs.</strong> An ID is greater than all those before it in the journal, and than
+ *       those of earlier journals with its name.
+ *   <li><strong>Failures.</strong> An operation that fails throws. It never answers with nothing
+ *       instead.
+ *   <li><strong>No other limits.</strong> No setting for the store as a whole ends a journal or
+ *       removes its entries early, apart from a documented greatest length.
+ *   <li><strong>Transactions.</strong> What is written doesn't depend on a transaction of the
+ *       caller. It is there when the call returns, and stays.
+ * </ol>
+ *
+ * <p>{@code JournalSpiContract} in {@code substrate-contract-tests} checks them. PostgreSQL and the
+ * in-memory backend keep them all. The other backends don't yet; the documentation of journals says
+ * where they differ.
  */
 public interface JournalSpi extends Sweepable {
 
@@ -69,7 +96,7 @@ public interface JournalSpi extends Sweepable {
    *     TTL
    * @return the id of the appended entry, ordered after every id already in the journal
    * @throws JournalCompletedException if the journal is completed
-   * @throws JournalExpiredException if the journal is expired
+   * @throws JournalExpiredException if the journal is gone
    */
   String append(JournalRef journal, byte[] data, Duration entryTtl);
 
@@ -81,7 +108,7 @@ public interface JournalSpi extends Sweepable {
    * @param journal the journal
    * @param afterId the exclusive lower bound cursor
    * @return the entries after the cursor in append order, empty if there are none
-   * @throws JournalExpiredException if the journal is expired
+   * @throws JournalExpiredException if the journal is gone
    */
   List<RawJournalEntry> readAfter(JournalRef journal, String afterId);
 
@@ -91,7 +118,7 @@ public interface JournalSpi extends Sweepable {
    * @param journal the journal
    * @param count the maximum number of entries to return
    * @return up to {@code count} of the most recent entries, oldest first
-   * @throws JournalExpiredException if the journal is expired
+   * @throws JournalExpiredException if the journal is gone
    */
   List<RawJournalEntry> readLast(JournalRef journal, int count);
 
@@ -102,7 +129,7 @@ public interface JournalSpi extends Sweepable {
    * @param journal the journal
    * @param retentionTtl how long the completed journal stays readable; {@code Duration.ZERO}
    *     retains it without a TTL
-   * @throws JournalExpiredException if the journal is already expired
+   * @throws JournalExpiredException if the journal is gone
    */
   void complete(JournalRef journal, Duration retentionTtl);
 
@@ -120,6 +147,7 @@ public interface JournalSpi extends Sweepable {
    *
    * @param journal the journal
    * @return {@code true} if the journal has been completed; {@code false} otherwise
+   * @throws JournalExpiredException if the journal is gone
    */
   boolean isComplete(JournalRef journal);
 

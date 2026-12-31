@@ -21,7 +21,7 @@ when another writer got there first.
 | `JournalAlreadyExistsException` | `JournalFactory.create` | A journal with that name exists. |
 | `JournalNotFoundException` | the first operation on a `connect` handle | No journal has that name. |
 | `JournalCompletedException` | `append` | The journal has been completed. |
-| `JournalExpiredException` | `append`, `complete`; on PostgreSQL and the in-memory backend also `subscribe` and `subscribeLast` | The journal expired or was deleted. |
+| `JournalExpiredException` | `append`, `complete`; on PostgreSQL and the in-memory backend also `subscribe` and `subscribeLast` | The journal expired or was deleted, even if its name has been used again since. |
 
 Not every backend raises `JournalAlreadyExistsException`, `JournalCompletedException` and
 `JournalExpiredException`; see [How backends differ](../primitives/journal.md#how-backends-differ).

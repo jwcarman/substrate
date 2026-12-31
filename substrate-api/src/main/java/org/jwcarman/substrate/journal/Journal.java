@@ -40,6 +40,16 @@ import org.jwcarman.substrate.Subscription;
  * JournalCompletedException}), but existing entries remain readable for the specified retention
  * period. Once the retention TTL elapses the journal expires fully.
  *
+ * <p><strong>One journal, not its name.</strong> A handle belongs to the journal it was created for
+ * or first found. Once that journal has expired or been deleted, the handle's operations throw
+ * {@link JournalExpiredException} and its subscriptions end, even if the name has been used again
+ * since.
+ *
+ * <p><strong>Transactions.</strong> What is written to a journal doesn't depend on a transaction of
+ * the caller. An entry stays if that transaction rolls back.
+ *
+ * <p>Backends differ in how much of this they keep; the documentation of each says so.
+ *
  * <p>All methods are thread-safe.
  *
  * <h2>Usage example</h2>
@@ -103,8 +113,11 @@ public interface Journal<T> {
    * <p>Like the entry TTL, the retention TTL is a retention hint rather than a lease: {@code
    * Duration.ZERO} is legal and means "retain without a TTL".
    *
+   * <p>Completing a journal again replaces its retention TTL, which counts from that call.
+   *
    * @param retentionTtl how long the journal remains readable after completion, or {@code
    *     Duration.ZERO} for no TTL
+   * @throws JournalExpiredException if this journal has expired or been deleted
    * @throws IllegalArgumentException if {@code retentionTtl} is negative or exceeds the maximum
    *     allowed retention TTL
    */
@@ -114,6 +127,7 @@ public interface Journal<T> {
    * Explicitly deletes this journal and all of its entries.
    *
    * <p>Active subscriptions receive a {@link org.jwcarman.substrate.NextResult.Deleted} result.
+   * Deleting a journal that is gone does nothing, also when its name has been used again.
    */
   void delete();
 
