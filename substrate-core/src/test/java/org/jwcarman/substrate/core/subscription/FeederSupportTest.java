@@ -24,12 +24,16 @@ import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.atomic.AtomicInteger;
 import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.DisplayNameGeneration;
+import org.junit.jupiter.api.DisplayNameGenerator.ReplaceUnderscores;
+import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
 import org.jwcarman.codec.jackson.JacksonCodecFactory;
 import org.jwcarman.substrate.NextResult;
 import org.jwcarman.substrate.core.memory.notifier.InMemoryNotifier;
 import org.jwcarman.substrate.core.notifier.DefaultNotifier;
 import org.jwcarman.substrate.core.notifier.Notifier;
+import org.jwcarman.substrate.core.subscription.FeederSupport.StepResult;
 import tools.jackson.databind.json.JsonMapper;
 
 class FeederSupportTest {
@@ -47,7 +51,7 @@ class FeederSupportTest {
   }
 
   @Test
-  void stepReturningTrueContinuesLoop() {
+  void stepReturningContinueContinuesLoop() {
     var handoff = new SingleSlotHandoff<String>();
     var invocations = new AtomicInteger(0);
 
@@ -63,7 +67,7 @@ class FeederSupportTest {
                 handoff.deliver("value-" + count);
                 notifier.notifyAtomChanged(KEY);
               }
-              return true;
+              return StepResult.CONTINUE;
             });
 
     await()
@@ -74,7 +78,7 @@ class FeederSupportTest {
   }
 
   @Test
-  void stepReturningFalseExitsCleanly() {
+  void stepReturningDoneExitsCleanly() {
     var handoff = new SingleSlotHandoff<String>();
 
     Runnable canceller =
@@ -85,7 +89,7 @@ class FeederSupportTest {
             "test-feeder",
             () -> {
               handoff.deliver("only-once");
-              return false;
+              return StepResult.DONE;
             });
 
     assertThat(handoff.poll(Duration.ofSeconds(2))).isEqualTo(new NextResult.Value<>("only-once"));
@@ -130,7 +134,7 @@ class FeederSupportTest {
             "test-feeder",
             () -> {
               stepEntered.countDown();
-              return true;
+              return StepResult.CONTINUE;
             });
 
     await().atMost(Duration.ofSeconds(2)).until(() -> stepEntered.getCount() == 0);
@@ -156,7 +160,7 @@ class FeederSupportTest {
             "test-feeder",
             () -> {
               invocations.incrementAndGet();
-              return true;
+              return StepResult.CONTINUE;
             });
 
     await()
@@ -185,7 +189,7 @@ class FeederSupportTest {
             "test-feeder",
             () -> {
               stepEntered.countDown();
-              return true;
+              return StepResult.CONTINUE;
             });
 
     await().atMost(Duration.ofSeconds(2)).until(() -> stepEntered.getCount() == 0);
@@ -226,7 +230,7 @@ class FeederSupportTest {
               } finally {
                 stepExited.countDown();
               }
-              return true;
+              return StepResult.CONTINUE;
             });
 
     await().atMost(Duration.ofSeconds(2)).until(() -> stepEntered.getCount() == 0);
@@ -273,7 +277,7 @@ class FeederSupportTest {
             "test-feeder",
             () -> {
               stepCount.incrementAndGet();
-              return true;
+              return StepResult.CONTINUE;
             });
 
     await()
@@ -285,5 +289,54 @@ class FeederSupportTest {
     assertThat(handoff.poll(SHORT_TIMEOUT)).isInstanceOf(NextResult.Timeout.class);
 
     canceller.run();
+  }
+
+  @Nested
+  @DisplayNameGeneration(ReplaceUnderscores.class)
+  class When_the_key_is_gone {
+
+    private final SingleSlotHandoff<String> handoff = new SingleSlotHandoff<>();
+    private final CountDownLatch gone = new CountDownLatch(1);
+
+    private Runnable startFeeder() {
+      return FeederSupport.start(
+          KEY,
+          notifier::subscribeToAtom,
+          handoff,
+          "test-feeder",
+          () -> {
+            gone.countDown();
+            return StepResult.GONE;
+          });
+    }
+
+    @Test
+    void it_has_expired_if_no_deletion_notice_comes() {
+      startFeeder();
+
+      assertThat(handoff.poll(Duration.ofSeconds(2))).isInstanceOf(NextResult.Expired.class);
+    }
+
+    @Test
+    void it_was_deleted_if_the_notice_comes_shortly_after() throws Exception {
+      startFeeder();
+      assertThat(gone.await(2, TimeUnit.SECONDS)).isTrue();
+
+      notifier.notifyAtomDeleted(KEY);
+
+      assertThat(handoff.poll(Duration.ofSeconds(2))).isInstanceOf(NextResult.Deleted.class);
+    }
+
+    @Test
+    void other_notifications_do_not_cut_the_wait_short() throws Exception {
+      startFeeder();
+      assertThat(gone.await(2, TimeUnit.SECONDS)).isTrue();
+
+      notifier.notifyAtomChanged(KEY);
+
+      assertThat(handoff.poll(Duration.ofMillis(50))).isInstanceOf(NextResult.Timeout.class);
+      notifier.notifyAtomDeleted(KEY);
+      assertThat(handoff.poll(Duration.ofSeconds(2))).isInstanceOf(NextResult.Deleted.class);
+    }
   }
 }

@@ -15,6 +15,7 @@
  */
 package org.jwcarman.substrate.core.subscription;
 
+import java.time.Duration;
 import java.util.concurrent.Semaphore;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicBoolean;
@@ -38,17 +39,22 @@ public final class FeederSupport {
 
   private static final Log log = LogFactory.getLog(FeederSupport.class);
 
+  /** How much later than the data's removal a deletion notice may come and still be told apart. */
+  private static final Duration DELETION_NOTICE_WAIT = Duration.ofMillis(250);
+
   private FeederSupport() {}
 
   /**
-   * Start a feeder virtual thread that drives {@code step} in a loop until the step returns {@code
-   * false}, the thread is interrupted, or a terminal condition fires.
+   * Start a feeder virtual thread that drives {@code step} in a loop until the step returns
+   * something other than {@link StepResult#CONTINUE}, the thread is interrupted, or a terminal
+   * condition fires.
    *
    * <p>The feeder subscribes to typed notifications via the provided {@code subscribeFn}. On a
    * {@link Notification.Deleted} event, the feeder calls {@code handoff.markDeleted()} and exits.
-   * On any uncaught {@link RuntimeException} from the step, the feeder calls {@code
-   * handoff.error(cause)} and exits. The notifier subscription is always cancelled in a {@code
-   * finally} block.
+   * When the step returns {@link StepResult#GONE}, the feeder waits up to 250 milliseconds for that
+   * event, and calls {@code handoff.markExpired()} if none comes. On any uncaught {@link
+   * RuntimeException} from the step, the feeder calls {@code handoff.error(cause)} and exits. The
+   * notifier subscription is always cancelled in a {@code finally} block.
    *
    * @param key the backend-qualified key this feeder is associated with
    * @param subscribeFn a subscribe function already bound to the correct primitive type (e.g.
@@ -118,10 +124,17 @@ public final class FeederSupport {
     }
     try {
       while (running.get() && !Thread.currentThread().isInterrupted()) {
-        if (!step.runOnce()) {
-          return;
+        switch (step.runOnce()) {
+          case CONTINUE -> waitForNudge(semaphore);
+          case DONE -> {
+            return;
+          }
+          case GONE -> {
+            awaitDeletionNotice(running, semaphore);
+            handoff.markExpired();
+            return;
+          }
         }
-        waitForNudge(semaphore);
       }
     } catch (InterruptedException _) {
       Thread.currentThread().interrupt();
@@ -163,6 +176,36 @@ public final class FeederSupport {
   }
 
   /**
+   * Waits until a deletion notice or a cancellation has stopped the feeder, or for {@link
+   * #DELETION_NOTICE_WAIT}. A delete removes the data before it sends its notice, so a read in
+   * between finds nothing, exactly as after an expiry. Whichever stopped the feeder has already
+   * marked the handoff, where the first mark counts.
+   */
+  private static void awaitDeletionNotice(AtomicBoolean running, Semaphore semaphore)
+      throws InterruptedException {
+    long deadline = System.nanoTime() + DELETION_NOTICE_WAIT.toNanos();
+    long left = DELETION_NOTICE_WAIT.toNanos();
+    while (running.get() && semaphore.tryAcquire(left, TimeUnit.NANOSECONDS)) {
+      left = deadline - System.nanoTime();
+    }
+  }
+
+  /** What a feeder does after a step. */
+  public enum StepResult {
+    /** Run the step again, on the next notification or after the poll interval. */
+    CONTINUE,
+
+    /** Stop. The step has marked the handoff if there was anything to mark. */
+    DONE,
+
+    /**
+     * Stop, because there is nothing at the key any more: it has expired or was deleted. The step
+     * leaves the handoff unmarked, and the feeder finds out which it was.
+     */
+    GONE
+  }
+
+  /**
    * One iteration of a primitive's feeder work. Invoked repeatedly by {@link FeederSupport#start}'s
    * internal loop.
    *
@@ -172,9 +215,9 @@ public final class FeederSupport {
    *
    * <p>Implementations may catch primitive-specific exceptions (e.g., {@code
    * JournalExpiredException}, {@code MailboxExpiredException}) inside the step body to map them to
-   * the appropriate handoff terminal state. Any other uncaught {@code RuntimeException} will be
-   * caught by {@link FeederSupport}'s outer catch and delivered as {@code NextResult.Errored} via
-   * {@code handoff.error}.
+   * {@link StepResult#GONE}. Any other uncaught {@code RuntimeException} will be caught by {@link
+   * FeederSupport}'s outer catch and delivered as {@code NextResult.Errored} via {@code
+   * handoff.error}.
    */
   @FunctionalInterface
   public interface FeederStep {
@@ -183,15 +226,12 @@ public final class FeederSupport {
      * Runs one iteration of the feeder's work — typically a single SPI read and zero-or-more pushes
      * into the handoff.
      *
-     * @return {@code true} to continue the feeder loop; {@code false} to exit the feeder thread
-     *     cleanly. Returning false is appropriate when the primitive has reached a terminal state
-     *     (expired, deleted, single-delivery complete) and the step has already called the relevant
-     *     {@code mark*} method on the handoff.
+     * @return whether the feeder goes on
      * @throws InterruptedException if the feeder thread is interrupted while the step is blocked.
      *     Cancelling a subscription does <em>not</em> interrupt the feeder, so this fires only when
      *     something outside Substrate interrupts the thread; the feeder loop catches it and exits
      *     cleanly.
      */
-    boolean runOnce() throws InterruptedException;
+    StepResult runOnce() throws InterruptedException;
   }
 }

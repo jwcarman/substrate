@@ -27,6 +27,7 @@ import org.jwcarman.substrate.core.subscription.CallbackPumpSubscription;
 import org.jwcarman.substrate.core.subscription.DefaultBlockingSubscription;
 import org.jwcarman.substrate.core.subscription.DefaultSubscriberBuilder;
 import org.jwcarman.substrate.core.subscription.FeederSupport;
+import org.jwcarman.substrate.core.subscription.FeederSupport.StepResult;
 import org.jwcarman.substrate.core.subscription.SingleSlotHandoff;
 import org.jwcarman.substrate.mailbox.Mailbox;
 import org.jwcarman.substrate.mailbox.MailboxExpiredException;
@@ -117,12 +118,11 @@ public class DefaultMailbox<T> implements Mailbox<T> {
               handoff.deliver(codec.decode(context.transformer().decode(value.get())));
               // Mailbox semantics: exactly one delivery, then complete.
               handoff.markCompleted();
-              return false;
+              return StepResult.DONE;
             }
-            return true;
+            return StepResult.CONTINUE;
           } catch (MailboxExpiredException _) {
-            handoff.markExpired();
-            return false;
+            return StepResult.GONE;
           }
         });
   }
