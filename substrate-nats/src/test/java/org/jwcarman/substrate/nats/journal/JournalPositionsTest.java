@@ -26,6 +26,7 @@ import java.util.concurrent.Future;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.concurrent.atomic.AtomicLong;
+import java.util.concurrent.locks.LockSupport;
 import java.util.stream.IntStream;
 import org.junit.jupiter.api.DisplayNameGeneration;
 import org.junit.jupiter.api.DisplayNameGenerator.ReplaceUnderscores;
@@ -105,6 +106,31 @@ class JournalPositionsTest {
     }
 
     assertThat(most).hasValue(1);
+  }
+
+  @Test
+  void a_waiting_thread_is_not_overtaken_again_and_again() {
+    AtomicInteger turns = new AtomicInteger();
+    AtomicInteger longestWait = new AtomicInteger();
+
+    try (ExecutorService executor = Executors.newFixedThreadPool(8)) {
+      for (int thread = 0; thread < 8; thread++) {
+        executor.submit(() -> {
+          for (int i = 0; i < 1_000; i++) {
+            int before = turns.get();
+            positions.inTurn(
+                JOURNAL,
+                () -> {
+                  LockSupport.parkNanos(50_000); // About as long as an append.
+                  return longestWait.accumulateAndGet(turns.incrementAndGet() - before, Math::max);
+                });
+          }
+        });
+      }
+    }
+
+    assertThat(turns).hasValue(8_000);
+    assertThat(longestWait).hasValueLessThan(200); // Usually 8, or some more on a busy machine.
   }
 
   @Test
