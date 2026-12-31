@@ -35,8 +35,9 @@ shutdown the node unsubscribes and deletes its queue. A node that stops without 
 cleanly leaves its queue behind; the subscription keeps delivering to it until you remove it.
 
 Notifications are delivered through two AWS services, so expect higher latency than Redis pub/sub
-or NATS. Subscriptions still re-read their primitive once a second, so a slow notification never
-delays a change by more than about a second.
+or NATS. Subscriptions still re-read their primitive every
+[poll interval](../reference/configuration.md#how-often-subscriptions-read), one second by default, so a slow notification never delays a change by more
+than about that long.
 
 ## Exactly one notifier
 

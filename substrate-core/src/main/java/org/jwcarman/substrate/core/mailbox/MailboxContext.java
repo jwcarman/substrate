@@ -15,8 +15,10 @@
  */
 package org.jwcarman.substrate.core.mailbox;
 
+import java.time.Duration;
 import org.jwcarman.substrate.core.lifecycle.ShutdownCoordinator;
 import org.jwcarman.substrate.core.notifier.Notifier;
+import org.jwcarman.substrate.core.subscription.FeederSupport;
 import org.jwcarman.substrate.core.transform.PayloadTransformer;
 
 /**
@@ -27,6 +29,8 @@ import org.jwcarman.substrate.core.transform.PayloadTransformer;
  * @param spi the mailbox SPI used for backend operations
  * @param transformer the payload transformer applied to value bytes on write and read
  * @param notifier the notifier used to publish and subscribe to mailbox events
+ * @param pollInterval how long an idle subscription waits before it reads the backend again without
+ *     having been notified
  * @param shutdownCoordinator the coordinator used to register subscription cancellers for clean
  *     shutdown
  */
@@ -34,4 +38,27 @@ public record MailboxContext(
     MailboxSpi spi,
     PayloadTransformer transformer,
     Notifier notifier,
-    ShutdownCoordinator shutdownCoordinator) {}
+    Duration pollInterval,
+    ShutdownCoordinator shutdownCoordinator) {
+  /** Rejects a poll interval that is not positive. */
+  public MailboxContext {
+    FeederSupport.requirePositive(pollInterval);
+  }
+
+  /**
+   * Creates a context whose subscriptions poll at {@link FeederSupport#DEFAULT_POLL_INTERVAL}.
+   *
+   * @param spi the mailbox SPI used for backend operations
+   * @param transformer the payload transformer applied to bytes on write and read
+   * @param notifier the notifier used to publish and subscribe to mailbox events
+   * @param shutdownCoordinator the coordinator used to register subscription cancellers for clean
+   *     shutdown
+   */
+  public MailboxContext(
+      MailboxSpi spi,
+      PayloadTransformer transformer,
+      Notifier notifier,
+      ShutdownCoordinator shutdownCoordinator) {
+    this(spi, transformer, notifier, FeederSupport.DEFAULT_POLL_INTERVAL, shutdownCoordinator);
+  }
+}

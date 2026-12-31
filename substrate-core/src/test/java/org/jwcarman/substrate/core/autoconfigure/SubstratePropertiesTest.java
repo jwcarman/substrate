@@ -106,8 +106,28 @@ class SubstratePropertiesTest {
   @Test
   void subscriptionPropertiesRejectsNonPositiveQueueCapacity() {
     assertThrows(
-        IllegalArgumentException.class, () -> new SubstrateProperties.SubscriptionProperties(0));
+        IllegalArgumentException.class,
+        () -> new SubstrateProperties.SubscriptionProperties(0, null));
     assertThrows(
-        IllegalArgumentException.class, () -> new SubstrateProperties.SubscriptionProperties(-1));
+        IllegalArgumentException.class,
+        () -> new SubstrateProperties.SubscriptionProperties(-1, null));
+  }
+
+  @Test
+  void default_poll_interval_is_one_second_for_every_primitive() {
+    contextRunner.run(context -> {
+      SubstrateProperties props = context.getBean(SubstrateProperties.class);
+      assertEquals(Duration.ofSeconds(1), props.atom().subscription().pollInterval());
+      assertEquals(Duration.ofSeconds(1), props.journal().subscription().pollInterval());
+      assertEquals(Duration.ofSeconds(1), props.mailbox().subscription().pollInterval());
+    });
+  }
+
+  @Test
+  void poll_interval_falls_back_to_one_second_without_the_defaults_file() {
+    var props = new SubstrateProperties(null, null, null);
+    assertEquals(Duration.ofSeconds(1), props.atom().subscription().pollInterval());
+    assertEquals(Duration.ofSeconds(1), props.journal().subscription().pollInterval());
+    assertEquals(Duration.ofSeconds(1), props.mailbox().subscription().pollInterval());
   }
 }

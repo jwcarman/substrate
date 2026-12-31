@@ -17,6 +17,7 @@ package org.jwcarman.substrate.core.autoconfigure;
 
 import java.time.Duration;
 import org.jwcarman.substrate.core.journal.JournalLimits;
+import org.jwcarman.substrate.core.subscription.FeederSupport;
 import org.springframework.boot.context.properties.ConfigurationProperties;
 
 @ConfigurationProperties(prefix = "substrate")
@@ -24,15 +25,17 @@ public record SubstrateProperties(
     AtomProperties atom, JournalProperties journal, MailboxProperties mailbox) {
 
   public SubstrateProperties {
-    if (atom == null) atom = new AtomProperties(null, null);
+    if (atom == null) atom = new AtomProperties(null, null, null);
     if (journal == null) journal = new JournalProperties(null, null, null, null, null);
-    if (mailbox == null) mailbox = new MailboxProperties(null, null);
+    if (mailbox == null) mailbox = new MailboxProperties(null, null, null);
   }
 
-  public record AtomProperties(Duration maxTtl, SweepProperties sweep) {
+  public record AtomProperties(
+      Duration maxTtl, SweepProperties sweep, PollingProperties subscription) {
     public AtomProperties {
       if (maxTtl == null) maxTtl = Duration.ofHours(24);
       if (sweep == null) sweep = SweepProperties.defaults();
+      if (subscription == null) subscription = new PollingProperties(null);
     }
   }
 
@@ -49,23 +52,34 @@ public record SubstrateProperties(
       if (sweep == null) sweep = SweepProperties.defaults();
       if (subscription == null) {
         subscription =
-            new SubscriptionProperties(JournalLimits.DEFAULT_SUBSCRIPTION_QUEUE_CAPACITY);
+            new SubscriptionProperties(JournalLimits.DEFAULT_SUBSCRIPTION_QUEUE_CAPACITY, null);
       }
     }
   }
 
-  public record SubscriptionProperties(int queueCapacity) {
+  public record SubscriptionProperties(int queueCapacity, Duration pollInterval) {
     public SubscriptionProperties {
       if (queueCapacity <= 0) {
         throw new IllegalArgumentException("queueCapacity must be positive: " + queueCapacity);
       }
+      if (pollInterval == null) pollInterval = FeederSupport.DEFAULT_POLL_INTERVAL;
+      FeederSupport.requirePositive(pollInterval);
     }
   }
 
-  public record MailboxProperties(Duration maxTtl, SweepProperties sweep) {
+  public record PollingProperties(Duration pollInterval) {
+    public PollingProperties {
+      if (pollInterval == null) pollInterval = FeederSupport.DEFAULT_POLL_INTERVAL;
+      FeederSupport.requirePositive(pollInterval);
+    }
+  }
+
+  public record MailboxProperties(
+      Duration maxTtl, SweepProperties sweep, PollingProperties subscription) {
     public MailboxProperties {
       if (maxTtl == null) maxTtl = Duration.ofMinutes(30);
       if (sweep == null) sweep = SweepProperties.defaults();
+      if (subscription == null) subscription = new PollingProperties(null);
     }
   }
 

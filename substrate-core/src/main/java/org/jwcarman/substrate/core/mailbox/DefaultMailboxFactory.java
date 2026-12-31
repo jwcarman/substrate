@@ -20,6 +20,7 @@ import org.jwcarman.codec.CodecFactory;
 import org.jwcarman.specular.TypeRef;
 import org.jwcarman.substrate.core.lifecycle.ShutdownCoordinator;
 import org.jwcarman.substrate.core.notifier.Notifier;
+import org.jwcarman.substrate.core.subscription.FeederSupport;
 import org.jwcarman.substrate.core.transform.PayloadTransformer;
 import org.jwcarman.substrate.core.ttl.TtlBounds;
 import org.jwcarman.substrate.mailbox.Mailbox;
@@ -33,7 +34,8 @@ public class DefaultMailboxFactory implements MailboxFactory {
   private final MailboxContext context;
 
   /**
-   * Creates a factory that hands out mailbox handles over the given backend.
+   * Creates a factory that hands out mailbox handles over the given backend, whose subscriptions
+   * poll at {@link FeederSupport#DEFAULT_POLL_INTERVAL}.
    *
    * @param mailboxSpi the backend implementation
    * @param codecFactory supplies per-type codecs
@@ -49,9 +51,40 @@ public class DefaultMailboxFactory implements MailboxFactory {
       Notifier notifier,
       Duration maxTtl,
       ShutdownCoordinator shutdownCoordinator) {
+    this(
+        mailboxSpi,
+        codecFactory,
+        transformer,
+        notifier,
+        maxTtl,
+        FeederSupport.DEFAULT_POLL_INTERVAL,
+        shutdownCoordinator);
+  }
+
+  /**
+   * Creates a factory that hands out mailbox handles over the given backend.
+   *
+   * @param mailboxSpi the backend implementation
+   * @param codecFactory supplies per-type codecs
+   * @param transformer applied to payload bytes on the way to and from the backend
+   * @param notifier announces changes to subscribers
+   * @param maxTtl the TTL ceiling callers may request
+   * @param pollInterval how long an idle subscription waits before it reads the backend again
+   *     without having been notified
+   * @param shutdownCoordinator cancels this factory's subscriptions at context shutdown
+   */
+  public DefaultMailboxFactory(
+      MailboxSpi mailboxSpi,
+      CodecFactory codecFactory,
+      PayloadTransformer transformer,
+      Notifier notifier,
+      Duration maxTtl,
+      Duration pollInterval,
+      ShutdownCoordinator shutdownCoordinator) {
     this.codecFactory = codecFactory;
     this.maxTtl = maxTtl;
-    this.context = new MailboxContext(mailboxSpi, transformer, notifier, shutdownCoordinator);
+    this.context =
+        new MailboxContext(mailboxSpi, transformer, notifier, pollInterval, shutdownCoordinator);
   }
 
   @Override

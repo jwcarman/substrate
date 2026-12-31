@@ -15,8 +15,10 @@
  */
 package org.jwcarman.substrate.core.journal;
 
+import java.time.Duration;
 import org.jwcarman.substrate.core.lifecycle.ShutdownCoordinator;
 import org.jwcarman.substrate.core.notifier.Notifier;
+import org.jwcarman.substrate.core.subscription.FeederSupport;
 import org.jwcarman.substrate.core.transform.PayloadTransformer;
 
 /**
@@ -28,6 +30,8 @@ import org.jwcarman.substrate.core.transform.PayloadTransformer;
  * @param transformer the payload transformer applied to entry bytes on write and read
  * @param notifier the notifier used to publish and subscribe to journal events
  * @param limits the configurable upper bounds enforced on subscriptions and TTL inputs
+ * @param pollInterval how long an idle subscription waits before it reads the backend again without
+ *     having been notified
  * @param shutdownCoordinator the coordinator used to register subscription cancellers for clean
  *     shutdown
  */
@@ -36,4 +40,35 @@ public record JournalContext(
     PayloadTransformer transformer,
     Notifier notifier,
     JournalLimits limits,
-    ShutdownCoordinator shutdownCoordinator) {}
+    Duration pollInterval,
+    ShutdownCoordinator shutdownCoordinator) {
+  /** Rejects a poll interval that is not positive. */
+  public JournalContext {
+    FeederSupport.requirePositive(pollInterval);
+  }
+
+  /**
+   * Creates a context whose subscriptions poll at {@link FeederSupport#DEFAULT_POLL_INTERVAL}.
+   *
+   * @param spi the journal SPI used for backend operations
+   * @param transformer the payload transformer applied to bytes on write and read
+   * @param notifier the notifier used to publish and subscribe to journal events
+   * @param limits the configurable upper bounds enforced on subscriptions and TTL inputs
+   * @param shutdownCoordinator the coordinator used to register subscription cancellers for clean
+   *     shutdown
+   */
+  public JournalContext(
+      JournalSpi spi,
+      PayloadTransformer transformer,
+      Notifier notifier,
+      JournalLimits limits,
+      ShutdownCoordinator shutdownCoordinator) {
+    this(
+        spi,
+        transformer,
+        notifier,
+        limits,
+        FeederSupport.DEFAULT_POLL_INTERVAL,
+        shutdownCoordinator);
+  }
+}

@@ -111,6 +111,7 @@ public class DefaultMailbox<T> implements Mailbox<T> {
         context.notifier()::subscribeToMailbox,
         handoff,
         "substrate-mailbox-feeder",
+        context.pollInterval(),
         () -> {
           try {
             Optional<byte[]> value = context.spi().get(key);

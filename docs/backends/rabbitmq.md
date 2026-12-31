@@ -49,7 +49,7 @@ partly enforced. See [How backends differ](../primitives/journal.md#how-backends
 
 !!! warning "Reads scan the whole stream"
     Each read consumes the journal's stream from the beginning and filters in memory, and every
-    subscription reads about once a second. Read cost grows with journal length times the number of
+    subscription reads once every [poll interval](../reference/configuration.md#how-often-subscriptions-read), one second by default. Read cost grows with journal length times the number of
     subscribers. Use this Journal for short streams; for long ones, choose another backend.
 
 ## Configuration

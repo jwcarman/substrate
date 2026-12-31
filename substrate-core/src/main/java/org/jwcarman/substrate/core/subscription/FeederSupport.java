@@ -42,7 +42,24 @@ public final class FeederSupport {
   /** How much later than the data's removal a deletion notice may come and still be told apart. */
   private static final Duration DELETION_NOTICE_WAIT = Duration.ofMillis(250);
 
+  /** How long an idle feeder waits before it reads again, unless configured otherwise. */
+  public static final Duration DEFAULT_POLL_INTERVAL = Duration.ofSeconds(1);
+
   private FeederSupport() {}
+
+  /**
+   * Validates a poll interval. Zero or less would have every idle feeder read in a tight loop.
+   *
+   * @param pollInterval the interval to check
+   * @return the same interval
+   * @throws IllegalArgumentException if {@code pollInterval} is zero or negative
+   */
+  public static Duration requirePositive(Duration pollInterval) {
+    if (!pollInterval.isPositive()) {
+      throw new IllegalArgumentException("pollInterval must be positive: " + pollInterval);
+    }
+    return pollInterval;
+  }
 
   /**
    * Start a feeder virtual thread that drives {@code step} in a loop until the step returns
@@ -62,6 +79,7 @@ public final class FeederSupport {
    * @param handoff the handoff that the step will push values into; also the target of {@code
    *     markDeleted} and {@code error} when those events fire
    * @param threadName the virtual thread name prefix (e.g., {@code "substrate-atom-feeder"})
+   * @param pollInterval how long the feeder waits for a notification before it runs the step anyway
    * @param step the primitive-specific work to run on each iteration
    * @return a canceller closure that, when run, stops the feeder cooperatively — it clears the
    *     running flag, wakes the loop, and cancels the notifier subscription. The feeder thread is
@@ -73,8 +91,10 @@ public final class FeederSupport {
       BiFunction<String, Consumer<Notification>, NotifierSubscription> subscribeFn,
       Handoff<?> handoff,
       String threadName,
+      Duration pollInterval,
       FeederStep step) {
 
+    requirePositive(pollInterval);
     AtomicBoolean running = new AtomicBoolean(true);
     Semaphore semaphore = new Semaphore(0);
 
@@ -96,7 +116,8 @@ public final class FeederSupport {
 
     Thread.ofVirtual()
         .name(threadName, 0)
-        .start(() -> runLoop(running, semaphore, handoff, step, notifierSub, threadName, key));
+        .start(() ->
+            runLoop(running, semaphore, handoff, pollInterval, step, notifierSub, threadName, key));
 
     return () -> {
       running.set(false);
@@ -114,6 +135,7 @@ public final class FeederSupport {
       AtomicBoolean running,
       Semaphore semaphore,
       Handoff<?> handoff,
+      Duration pollInterval,
       FeederStep step,
       NotifierSubscription notifierSub,
       String threadName,
@@ -125,7 +147,7 @@ public final class FeederSupport {
     try {
       while (running.get() && !Thread.currentThread().isInterrupted()) {
         switch (step.runOnce()) {
-          case CONTINUE -> waitForNudge(semaphore);
+          case CONTINUE -> waitForNudge(semaphore, pollInterval);
           case DONE -> {
             return;
           }
@@ -169,8 +191,9 @@ public final class FeederSupport {
     return "Feeder '" + threadName + "' for key '" + key + "'";
   }
 
-  private static void waitForNudge(Semaphore semaphore) throws InterruptedException {
-    if (semaphore.tryAcquire(1, TimeUnit.SECONDS)) {
+  private static void waitForNudge(Semaphore semaphore, Duration pollInterval)
+      throws InterruptedException {
+    if (semaphore.tryAcquire(TimeUnit.NANOSECONDS.convert(pollInterval), TimeUnit.NANOSECONDS)) {
       semaphore.drainPermits();
     }
   }

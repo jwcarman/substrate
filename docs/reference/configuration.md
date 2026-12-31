@@ -20,6 +20,20 @@ These come from `substrate-core` and apply whichever backend you use.
 A TTL above its ceiling throws `IllegalArgumentException`. See
 [Upper limits](../concepts/index.md#upper-limits).
 
+### How often subscriptions read
+
+An open subscription reads the backend when a notification arrives, and otherwise once every
+`poll-interval`:
+
+| Property | Default | Meaning |
+|---|---|---|
+| `substrate.atom.subscription.poll-interval` | `1s` | Longest an idle Atom subscription waits before it reads again. |
+| `substrate.journal.subscription.poll-interval` | `1s` | The same for Journal subscriptions. |
+| `substrate.mailbox.subscription.poll-interval` | `1s` | The same for Mailbox subscriptions. |
+
+The value must be positive. See
+[Choosing a poll interval](../guides/operating.md#choosing-a-poll-interval).
+
 ### Journal subscriptions
 
 | Property | Default | Meaning |

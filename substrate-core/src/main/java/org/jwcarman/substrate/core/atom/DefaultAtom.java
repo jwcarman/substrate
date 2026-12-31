@@ -194,6 +194,7 @@ public class DefaultAtom<T> implements Atom<T> {
         context.notifier()::subscribeToAtom,
         handoff,
         "substrate-atom-feeder",
+        context.pollInterval(),
         () -> {
           Optional<RawAtom> raw = context.spi().read(key);
           if (raw.isEmpty()) {
