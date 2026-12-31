@@ -4306,11 +4306,11 @@ files:
       status: SURVIVED
       coveringTestClasses: [org.jwcarman.substrate.core.atom.DefaultAtomTest, org.jwcarman.substrate.core.autoconfigure.PollIntervalAutoConfigurationTest,
         org.jwcarman.substrate.core.journal.ConsumerEscapeHatchTest, org.jwcarman.substrate.core.journal.DefaultJournalTest,
-        org.jwcarman.substrate.core.journal.JournalStrictConnectEndToEndTest, org.jwcarman.substrate.core.journal.JournalSubscriptionTest,
-        org.jwcarman.substrate.core.mailbox.DefaultMailboxFactoryTest, org.jwcarman.substrate.core.mailbox.DefaultMailboxTest,
-        org.jwcarman.substrate.core.mailbox.MailboxFactoryTest, org.jwcarman.substrate.core.mailbox.MailboxStrictConnectEndToEndTest,
-        org.jwcarman.substrate.core.subscription.DeletionNoticeTest, org.jwcarman.substrate.core.subscription.FeederSupportTest,
-        org.jwcarman.substrate.core.transform.PayloadTransformerRoundTripTest]
+        org.jwcarman.substrate.core.journal.JournalFactoryTest, org.jwcarman.substrate.core.journal.JournalStrictConnectEndToEndTest,
+        org.jwcarman.substrate.core.journal.JournalSubscriptionTest, org.jwcarman.substrate.core.mailbox.DefaultMailboxFactoryTest,
+        org.jwcarman.substrate.core.mailbox.DefaultMailboxTest, org.jwcarman.substrate.core.mailbox.MailboxFactoryTest,
+        org.jwcarman.substrate.core.mailbox.MailboxStrictConnectEndToEndTest, org.jwcarman.substrate.core.subscription.DeletionNoticeTest,
+        org.jwcarman.substrate.core.subscription.FeederSupportTest, org.jwcarman.substrate.core.transform.PayloadTransformerRoundTripTest]
     - line: 179
       method: isInterrupt
       methodDesc: (Ljava/lang/Throwable;)Z
@@ -4409,9 +4409,9 @@ files:
       status: SURVIVED
       coveringTestClasses: [org.jwcarman.substrate.core.atom.DefaultAtomTest, org.jwcarman.substrate.core.autoconfigure.PollIntervalAutoConfigurationTest,
         org.jwcarman.substrate.core.journal.ConsumerEscapeHatchTest, org.jwcarman.substrate.core.journal.DefaultJournalTest,
-        org.jwcarman.substrate.core.journal.JournalStrictConnectEndToEndTest, org.jwcarman.substrate.core.journal.JournalSubscriptionTest,
-        org.jwcarman.substrate.core.mailbox.DefaultMailboxTest, org.jwcarman.substrate.core.subscription.FeederSupportTest,
-        org.jwcarman.substrate.core.transform.PayloadTransformerRoundTripTest]
+        org.jwcarman.substrate.core.journal.JournalFactoryTest, org.jwcarman.substrate.core.journal.JournalStrictConnectEndToEndTest,
+        org.jwcarman.substrate.core.journal.JournalSubscriptionTest, org.jwcarman.substrate.core.mailbox.DefaultMailboxTest,
+        org.jwcarman.substrate.core.subscription.FeederSupportTest, org.jwcarman.substrate.core.transform.PayloadTransformerRoundTripTest]
     - line: 196
       method: waitForNudge
       methodDesc: (Ljava/util/concurrent/Semaphore;Ljava/time/Duration;)V
@@ -4420,9 +4420,9 @@ files:
       status: SURVIVED
       coveringTestClasses: [org.jwcarman.substrate.core.atom.DefaultAtomTest, org.jwcarman.substrate.core.autoconfigure.PollIntervalAutoConfigurationTest,
         org.jwcarman.substrate.core.journal.ConsumerEscapeHatchTest, org.jwcarman.substrate.core.journal.DefaultJournalTest,
-        org.jwcarman.substrate.core.journal.JournalStrictConnectEndToEndTest, org.jwcarman.substrate.core.journal.JournalSubscriptionTest,
-        org.jwcarman.substrate.core.mailbox.DefaultMailboxTest, org.jwcarman.substrate.core.subscription.FeederSupportTest,
-        org.jwcarman.substrate.core.transform.PayloadTransformerRoundTripTest]
+        org.jwcarman.substrate.core.journal.JournalFactoryTest, org.jwcarman.substrate.core.journal.JournalStrictConnectEndToEndTest,
+        org.jwcarman.substrate.core.journal.JournalSubscriptionTest, org.jwcarman.substrate.core.mailbox.DefaultMailboxTest,
+        org.jwcarman.substrate.core.subscription.FeederSupportTest, org.jwcarman.substrate.core.transform.PayloadTransformerRoundTripTest]
     - line: 209
       method: awaitDeletionNotice
       methodDesc: (Ljava/util/concurrent/atomic/AtomicBoolean;Ljava/util/concurrent/Semaphore;)V
