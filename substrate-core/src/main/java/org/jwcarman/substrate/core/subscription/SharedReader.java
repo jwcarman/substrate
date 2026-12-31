@@ -135,6 +135,15 @@ public abstract class SharedReader<M extends SharedReader.Member> {
       // nothing to do for a member that nobody waits on
     }
 
+    /**
+     * Called after the subscription has its end, without the lock. Nothing else makes a member
+     * leave then: whoever has no thread of its own to do so has to {@link #leave} here, or the
+     * reader and its notifier subscription are never let go.
+     */
+    protected void onEnded() {
+      // nothing to do for a member that leaves by itself
+    }
+
     /** Leaves the reader, which ends with its last member. May be called more than once. */
     public final void leave() {
       reader.remove(this);
@@ -143,6 +152,7 @@ public abstract class SharedReader<M extends SharedReader.Member> {
     final void end(Consumer<Handoff<?>> how) {
       how.accept(handoff);
       reader.whileLocked(this::onEndedLocked);
+      onEnded();
     }
   }
 

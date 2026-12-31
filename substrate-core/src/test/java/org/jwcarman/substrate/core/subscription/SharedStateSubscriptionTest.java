@@ -19,6 +19,7 @@ import static java.nio.charset.StandardCharsets.UTF_8;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.awaitility.Awaitility.await;
 
+import java.lang.reflect.Proxy;
 import java.time.Duration;
 import java.util.Optional;
 import java.util.Set;
@@ -51,6 +52,7 @@ import org.jwcarman.substrate.core.memory.mailbox.InMemoryMailboxSpi;
 import org.jwcarman.substrate.core.memory.notifier.InMemoryNotifier;
 import org.jwcarman.substrate.core.notifier.DefaultNotifier;
 import org.jwcarman.substrate.core.notifier.Notifier;
+import org.jwcarman.substrate.core.notifier.NotifierSubscription;
 import org.jwcarman.substrate.core.transform.PayloadTransformer;
 import org.springframework.boot.test.system.CapturedOutput;
 import org.springframework.boot.test.system.OutputCaptureExtension;
@@ -69,12 +71,38 @@ class SharedStateSubscriptionTest {
   private final AtomicInteger reads = new AtomicInteger();
   private final Set<Thread> readingThreads = ConcurrentHashMap.newKeySet();
   private final ShutdownCoordinator coordinator = new ShutdownCoordinator();
+  private final AtomicInteger listening = new AtomicInteger();
   private final Notifier notifier =
-      new DefaultNotifier(
-          new InMemoryNotifier(), new JacksonCodecFactory(JsonMapper.builder().build()));
+      counting(
+          new DefaultNotifier(
+              new InMemoryNotifier(), new JacksonCodecFactory(JsonMapper.builder().build())));
 
   private volatile RuntimeException failure;
   private volatile CountDownLatch held;
+
+  /** Counts the subscriptions to the notifier that haven't been cancelled. */
+  private Notifier counting(Notifier real) {
+    return (Notifier)
+        Proxy.newProxyInstance(
+            getClass().getClassLoader(),
+            new Class<?>[] {Notifier.class},
+            (_, method, arguments) -> {
+              Object result = method.invoke(real, arguments);
+              if (!(result instanceof NotifierSubscription subscription)) {
+                return result;
+              }
+              listening.incrementAndGet();
+              return (NotifierSubscription)
+                  () -> {
+                    subscription.cancel();
+                    listening.decrementAndGet();
+                  };
+            });
+  }
+
+  private void awaitRelease(StateReaders<?> readers) {
+    await().atMost(SOON).until(() -> readers.size() == 0 && listening.get() == 0);
+  }
 
   private void onRead() {
     reads.incrementAndGet();
@@ -306,7 +334,7 @@ class SharedStateSubscriptionTest {
 
         end.accept(subscription);
 
-        await().atMost(SOON).until(() -> readers.size() == 0);
+        awaitRelease(readers);
       }
     }
   }
@@ -360,7 +388,7 @@ class SharedStateSubscriptionTest {
         assertThat(subscription.next(SOON)).isEqualTo(new NextResult.Value<>("value"));
         assertThat(subscription.next(SOON)).isInstanceOf(NextResult.Completed.class);
       });
-      assertThat(readers.size()).isZero();
+      awaitRelease(readers);
     }
 
     @Test

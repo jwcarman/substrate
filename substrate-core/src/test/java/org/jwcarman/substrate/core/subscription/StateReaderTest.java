@@ -241,6 +241,7 @@ class StateReaderTest {
 
     subscriber.assertGets("one");
     assertThat(subscriber.next()).isInstanceOf(NextResult.Expired.class);
+    await().atMost(SOON).until(() -> subscribed.get() == 0);
   }
 
   @Test
@@ -256,6 +257,7 @@ class StateReaderTest {
       assertThat(subscriber.next()).isInstanceOf(NextResult.Completed.class);
     });
     assertThat(readers.size()).isZero();
+    await().atMost(SOON).until(() -> subscribed.get() == 0);
   }
 
   @ParameterizedTest
@@ -331,6 +333,7 @@ class StateReaderTest {
 
     subscribers.forEach(
         subscriber -> assertThat(subscriber.next()).isInstanceOf(NextResult.Deleted.class));
+    await().atMost(SOON).until(() -> subscribed.get() == 0);
     source.set("again");
     join(readers).assertGets("again");
   }
@@ -349,6 +352,7 @@ class StateReaderTest {
 
     subscribers.forEach(
         subscriber -> assertThat(subscriber.next()).isInstanceOf(NextResult.Deleted.class));
+    await().atMost(SOON).until(() -> subscribed.get() == 0);
   }
 
   @Test
@@ -420,6 +424,7 @@ class StateReaderTest {
     assertThat(subscriber.next()).isEqualTo(new NextResult.Errored<>(source.failure));
     assertThat(source.reads).hasValue(1);
     assertThat(readers.size()).isZero();
+    await().atMost(SOON).until(() -> subscribed.get() == 0);
   }
 
   @Test
