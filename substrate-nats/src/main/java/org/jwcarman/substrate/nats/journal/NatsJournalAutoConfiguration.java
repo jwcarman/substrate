@@ -41,7 +41,6 @@ public class NatsJournalAutoConfiguration {
         connection,
         journal.prefix(),
         journal.streamName(),
-        journal.maxAge(),
         journal.maxMessages(),
         journal.fetchTimeout(),
         journal.tailBatchSize());

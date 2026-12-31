@@ -16,32 +16,28 @@
 package org.jwcarman.substrate.nats.journal;
 
 import static org.assertj.core.api.Assertions.assertThat;
-import static org.mockito.ArgumentMatchers.any;
-import static org.mockito.Mockito.mock;
-import static org.mockito.Mockito.when;
 
 import io.nats.client.Connection;
-import io.nats.client.JetStream;
-import io.nats.client.JetStreamManagement;
-import io.nats.client.api.StreamConfiguration;
+import java.io.IOException;
 import org.junit.jupiter.api.Test;
 import org.jwcarman.substrate.core.autoconfigure.SubstrateAutoConfiguration;
 import org.jwcarman.substrate.core.journal.JournalSpi;
 import org.jwcarman.substrate.core.memory.journal.InMemoryJournalSpi;
 import org.jwcarman.substrate.nats.NatsAutoConfiguration;
+import org.jwcarman.substrate.nats.NatsTestContainer;
 import org.springframework.boot.autoconfigure.AutoConfigurations;
 import org.springframework.boot.test.context.runner.ApplicationContextRunner;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
-class NatsJournalAutoConfigurationTest {
+class NatsJournalAutoConfigurationIT {
 
   @Test
   void createsNatsJournalSpiBean() {
     new ApplicationContextRunner()
         .withConfiguration(
             AutoConfigurations.of(NatsAutoConfiguration.class, NatsJournalAutoConfiguration.class))
-        .withUserConfiguration(MockNatsConfiguration.class)
+        .withUserConfiguration(NatsConfiguration.class)
         .run(context -> {
           assertThat(context).hasSingleBean(NatsJournalSpi.class);
           assertThat(context).hasSingleBean(JournalSpi.class);
@@ -56,7 +52,7 @@ class NatsJournalAutoConfigurationTest {
                 NatsAutoConfiguration.class,
                 NatsJournalAutoConfiguration.class,
                 SubstrateAutoConfiguration.class))
-        .withUserConfiguration(MockNatsConfiguration.class)
+        .withUserConfiguration(NatsConfiguration.class)
         .run(context -> {
           assertThat(context).hasSingleBean(JournalSpi.class);
           assertThat(context.getBean(JournalSpi.class)).isInstanceOf(NatsJournalSpi.class);
@@ -65,17 +61,11 @@ class NatsJournalAutoConfigurationTest {
   }
 
   @Configuration(proxyBeanMethods = false)
-  static class MockNatsConfiguration {
+  static class NatsConfiguration {
 
-    @Bean
-    Connection connection() throws Exception {
-      Connection conn = mock(Connection.class);
-      JetStream js = mock(JetStream.class);
-      JetStreamManagement jsm = mock(JetStreamManagement.class);
-      when(conn.jetStream()).thenReturn(js);
-      when(conn.jetStreamManagement()).thenReturn(jsm);
-      when(jsm.addStream(any(StreamConfiguration.class))).thenReturn(null);
-      return conn;
+    @Bean(destroyMethod = "close")
+    Connection connection() throws IOException, InterruptedException {
+      return NatsTestContainer.connect();
     }
   }
 }

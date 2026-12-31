@@ -16,8 +16,6 @@
 package org.jwcarman.substrate.nats;
 
 import io.nats.client.Connection;
-import io.nats.client.Nats;
-import io.nats.client.Options;
 import org.junit.jupiter.api.AfterAll;
 import org.junit.jupiter.api.BeforeAll;
 
@@ -27,12 +25,7 @@ public abstract class AbstractNatsIT {
 
   @BeforeAll
   static void connect() throws Exception {
-    String url =
-        "nats://"
-            + NatsTestContainer.INSTANCE.getHost()
-            + ":"
-            + NatsTestContainer.INSTANCE.getMappedPort(4222);
-    connection = Nats.connect(new Options.Builder().server(url).build());
+    connection = NatsTestContainer.connect();
   }
 
   @AfterAll
