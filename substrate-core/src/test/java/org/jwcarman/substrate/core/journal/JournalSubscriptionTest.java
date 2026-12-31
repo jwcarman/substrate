@@ -80,7 +80,7 @@ class JournalSubscriptionTest {
     journalSpi.create("substrate:journal:test", Duration.ofHours(24));
     JournalContext context =
         new JournalContext(journalSpi, PayloadTransformer.IDENTITY, notifier, limits, coordinator);
-    journal = new DefaultJournal<>(context, "substrate:journal:test", STRING_CODEC, false);
+    journal = new DefaultJournal<>(context, "substrate:journal:test", STRING_CODEC);
   }
 
   @Test
@@ -513,7 +513,7 @@ class JournalSubscriptionTest {
         new JournalContext(
             journalSpi, PayloadTransformer.IDENTITY, notifier, smallLimits, coordinator);
     DefaultJournal<String> smallJournal =
-        new DefaultJournal<>(smallContext, "substrate:journal:test", STRING_CODEC, false);
+        new DefaultJournal<>(smallContext, "substrate:journal:test", STRING_CODEC);
 
     journal.append("e1", Duration.ofHours(1));
     journal.append("e2", Duration.ofHours(1));
@@ -555,9 +555,9 @@ class JournalSubscriptionTest {
       InMemoryJournalSpi inBatches =
           new InMemoryJournalSpi() {
             @Override
-            public List<RawJournalEntry> readAfter(String key, String afterId) {
+            public List<RawJournalEntry> readAfter(JournalRef journal, String afterId) {
               reads.incrementAndGet();
-              return super.readAfter(key, afterId).stream().limit(BATCH_SIZE).toList();
+              return super.readAfter(journal, afterId).stream().limit(BATCH_SIZE).toList();
             }
           };
       inBatches.create(KEY, Duration.ofHours(24));
@@ -566,8 +566,7 @@ class JournalSubscriptionTest {
               new JournalContext(
                   inBatches, PayloadTransformer.IDENTITY, notifier, limits, coordinator),
               KEY,
-              STRING_CODEC,
-              false);
+              STRING_CODEC);
       first = batched.append("first", Duration.ofHours(1));
       for (int i = 0; i < ENTRIES; i++) {
         batched.append("entry-" + i, Duration.ofHours(1));
@@ -601,20 +600,19 @@ class JournalSubscriptionTest {
       InMemoryJournalSpi endless =
           new InMemoryJournalSpi() {
             @Override
-            public List<RawJournalEntry> readAfter(String key, String afterId) {
+            public List<RawJournalEntry> readAfter(JournalRef journal, String afterId) {
               reads.incrementAndGet();
               return List.of(
-                  new RawJournalEntry("1", key, "again".getBytes(UTF_8), Instant.now()),
-                  new RawJournalEntry("2", key, "again".getBytes(UTF_8), Instant.now()));
+                  new RawJournalEntry("1", journal.key(), "again".getBytes(UTF_8), Instant.now()),
+                  new RawJournalEntry("2", journal.key(), "again".getBytes(UTF_8), Instant.now()));
             }
           };
       var journalWithoutEnd =
           new DefaultJournal<>(
               new JournalContext(
                   endless, PayloadTransformer.IDENTITY, notifier, oneAtATime, coordinator),
-              "substrate:journal:endless",
-              STRING_CODEC,
-              false);
+              JournalRef.untold("substrate:journal:endless"),
+              STRING_CODEC);
 
       BlockingSubscription<JournalEntry<String>> sub = journalWithoutEnd.subscribeAfter("0");
       assertThat(sub.next(Duration.ofSeconds(5))).isInstanceOf(NextResult.Value.class);

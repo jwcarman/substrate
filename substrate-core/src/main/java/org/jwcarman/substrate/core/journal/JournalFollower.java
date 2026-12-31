@@ -40,7 +40,7 @@ final class JournalFollower<T> {
 
   private static final Duration UNTIL_THERE_IS_NEWS = Duration.ofSeconds(Long.MAX_VALUE);
 
-  private final String key;
+  private final JournalRef journal;
   private final JournalSpi spi;
   private final JournalReaders readers;
   private final BoundedQueueHandoff<JournalEntry<T>> handoff;
@@ -55,14 +55,14 @@ final class JournalFollower<T> {
   private String position;
 
   private JournalFollower(
-      String key,
+      JournalRef journal,
       JournalSpi spi,
       JournalReaders readers,
       BoundedQueueHandoff<JournalEntry<T>> handoff,
       Function<RawJournalEntry, JournalEntry<T>> decode,
       String position,
       List<RawJournalEntry> preload) {
-    this.key = key;
+    this.journal = journal;
     this.spi = spi;
     this.readers = readers;
     this.handoff = handoff;
@@ -71,7 +71,7 @@ final class JournalFollower<T> {
     this.preload = preload;
     this.outage = new Outage(readers.timings().errorAfter());
     // Before the thread starts, so that a deletion right after subscribing is noticed.
-    this.member.set(readers.join(key, handoff));
+    this.member.set(readers.join(journal, handoff));
   }
 
   /**
@@ -82,14 +82,14 @@ final class JournalFollower<T> {
    * @return ends the follower; to be called once the handoff has its end
    */
   static <T> Runnable start(
-      String key,
+      JournalRef journal,
       JournalSpi spi,
       JournalReaders readers,
       BoundedQueueHandoff<JournalEntry<T>> handoff,
       Function<RawJournalEntry, JournalEntry<T>> decode,
       String position,
       List<RawJournalEntry> preload) {
-    var follower = new JournalFollower<>(key, spi, readers, handoff, decode, position, preload);
+    var follower = new JournalFollower<>(journal, spi, readers, handoff, decode, position, preload);
     Thread.ofVirtual()
         .name("substrate-journal-follower")
         .uncaughtExceptionHandler((_, e) -> follower.fail(e))
@@ -167,7 +167,7 @@ final class JournalFollower<T> {
   private void joinAgain() {
     Member previous = member.get();
     // The new one first, so that no notice of a deletion falls in between.
-    member.set(readers.join(key, handoff));
+    member.set(readers.join(journal, handoff));
     previous.leave();
   }
 
@@ -178,14 +178,14 @@ final class JournalFollower<T> {
    */
   private Optional<List<RawJournalEntry>> readBackend() throws InterruptedException {
     try {
-      List<RawJournalEntry> entries = JournalReads.after(spi, key, position);
+      List<RawJournalEntry> entries = JournalReads.after(spi, journal, position);
       outage.succeeded();
       return Optional.of(entries);
     } catch (JournalExpiredException e) {
       throw e;
     } catch (RuntimeException e) {
       if (!outage.isOngoing()) {
-        log.warn("Reading journal '" + key + "' failed; trying again", e);
+        log.warn("Reading journal '" + journal.key() + "' failed; trying again", e);
       }
       long now = System.nanoTime();
       Duration wait = outage.failed(now);
@@ -220,7 +220,7 @@ final class JournalFollower<T> {
         "Entry "
             + entry.id()
             + " of journal '"
-            + key
+            + journal.key()
             + "' could not be decoded ("
             + cause.getClass().getName()
             + "); the subscription ends");
@@ -228,7 +228,7 @@ final class JournalFollower<T> {
   }
 
   private void fail(Throwable cause) {
-    log.warn("A subscription to journal '" + key + "' failed", cause);
+    log.warn("A subscription to journal '" + journal.key() + "' failed", cause);
     handoff.error(cause);
   }
 }

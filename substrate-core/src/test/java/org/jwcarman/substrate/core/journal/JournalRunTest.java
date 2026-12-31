@@ -36,7 +36,7 @@ class JournalRunTest {
 
   @Test
   void an_empty_run_has_nothing_after_its_start() {
-    var run = ordered("5");
+    var run = run("5");
 
     assertThat(run.position()).isEqualTo("5");
     assertThat(after(run, "5")).contains(List.of());
@@ -45,7 +45,7 @@ class JournalRunTest {
 
   @Test
   void a_run_from_the_beginning_starts_at_null() {
-    var run = ordered(null);
+    var run = run(null);
     run.add(entries(1, 2), 0);
 
     assertThat(after(run, null)).contains(List.of("1", "2"));
@@ -54,7 +54,7 @@ class JournalRunTest {
 
   @Test
   void entries_after_one_in_the_run() {
-    var run = unordered("5");
+    var run = run("5");
     run.add(entries(6, 7), 0);
     run.add(entries(8), 0);
 
@@ -64,28 +64,25 @@ class JournalRunTest {
   }
 
   @Test
-  void a_position_between_entries_needs_the_order() {
-    var ordered = ordered("5");
-    ordered.add(entries(6, 9), 0);
-    var unordered = unordered("5");
-    unordered.add(entries(6, 9), 0);
+  void a_position_may_be_between_entries() {
+    var run = run("5");
+    run.add(entries(6, 9), 0);
 
-    assertThat(after(ordered, "7")).contains(List.of("9"));
-    assertThat(after(unordered, "7")).isEmpty();
+    assertThat(after(run, "7")).contains(List.of("9"));
   }
 
   @Test
   void a_position_past_the_run_has_nothing_yet() {
-    var run = ordered("5");
+    var run = run("5");
     run.add(entries(6), 0);
 
     assertThat(after(run, "12")).contains(List.of());
-    assertThat(after(ordered(null), "12")).contains(List.of());
+    assertThat(after(run(null), "12")).contains(List.of());
   }
 
   @Test
   void a_position_before_the_run_is_unknown() {
-    var run = ordered("5");
+    var run = run("5");
     run.add(entries(6), 0);
 
     assertThat(after(run, "4")).isEmpty();
@@ -94,7 +91,7 @@ class JournalRunTest {
 
   @Test
   void trimming_moves_the_start() {
-    var run = ordered("5");
+    var run = run("5");
     run.add(entries(6), 0);
     run.add(entries(7), 10);
 
@@ -114,7 +111,7 @@ class JournalRunTest {
 
   @Test
   void the_size_limit_keeps_the_newest_entry() {
-    var run = ordered("5");
+    var run = run("5");
 
     run.add(List.of(entry(6, 80), entry(7, 20)), 0);
     assertThat(after(run, "5")).contains(List.of("6", "7"));
@@ -129,8 +126,8 @@ class JournalRunTest {
   }
 
   @Test
-  void only_an_empty_ordered_run_starts_earlier() {
-    var run = ordered("9");
+  void only_an_empty_run_starts_earlier() {
+    var run = run("9");
 
     assertThat(run.startEarlier("9")).isFalse();
     assertThat(run.startEarlier("10")).isFalse();
@@ -142,12 +139,11 @@ class JournalRunTest {
 
     run.add(entries(6), 0);
     assertThat(run.startEarlier(null)).isFalse();
-    assertThat(unordered("9").startEarlier("5")).isFalse();
   }
 
   @Test
   void the_newest_entry_is_one_it_holds() {
-    var run = ordered("5");
+    var run = run("5");
     assertThat(run.newest()).isEmpty();
 
     run.add(entries(6, 7), 0);
@@ -157,12 +153,8 @@ class JournalRunTest {
     assertThat(run.newest()).isEmpty();
   }
 
-  private static JournalRun ordered(String start) {
+  private static JournalRun run(String start) {
     return new JournalRun(start, Comparator.comparingInt(Integer::parseInt), KEEP_FOR, MAX_BYTES);
-  }
-
-  private static JournalRun unordered(String start) {
-    return new JournalRun(start, null, KEEP_FOR, MAX_BYTES);
   }
 
   private static Optional<List<String>> after(JournalRun run, String id) {

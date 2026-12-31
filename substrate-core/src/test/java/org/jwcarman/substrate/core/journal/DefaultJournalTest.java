@@ -23,7 +23,9 @@ import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.*;
 
 import java.time.Duration;
+import java.util.Comparator;
 import java.util.List;
+import java.util.Optional;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -42,6 +44,7 @@ import org.mockito.junit.jupiter.MockitoExtension;
 class DefaultJournalTest {
 
   private static final String KEY = "substrate:journal:test";
+  private static final JournalRef JOURNAL = new JournalRef(KEY, "token");
 
   @Mock private JournalSpi spi;
   @Mock private Codec<String> codec;
@@ -58,8 +61,9 @@ class DefaultJournalTest {
     lenient()
         .when(codec.decode(any(byte[].class)))
         .thenAnswer(inv -> new String((byte[]) inv.getArgument(0), UTF_8));
+    lenient().when(spi.idOrder()).thenReturn(Comparator.naturalOrder());
     lenient().when(notifier.subscribeToJournal(anyString(), any())).thenReturn(() -> {});
-    journal = new DefaultJournal<>(context(), KEY, codec, false);
+    journal = new DefaultJournal<>(context(), JOURNAL, codec);
   }
 
   private JournalContext context() {
@@ -68,19 +72,19 @@ class DefaultJournalTest {
   }
 
   private DefaultJournal<String> connectedJournal() {
-    return new DefaultJournal<>(context(), KEY, codec, true);
+    return new DefaultJournal<>(context(), KEY, codec);
   }
 
   @Test
   void connectSourcedSubscribeOnNonexistentThrowsJournalNotFoundException() {
-    when(spi.exists(KEY)).thenReturn(false);
+    when(spi.find(KEY)).thenReturn(Optional.empty());
     DefaultJournal<String> j = connectedJournal();
     assertThrows(JournalNotFoundException.class, j::subscribe);
   }
 
   @Test
   void connectSourcedAppendOnNonexistentThrows() {
-    when(spi.exists(KEY)).thenReturn(false);
+    when(spi.find(KEY)).thenReturn(Optional.empty());
     DefaultJournal<String> j = connectedJournal();
     Duration ttl = Duration.ofMinutes(1);
     assertThrows(JournalNotFoundException.class, () -> j.append("x", ttl));
@@ -88,10 +92,10 @@ class DefaultJournalTest {
 
   @Test
   void createSourcedHandleDoesNotProbe() {
-    when(spi.readLast(KEY, 1)).thenReturn(List.of());
+    when(spi.readLast(JOURNAL, 1)).thenReturn(List.of());
     BlockingSubscription<JournalEntry<String>> sub = journal.subscribe();
     try {
-      verify(spi, never()).exists(anyString());
+      verify(spi, never()).find(anyString());
     } finally {
       sub.cancel();
     }
@@ -99,9 +103,9 @@ class DefaultJournalTest {
 
   @Test
   void probeFiresExactlyOnceAcrossManyOperations() {
-    when(spi.exists(KEY)).thenReturn(true);
-    when(spi.readLast(KEY, 1)).thenReturn(List.of());
-    when(spi.append(eq(KEY), any(), any())).thenReturn("entry-1");
+    when(spi.find(KEY)).thenReturn(Optional.of(JOURNAL));
+    when(spi.readLast(JOURNAL, 1)).thenReturn(List.of());
+    when(spi.append(eq(JOURNAL), any(), any())).thenReturn("entry-1");
     DefaultJournal<String> j = connectedJournal();
 
     BlockingSubscription<JournalEntry<String>> s1 = j.subscribe();
@@ -112,15 +116,35 @@ class DefaultJournalTest {
     } finally {
       s1.cancel();
     }
-    verify(spi, times(1)).exists(KEY);
+    verify(spi, times(1)).find(KEY);
   }
 
   @Test
-  void connectSourcedDeleteDoesNotProbe() {
-    DefaultJournal<String> j = connectedJournal();
-    j.delete();
-    verify(spi, never()).exists(anyString());
-    verify(spi).delete(KEY);
+  void connectSourcedDeleteRemovesTheJournalItFinds() {
+    when(spi.find(KEY)).thenReturn(Optional.of(JOURNAL));
+    when(spi.delete(JOURNAL)).thenReturn(true);
+
+    connectedJournal().delete();
+
+    verify(notifier).notifyJournalDeleted(JOURNAL.channel());
+  }
+
+  @Test
+  void connectSourcedDeleteOfNothingThatCanBeFoundIsLeftToTheBackend() {
+    when(spi.find(KEY)).thenReturn(Optional.empty());
+
+    connectedJournal().delete();
+
+    verify(spi).delete(JournalRef.untold(KEY));
+  }
+
+  @Test
+  void deleteThatRemovedNothingSendsNoNotice() {
+    when(spi.delete(JOURNAL)).thenReturn(false);
+
+    journal.delete();
+
+    verifyNoInteractions(notifier);
   }
 
   @Test
@@ -131,13 +155,13 @@ class DefaultJournalTest {
   @Test
   void appendWithTtlDelegatesToSpiWithBoundKey() {
     Duration ttl = Duration.ofMinutes(5);
-    when(spi.append(KEY, "data".getBytes(UTF_8), ttl)).thenReturn("entry-2");
+    when(spi.append(JOURNAL, "data".getBytes(UTF_8), ttl)).thenReturn("entry-2");
 
     String id = journal.append("data", ttl);
 
     assertEquals("entry-2", id);
-    verify(spi).append(KEY, "data".getBytes(UTF_8), ttl);
-    verify(notifier).notifyJournalChanged(KEY);
+    verify(spi).append(JOURNAL, "data".getBytes(UTF_8), ttl);
+    verify(notifier).notifyJournalChanged(JOURNAL.channel());
   }
 
   @Test
@@ -155,7 +179,7 @@ class DefaultJournalTest {
 
   @Test
   void appendAcceptsZeroEntryTtlAsNoTtl() {
-    when(spi.append(KEY, "data".getBytes(UTF_8), Duration.ZERO)).thenReturn("entry-3");
+    when(spi.append(JOURNAL, "data".getBytes(UTF_8), Duration.ZERO)).thenReturn("entry-3");
 
     assertEquals("entry-3", journal.append("data", Duration.ZERO));
   }
@@ -165,8 +189,8 @@ class DefaultJournalTest {
     Duration retentionTtl = Duration.ofDays(1);
     journal.complete(retentionTtl);
 
-    verify(spi).complete(KEY, retentionTtl);
-    verify(notifier).notifyJournalCompleted(KEY);
+    verify(spi).complete(JOURNAL, retentionTtl);
+    verify(notifier).notifyJournalCompleted(JOURNAL.channel());
   }
 
   @Test
@@ -186,20 +210,22 @@ class DefaultJournalTest {
   void completeAcceptsZeroRetentionTtlAsNoTtl() {
     journal.complete(Duration.ZERO);
 
-    verify(spi).complete(KEY, Duration.ZERO);
+    verify(spi).complete(JOURNAL, Duration.ZERO);
   }
 
   @Test
   void deleteDelegatesToSpiAndNotifiesDeleted() {
+    when(spi.delete(JOURNAL)).thenReturn(true);
+
     journal.delete();
 
-    verify(spi).delete(KEY);
-    verify(notifier).notifyJournalDeleted(KEY);
+    verify(spi).delete(JOURNAL);
+    verify(notifier).notifyJournalDeleted(JOURNAL.channel());
   }
 
   @Test
   void subscribeReturnsActiveSubscription() {
-    when(spi.readLast(KEY, 1)).thenReturn(List.of());
+    when(spi.readLast(JOURNAL, 1)).thenReturn(List.of());
 
     BlockingSubscription<JournalEntry<String>> sub = journal.subscribe();
     try {
@@ -223,7 +249,7 @@ class DefaultJournalTest {
 
   @Test
   void subscribeLastReturnsActiveSubscription() {
-    when(spi.readLast(KEY, 5)).thenReturn(List.of());
+    when(spi.readLast(JOURNAL, 5)).thenReturn(List.of());
 
     BlockingSubscription<JournalEntry<String>> sub = journal.subscribeLast(5);
     try {
@@ -238,7 +264,7 @@ class DefaultJournalTest {
   void subscribeLastWithPreloadUsesLastIdAsCheckpoint() {
     var raw =
         new RawJournalEntry("entry-3", KEY, "preloaded".getBytes(UTF_8), java.time.Instant.now());
-    when(spi.readLast(KEY, 10)).thenReturn(List.of(raw));
+    when(spi.readLast(JOURNAL, 10)).thenReturn(List.of(raw));
 
     BlockingSubscription<JournalEntry<String>> sub = journal.subscribeLast(10);
     try {
@@ -251,7 +277,7 @@ class DefaultJournalTest {
 
   @Test
   void subscribeCallbackReturnsActiveSubscription() {
-    when(spi.readLast(KEY, 1)).thenReturn(List.of());
+    when(spi.readLast(JOURNAL, 1)).thenReturn(List.of());
 
     Subscription sub = journal.subscribe(value -> {});
     try {
@@ -264,7 +290,7 @@ class DefaultJournalTest {
 
   @Test
   void subscribeCallbackWithCustomizerReturnsActiveSubscription() {
-    when(spi.readLast(KEY, 1)).thenReturn(List.of());
+    when(spi.readLast(JOURNAL, 1)).thenReturn(List.of());
 
     Subscription sub = journal.subscribeWith(cfg -> cfg.onNext(value -> {}));
     try {
@@ -299,7 +325,7 @@ class DefaultJournalTest {
 
   @Test
   void subscribeLastCallbackReturnsActiveSubscription() {
-    when(spi.readLast(KEY, 3)).thenReturn(List.of());
+    when(spi.readLast(JOURNAL, 3)).thenReturn(List.of());
 
     Subscription sub = journal.subscribeLast(3, value -> {});
     try {
@@ -312,7 +338,7 @@ class DefaultJournalTest {
 
   @Test
   void subscribeLastCallbackWithCustomizerReturnsActiveSubscription() {
-    when(spi.readLast(KEY, 3)).thenReturn(List.of());
+    when(spi.readLast(JOURNAL, 3)).thenReturn(List.of());
 
     Subscription sub = journal.subscribeLastWith(3, cfg -> cfg.onNext(value -> {}));
     try {
@@ -329,9 +355,9 @@ class DefaultJournalTest {
         new RawJournalEntry("entry-1", KEY, "preload1".getBytes(UTF_8), java.time.Instant.now());
     var raw2 =
         new RawJournalEntry("entry-2", KEY, "preload2".getBytes(UTF_8), java.time.Instant.now());
-    when(spi.readLast(KEY, 2)).thenReturn(List.of(raw1, raw2));
-    lenient().when(spi.readAfter(eq(KEY), anyString())).thenReturn(List.of());
-    lenient().when(spi.isComplete(KEY)).thenReturn(false);
+    when(spi.readLast(JOURNAL, 2)).thenReturn(List.of(raw1, raw2));
+    lenient().when(spi.readAfter(eq(JOURNAL), anyString())).thenReturn(List.of());
+    lenient().when(spi.isComplete(JOURNAL)).thenReturn(false);
 
     BlockingSubscription<JournalEntry<String>> sub = journal.subscribeLast(2);
     try {
@@ -353,8 +379,8 @@ class DefaultJournalTest {
 
   @Test
   void feederMarksExpiredWhenJournalExpires() {
-    when(spi.readLast(KEY, 1)).thenReturn(List.of());
-    when(spi.readLast(KEY, Integer.MAX_VALUE))
+    when(spi.readLast(JOURNAL, 1)).thenReturn(List.of());
+    when(spi.readLast(JOURNAL, Integer.MAX_VALUE))
         .thenThrow(new org.jwcarman.substrate.journal.JournalExpiredException(KEY));
 
     BlockingSubscription<JournalEntry<String>> sub = journal.subscribe();
@@ -368,10 +394,10 @@ class DefaultJournalTest {
 
   @Test
   void feederMarksCompletedWhenJournalCompletes() {
-    when(spi.readLast(KEY, 1)).thenReturn(List.of());
-    when(spi.readLast(KEY, Integer.MAX_VALUE)).thenReturn(List.of());
-    lenient().when(spi.readAfter(eq(KEY), anyString())).thenReturn(List.of());
-    when(spi.isComplete(KEY)).thenReturn(true);
+    when(spi.readLast(JOURNAL, 1)).thenReturn(List.of());
+    when(spi.readLast(JOURNAL, Integer.MAX_VALUE)).thenReturn(List.of());
+    lenient().when(spi.readAfter(eq(JOURNAL), anyString())).thenReturn(List.of());
+    when(spi.isComplete(JOURNAL)).thenReturn(true);
 
     BlockingSubscription<JournalEntry<String>> sub = journal.subscribe();
     try {
@@ -386,11 +412,11 @@ class DefaultJournalTest {
   void feederDrainsRemainingEntriesBeforeCompletionMarker() {
     var initial =
         new RawJournalEntry("entry-1", KEY, "first".getBytes(UTF_8), java.time.Instant.now());
-    when(spi.readLast(KEY, 1)).thenReturn(List.of(initial));
+    when(spi.readLast(JOURNAL, 1)).thenReturn(List.of(initial));
     var late = new RawJournalEntry("entry-2", KEY, "late".getBytes(UTF_8), java.time.Instant.now());
-    when(spi.readAfter(KEY, "entry-1")).thenReturn(List.of(late));
-    when(spi.readAfter(KEY, "entry-2")).thenReturn(List.of());
-    when(spi.isComplete(KEY)).thenReturn(true);
+    when(spi.readAfter(JOURNAL, "entry-1")).thenReturn(List.of(late));
+    when(spi.readAfter(JOURNAL, "entry-2")).thenReturn(List.of());
+    when(spi.isComplete(JOURNAL)).thenReturn(true);
 
     BlockingSubscription<JournalEntry<String>> sub = journal.subscribe();
     try {
@@ -411,12 +437,12 @@ class DefaultJournalTest {
   void feederHandlesExpirationDuringDrain() {
     var initial =
         new RawJournalEntry("entry-1", KEY, "data".getBytes(UTF_8), java.time.Instant.now());
-    when(spi.readLast(KEY, 1)).thenReturn(List.of(initial));
-    when(spi.readAfter(KEY, "entry-1"))
+    when(spi.readLast(JOURNAL, 1)).thenReturn(List.of(initial));
+    when(spi.readAfter(JOURNAL, "entry-1"))
         .thenReturn(List.of()) // the subscription's own read
         .thenReturn(List.of()) // the shared reader's first
         .thenThrow(new org.jwcarman.substrate.journal.JournalExpiredException(KEY));
-    when(spi.isComplete(KEY)).thenReturn(true);
+    when(spi.isComplete(JOURNAL)).thenReturn(true);
 
     BlockingSubscription<JournalEntry<String>> sub = journal.subscribe();
     try {

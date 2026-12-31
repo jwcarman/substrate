@@ -16,10 +16,11 @@
 package org.jwcarman.substrate.core.journal;
 
 import static org.assertj.core.api.Assertions.assertThat;
-import static org.assertj.core.api.Assertions.assertThatNoException;
 
 import java.time.Duration;
+import java.util.Comparator;
 import java.util.List;
+import java.util.Optional;
 import org.junit.jupiter.api.Test;
 
 class AbstractJournalSpiTest {
@@ -56,12 +57,6 @@ class AbstractJournalSpiTest {
   }
 
   @Test
-  void createIsNoOp() {
-    StubJournalSpi spi = new StubJournalSpi("prefix:");
-    assertThatNoException().isThrownBy(() -> spi.create("key", Duration.ofHours(1)));
-  }
-
-  @Test
   void generateEntryIdReturnsUniqueValues() {
     StubJournalSpi spi = new StubJournalSpi("prefix:");
     String id1 = spi.exposedGenerateEntryId();
@@ -85,37 +80,47 @@ class AbstractJournalSpiTest {
     }
 
     @Override
-    public String append(String key, byte[] data, Duration ttl) {
+    public JournalRef create(String key, Duration inactivityTtl) {
       throw new UnsupportedOperationException();
     }
 
     @Override
-    public List<RawJournalEntry> readAfter(String key, String afterId) {
+    public Comparator<String> idOrder() {
       throw new UnsupportedOperationException();
     }
 
     @Override
-    public List<RawJournalEntry> readLast(String key, int count) {
+    public String append(JournalRef journal, byte[] data, Duration ttl) {
       throw new UnsupportedOperationException();
     }
 
     @Override
-    public void complete(String key, Duration retentionTtl) {
+    public List<RawJournalEntry> readAfter(JournalRef journal, String afterId) {
       throw new UnsupportedOperationException();
     }
 
     @Override
-    public void delete(String key) {
+    public List<RawJournalEntry> readLast(JournalRef journal, int count) {
       throw new UnsupportedOperationException();
     }
 
     @Override
-    public boolean isComplete(String key) {
+    public void complete(JournalRef journal, Duration retentionTtl) {
       throw new UnsupportedOperationException();
     }
 
     @Override
-    public boolean exists(String key) {
+    public boolean delete(JournalRef journal) {
+      throw new UnsupportedOperationException();
+    }
+
+    @Override
+    public boolean isComplete(JournalRef journal) {
+      throw new UnsupportedOperationException();
+    }
+
+    @Override
+    public Optional<JournalRef> find(String key) {
       throw new UnsupportedOperationException();
     }
   }

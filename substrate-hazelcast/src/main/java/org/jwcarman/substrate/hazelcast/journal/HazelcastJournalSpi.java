@@ -27,6 +27,7 @@ import java.util.List;
 import java.util.Optional;
 import org.jwcarman.substrate.core.journal.AbstractJournalSpi;
 import org.jwcarman.substrate.core.journal.JournalIdOrder;
+import org.jwcarman.substrate.core.journal.JournalRef;
 import org.jwcarman.substrate.core.journal.RawJournalEntry;
 import tools.jackson.databind.ObjectMapper;
 
@@ -49,8 +50,15 @@ public class HazelcastJournalSpi extends AbstractJournalSpi {
     this.batchSize = batchSize;
   }
 
+  /** Does nothing: a journal exists from its first entry. */
   @Override
-  public String append(String key, byte[] data, Duration ttl) {
+  public JournalRef create(String key, Duration inactivityTtl) {
+    return JournalRef.untold(key);
+  }
+
+  @Override
+  public String append(JournalRef journal, byte[] data, Duration ttl) {
+    String key = journal.key();
     Ringbuffer<String> ringbuffer = hazelcast.getRingbuffer(key);
     String json = serialize(data);
     long sequence = ringbuffer.add(json);
@@ -58,12 +66,13 @@ public class HazelcastJournalSpi extends AbstractJournalSpi {
   }
 
   @Override
-  public Optional<Comparator<String>> idOrder() {
-    return Optional.of(JournalIdOrder.byNumber());
+  public Comparator<String> idOrder() {
+    return JournalIdOrder.byNumber();
   }
 
   @Override
-  public List<RawJournalEntry> readAfter(String key, String afterId) {
+  public List<RawJournalEntry> readAfter(JournalRef journal, String afterId) {
+    String key = journal.key();
     Ringbuffer<String> ringbuffer = hazelcast.getRingbuffer(key);
     long startSequence = Long.parseLong(afterId) + 1;
     long tailSequence = ringbuffer.tailSequence();
@@ -79,7 +88,8 @@ public class HazelcastJournalSpi extends AbstractJournalSpi {
   }
 
   @Override
-  public List<RawJournalEntry> readLast(String key, int count) {
+  public List<RawJournalEntry> readLast(JournalRef journal, int count) {
+    String key = journal.key();
     Ringbuffer<String> ringbuffer = hazelcast.getRingbuffer(key);
     long tailSequence = ringbuffer.tailSequence();
 
@@ -123,7 +133,8 @@ public class HazelcastJournalSpi extends AbstractJournalSpi {
   }
 
   @Override
-  public void complete(String key, Duration retentionTtl) {
+  public void complete(JournalRef journal, Duration retentionTtl) {
+    String key = journal.key();
     IMap<String, Boolean> completedMap = hazelcast.getMap(COMPLETED_MAP_NAME);
     if (retentionTtl != null && !retentionTtl.isZero()) {
       completedMap.put(
@@ -134,13 +145,18 @@ public class HazelcastJournalSpi extends AbstractJournalSpi {
   }
 
   @Override
-  public boolean isComplete(String key) {
+  public boolean isComplete(JournalRef journal) {
+    String key = journal.key();
     IMap<String, Boolean> completedMap = hazelcast.getMap(COMPLETED_MAP_NAME);
     return Boolean.TRUE.equals(completedMap.get(key));
   }
 
   @Override
-  public boolean exists(String key) {
+  public Optional<JournalRef> find(String key) {
+    return exists(key) ? Optional.of(JournalRef.untold(key)) : Optional.empty();
+  }
+
+  private boolean exists(String key) {
     IMap<String, Boolean> completedMap = hazelcast.getMap(COMPLETED_MAP_NAME);
     if (completedMap.containsKey(key)) {
       return true;
@@ -154,11 +170,13 @@ public class HazelcastJournalSpi extends AbstractJournalSpi {
   }
 
   @Override
-  public void delete(String key) {
+  public boolean delete(JournalRef journal) {
+    String key = journal.key();
     Ringbuffer<String> ringbuffer = hazelcast.getRingbuffer(key);
     ringbuffer.destroy();
     IMap<String, Boolean> completedMap = hazelcast.getMap(COMPLETED_MAP_NAME);
     completedMap.remove(key);
+    return true;
   }
 
   private String serialize(byte[] data) {

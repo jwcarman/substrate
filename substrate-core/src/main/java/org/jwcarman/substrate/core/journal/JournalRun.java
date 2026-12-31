@@ -43,9 +43,6 @@ final class JournalRun {
   private String start;
   private long bytes;
 
-  /**
-   * @param order the backend's order of IDs, or {@code null} if it has none to offer
-   */
   JournalRun(String start, Comparator<String> order, Duration keepFor, long maxBytes) {
     this.start = start;
     this.order = order;
@@ -65,16 +62,13 @@ final class JournalRun {
 
   /**
    * Moves the start back to an earlier position, so that whoever is there can follow the run too.
-   * Only an empty run can do that, and only if the backend told the order of its IDs.
+   * Only an empty run can do that.
    *
    * @return whether the start moved
    */
   boolean startEarlier(String id) {
     boolean earlier =
-        entries.isEmpty()
-            && order != null
-            && start != null
-            && (id == null || order.compare(id, start) < 0);
+        entries.isEmpty() && start != null && (id == null || order.compare(id, start) < 0);
     if (earlier) {
       start = id;
     }
@@ -109,7 +103,7 @@ final class JournalRun {
 
   /**
    * Returns what comes after the given position, or empty if the run can't tell, because the
-   * position is before its start or can't be compared.
+   * position is before its start.
    */
   Optional<List<RawJournalEntry>> after(String id) {
     // From the newest back: nearly every subscriber is at the end or close to it.
@@ -128,11 +122,11 @@ final class JournalRun {
   }
 
   private boolean startsAtOrBefore(String id) {
-    return order != null && (start == null || order.compare(start, id) <= 0);
+    return start == null || order.compare(start, id) <= 0;
   }
 
   private boolean isAtOrBefore(String entryId, String id) {
-    return entryId.equals(id) || (id != null && order != null && order.compare(entryId, id) <= 0);
+    return entryId.equals(id) || (id != null && order.compare(entryId, id) <= 0);
   }
 
   private static List<RawJournalEntry> oldestFirst(List<RawJournalEntry> newestFirst) {

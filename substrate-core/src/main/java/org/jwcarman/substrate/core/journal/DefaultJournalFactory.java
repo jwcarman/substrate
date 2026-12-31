@@ -99,28 +99,28 @@ public class DefaultJournalFactory implements JournalFactory {
   public <T> Journal<T> create(String name, Class<T> type, Duration inactivityTtl) {
     validateInactivityTtl(inactivityTtl);
     String key = context.spi().journalKey(name);
-    context.spi().create(key, inactivityTtl);
-    return new DefaultJournal<>(context, key, codecFactory.create(type), false);
+    JournalRef journal = context.spi().create(key, inactivityTtl);
+    return new DefaultJournal<>(context, journal, codecFactory.create(type));
   }
 
   @Override
   public <T> Journal<T> create(String name, TypeRef<T> typeRef, Duration inactivityTtl) {
     validateInactivityTtl(inactivityTtl);
     String key = context.spi().journalKey(name);
-    context.spi().create(key, inactivityTtl);
-    return new DefaultJournal<>(context, key, codecFactory.create(typeRef), false);
+    JournalRef journal = context.spi().create(key, inactivityTtl);
+    return new DefaultJournal<>(context, journal, codecFactory.create(typeRef));
   }
 
   @Override
   public <T> Journal<T> connect(String name, Class<T> type) {
     String key = context.spi().journalKey(name);
-    return new DefaultJournal<>(context, key, codecFactory.create(type), true);
+    return new DefaultJournal<>(context, key, codecFactory.create(type));
   }
 
   @Override
   public <T> Journal<T> connect(String name, TypeRef<T> typeRef) {
     String key = context.spi().journalKey(name);
-    return new DefaultJournal<>(context, key, codecFactory.create(typeRef), true);
+    return new DefaultJournal<>(context, key, codecFactory.create(typeRef));
   }
 
   private void validateInactivityTtl(Duration inactivityTtl) {

@@ -130,7 +130,7 @@ class PayloadTransformerRoundTripTest {
 
     JournalContext journalContext =
         new JournalContext(spi, XOR_TRANSFORMER, notifier, JournalLimits.defaults(), coordinator);
-    DefaultJournal<String> journal = new DefaultJournal<>(journalContext, key, STRING_CODEC, false);
+    DefaultJournal<String> journal = new DefaultJournal<>(journalContext, key, STRING_CODEC);
 
     journal.append("event-1", Duration.ofMinutes(5));
 

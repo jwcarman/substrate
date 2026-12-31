@@ -18,6 +18,7 @@ package org.jwcarman.substrate.core.autoconfigure;
 import static org.assertj.core.api.Assertions.assertThat;
 
 import java.time.Duration;
+import java.util.Comparator;
 import java.util.List;
 import java.util.Optional;
 import java.util.function.Consumer;
@@ -27,6 +28,7 @@ import org.jwcarman.codec.CodecFactory;
 import org.jwcarman.codec.autoconfigure.JacksonCodecAutoConfiguration;
 import org.jwcarman.codec.jackson.JacksonCodecFactory;
 import org.jwcarman.substrate.atom.AtomFactory;
+import org.jwcarman.substrate.core.journal.JournalRef;
 import org.jwcarman.substrate.core.journal.JournalSpi;
 import org.jwcarman.substrate.core.journal.RawJournalEntry;
 import org.jwcarman.substrate.core.mailbox.MailboxSpi;
@@ -341,43 +343,48 @@ class SubstrateAutoConfigurationTest {
   static class StubJournalSpi implements JournalSpi {
 
     @Override
-    public String append(String key, byte[] data, Duration ttl) {
+    public String append(JournalRef journal, byte[] data, Duration ttl) {
       return "stub-id";
     }
 
     @Override
-    public List<RawJournalEntry> readAfter(String key, String afterId) {
+    public List<RawJournalEntry> readAfter(JournalRef journal, String afterId) {
       return List.of();
     }
 
     @Override
-    public List<RawJournalEntry> readLast(String key, int count) {
+    public List<RawJournalEntry> readLast(JournalRef journal, int count) {
       return List.of();
     }
 
     @Override
-    public void create(String key, Duration inactivityTtl) {
+    public JournalRef create(String key, Duration inactivityTtl) {
+      return JournalRef.untold(key);
+    }
+
+    @Override
+    public void complete(JournalRef journal, Duration retentionTtl) {
       // no-op stub for testing
     }
 
     @Override
-    public void complete(String key, Duration retentionTtl) {
-      // no-op stub for testing
-    }
-
-    @Override
-    public void delete(String key) {
-      // no-op stub for testing
-    }
-
-    @Override
-    public boolean isComplete(String key) {
+    public boolean delete(JournalRef journal) {
       return false;
     }
 
     @Override
-    public boolean exists(String key) {
+    public boolean isComplete(JournalRef journal) {
       return false;
+    }
+
+    @Override
+    public Optional<JournalRef> find(String key) {
+      return Optional.empty();
+    }
+
+    @Override
+    public Comparator<String> idOrder() {
+      return Comparator.naturalOrder();
     }
 
     @Override

@@ -70,7 +70,7 @@ class ConsumerEscapeHatchTest {
             notifier,
             JournalLimits.defaults(),
             new ShutdownCoordinator());
-    DefaultJournal<String> journal = new DefaultJournal<>(context, key, STRING_CODEC, false);
+    DefaultJournal<String> journal = new DefaultJournal<>(context, key, STRING_CODEC);
 
     journal.append("one-entry", Duration.ofHours(1));
 

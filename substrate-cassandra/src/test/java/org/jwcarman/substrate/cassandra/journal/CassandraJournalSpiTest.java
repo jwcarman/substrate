@@ -38,6 +38,7 @@ import java.util.UUID;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
+import org.jwcarman.substrate.core.journal.JournalRef;
 import org.mockito.ArgumentCaptor;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
@@ -70,7 +71,7 @@ class CassandraJournalSpiTest {
   void appendReturnsTimeuuidId() {
     String id =
         journal.append(
-            "substrate:journal:test",
+            JournalRef.untold("substrate:journal:test"),
             "hello".getBytes(StandardCharsets.UTF_8),
             Duration.ofHours(1));
 
@@ -81,7 +82,9 @@ class CassandraJournalSpiTest {
   @Test
   void appendExecutesPreparedStatement() {
     journal.append(
-        "substrate:journal:test", "hello".getBytes(StandardCharsets.UTF_8), Duration.ofHours(1));
+        JournalRef.untold("substrate:journal:test"),
+        "hello".getBytes(StandardCharsets.UTF_8),
+        Duration.ofHours(1));
 
     // Constructor executes 0 statements; append executes 1
     verify(session, atLeast(1)).execute(any(BoundStatement.class));
@@ -93,7 +96,9 @@ class CassandraJournalSpiTest {
         new CassandraJournalSpi(session, "substrate:journal:", "substrate_journal", Duration.ZERO);
 
     noTtlJournal.append(
-        "substrate:journal:test", "data".getBytes(StandardCharsets.UTF_8), Duration.ZERO);
+        JournalRef.untold("substrate:journal:test"),
+        "data".getBytes(StandardCharsets.UTF_8),
+        Duration.ZERO);
 
     verify(session, atLeast(1)).execute(any(BoundStatement.class));
   }
@@ -102,7 +107,8 @@ class CassandraJournalSpiTest {
   void readAfterExecutesQuery() {
     when(resultSet.iterator()).thenReturn(List.<Row>of().iterator());
 
-    journal.readAfter("substrate:journal:test", "e5e3e100-1c9c-11b2-808b-8b3a28b5a162");
+    journal.readAfter(
+        JournalRef.untold("substrate:journal:test"), "e5e3e100-1c9c-11b2-808b-8b3a28b5a162");
 
     verify(session, atLeast(1)).execute(any(BoundStatement.class));
   }
@@ -111,21 +117,21 @@ class CassandraJournalSpiTest {
   void readLastExecutesQuery() {
     when(resultSet.iterator()).thenReturn(List.<Row>of().iterator());
 
-    journal.readLast("substrate:journal:test", 5);
+    journal.readLast(JournalRef.untold("substrate:journal:test"), 5);
 
     verify(session, atLeast(1)).execute(any(BoundStatement.class));
   }
 
   @Test
   void completeExecutesPreparedStatement() {
-    journal.complete("substrate:journal:test", Duration.ofHours(1));
+    journal.complete(JournalRef.untold("substrate:journal:test"), Duration.ofHours(1));
 
     verify(session, atLeast(1)).execute(any(BoundStatement.class));
   }
 
   @Test
   void deleteExecutesPreparedStatement() {
-    journal.delete("substrate:journal:test");
+    journal.delete(JournalRef.untold("substrate:journal:test"));
 
     verify(session, atLeast(1)).execute(any(BoundStatement.class));
   }
@@ -164,7 +170,7 @@ class CassandraJournalSpiTest {
     when(isCompleteResultSet.iterator()).thenReturn(List.of(row).iterator());
     when(session.execute(anyString(), any(Object.class))).thenReturn(isCompleteResultSet);
 
-    assertThat(journal.isComplete("substrate:journal:test")).isTrue();
+    assertThat(journal.isComplete(JournalRef.untold("substrate:journal:test"))).isTrue();
   }
 
   @Test
@@ -177,7 +183,7 @@ class CassandraJournalSpiTest {
     when(isCompleteResultSet.iterator()).thenReturn(List.of(row).iterator());
     when(session.execute(anyString(), any(Object.class))).thenReturn(isCompleteResultSet);
 
-    assertThat(journal.isComplete("substrate:journal:test")).isFalse();
+    assertThat(journal.isComplete(JournalRef.untold("substrate:journal:test"))).isFalse();
   }
 
   @Test
@@ -186,7 +192,7 @@ class CassandraJournalSpiTest {
     when(isCompleteResultSet.iterator()).thenReturn(List.<Row>of().iterator());
     when(session.execute(anyString(), any(Object.class))).thenReturn(isCompleteResultSet);
 
-    assertThat(journal.isComplete("substrate:journal:test")).isFalse();
+    assertThat(journal.isComplete(JournalRef.untold("substrate:journal:test"))).isFalse();
   }
 
   @Test
@@ -207,7 +213,8 @@ class CassandraJournalSpiTest {
     when(resultSet.iterator()).thenReturn(List.of(regularRow, completedRow).iterator());
 
     List<org.jwcarman.substrate.core.journal.RawJournalEntry> entries =
-        journal.readAfter("substrate:journal:test", "e5e3e100-1c9c-11b2-808b-8b3a28b5a162");
+        journal.readAfter(
+            JournalRef.untold("substrate:journal:test"), "e5e3e100-1c9c-11b2-808b-8b3a28b5a162");
 
     assertThat(entries).hasSize(1);
     assertThat(entries.get(0).id()).isEqualTo(regularId.toString());
@@ -235,7 +242,7 @@ class CassandraJournalSpiTest {
     when(resultSet.iterator()).thenReturn(List.of(row2, row1).iterator());
 
     List<org.jwcarman.substrate.core.journal.RawJournalEntry> entries =
-        journal.readLast("substrate:journal:test", 5);
+        journal.readLast(JournalRef.untold("substrate:journal:test"), 5);
 
     // Should be reversed to ASC order: id1 first, then id2
     assertThat(entries).hasSize(2);
@@ -260,7 +267,7 @@ class CassandraJournalSpiTest {
     when(resultSet.iterator()).thenReturn(rows.iterator());
 
     List<org.jwcarman.substrate.core.journal.RawJournalEntry> entries =
-        journal.readLast("substrate:journal:test", 2);
+        journal.readLast(JournalRef.untold("substrate:journal:test"), 2);
 
     assertThat(entries).hasSize(2);
   }
@@ -270,21 +277,22 @@ class CassandraJournalSpiTest {
     CassandraJournalSpi noTtlJournal =
         new CassandraJournalSpi(session, "substrate:journal:", "substrate_journal", Duration.ZERO);
 
-    noTtlJournal.complete("substrate:journal:test", Duration.ZERO);
+    noTtlJournal.complete(JournalRef.untold("substrate:journal:test"), Duration.ZERO);
 
     verify(session, atLeast(1)).execute(any(BoundStatement.class));
   }
 
   @Test
   void completeWithNullTtlUsesDefaultTtl() {
-    journal.complete("substrate:journal:test", null);
+    journal.complete(JournalRef.untold("substrate:journal:test"), null);
 
     verify(session, atLeast(1)).execute(any(BoundStatement.class));
   }
 
   @Test
   void appendWithNullTtlUsesDefaultTtl() {
-    journal.append("substrate:journal:test", "data".getBytes(StandardCharsets.UTF_8), null);
+    journal.append(
+        JournalRef.untold("substrate:journal:test"), "data".getBytes(StandardCharsets.UTF_8), null);
 
     verify(session, atLeast(1)).execute(any(BoundStatement.class));
   }
@@ -302,7 +310,8 @@ class CassandraJournalSpiTest {
     when(resultSet.iterator()).thenReturn(List.of(row).iterator());
 
     List<org.jwcarman.substrate.core.journal.RawJournalEntry> entries =
-        journal.readAfter("substrate:journal:test", "e5e3e100-1c9c-11b2-808b-8b3a28b5a162");
+        journal.readAfter(
+            JournalRef.untold("substrate:journal:test"), "e5e3e100-1c9c-11b2-808b-8b3a28b5a162");
 
     assertThat(entries).hasSize(1);
     assertThat(entries.get(0).data()).isEmpty();

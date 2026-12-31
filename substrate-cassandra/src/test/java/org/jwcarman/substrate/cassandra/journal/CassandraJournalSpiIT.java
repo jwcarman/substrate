@@ -37,6 +37,7 @@ import org.junit.jupiter.api.DisplayNameGenerator.ReplaceUnderscores;
 import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
 import org.jwcarman.substrate.cassandra.CassandraTestContainer;
+import org.jwcarman.substrate.core.journal.JournalRef;
 import org.jwcarman.substrate.core.journal.RawJournalEntry;
 
 class CassandraJournalSpiIT {
@@ -73,20 +74,23 @@ class CassandraJournalSpiIT {
 
   @Test
   void existsReturnsFalseForNeverCreatedKey() {
-    assertThat(journal.exists(journal.journalKey("never"))).isFalse();
+    assertThat(journal.find(journal.journalKey("never"))).isEmpty();
   }
 
   @Test
   void existsReturnsTrueAfterAppend() {
     String key = journal.journalKey("exists-test");
-    journal.append(key, "data".getBytes(StandardCharsets.UTF_8), Duration.ofHours(1));
-    assertThat(journal.exists(key)).isTrue();
+    journal.append(
+        JournalRef.untold(key), "data".getBytes(StandardCharsets.UTF_8), Duration.ofHours(1));
+    assertThat(journal.find(key)).isPresent();
   }
 
   @Test
   void appendReturnsTimeuuidId() {
     String key = journal.journalKey("append-test");
-    String id = journal.append(key, "hello".getBytes(StandardCharsets.UTF_8), Duration.ofHours(1));
+    String id =
+        journal.append(
+            JournalRef.untold(key), "hello".getBytes(StandardCharsets.UTF_8), Duration.ofHours(1));
 
     UUID uuid = UUID.fromString(id);
     assertThat(uuid.version()).isEqualTo(1);
@@ -95,9 +99,12 @@ class CassandraJournalSpiIT {
   @Test
   void appendReturnsMonotonicallyIncreasingIds() {
     String key = journal.journalKey("mono");
-    String id1 = journal.append(key, "first".getBytes(StandardCharsets.UTF_8), Duration.ofHours(1));
+    String id1 =
+        journal.append(
+            JournalRef.untold(key), "first".getBytes(StandardCharsets.UTF_8), Duration.ofHours(1));
     String id2 =
-        journal.append(key, "second".getBytes(StandardCharsets.UTF_8), Duration.ofHours(1));
+        journal.append(
+            JournalRef.untold(key), "second".getBytes(StandardCharsets.UTF_8), Duration.ofHours(1));
 
     UUID uuid1 = UUID.fromString(id1);
     UUID uuid2 = UUID.fromString(id2);
@@ -108,13 +115,22 @@ class CassandraJournalSpiIT {
   void readAfterReturnsEntriesInOrder() {
     String key = journal.journalKey("read-after");
     String id1 =
-        journal.append(key, "payload1".getBytes(StandardCharsets.UTF_8), Duration.ofHours(1));
+        journal.append(
+            JournalRef.untold(key),
+            "payload1".getBytes(StandardCharsets.UTF_8),
+            Duration.ofHours(1));
     String id2 =
-        journal.append(key, "payload2".getBytes(StandardCharsets.UTF_8), Duration.ofHours(1));
+        journal.append(
+            JournalRef.untold(key),
+            "payload2".getBytes(StandardCharsets.UTF_8),
+            Duration.ofHours(1));
     String id3 =
-        journal.append(key, "payload3".getBytes(StandardCharsets.UTF_8), Duration.ofHours(1));
+        journal.append(
+            JournalRef.untold(key),
+            "payload3".getBytes(StandardCharsets.UTF_8),
+            Duration.ofHours(1));
 
-    List<RawJournalEntry> entries = journal.readAfter(key, id1);
+    List<RawJournalEntry> entries = journal.readAfter(JournalRef.untold(key), id1);
 
     assertThat(entries).hasSize(2);
     assertThat(entries.get(0).id()).isEqualTo(id2);
@@ -127,19 +143,23 @@ class CassandraJournalSpiIT {
   void readAfterReturnsEmptyForUnknownKey() {
     String key = journal.journalKey("nonexistent");
     UUID dummyUuid = com.datastax.oss.driver.api.core.uuid.Uuids.timeBased();
-    List<RawJournalEntry> entries = journal.readAfter(key, dummyUuid.toString());
+    List<RawJournalEntry> entries = journal.readAfter(JournalRef.untold(key), dummyUuid.toString());
     assertThat(entries).isEmpty();
   }
 
   @Test
   void readLastReturnsLastNInChronologicalOrder() {
     String key = journal.journalKey("read-last");
-    journal.append(key, "first".getBytes(StandardCharsets.UTF_8), Duration.ofHours(1));
-    journal.append(key, "second".getBytes(StandardCharsets.UTF_8), Duration.ofHours(1));
-    journal.append(key, "third".getBytes(StandardCharsets.UTF_8), Duration.ofHours(1));
-    journal.append(key, "fourth".getBytes(StandardCharsets.UTF_8), Duration.ofHours(1));
+    journal.append(
+        JournalRef.untold(key), "first".getBytes(StandardCharsets.UTF_8), Duration.ofHours(1));
+    journal.append(
+        JournalRef.untold(key), "second".getBytes(StandardCharsets.UTF_8), Duration.ofHours(1));
+    journal.append(
+        JournalRef.untold(key), "third".getBytes(StandardCharsets.UTF_8), Duration.ofHours(1));
+    journal.append(
+        JournalRef.untold(key), "fourth".getBytes(StandardCharsets.UTF_8), Duration.ofHours(1));
 
-    List<RawJournalEntry> entries = journal.readLast(key, 2);
+    List<RawJournalEntry> entries = journal.readLast(JournalRef.untold(key), 2);
 
     assertThat(entries).hasSize(2);
     assertThat(new String(entries.get(0).data(), StandardCharsets.UTF_8)).isEqualTo("third");
@@ -149,17 +169,19 @@ class CassandraJournalSpiIT {
   @Test
   void readLastReturnsEmptyForUnknownKey() {
     String key = journal.journalKey("nonexistent");
-    List<RawJournalEntry> entries = journal.readLast(key, 5);
+    List<RawJournalEntry> entries = journal.readLast(JournalRef.untold(key), 5);
     assertThat(entries).isEmpty();
   }
 
   @Test
   void readLastReturnsAllWhenCountExceedsSize() {
     String key = journal.journalKey("small");
-    journal.append(key, "one".getBytes(StandardCharsets.UTF_8), Duration.ofHours(1));
-    journal.append(key, "two".getBytes(StandardCharsets.UTF_8), Duration.ofHours(1));
+    journal.append(
+        JournalRef.untold(key), "one".getBytes(StandardCharsets.UTF_8), Duration.ofHours(1));
+    journal.append(
+        JournalRef.untold(key), "two".getBytes(StandardCharsets.UTF_8), Duration.ofHours(1));
 
-    List<RawJournalEntry> entries = journal.readLast(key, 100);
+    List<RawJournalEntry> entries = journal.readLast(JournalRef.untold(key), 100);
 
     assertThat(entries).hasSize(2);
     assertThat(new String(entries.get(0).data(), StandardCharsets.UTF_8)).isEqualTo("one");
@@ -169,11 +191,12 @@ class CassandraJournalSpiIT {
   @Test
   void completeMarksJournalAsDone() {
     String key = journal.journalKey("complete-test");
-    journal.append(key, "data".getBytes(StandardCharsets.UTF_8), Duration.ofHours(1));
-    journal.complete(key, Duration.ofHours(1));
+    journal.append(
+        JournalRef.untold(key), "data".getBytes(StandardCharsets.UTF_8), Duration.ofHours(1));
+    journal.complete(JournalRef.untold(key), Duration.ofHours(1));
 
     // Completion marker should not appear in readLast
-    List<RawJournalEntry> entries = journal.readLast(key, 100);
+    List<RawJournalEntry> entries = journal.readLast(JournalRef.untold(key), 100);
     assertThat(entries).hasSize(1);
     assertThat(new String(entries.getFirst().data(), StandardCharsets.UTF_8)).isEqualTo("data");
   }
@@ -181,22 +204,26 @@ class CassandraJournalSpiIT {
   @Test
   void readAfterExcludesCompletionMarker() {
     String key = journal.journalKey("completed-read-after");
-    String id1 = journal.append(key, "first".getBytes(StandardCharsets.UTF_8), Duration.ofHours(1));
-    journal.complete(key, Duration.ofHours(1));
+    String id1 =
+        journal.append(
+            JournalRef.untold(key), "first".getBytes(StandardCharsets.UTF_8), Duration.ofHours(1));
+    journal.complete(JournalRef.untold(key), Duration.ofHours(1));
 
-    List<RawJournalEntry> entries = journal.readAfter(key, id1);
+    List<RawJournalEntry> entries = journal.readAfter(JournalRef.untold(key), id1);
     assertThat(entries).isEmpty();
   }
 
   @Test
   void deleteRemovesAllEntries() {
     String key = journal.journalKey("delete-test");
-    journal.append(key, "hello".getBytes(StandardCharsets.UTF_8), Duration.ofHours(1));
-    journal.append(key, "world".getBytes(StandardCharsets.UTF_8), Duration.ofHours(1));
+    journal.append(
+        JournalRef.untold(key), "hello".getBytes(StandardCharsets.UTF_8), Duration.ofHours(1));
+    journal.append(
+        JournalRef.untold(key), "world".getBytes(StandardCharsets.UTF_8), Duration.ofHours(1));
 
-    journal.delete(key);
+    journal.delete(JournalRef.untold(key));
 
-    List<RawJournalEntry> entries = journal.readLast(key, 100);
+    List<RawJournalEntry> entries = journal.readLast(JournalRef.untold(key), 100);
     assertThat(entries).isEmpty();
   }
 
@@ -204,21 +231,24 @@ class CassandraJournalSpiIT {
   void deleteDoesNotAffectOtherJournals() {
     String key1 = journal.journalKey("a");
     String key2 = journal.journalKey("b");
-    journal.append(key1, "a-event".getBytes(StandardCharsets.UTF_8), Duration.ofHours(1));
-    journal.append(key2, "b-event".getBytes(StandardCharsets.UTF_8), Duration.ofHours(1));
+    journal.append(
+        JournalRef.untold(key1), "a-event".getBytes(StandardCharsets.UTF_8), Duration.ofHours(1));
+    journal.append(
+        JournalRef.untold(key2), "b-event".getBytes(StandardCharsets.UTF_8), Duration.ofHours(1));
 
-    journal.delete(key1);
+    journal.delete(JournalRef.untold(key1));
 
-    assertThat(journal.readLast(key1, 100)).isEmpty();
-    assertThat(journal.readLast(key2, 100)).hasSize(1);
+    assertThat(journal.readLast(JournalRef.untold(key1), 100)).isEmpty();
+    assertThat(journal.readLast(JournalRef.untold(key2), 100)).hasSize(1);
   }
 
   @Test
   void timestampIsPreserved() {
     String key = journal.journalKey("time");
-    journal.append(key, "data".getBytes(StandardCharsets.UTF_8), Duration.ofHours(1));
+    journal.append(
+        JournalRef.untold(key), "data".getBytes(StandardCharsets.UTF_8), Duration.ofHours(1));
 
-    List<RawJournalEntry> entries = journal.readLast(key, 1);
+    List<RawJournalEntry> entries = journal.readLast(JournalRef.untold(key), 1);
     assertThat(entries).hasSize(1);
     assertThat(entries.getFirst().timestamp()).isNotNull();
   }
@@ -231,10 +261,13 @@ class CassandraJournalSpiIT {
 
     String key = ttlJournal.journalKey("ttl-test");
     String id =
-        ttlJournal.append(key, "ttl-event".getBytes(StandardCharsets.UTF_8), Duration.ofHours(1));
+        ttlJournal.append(
+            JournalRef.untold(key),
+            "ttl-event".getBytes(StandardCharsets.UTF_8),
+            Duration.ofHours(1));
     assertThat(id).isNotEmpty();
 
-    List<RawJournalEntry> entries = ttlJournal.readLast(key, 1);
+    List<RawJournalEntry> entries = ttlJournal.readLast(JournalRef.untold(key), 1);
     assertThat(entries).hasSize(1);
     assertThat(new String(entries.getFirst().data(), StandardCharsets.UTF_8))
         .isEqualTo("ttl-event");
@@ -244,10 +277,13 @@ class CassandraJournalSpiIT {
   void appendWithCustomTtl() {
     String key = journal.journalKey("custom-ttl");
     String id =
-        journal.append(key, "data".getBytes(StandardCharsets.UTF_8), Duration.ofMinutes(10));
+        journal.append(
+            JournalRef.untold(key),
+            "data".getBytes(StandardCharsets.UTF_8),
+            Duration.ofMinutes(10));
 
     assertThat(id).isNotEmpty();
-    List<RawJournalEntry> entries = journal.readLast(key, 1);
+    List<RawJournalEntry> entries = journal.readLast(JournalRef.untold(key), 1);
     assertThat(entries).hasSize(1);
   }
 
@@ -264,18 +300,22 @@ class CassandraJournalSpiIT {
 
   @Test
   void readLastOfAnEmptyJournalReturnsNothingWhenAskedForEverything() {
-    assertThat(journal.readLast(journal.journalKey("empty"), Integer.MAX_VALUE)).isEmpty();
+    assertThat(journal.readLast(JournalRef.untold(journal.journalKey("empty")), Integer.MAX_VALUE))
+        .isEmpty();
   }
 
   @Test
   void readLastReturnsEveryEntryWhenAskedForEverything() {
     String key = journal.journalKey("everything");
-    String id1 = journal.append(key, "first".getBytes(StandardCharsets.UTF_8), Duration.ofHours(1));
+    String id1 =
+        journal.append(
+            JournalRef.untold(key), "first".getBytes(StandardCharsets.UTF_8), Duration.ofHours(1));
     String id2 =
-        journal.append(key, "second".getBytes(StandardCharsets.UTF_8), Duration.ofHours(1));
-    journal.complete(key, Duration.ofHours(1));
+        journal.append(
+            JournalRef.untold(key), "second".getBytes(StandardCharsets.UTF_8), Duration.ofHours(1));
+    journal.complete(JournalRef.untold(key), Duration.ofHours(1));
 
-    assertThat(journal.readLast(key, Integer.MAX_VALUE))
+    assertThat(journal.readLast(JournalRef.untold(key), Integer.MAX_VALUE))
         .extracting(RawJournalEntry::id)
         .containsExactly(id1, id2);
   }
@@ -289,18 +329,18 @@ class CassandraJournalSpiIT {
       String key = journal.journalKey("id-order-" + System.nanoTime());
       journal.create(key, Duration.ofHours(1));
       for (int i = 0; i < 100; i++) {
-        journal.append(key, new byte[] {(byte) i}, Duration.ofHours(1));
+        journal.append(JournalRef.untold(key), new byte[] {(byte) i}, Duration.ofHours(1));
       }
-      List<String> ids = journal.readLast(key, 100).stream().map(RawJournalEntry::id).toList();
+      List<String> ids =
+          journal.readLast(JournalRef.untold(key), 100).stream().map(RawJournalEntry::id).toList();
 
       assertThat(ids).hasSize(100);
-      assertThat(ids.stream().sorted(journal.idOrder().orElseThrow()))
-          .containsExactlyElementsOf(ids);
+      assertThat(ids.stream().sorted(journal.idOrder())).containsExactlyElementsOf(ids);
     }
 
     @Test
     void an_id_in_another_format_is_rejected() {
-      Comparator<String> order = journal.idOrder().orElseThrow();
+      Comparator<String> order = journal.idOrder();
 
       assertThat(List.of("", "$", "-1", "not-an-id"))
           .allSatisfy(
@@ -325,10 +365,11 @@ class CassandraJournalSpiIT {
               ByteBuffer.wrap(new byte[] {1}),
               Instant.now()));
 
-      List<String> stored = journal.readLast(key, 10).stream().map(RawJournalEntry::id).toList();
+      List<String> stored =
+          journal.readLast(JournalRef.untold(key), 10).stream().map(RawJournalEntry::id).toList();
 
       assertThat(stored).hasSize(4);
-      assertThat(ids.stream().map(UUID::toString).sorted(journal.idOrder().orElseThrow()))
+      assertThat(ids.stream().map(UUID::toString).sorted(journal.idOrder()))
           .containsExactlyElementsOf(stored);
     }
   }

@@ -43,6 +43,7 @@ import org.jwcarman.substrate.NextResult;
 import org.jwcarman.substrate.core.journal.DefaultJournal;
 import org.jwcarman.substrate.core.journal.JournalContext;
 import org.jwcarman.substrate.core.journal.JournalLimits;
+import org.jwcarman.substrate.core.journal.JournalRef;
 import org.jwcarman.substrate.core.journal.RawJournalEntry;
 import org.jwcarman.substrate.core.lifecycle.ShutdownCoordinator;
 import org.jwcarman.substrate.core.notifier.Notifier;
@@ -80,12 +81,17 @@ class RedisJournalSpiIT {
   @Test
   void appendAndReadAfterFullLifecycle() {
     String key = journal.journalKey("test-stream");
-    String id1 = journal.append(key, "first".getBytes(StandardCharsets.UTF_8), Duration.ofHours(1));
+    String id1 =
+        journal.append(
+            JournalRef.untold(key), "first".getBytes(StandardCharsets.UTF_8), Duration.ofHours(1));
     String id2 =
-        journal.append(key, "second".getBytes(StandardCharsets.UTF_8), Duration.ofHours(1));
-    String id3 = journal.append(key, "third".getBytes(StandardCharsets.UTF_8), Duration.ofHours(1));
+        journal.append(
+            JournalRef.untold(key), "second".getBytes(StandardCharsets.UTF_8), Duration.ofHours(1));
+    String id3 =
+        journal.append(
+            JournalRef.untold(key), "third".getBytes(StandardCharsets.UTF_8), Duration.ofHours(1));
 
-    List<RawJournalEntry> entries = journal.readAfter(key, id1);
+    List<RawJournalEntry> entries = journal.readAfter(JournalRef.untold(key), id1);
 
     assertThat(entries).hasSize(2);
     assertThat(entries.get(0).id()).isEqualTo(id2);
@@ -99,11 +105,14 @@ class RedisJournalSpiIT {
   @Test
   void readLastReturnsEntriesInChronologicalOrder() {
     String key = journal.journalKey("last-test");
-    journal.append(key, "a".getBytes(StandardCharsets.UTF_8), Duration.ofHours(1));
-    journal.append(key, "b".getBytes(StandardCharsets.UTF_8), Duration.ofHours(1));
-    journal.append(key, "c".getBytes(StandardCharsets.UTF_8), Duration.ofHours(1));
+    journal.append(
+        JournalRef.untold(key), "a".getBytes(StandardCharsets.UTF_8), Duration.ofHours(1));
+    journal.append(
+        JournalRef.untold(key), "b".getBytes(StandardCharsets.UTF_8), Duration.ofHours(1));
+    journal.append(
+        JournalRef.untold(key), "c".getBytes(StandardCharsets.UTF_8), Duration.ofHours(1));
 
-    List<RawJournalEntry> entries = journal.readLast(key, 2);
+    List<RawJournalEntry> entries = journal.readLast(JournalRef.untold(key), 2);
 
     assertThat(entries).hasSize(2);
     assertThat(new String(entries.get(0).data(), StandardCharsets.UTF_8)).isEqualTo("b");
@@ -112,29 +121,31 @@ class RedisJournalSpiIT {
 
   @Test
   void readAfterReturnsEmptyForNonexistentStream() {
-    List<RawJournalEntry> entries = journal.readAfter("nonexistent:key", "0-0");
+    List<RawJournalEntry> entries = journal.readAfter(JournalRef.untold("nonexistent:key"), "0-0");
     assertThat(entries).isEmpty();
   }
 
   @Test
   void deleteRemovesStream() {
     String key = journal.journalKey("delete-test");
-    journal.append(key, "data".getBytes(StandardCharsets.UTF_8), Duration.ofHours(1));
-    journal.delete(key);
+    journal.append(
+        JournalRef.untold(key), "data".getBytes(StandardCharsets.UTF_8), Duration.ofHours(1));
+    journal.delete(JournalRef.untold(key));
 
-    List<RawJournalEntry> entries = journal.readAfter(key, "0-0");
+    List<RawJournalEntry> entries = journal.readAfter(JournalRef.untold(key), "0-0");
     assertThat(entries).isEmpty();
   }
 
   @Test
   void completeAndDeleteRemovesCompletionFlag() {
     String key = journal.journalKey("complete-test");
-    journal.append(key, "data".getBytes(StandardCharsets.UTF_8), Duration.ofHours(1));
-    journal.complete(key, Duration.ofHours(1));
+    journal.append(
+        JournalRef.untold(key), "data".getBytes(StandardCharsets.UTF_8), Duration.ofHours(1));
+    journal.complete(JournalRef.untold(key), Duration.ofHours(1));
 
     assertThat(commands.get(key + ":completed")).isEqualTo("true");
 
-    journal.delete(key);
+    journal.delete(JournalRef.untold(key));
 
     assertThat(commands.get(key + ":completed")).isNull();
   }
@@ -142,7 +153,8 @@ class RedisJournalSpiIT {
   @Test
   void appendWithCustomTtlSetsExpiration() {
     String key = journal.journalKey("ttl-test");
-    journal.append(key, "data".getBytes(StandardCharsets.UTF_8), Duration.ofMinutes(10));
+    journal.append(
+        JournalRef.untold(key), "data".getBytes(StandardCharsets.UTF_8), Duration.ofMinutes(10));
 
     Long ttl = commands.ttl(key);
     assertThat(ttl).isGreaterThan(0).isLessThanOrEqualTo(600);
@@ -150,14 +162,15 @@ class RedisJournalSpiIT {
 
   @Test
   void existsReturnsFalseForNeverCreatedKey() {
-    assertThat(journal.exists(journal.journalKey("never-created"))).isFalse();
+    assertThat(journal.find(journal.journalKey("never-created"))).isEmpty();
   }
 
   @Test
   void existsReturnsTrueForCreatedKey() {
     String key = journal.journalKey("exists-test");
-    journal.append(key, "data".getBytes(StandardCharsets.UTF_8), Duration.ofHours(1));
-    assertThat(journal.exists(key)).isTrue();
+    journal.append(
+        JournalRef.untold(key), "data".getBytes(StandardCharsets.UTF_8), Duration.ofHours(1));
+    assertThat(journal.find(key)).isPresent();
   }
 
   @Test
@@ -175,7 +188,8 @@ class RedisJournalSpiIT {
             mock(Notifier.class, RETURNS_DEEP_STUBS),
             JournalLimits.defaults(),
             new ShutdownCoordinator());
-    DefaultJournal<String> handle = new DefaultJournal<>(context, key, UTF_8_STRINGS, false);
+    DefaultJournal<String> handle =
+        new DefaultJournal<>(context, JournalRef.untold(key), UTF_8_STRINGS);
     String first = handle.append("first", Duration.ofHours(1));
     List<String> expected = IntStream.range(0, 350).mapToObj(i -> "entry-" + i).toList();
     expected.forEach(entry -> handle.append(entry, Duration.ofHours(1)));
@@ -214,18 +228,18 @@ class RedisJournalSpiIT {
       String key = journal.journalKey("id-order-" + System.nanoTime());
       journal.create(key, Duration.ofHours(1));
       for (int i = 0; i < 100; i++) {
-        journal.append(key, new byte[] {(byte) i}, Duration.ofHours(1));
+        journal.append(JournalRef.untold(key), new byte[] {(byte) i}, Duration.ofHours(1));
       }
-      List<String> ids = journal.readLast(key, 100).stream().map(RawJournalEntry::id).toList();
+      List<String> ids =
+          journal.readLast(JournalRef.untold(key), 100).stream().map(RawJournalEntry::id).toList();
 
       assertThat(ids).hasSize(100);
-      assertThat(ids.stream().sorted(journal.idOrder().orElseThrow()))
-          .containsExactlyElementsOf(ids);
+      assertThat(ids.stream().sorted(journal.idOrder())).containsExactlyElementsOf(ids);
     }
 
     @Test
     void an_id_in_another_format_is_rejected() {
-      Comparator<String> order = journal.idOrder().orElseThrow();
+      Comparator<String> order = journal.idOrder();
 
       assertThat(List.of("", "$", "-1", "not-an-id"))
           .allSatisfy(

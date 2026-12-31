@@ -30,6 +30,7 @@ import org.junit.jupiter.api.DisplayNameGeneration;
 import org.junit.jupiter.api.DisplayNameGenerator.ReplaceUnderscores;
 import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
+import org.jwcarman.substrate.core.journal.JournalRef;
 import org.jwcarman.substrate.core.journal.RawJournalEntry;
 import org.jwcarman.substrate.nats.AbstractNatsIT;
 
@@ -53,7 +54,9 @@ class NatsJournalSpiIT extends AbstractNatsIT {
   @Test
   void appendReturnsSequenceId() {
     String key = journal.journalKey("append-test-" + System.nanoTime());
-    String id = journal.append(key, "hello".getBytes(StandardCharsets.UTF_8), Duration.ofHours(1));
+    String id =
+        journal.append(
+            JournalRef.untold(key), "hello".getBytes(StandardCharsets.UTF_8), Duration.ofHours(1));
 
     assertThat(id).matches("\\d+");
   }
@@ -61,9 +64,12 @@ class NatsJournalSpiIT extends AbstractNatsIT {
   @Test
   void appendReturnsMonotonicallyIncreasingIds() {
     String key = journal.journalKey("mono-" + System.nanoTime());
-    String id1 = journal.append(key, "first".getBytes(StandardCharsets.UTF_8), Duration.ofHours(1));
+    String id1 =
+        journal.append(
+            JournalRef.untold(key), "first".getBytes(StandardCharsets.UTF_8), Duration.ofHours(1));
     String id2 =
-        journal.append(key, "second".getBytes(StandardCharsets.UTF_8), Duration.ofHours(1));
+        journal.append(
+            JournalRef.untold(key), "second".getBytes(StandardCharsets.UTF_8), Duration.ofHours(1));
 
     assertThat(Long.parseLong(id2)).isGreaterThan(Long.parseLong(id1));
   }
@@ -72,13 +78,22 @@ class NatsJournalSpiIT extends AbstractNatsIT {
   void readAfterReturnsEntriesInOrder() {
     String key = journal.journalKey("read-after-" + System.nanoTime());
     String id1 =
-        journal.append(key, "payload1".getBytes(StandardCharsets.UTF_8), Duration.ofHours(1));
+        journal.append(
+            JournalRef.untold(key),
+            "payload1".getBytes(StandardCharsets.UTF_8),
+            Duration.ofHours(1));
     String id2 =
-        journal.append(key, "payload2".getBytes(StandardCharsets.UTF_8), Duration.ofHours(1));
+        journal.append(
+            JournalRef.untold(key),
+            "payload2".getBytes(StandardCharsets.UTF_8),
+            Duration.ofHours(1));
     String id3 =
-        journal.append(key, "payload3".getBytes(StandardCharsets.UTF_8), Duration.ofHours(1));
+        journal.append(
+            JournalRef.untold(key),
+            "payload3".getBytes(StandardCharsets.UTF_8),
+            Duration.ofHours(1));
 
-    List<RawJournalEntry> entries = journal.readAfter(key, id1);
+    List<RawJournalEntry> entries = journal.readAfter(JournalRef.untold(key), id1);
 
     assertThat(entries).hasSize(2);
     assertThat(entries.get(0).id()).isEqualTo(id2);
@@ -90,19 +105,23 @@ class NatsJournalSpiIT extends AbstractNatsIT {
   @Test
   void readAfterReturnsEmptyForUnknownKey() {
     String key = journal.journalKey("nonexistent-" + System.nanoTime());
-    List<RawJournalEntry> entries = journal.readAfter(key, "0");
+    List<RawJournalEntry> entries = journal.readAfter(JournalRef.untold(key), "0");
     assertThat(entries).isEmpty();
   }
 
   @Test
   void readLastReturnsLastNInChronologicalOrder() {
     String key = journal.journalKey("read-last-" + System.nanoTime());
-    journal.append(key, "first".getBytes(StandardCharsets.UTF_8), Duration.ofHours(1));
-    journal.append(key, "second".getBytes(StandardCharsets.UTF_8), Duration.ofHours(1));
-    journal.append(key, "third".getBytes(StandardCharsets.UTF_8), Duration.ofHours(1));
-    journal.append(key, "fourth".getBytes(StandardCharsets.UTF_8), Duration.ofHours(1));
+    journal.append(
+        JournalRef.untold(key), "first".getBytes(StandardCharsets.UTF_8), Duration.ofHours(1));
+    journal.append(
+        JournalRef.untold(key), "second".getBytes(StandardCharsets.UTF_8), Duration.ofHours(1));
+    journal.append(
+        JournalRef.untold(key), "third".getBytes(StandardCharsets.UTF_8), Duration.ofHours(1));
+    journal.append(
+        JournalRef.untold(key), "fourth".getBytes(StandardCharsets.UTF_8), Duration.ofHours(1));
 
-    List<RawJournalEntry> entries = journal.readLast(key, 2);
+    List<RawJournalEntry> entries = journal.readLast(JournalRef.untold(key), 2);
 
     assertThat(entries).hasSize(2);
     assertThat(new String(entries.get(0).data(), StandardCharsets.UTF_8)).isEqualTo("third");
@@ -112,17 +131,19 @@ class NatsJournalSpiIT extends AbstractNatsIT {
   @Test
   void readLastReturnsEmptyForUnknownKey() {
     String key = journal.journalKey("nonexistent-" + System.nanoTime());
-    List<RawJournalEntry> entries = journal.readLast(key, 5);
+    List<RawJournalEntry> entries = journal.readLast(JournalRef.untold(key), 5);
     assertThat(entries).isEmpty();
   }
 
   @Test
   void readLastReturnsAllWhenCountExceedsSize() {
     String key = journal.journalKey("small-" + System.nanoTime());
-    journal.append(key, "one".getBytes(StandardCharsets.UTF_8), Duration.ofHours(1));
-    journal.append(key, "two".getBytes(StandardCharsets.UTF_8), Duration.ofHours(1));
+    journal.append(
+        JournalRef.untold(key), "one".getBytes(StandardCharsets.UTF_8), Duration.ofHours(1));
+    journal.append(
+        JournalRef.untold(key), "two".getBytes(StandardCharsets.UTF_8), Duration.ofHours(1));
 
-    List<RawJournalEntry> entries = journal.readLast(key, 100);
+    List<RawJournalEntry> entries = journal.readLast(JournalRef.untold(key), 100);
 
     assertThat(entries).hasSize(2);
     assertThat(new String(entries.get(0).data(), StandardCharsets.UTF_8)).isEqualTo("one");
@@ -132,12 +153,14 @@ class NatsJournalSpiIT extends AbstractNatsIT {
   @Test
   void deletePurgesSubject() {
     String key = journal.journalKey("delete-" + System.nanoTime());
-    journal.append(key, "hello".getBytes(StandardCharsets.UTF_8), Duration.ofHours(1));
-    journal.append(key, "world".getBytes(StandardCharsets.UTF_8), Duration.ofHours(1));
+    journal.append(
+        JournalRef.untold(key), "hello".getBytes(StandardCharsets.UTF_8), Duration.ofHours(1));
+    journal.append(
+        JournalRef.untold(key), "world".getBytes(StandardCharsets.UTF_8), Duration.ofHours(1));
 
-    journal.delete(key);
+    journal.delete(JournalRef.untold(key));
 
-    List<RawJournalEntry> entries = journal.readLast(key, 100);
+    List<RawJournalEntry> entries = journal.readLast(JournalRef.untold(key), 100);
     assertThat(entries).isEmpty();
   }
 
@@ -145,35 +168,39 @@ class NatsJournalSpiIT extends AbstractNatsIT {
   void deleteDoesNotAffectOtherJournals() {
     String key1 = journal.journalKey("a-" + System.nanoTime());
     String key2 = journal.journalKey("b-" + System.nanoTime());
-    journal.append(key1, "a-event".getBytes(StandardCharsets.UTF_8), Duration.ofHours(1));
-    journal.append(key2, "b-event".getBytes(StandardCharsets.UTF_8), Duration.ofHours(1));
+    journal.append(
+        JournalRef.untold(key1), "a-event".getBytes(StandardCharsets.UTF_8), Duration.ofHours(1));
+    journal.append(
+        JournalRef.untold(key2), "b-event".getBytes(StandardCharsets.UTF_8), Duration.ofHours(1));
 
-    journal.delete(key1);
+    journal.delete(JournalRef.untold(key1));
 
-    assertThat(journal.readLast(key1, 100)).isEmpty();
-    assertThat(journal.readLast(key2, 100)).hasSize(1);
+    assertThat(journal.readLast(JournalRef.untold(key1), 100)).isEmpty();
+    assertThat(journal.readLast(JournalRef.untold(key2), 100)).hasSize(1);
   }
 
   @Test
   void timestampIsPreserved() {
     String key = journal.journalKey("time-" + System.nanoTime());
-    journal.append(key, "data".getBytes(StandardCharsets.UTF_8), Duration.ofHours(1));
+    journal.append(
+        JournalRef.untold(key), "data".getBytes(StandardCharsets.UTF_8), Duration.ofHours(1));
 
-    List<RawJournalEntry> entries = journal.readLast(key, 1);
+    List<RawJournalEntry> entries = journal.readLast(JournalRef.untold(key), 1);
     assertThat(entries).hasSize(1);
     assertThat(entries.getFirst().timestamp()).isNotNull();
   }
 
   @Test
   void existsReturnsFalseForNeverCreatedKey() {
-    assertThat(journal.exists(journal.journalKey("never-" + System.nanoTime()))).isFalse();
+    assertThat(journal.find(journal.journalKey("never-" + System.nanoTime()))).isEmpty();
   }
 
   @Test
   void existsReturnsTrueAfterAppend() {
     String key = journal.journalKey("exists-" + System.nanoTime());
-    journal.append(key, "data".getBytes(StandardCharsets.UTF_8), Duration.ofHours(1));
-    assertThat(journal.exists(key)).isTrue();
+    journal.append(
+        JournalRef.untold(key), "data".getBytes(StandardCharsets.UTF_8), Duration.ofHours(1));
+    assertThat(journal.find(key)).isPresent();
   }
 
   @Test
@@ -184,12 +211,13 @@ class NatsJournalSpiIT extends AbstractNatsIT {
   @Test
   void deleteForgetsThatTheJournalWasCompleted() {
     String key = journal.journalKey("delete-completed-" + System.nanoTime());
-    journal.append(key, "data".getBytes(StandardCharsets.UTF_8), Duration.ofHours(1));
-    journal.complete(key, Duration.ofHours(1));
+    journal.append(
+        JournalRef.untold(key), "data".getBytes(StandardCharsets.UTF_8), Duration.ofHours(1));
+    journal.complete(JournalRef.untold(key), Duration.ofHours(1));
 
-    journal.delete(key);
+    journal.delete(JournalRef.untold(key));
 
-    assertThat(journal.isComplete(key)).isFalse();
+    assertThat(journal.isComplete(JournalRef.untold(key))).isFalse();
   }
 
   @Nested
@@ -203,7 +231,7 @@ class NatsJournalSpiIT extends AbstractNatsIT {
     @BeforeEach
     void close_the_connection() throws Exception {
       key = journal.journalKey("closed-" + System.nanoTime());
-      id = journal.append(key, new byte[] {1}, Duration.ofHours(1));
+      id = journal.append(JournalRef.untold(key), new byte[] {1}, Duration.ofHours(1));
       Connection closing = Nats.connect(connection.getConnectedUrl());
       disconnected =
           new NatsJournalSpi(
@@ -219,23 +247,25 @@ class NatsJournalSpiIT extends AbstractNatsIT {
 
     @Test
     void read_after_throws() {
-      assertThatThrownBy(() -> disconnected.readAfter(key, id))
+      assertThatThrownBy(() -> disconnected.readAfter(JournalRef.untold(key), id))
           .isInstanceOf(RuntimeException.class);
     }
 
     @Test
     void read_last_throws() {
-      assertThatThrownBy(() -> disconnected.readLast(key, 1)).isInstanceOf(RuntimeException.class);
+      assertThatThrownBy(() -> disconnected.readLast(JournalRef.untold(key), 1))
+          .isInstanceOf(RuntimeException.class);
     }
 
     @Test
     void is_complete_throws() {
-      assertThatThrownBy(() -> disconnected.isComplete(key)).isInstanceOf(RuntimeException.class);
+      assertThatThrownBy(() -> disconnected.isComplete(JournalRef.untold(key)))
+          .isInstanceOf(RuntimeException.class);
     }
 
     @Test
-    void exists_throws() {
-      assertThatThrownBy(() -> disconnected.exists(key)).isInstanceOf(RuntimeException.class);
+    void find_throws() {
+      assertThatThrownBy(() -> disconnected.find(key)).isInstanceOf(RuntimeException.class);
     }
   }
 
@@ -248,18 +278,18 @@ class NatsJournalSpiIT extends AbstractNatsIT {
       String key = journal.journalKey("id-order-" + System.nanoTime());
       journal.create(key, Duration.ofHours(1));
       for (int i = 0; i < 100; i++) {
-        journal.append(key, new byte[] {(byte) i}, Duration.ofHours(1));
+        journal.append(JournalRef.untold(key), new byte[] {(byte) i}, Duration.ofHours(1));
       }
-      List<String> ids = journal.readLast(key, 100).stream().map(RawJournalEntry::id).toList();
+      List<String> ids =
+          journal.readLast(JournalRef.untold(key), 100).stream().map(RawJournalEntry::id).toList();
 
       assertThat(ids).hasSize(100);
-      assertThat(ids.stream().sorted(journal.idOrder().orElseThrow()))
-          .containsExactlyElementsOf(ids);
+      assertThat(ids.stream().sorted(journal.idOrder())).containsExactlyElementsOf(ids);
     }
 
     @Test
     void an_id_in_another_format_is_rejected() {
-      Comparator<String> order = journal.idOrder().orElseThrow();
+      Comparator<String> order = journal.idOrder();
 
       assertThat(List.of("", "$", "-1", "not-an-id"))
           .allSatisfy(
