@@ -16,104 +16,107 @@
 package org.jwcarman.substrate.nats.journal;
 
 import io.nats.client.Connection;
-import io.nats.client.JetStream;
-import io.nats.client.JetStreamApiException;
-import io.nats.client.JetStreamManagement;
-import io.nats.client.JetStreamSubscription;
-import io.nats.client.Message;
-import io.nats.client.PullSubscribeOptions;
-import io.nats.client.PurgeOptions;
-import io.nats.client.api.ConsumerConfiguration;
-import io.nats.client.api.DeliverPolicy;
-import io.nats.client.api.KeyValueConfiguration;
-import io.nats.client.api.RetentionPolicy;
-import io.nats.client.api.StorageType;
-import io.nats.client.api.StreamConfiguration;
-import io.nats.client.api.StreamInfo;
-import io.nats.client.api.StreamInfoOptions;
-import io.nats.client.api.Subject;
-import java.io.IOException;
-import java.io.UncheckedIOException;
-import java.nio.charset.StandardCharsets;
 import java.time.Duration;
 import java.time.Instant;
+import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.Comparator;
+import java.util.Deque;
 import java.util.List;
+import java.util.Map;
 import java.util.Optional;
+import java.util.OptionalLong;
 import org.jwcarman.substrate.core.journal.AbstractJournalSpi;
 import org.jwcarman.substrate.core.journal.JournalIdOrder;
 import org.jwcarman.substrate.core.journal.JournalRef;
 import org.jwcarman.substrate.core.journal.RawJournalEntry;
+import org.jwcarman.substrate.journal.JournalAlreadyExistsException;
+import org.jwcarman.substrate.journal.JournalCompletedException;
+import org.jwcarman.substrate.journal.JournalExpiredException;
+import org.jwcarman.substrate.nats.journal.JournalMessage.Kind;
 
+/**
+ * Journals in one JetStream stream. The last message of a journal is its record: it tells whether
+ * the journal lives, and is completed. Whoever writes names the message that has to be the last
+ * one, and looks again if NATS refuses because it no longer is.
+ */
 public class NatsJournalSpi extends AbstractJournalSpi {
 
-  private static final String SUBJECT_PREFIX = "substrate.journal.";
-  private static final String COMPLETED_BUCKET = "substrate-journal-completed";
-  private static final String READ_FAILED = "Failed to read from NATS JetStream";
+  /** How many messages one read takes from NATS at most. */
+  private static final int PAGE = 1_000;
 
-  /** What the server answers when a subject has no messages. */
-  private static final int NO_MESSAGE_FOUND = 10037;
+  /** How many messages to fetch one by one, rather than through a consumer. */
+  private static final int FEW = 8;
 
-  private static final int MAX_BATCH_SIZE = 1000;
+  private static final int FEW_FROM_THE_END = 100;
 
-  private final JetStream jetStream;
-  private final JetStreamManagement jsm;
-  private final Connection connection;
-  private final String streamName;
-  private final Duration fetchTimeout;
-  private final int tailBatchSize;
+  private final JournalStream stream;
+  private final ServerClock clock;
 
+  /**
+   * Creates the backend, and its stream if there is none yet.
+   *
+   * @param connection the connection to NATS
+   * @param prefix what the keys of journals begin with
+   * @param streamName the stream that holds the journals
+   * @param maxMessages how many messages NATS keeps of each journal; the oldest go first
+   * @param fetchTimeout how long a message may take to arrive before a read has failed
+   * @param tailBatchSize how many messages a read asks for at a time
+   * @throws IllegalStateException if the server is older than 2.11, or the stream is not one for
+   *     journals of this version
+   */
   public NatsJournalSpi(
       Connection connection,
       String prefix,
       String streamName,
-      Duration maxAge,
       long maxMessages,
       Duration fetchTimeout,
       int tailBatchSize) {
     super(prefix);
-    this.connection = connection;
-    this.streamName = streamName;
-    this.fetchTimeout = fetchTimeout;
-    this.tailBatchSize = tailBatchSize;
-    try {
-      this.jetStream = connection.jetStream();
-      this.jsm = connection.jetStreamManagement();
-      ensureStreamExists(maxAge, maxMessages);
-    } catch (IOException e) {
-      throw new UncheckedIOException("Failed to initialize NATS JetStream", e);
+    this.stream =
+        new JournalStream(connection, streamName, maxMessages, fetchTimeout, tailBatchSize);
+    this.clock = new ServerClock(stream::time, System::nanoTime);
+  }
+
+  @Override
+  public JournalRef create(String key, Duration inactivityTtl) {
+    JournalMessage created = JournalMessage.created(inactivityTtl);
+    while (true) {
+      Optional<StoredMessage> last = stream.last(key);
+      if (last.filter(message -> message.isLive(clock.now())).isPresent()) {
+        throw new JournalAlreadyExistsException(key);
+      }
+      long expected = last.map(StoredMessage::sequence).orElse(0L);
+      OptionalLong start = stream.publish(key, created, expected);
+      if (start.isPresent()) {
+        if (expected > 0) {
+          discardBefore(key, start.getAsLong());
+        }
+        return new JournalRef(key, Long.toString(start.getAsLong()));
+      }
     }
   }
 
-  /** Does nothing: a journal exists from its first entry. */
   @Override
-  public JournalRef create(String key, Duration inactivityTtl) {
-    return JournalRef.untold(key);
+  public Optional<JournalRef> find(String key) {
+    return stream
+        .last(key)
+        .filter(last -> last.isLive(clock.now()))
+        .map(last -> new JournalRef(key, Long.toString(last.start())));
   }
 
   @Override
-  public String append(JournalRef journal, byte[] data, Duration ttl) {
-    String key = journal.key();
-    try {
-      String subject = toSubject(key);
-
-      io.nats.client.impl.NatsMessage message =
-          io.nats.client.impl.NatsMessage.builder()
-              .subject(subject)
-              .headers(
-                  new io.nats.client.impl.Headers()
-                      .add("timestamp", Instant.now().toString())
-                      .add("journalKey", key))
-              .data(data)
-              .build();
-
-      var ack = jetStream.publish(message);
-      return String.valueOf(ack.getSeqno());
-    } catch (IOException e) {
-      throw new UncheckedIOException("Failed to publish to NATS JetStream", e);
-    } catch (JetStreamApiException e) {
-      throw new IllegalStateException("Failed to publish to NATS JetStream", e);
+  public String append(JournalRef journal, byte[] data, Duration entryTtl) {
+    while (true) {
+      StoredMessage last = lastOf(journal);
+      if (last.kind() == Kind.COMPLETED) {
+        throw new JournalCompletedException(journal.key());
+      }
+      OptionalLong id =
+          stream.publish(journal.key(), last.thenEntry(data, entryTtl), last.sequence());
+      if (id.isPresent()) {
+        return Long.toString(id.getAsLong());
+      }
     }
   }
 
@@ -124,220 +127,166 @@ public class NatsJournalSpi extends AbstractJournalSpi {
 
   @Override
   public List<RawJournalEntry> readAfter(JournalRef journal, String afterId) {
-    String key = journal.key();
-    long after = Long.parseLong(afterId);
-    return read(
-        key,
-        after,
-        ConsumerConfiguration.builder()
-            .deliverPolicy(DeliverPolicy.ByStartSequence)
-            .startSequence(after + 1),
-        tailBatchSize);
+    StoredMessage last = lastOf(journal);
+    long after = Math.max(Long.parseLong(afterId), last.start());
+    if (last.sequence() <= after) {
+      return List.of();
+    }
+    Optional<List<StoredMessage>> few = fewAfter(after, last);
+    if (few.isPresent()) {
+      return entries(journal, few.get());
+    }
+    while (after < last.sequence()) {
+      List<StoredMessage> page = stream.read(journal.key(), after + 1, last.sequence(), PAGE);
+      List<RawJournalEntry> entries = entries(journal, page);
+      if (page.isEmpty() || !entries.isEmpty()) {
+        return entries;
+      }
+      after = page.getLast().sequence();
+    }
+    return List.of();
+  }
+
+  /**
+   * Goes back from the last message to a position. A subscriber that keeps up is usually only one
+   * message behind, and has all it needs then.
+   *
+   * @return the messages after the position, or nothing if they are more than a few or some are
+   *     gone
+   */
+  private Optional<List<StoredMessage>> fewAfter(long after, StoredMessage last) {
+    Deque<StoredMessage> messages = new ArrayDeque<>(List.of(last));
+    while (messages.getFirst().previous() > after) {
+      Optional<StoredMessage> previous =
+          messages.size() < FEW ? stream.get(messages.getFirst().previous()) : Optional.empty();
+      if (previous.isEmpty()) {
+        return Optional.empty();
+      }
+      messages.addFirst(previous.get());
+    }
+    return Optional.of(List.copyOf(messages));
   }
 
   @Override
   public List<RawJournalEntry> readLast(JournalRef journal, int count) {
-    String key = journal.key();
-    List<RawJournalEntry> all =
-        read(
-            key,
-            0,
-            ConsumerConfiguration.builder().deliverPolicy(DeliverPolicy.All),
-            MAX_BATCH_SIZE);
-    return List.copyOf(all.subList(Math.max(0, all.size() - count), all.size()));
+    StoredMessage last = lastOf(journal);
+    return fewFromTheEnd(journal, last, count)
+        .orElseGet(() -> {
+          List<RawJournalEntry> all = readAll(journal, last);
+          return List.copyOf(all.subList(Math.max(0, all.size() - count), all.size()));
+        });
+  }
+
+  /** Goes back from the last message until there are enough entries, or the journal begins. */
+  private Optional<List<RawJournalEntry>> fewFromTheEnd(
+      JournalRef journal, StoredMessage last, int count) {
+    if (count > FEW_FROM_THE_END) {
+      return Optional.empty();
+    }
+    Deque<RawJournalEntry> found = new ArrayDeque<>();
+    StoredMessage message = last;
+    for (int i = 0; i < FEW_FROM_THE_END; i++) {
+      entries(journal, List.of(message)).forEach(found::addFirst);
+      if (found.size() == count || message.sequence() == last.start()) {
+        return Optional.of(List.copyOf(found));
+      }
+      Optional<StoredMessage> previous = stream.get(message.previous());
+      if (previous.isEmpty()) {
+        return Optional.empty();
+      }
+      message = previous.get();
+    }
+    return Optional.empty();
+  }
+
+  private List<RawJournalEntry> readAll(JournalRef journal, StoredMessage last) {
+    List<RawJournalEntry> all = new ArrayList<>();
+    long after = last.start();
+    while (after < last.sequence()) {
+      List<StoredMessage> page = stream.read(journal.key(), after + 1, last.sequence(), PAGE);
+      if (page.isEmpty()) {
+        break;
+      }
+      all.addAll(entries(journal, page));
+      after = page.getLast().sequence();
+    }
+    return all;
+  }
+
+  private List<RawJournalEntry> entries(JournalRef journal, List<StoredMessage> messages) {
+    Instant now = clock.now();
+    return messages.stream()
+        .filter(message -> message.isReadable(now))
+        .map(message ->
+            new RawJournalEntry(
+                Long.toString(message.sequence()),
+                journal.key(),
+                message.message().data(),
+                message.time()))
+        .toList();
   }
 
   @Override
   public void complete(JournalRef journal, Duration retentionTtl) {
-    String key = journal.key();
-    try {
-      ensureCompletedBucketExists();
-      var kv = connection.keyValue(COMPLETED_BUCKET);
-      kv.put(key.replace(':', '.'), "true".getBytes(StandardCharsets.UTF_8));
-    } catch (IOException e) {
-      throw new UncheckedIOException("Failed to mark journal as complete", e);
-    } catch (JetStreamApiException e) {
-      throw new IllegalStateException("Failed to mark journal as complete", e);
-    }
-  }
-
-  private void ensureCompletedBucketExists() throws IOException, JetStreamApiException {
-    var kvm = connection.keyValueManagement();
-    try {
-      kvm.getStatus(COMPLETED_BUCKET);
-    } catch (JetStreamApiException _) {
-      kvm.create(
-          KeyValueConfiguration.builder().name(COMPLETED_BUCKET).maxHistoryPerKey(1).build());
-    }
+    StoredMessage last;
+    do {
+      last = lastOf(journal);
+    } while (stream
+        .publish(journal.key(), last.thenCompleted(retentionTtl, clock.now()), last.sequence())
+        .isEmpty());
   }
 
   @Override
   public boolean isComplete(JournalRef journal) {
-    String key = journal.key();
-    try {
-      ensureCompletedBucketExists();
-      var kv = connection.keyValue(COMPLETED_BUCKET);
-      var entry = kv.get(key.replace(':', '.'));
-      return entry != null;
-    } catch (IOException e) {
-      throw new UncheckedIOException("Failed to tell whether a journal is complete", e);
-    } catch (JetStreamApiException e) {
-      throw new IllegalStateException("Failed to tell whether a journal is complete", e);
-    }
-  }
-
-  @Override
-  public Optional<JournalRef> find(String key) {
-    return exists(key) ? Optional.of(JournalRef.untold(key)) : Optional.empty();
-  }
-
-  private boolean exists(String key) {
-    try {
-      return getSubjectMessageCount(toSubject(key)) > 0;
-    } catch (IOException e) {
-      throw new UncheckedIOException("Failed to tell whether a journal exists", e);
-    } catch (JetStreamApiException e) {
-      throw new IllegalStateException("Failed to tell whether a journal exists", e);
-    }
+    return lastOf(journal).kind() == Kind.COMPLETED;
   }
 
   @Override
   public boolean delete(JournalRef journal) {
-    String key = journal.key();
-    String subject = toSubject(key);
+    while (true) {
+      Optional<StoredMessage> last = liveLastOf(journal);
+      if (last.isEmpty()) {
+        return false;
+      }
+      OptionalLong deleted =
+          stream.publish(journal.key(), last.get().thenDeleted(clock.now()), last.get().sequence());
+      if (deleted.isPresent()) {
+        discardBefore(journal.key(), deleted.getAsLong() + 1);
+        return true;
+      }
+    }
+  }
+
+  /** Removes what is left of journals that have ended, up to the message that shows it. */
+  @Override
+  public int sweep(int maxToSweep) {
+    Instant now = clock.now();
+    List<Map.Entry<String, StoredMessage>> ended =
+        stream.lastOfEach().entrySet().stream()
+            .filter(last -> !last.getValue().isLive(now))
+            .limit(maxToSweep)
+            .toList();
+    ended.forEach(last -> stream.purgeBefore(last.getKey(), last.getValue().sequence() + 1));
+    return ended.size();
+  }
+
+  /** Nothing is wrong if this fails: what stays has no effect any more, and is swept later. */
+  private void discardBefore(String key, long sequence) {
     try {
-      jsm.purgeStream(streamName, PurgeOptions.subject(subject));
-      ensureCompletedBucketExists();
-      connection.keyValue(COMPLETED_BUCKET).purge(key.replace(':', '.'));
-    } catch (IOException | JetStreamApiException _) {
-      // Stream or subject doesn't exist — safe to ignore
-    }
-    return true;
-  }
-
-  private void ensureStreamExists(Duration maxAge, long maxMessages) {
-    StreamConfiguration config =
-        StreamConfiguration.builder()
-            .name(streamName)
-            .subjects(SUBJECT_PREFIX + ">")
-            .retentionPolicy(RetentionPolicy.Limits)
-            .storageType(StorageType.File)
-            .maxAge(maxAge)
-            .maxMessages(maxMessages)
-            .build();
-    try {
-      jsm.addStream(config);
-    } catch (JetStreamApiException e) {
-      if (e.getApiErrorCode() == 10058) {
-        try {
-          jsm.updateStream(config);
-        } catch (IOException ex) {
-          throw new UncheckedIOException("Failed to update NATS JetStream stream", ex);
-        } catch (JetStreamApiException ex) {
-          throw new IllegalStateException("Failed to update NATS JetStream stream", ex);
-        }
-      } else {
-        throw new IllegalStateException("Failed to create NATS JetStream stream", e);
-      }
-    } catch (IOException e) {
-      throw new UncheckedIOException("Failed to create NATS JetStream stream", e);
+      stream.purgeBefore(stream.subjectOf(key), sequence);
+    } catch (RuntimeException _) {
+      // See above.
     }
   }
 
-  private String toSubject(String key) {
-    return SUBJECT_PREFIX + key.replace(':', '.');
+  private StoredMessage lastOf(JournalRef journal) {
+    return liveLastOf(journal).orElseThrow(() -> new JournalExpiredException(journal.key()));
   }
 
-  /**
-   * Reads everything after the given sequence, up to the journal's last message as of now.
-   *
-   * <p>The client answers a pull with {@code null} both when there are no more messages and when
-   * they didn't come in time. So this asks for the last sequence first, and a read that doesn't get
-   * that far has failed.
-   */
-  private List<RawJournalEntry> read(
-      String key, long after, ConsumerConfiguration.Builder consumer, int batchSize) {
-    String subject = toSubject(key);
-    try {
-      long last = lastSequence(subject);
-      if (last <= after) {
-        return List.of();
-      }
-      JetStreamSubscription subscription =
-          jetStream.subscribe(
-              subject,
-              PullSubscribeOptions.builder().stream(streamName)
-                  .configuration(consumer.filterSubject(subject).build())
-                  .build());
-      try {
-        return readUpTo(last, subscription, key, Math.max(batchSize, 1));
-      } finally {
-        subscription.unsubscribe();
-      }
-    } catch (IOException e) {
-      throw new UncheckedIOException(READ_FAILED, e);
-    } catch (JetStreamApiException e) {
-      throw new IllegalStateException(READ_FAILED, e);
-    } catch (InterruptedException e) {
-      Thread.currentThread().interrupt();
-      throw new IllegalStateException(READ_FAILED, e);
-    }
-  }
-
-  private List<RawJournalEntry> readUpTo(
-      long last, JetStreamSubscription subscription, String key, int batchSize)
-      throws InterruptedException {
-    List<RawJournalEntry> entries = new ArrayList<>();
-    long reached = 0;
-    while (reached < last) {
-      subscription.pullNoWait(batchSize);
-      for (int i = 0; i < batchSize && reached < last; i++) {
-        Message message = subscription.nextMessage(fetchTimeout);
-        if (message == null) {
-          throw new IllegalStateException(
-              READ_FAILED + ": got to message " + reached + " of " + last + " in time");
-        }
-        entries.add(toJournalEntry(message, key));
-        reached = message.metaData().streamSequence();
-      }
-    }
-    return entries;
-  }
-
-  /** Returns the sequence of the subject's last message, or 0 if it has none. */
-  private long lastSequence(String subject) throws IOException, JetStreamApiException {
-    try {
-      return jsm.getLastMessage(streamName, subject).getSeq();
-    } catch (JetStreamApiException e) {
-      if (e.getApiErrorCode() == NO_MESSAGE_FOUND) {
-        return 0;
-      }
-      throw e;
-    }
-  }
-
-  private long getSubjectMessageCount(String subject) throws IOException, JetStreamApiException {
-    StreamInfo info = jsm.getStreamInfo(streamName, StreamInfoOptions.filterSubjects(subject));
-    List<Subject> subjects = info.getStreamState().getSubjects();
-    if (subjects.isEmpty()) {
-      return 0;
-    }
-    return subjects.getFirst().getCount();
-  }
-
-  private RawJournalEntry toJournalEntry(Message message, String key) {
-    byte[] data = message.getData() != null ? message.getData() : new byte[0];
-
-    io.nats.client.impl.Headers headers = message.getHeaders();
-    String timestampStr = headers != null ? getSingleHeader(headers, "timestamp") : null;
-    Instant timestamp = timestampStr != null ? Instant.parse(timestampStr) : Instant.now();
-
-    return new RawJournalEntry(
-        String.valueOf(message.metaData().streamSequence()), key, data, timestamp);
-  }
-
-  private String getSingleHeader(io.nats.client.impl.Headers headers, String headerKey) {
-    List<String> values = headers.get(headerKey);
-    return values != null && !values.isEmpty() ? values.getFirst() : null;
+  private Optional<StoredMessage> liveLastOf(JournalRef journal) {
+    return stream
+        .last(journal.key())
+        .filter(last -> Long.toString(last.start()).equals(journal.token()))
+        .filter(last -> last.isLive(clock.now()));
   }
 }

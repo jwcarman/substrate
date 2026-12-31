@@ -15,16 +15,24 @@
  */
 package org.jwcarman.substrate.nats;
 
+import io.nats.client.Connection;
+import io.nats.client.Nats;
+import java.io.IOException;
 import org.testcontainers.containers.GenericContainer;
 
 public final class NatsTestContainer {
 
   public static final GenericContainer<?> INSTANCE =
-      new GenericContainer<>("nats:latest").withCommand("--jetstream").withExposedPorts(4222);
+      new GenericContainer<>("nats:2.15.4").withCommand("--jetstream").withExposedPorts(4222);
 
   static {
     INSTANCE.start();
   }
 
   private NatsTestContainer() {}
+
+  /** A connection for the caller to close. */
+  public static Connection connect() throws IOException, InterruptedException {
+    return Nats.connect("nats://" + INSTANCE.getHost() + ":" + INSTANCE.getMappedPort(4222));
+  }
 }
