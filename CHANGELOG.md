@@ -79,6 +79,10 @@ occur between minor versions. The 1.0.0 release will mark API stability.
 
 ### Fixed
 
+- Cancelling a callback subscription interrupted the callback that was running,
+  and `onCancelled` was then never called. The callback now finishes
+  uninterrupted and `onCancelled` follows. Code that relied on the interrupt to
+  end a blocked callback needs a timeout of its own.
 - Subscribing to an empty journal on DynamoDB or Cassandra ended the subscription
   with `Errored`. The read behind it asked the database for a negative number of
   entries, which both reject.

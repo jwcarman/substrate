@@ -19,12 +19,18 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.awaitility.Awaitility.await;
 
 import java.time.Duration;
+import java.util.List;
+import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.CopyOnWriteArrayList;
 import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.concurrent.atomic.AtomicReference;
+import java.util.function.Consumer;
+import org.junit.jupiter.api.DisplayNameGeneration;
+import org.junit.jupiter.api.DisplayNameGenerator.ReplaceUnderscores;
+import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
 import org.jwcarman.substrate.Subscriber;
 import org.jwcarman.substrate.Subscription;
@@ -541,5 +547,79 @@ class CallbackPumpSubscriptionTest {
     await().atMost(Duration.ofSeconds(1)).until(() -> latch.getCount() == 0);
     await().atMost(Duration.ofMillis(500)).until(() -> !sub.isActive());
     assertThat(cancelledCount.get()).isEqualTo(1);
+  }
+
+  @Nested
+  @DisplayNameGeneration(ReplaceUnderscores.class)
+  class When_cancelled {
+
+    private final BoundedQueueHandoff<String> handoff = new BoundedQueueHandoff<>(10);
+    private final List<String> events = new CopyOnWriteArrayList<>();
+    private final CountDownLatch cancelled = new CountDownLatch(1);
+
+    private Subscription startPumpRecording(Consumer<String> onNext) {
+      return startPump(
+          handoff,
+          new DefaultSubscriberBuilder<String>()
+              .onNext(value -> {
+                events.add(value);
+                onNext.accept(value);
+              })
+              .onCompleted(() -> events.add("completed"))
+              .onCancelled(() -> {
+                events.add(
+                    Thread.currentThread().isInterrupted()
+                        ? "cancelled, interrupted"
+                        : "cancelled");
+                cancelled.countDown();
+              })
+              .build());
+    }
+
+    @Test
+    void lets_a_running_callback_finish_uninterrupted_and_then_reports_it() throws Exception {
+      var inCallback = new CountDownLatch(1);
+      var release = new CountDownLatch(1);
+      Subscription sub =
+          startPumpRecording(value -> {
+            inCallback.countDown();
+            try {
+              release.await();
+              events.add("finished");
+            } catch (InterruptedException _) {
+              events.add("interrupted");
+            }
+          });
+      handoff.deliver("value");
+      assertThat(inCallback.await(5, TimeUnit.SECONDS)).isTrue();
+
+      sub.cancel();
+      release.countDown();
+
+      assertThat(cancelled.await(5, TimeUnit.SECONDS)).isTrue();
+      assertThat(events).containsExactly("value", "finished", "cancelled");
+    }
+
+    @Test
+    void from_inside_a_callback_skips_what_is_queued_and_reports_it() throws Exception {
+      var self = new CompletableFuture<Subscription>();
+      handoff.deliver("first");
+      handoff.deliver("second");
+      handoff.markCompleted();
+      self.complete(startPumpRecording(value -> self.join().cancel()));
+
+      assertThat(cancelled.await(5, TimeUnit.SECONDS)).isTrue();
+      assertThat(events).containsExactly("first", "cancelled");
+    }
+
+    @Test
+    void while_idle_reports_it_without_the_interrupt_flag() throws Exception {
+      Subscription sub = startPumpRecording(value -> {});
+
+      sub.cancel();
+
+      assertThat(cancelled.await(5, TimeUnit.SECONDS)).isTrue();
+      assertThat(events).containsExactly("cancelled");
+    }
   }
 }

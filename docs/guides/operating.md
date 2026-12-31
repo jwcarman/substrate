@@ -120,6 +120,9 @@ begins its graceful shutdown. Blocked `next` calls return `Cancelled`, callback 
 holding shutdown open. Subscriptions together get five seconds to stop; after that, shutdown
 proceeds anyway and the stragglers are logged.
 
+A callback that is running when its subscription is cancelled is not interrupted. It finishes, and
+`onCancelled` follows. If it blocks for long, give it a timeout of its own.
+
 A step already in progress — a backend call a feeder is making — is allowed to finish rather than
 being interrupted, so database connections aren't torn down mid-query.
 
