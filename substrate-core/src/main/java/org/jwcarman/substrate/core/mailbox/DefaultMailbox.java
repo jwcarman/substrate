@@ -15,7 +15,6 @@
  */
 package org.jwcarman.substrate.core.mailbox;
 
-import java.util.Optional;
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.function.Consumer;
 import org.jwcarman.codec.Codec;
@@ -24,13 +23,11 @@ import org.jwcarman.substrate.Subscriber;
 import org.jwcarman.substrate.SubscriberConfig;
 import org.jwcarman.substrate.Subscription;
 import org.jwcarman.substrate.core.subscription.CallbackPumpSubscription;
+import org.jwcarman.substrate.core.subscription.DecodingHandoff;
 import org.jwcarman.substrate.core.subscription.DefaultBlockingSubscription;
 import org.jwcarman.substrate.core.subscription.DefaultSubscriberBuilder;
-import org.jwcarman.substrate.core.subscription.FeederSupport;
-import org.jwcarman.substrate.core.subscription.FeederSupport.StepResult;
 import org.jwcarman.substrate.core.subscription.SingleSlotHandoff;
 import org.jwcarman.substrate.mailbox.Mailbox;
-import org.jwcarman.substrate.mailbox.MailboxExpiredException;
 import org.jwcarman.substrate.mailbox.MailboxNotFoundException;
 
 /**
@@ -84,19 +81,17 @@ public class DefaultMailbox<T> implements Mailbox<T> {
   @Override
   public BlockingSubscription<T> subscribe() {
     ensureExists();
-    SingleSlotHandoff<T> handoff = new SingleSlotHandoff<>();
-    Runnable canceller = startFeeder(handoff);
-    return new DefaultBlockingSubscription<>(handoff, canceller, context.shutdownCoordinator());
+    SingleSlotHandoff<byte[]> slot = new SingleSlotHandoff<>();
+    Runnable leave = context.readers().join(key, null, slot);
+    return new DefaultBlockingSubscription<>(
+        new DecodingHandoff<>(slot, this::decodeOwnCopy, leave),
+        leave,
+        context.shutdownCoordinator());
   }
 
   @Override
   public Subscription subscribe(Subscriber<T> subscriber) {
-    ensureExists();
-    SingleSlotHandoff<T> handoff = new SingleSlotHandoff<>();
-    Runnable canceller = startFeeder(handoff);
-    var source =
-        new DefaultBlockingSubscription<>(handoff, canceller, context.shutdownCoordinator());
-    return new CallbackPumpSubscription<>(source, subscriber);
+    return new CallbackPumpSubscription<>(subscribe(), subscriber);
   }
 
   @Override
@@ -105,27 +100,9 @@ public class DefaultMailbox<T> implements Mailbox<T> {
     return subscribe(DefaultSubscriberBuilder.from(customizer));
   }
 
-  private Runnable startFeeder(SingleSlotHandoff<T> handoff) {
-    return FeederSupport.start(
-        key,
-        context.notifier()::subscribeToMailbox,
-        handoff,
-        "substrate-mailbox-feeder",
-        context.pollInterval(),
-        () -> {
-          try {
-            Optional<byte[]> value = context.spi().get(key);
-            if (value.isPresent()) {
-              handoff.deliver(codec.decode(context.transformer().decode(value.get())));
-              // Mailbox semantics: exactly one delivery, then complete.
-              handoff.markCompleted();
-              return StepResult.DONE;
-            }
-            return StepResult.CONTINUE;
-          } catch (MailboxExpiredException _) {
-            return StepResult.GONE;
-          }
-        });
+  /** Decodes a copy, because a transformer may work in place and the bytes are shared. */
+  private T decodeOwnCopy(byte[] value) {
+    return codec.decode(context.transformer().decode(value.clone()));
   }
 
   @Override

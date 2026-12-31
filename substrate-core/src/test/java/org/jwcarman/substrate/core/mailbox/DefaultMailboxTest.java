@@ -348,7 +348,7 @@ class DefaultMailboxTest {
   }
 
   @Test
-  void feederThreadExitsAfterSuccessfulPush() {
+  void readerThreadExitsAfterSuccessfulPush() {
     mailbox.deliver("value");
 
     BlockingSubscription<String> sub = mailbox.subscribe();
@@ -357,12 +357,12 @@ class DefaultMailboxTest {
     await()
         .atMost(Duration.ofSeconds(5))
         .untilAsserted(() -> {
-          long feederCount =
+          long readerCount =
               Thread.getAllStackTraces().keySet().stream()
-                  .filter(t -> t.getName().startsWith("substrate-mailbox-feeder"))
+                  .filter(t -> t.getName().startsWith("substrate-mailbox-reader"))
                   .filter(Thread::isAlive)
                   .count();
-          assertThat(feederCount).isZero();
+          assertThat(readerCount).isZero();
         });
   }
 

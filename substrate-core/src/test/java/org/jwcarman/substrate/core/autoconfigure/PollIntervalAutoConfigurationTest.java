@@ -167,7 +167,7 @@ class PollIntervalAutoConfigurationTest {
   class The_time_until_a_failing_backend_is_reported {
 
     @Test
-    void is_as_configured() {
+    void is_as_configured_for_a_journal() {
       var cause = new IllegalStateException("down");
       contextRunner
           .withPropertyValues("substrate.subscription.error-after=0s")
@@ -176,6 +176,39 @@ class PollIntervalAutoConfigurationTest {
             doThrow(cause).when(context.getBean(JournalSpi.class)).readAfter(any(), any());
 
             var subscription = journal.subscribeAfter("0-0");
+
+            assertThat(subscription.next(Duration.ofSeconds(5)))
+                .isEqualTo(new NextResult.Errored<>(cause));
+          });
+    }
+
+    @Test
+    void is_as_configured_for_an_atom() {
+      var cause = new IllegalStateException("down");
+      contextRunner
+          .withPropertyValues("substrate.subscription.error-after=0s")
+          .run(context -> {
+            var atom =
+                context.getBean(AtomFactory.class).create("down", String.class, "value", TTL);
+            doThrow(cause).when(context.getBean(AtomSpi.class)).read(any());
+
+            var subscription = atom.subscribe();
+
+            assertThat(subscription.next(Duration.ofSeconds(5)))
+                .isEqualTo(new NextResult.Errored<>(cause));
+          });
+    }
+
+    @Test
+    void is_as_configured_for_a_mailbox() {
+      var cause = new IllegalStateException("down");
+      contextRunner
+          .withPropertyValues("substrate.subscription.error-after=0s")
+          .run(context -> {
+            var mailbox = context.getBean(MailboxFactory.class).create("down", String.class, TTL);
+            doThrow(cause).when(context.getBean(MailboxSpi.class)).get(any());
+
+            var subscription = mailbox.subscribe();
 
             assertThat(subscription.next(Duration.ofSeconds(5)))
                 .isEqualTo(new NextResult.Errored<>(cause));

@@ -36,15 +36,29 @@ public record ReaderTimings(
   /** How long reads may keep failing before subscribers are told, unless configured otherwise. */
   public static final Duration DEFAULT_ERROR_AFTER = Duration.ofSeconds(30);
 
+  /** Longer than any reader lives, and still short enough to add to a time in nanoseconds. */
+  private static final Duration LONGEST = Duration.ofDays(36_500);
+
   private static final Duration KEEP_FOR = Duration.ofSeconds(5);
   private static final Duration DELETION_WAIT = Duration.ofMillis(250);
 
-  /** Rejects times that no reader could work with. */
+  /**
+   * Rejects times that no reader could work with, and shortens those that are too long to count in
+   * nanoseconds.
+   */
   public ReaderTimings {
     requirePositive(pollInterval);
     if (errorAfter.isNegative()) {
       throw new IllegalArgumentException("errorAfter must not be negative: " + errorAfter);
     }
+    pollInterval = countable(pollInterval);
+    errorAfter = countable(errorAfter);
+    keepFor = countable(keepFor);
+    deletionWait = countable(deletionWait);
+  }
+
+  private static Duration countable(Duration time) {
+    return time.compareTo(LONGEST) > 0 ? LONGEST : time;
   }
 
   /**

@@ -19,9 +19,7 @@ import java.security.SecureRandom;
 import java.time.Duration;
 import java.util.Base64;
 import java.util.Objects;
-import java.util.Optional;
 import java.util.concurrent.atomic.AtomicBoolean;
-import java.util.concurrent.atomic.AtomicReference;
 import java.util.function.Consumer;
 import org.jwcarman.codec.Codec;
 import org.jwcarman.substrate.BlockingSubscription;
@@ -33,10 +31,9 @@ import org.jwcarman.substrate.atom.AtomExpiredException;
 import org.jwcarman.substrate.atom.AtomNotFoundException;
 import org.jwcarman.substrate.atom.Snapshot;
 import org.jwcarman.substrate.core.subscription.CallbackPumpSubscription;
+import org.jwcarman.substrate.core.subscription.DecodingHandoff;
 import org.jwcarman.substrate.core.subscription.DefaultBlockingSubscription;
 import org.jwcarman.substrate.core.subscription.DefaultSubscriberBuilder;
-import org.jwcarman.substrate.core.subscription.FeederSupport;
-import org.jwcarman.substrate.core.subscription.FeederSupport.StepResult;
 import org.jwcarman.substrate.core.subscription.SingleSlotHandoff;
 
 /**
@@ -118,7 +115,7 @@ public class DefaultAtom<T> implements Atom<T> {
   public Snapshot<T> get() {
     ensureExists();
     RawAtom raw = context.spi().read(key).orElseThrow(() -> new AtomExpiredException(key));
-    return new Snapshot<>(codec.decode(context.transformer().decode(raw.value())), raw.token());
+    return decode(raw);
   }
 
   @Override
@@ -170,46 +167,28 @@ public class DefaultAtom<T> implements Atom<T> {
     return key;
   }
 
-  private BlockingSubscription<Snapshot<T>> buildBlockingSubscription(Snapshot<T> lastSeen) {
-    SingleSlotHandoff<Snapshot<T>> handoff = new SingleSlotHandoff<>();
-    Runnable canceller = startFeeder(handoff, lastSeen);
-    return new DefaultBlockingSubscription<>(handoff, canceller, context.shutdownCoordinator());
-  }
-
   private Subscription buildCallbackPumpSubscription(
       Snapshot<T> lastSeen, Subscriber<Snapshot<T>> subscriber) {
-    SingleSlotHandoff<Snapshot<T>> handoff = new SingleSlotHandoff<>();
-    Runnable canceller = startFeeder(handoff, lastSeen);
-    var source =
-        new DefaultBlockingSubscription<>(handoff, canceller, context.shutdownCoordinator());
-    return new CallbackPumpSubscription<>(source, subscriber);
+    return new CallbackPumpSubscription<>(buildBlockingSubscription(lastSeen), subscriber);
   }
 
-  private Runnable startFeeder(SingleSlotHandoff<Snapshot<T>> handoff, Snapshot<T> lastSeen) {
-    AtomicReference<String> lastToken =
-        new AtomicReference<>(lastSeen != null ? lastSeen.token() : null);
+  private BlockingSubscription<Snapshot<T>> buildBlockingSubscription(Snapshot<T> lastSeen) {
+    SingleSlotHandoff<RawAtom> newest = new SingleSlotHandoff<>();
+    String lastToken = lastSeen == null ? null : lastSeen.token();
+    Runnable leave = context.readers().join(key, lastToken, newest);
+    return new DefaultBlockingSubscription<>(
+        new DecodingHandoff<>(newest, this::decodeOwnCopy, leave),
+        leave,
+        context.shutdownCoordinator());
+  }
 
-    return FeederSupport.start(
-        key,
-        context.notifier()::subscribeToAtom,
-        handoff,
-        "substrate-atom-feeder",
-        context.pollInterval(),
-        () -> {
-          Optional<RawAtom> raw = context.spi().read(key);
-          if (raw.isEmpty()) {
-            return StepResult.GONE;
-          }
-          String currentToken = raw.get().token();
-          if (!currentToken.equals(lastToken.get())) {
-            Snapshot<T> snap =
-                new Snapshot<>(
-                    codec.decode(context.transformer().decode(raw.get().value())), currentToken);
-            handoff.deliver(snap);
-            lastToken.set(currentToken);
-          }
-          return StepResult.CONTINUE;
-        });
+  /** Decodes a copy, because a transformer may work in place and the bytes are shared. */
+  private Snapshot<T> decodeOwnCopy(RawAtom raw) {
+    return decode(new RawAtom(raw.value().clone(), raw.token()));
+  }
+
+  private Snapshot<T> decode(RawAtom raw) {
+    return new Snapshot<>(codec.decode(context.transformer().decode(raw.value())), raw.token());
   }
 
   private static final int TOKEN_BYTES = 16;

@@ -18,8 +18,11 @@ package org.jwcarman.substrate.core.mailbox;
 import java.time.Duration;
 import org.jwcarman.substrate.core.lifecycle.ShutdownCoordinator;
 import org.jwcarman.substrate.core.notifier.Notifier;
+import org.jwcarman.substrate.core.subscription.Observed;
 import org.jwcarman.substrate.core.subscription.ReaderTimings;
+import org.jwcarman.substrate.core.subscription.StateReaders;
 import org.jwcarman.substrate.core.transform.PayloadTransformer;
+import org.jwcarman.substrate.mailbox.MailboxExpiredException;
 
 /**
  * Shared infrastructure passed into every {@link DefaultMailbox} instance produced by a {@link
@@ -29,8 +32,7 @@ import org.jwcarman.substrate.core.transform.PayloadTransformer;
  * @param spi the mailbox SPI used for backend operations
  * @param transformer the payload transformer applied to value bytes on write and read
  * @param notifier the notifier used to publish and subscribe to mailbox events
- * @param pollInterval how long an idle subscription waits before it reads the backend again without
- *     having been notified
+ * @param readers the shared readers of the mailboxes that have subscribers on this node
  * @param shutdownCoordinator the coordinator used to register subscription cancellers for clean
  *     shutdown
  */
@@ -38,15 +40,12 @@ public record MailboxContext(
     MailboxSpi spi,
     PayloadTransformer transformer,
     Notifier notifier,
-    Duration pollInterval,
+    StateReaders<byte[]> readers,
     ShutdownCoordinator shutdownCoordinator) {
-  /** Rejects a poll interval that is not positive. */
-  public MailboxContext {
-    ReaderTimings.requirePositive(pollInterval);
-  }
 
   /**
-   * Creates a context whose subscriptions poll at {@link ReaderTimings#DEFAULT_POLL_INTERVAL}.
+   * Creates a context whose readers poll at {@link ReaderTimings#DEFAULT_POLL_INTERVAL} and report
+   * a failing backend after {@link ReaderTimings#DEFAULT_ERROR_AFTER}.
    *
    * @param spi the mailbox SPI used for backend operations
    * @param transformer the payload transformer applied to bytes on write and read
@@ -59,6 +58,44 @@ public record MailboxContext(
       PayloadTransformer transformer,
       Notifier notifier,
       ShutdownCoordinator shutdownCoordinator) {
-    this(spi, transformer, notifier, ReaderTimings.DEFAULT_POLL_INTERVAL, shutdownCoordinator);
+    this(
+        spi,
+        transformer,
+        notifier,
+        readers(
+            spi, notifier, ReaderTimings.DEFAULT_POLL_INTERVAL, ReaderTimings.DEFAULT_ERROR_AFTER),
+        shutdownCoordinator);
+  }
+
+  /**
+   * Creates the registry of shared readers for a backend.
+   *
+   * @param spi the mailbox SPI to read
+   * @param notifier announces changes to the readers
+   * @param pollInterval how long an idle reader waits before it reads without having been notified
+   * @param errorAfter how long reads may keep failing before subscriptions end with an error; zero
+   *     ends them at the first failure
+   * @return a registry without any readers
+   */
+  public static StateReaders<byte[]> readers(
+      MailboxSpi spi, Notifier notifier, Duration pollInterval, Duration errorAfter) {
+    return new StateReaders<>(
+        "mailbox",
+        key -> observe(spi, key),
+        notifier::subscribeToMailbox,
+        // A mailbox has only one value, which ends its reader: there is nothing to tell apart.
+        value -> value,
+        pollInterval,
+        errorAfter);
+  }
+
+  private static Observed<byte[]> observe(MailboxSpi spi, String key) {
+    try {
+      return spi.get(key)
+          .<Observed<byte[]>>map(Observed.Last::new)
+          .orElseGet(Observed.Nothing::new);
+    } catch (MailboxExpiredException _) {
+      return new Observed.Gone<>();
+    }
   }
 }

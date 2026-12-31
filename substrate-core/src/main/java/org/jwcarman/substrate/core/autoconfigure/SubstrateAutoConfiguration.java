@@ -139,6 +139,7 @@ public class SubstrateAutoConfiguration {
         notifier,
         properties.atom().maxTtl(),
         properties.atom().subscription().pollInterval(),
+        properties.subscription().errorAfter(),
         shutdownCoordinator);
   }
 
@@ -185,6 +186,7 @@ public class SubstrateAutoConfiguration {
         notifier,
         properties.mailbox().maxTtl(),
         properties.mailbox().subscription().pollInterval(),
+        properties.subscription().errorAfter(),
         shutdownCoordinator);
   }
 

@@ -19,6 +19,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.awaitility.Awaitility.await;
 
 import java.time.Duration;
+import java.time.temporal.ChronoUnit;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.concurrent.CountDownLatch;
@@ -348,6 +349,37 @@ class StateReaderTest {
 
     subscribers.forEach(
         subscriber -> assertThat(subscriber.next()).isInstanceOf(NextResult.Deleted.class));
+  }
+
+  @Test
+  void other_notifications_do_not_cut_the_wait_for_a_deletion_short() {
+    var readers = readers(new ReaderTimings(LONG, LONG, LONG, SOON));
+    var subscriber = join(readers);
+    subscriber.assertQuiet();
+    source.state = new Observed.Gone<>();
+    notifier.notifyAtomChanged(KEY);
+    await().atMost(SOON).until(() -> readers.size() == 0);
+
+    notifier.notifyAtomChanged(KEY);
+
+    subscriber.assertQuiet();
+    notifier.notifyAtomDeleted(KEY);
+    assertThat(subscriber.next()).isInstanceOf(NextResult.Deleted.class);
+  }
+
+  @Test
+  void accepts_times_too_long_to_count_in_nanoseconds() {
+    var forever = ChronoUnit.FOREVER.getDuration();
+    source.set("one");
+    var subscriber = join(readers(new ReaderTimings(forever, forever, LONG, DELETION_WAIT)));
+    subscriber.assertGets("one");
+    subscriber.assertQuiet();
+    assertThat(source.reads).hasValue(1);
+
+    source.set("two");
+    notifier.notifyAtomChanged(KEY);
+
+    subscriber.assertGets("two");
   }
 
   @Test
