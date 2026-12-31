@@ -15,8 +15,8 @@
  */
 package org.jwcarman.substrate.core.notifier;
 
-import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
+import java.util.concurrent.ConcurrentMap;
 import java.util.concurrent.CopyOnWriteArrayList;
 import java.util.function.Consumer;
 import org.apache.commons.logging.Log;
@@ -35,7 +35,8 @@ public class DefaultNotifier implements Notifier {
 
   private final NotifierSpi spi;
   private final Codec<RawNotification> codec;
-  private final Map<PrimitiveType, Map<String, CopyOnWriteArrayList<Consumer<Notification>>>>
+  private final ConcurrentMap<
+          PrimitiveType, ConcurrentMap<String, CopyOnWriteArrayList<Consumer<Notification>>>>
       index = new ConcurrentHashMap<>();
 
   /**
@@ -106,12 +107,24 @@ public class DefaultNotifier implements Notifier {
 
   private NotifierSubscription register(
       PrimitiveType type, String key, Consumer<Notification> handler) {
-    var handlers =
-        index
-            .computeIfAbsent(type, t -> new ConcurrentHashMap<>())
-            .computeIfAbsent(key, k -> new CopyOnWriteArrayList<>());
-    handlers.add(handler);
-    return () -> handlers.remove(handler);
+    var byKey = index.computeIfAbsent(type, t -> new ConcurrentHashMap<>());
+    // Adding and removing both happen inside the map's per-key atomic operations, so a key dropped
+    // with its last handler can never take a handler added at the same moment with it.
+    byKey.compute(
+        key,
+        (k, existing) -> {
+          var handlers =
+              existing == null ? new CopyOnWriteArrayList<Consumer<Notification>>() : existing;
+          handlers.add(handler);
+          return handlers;
+        });
+    return () ->
+        byKey.computeIfPresent(
+            key,
+            (k, handlers) -> {
+              handlers.remove(handler);
+              return handlers.isEmpty() ? null : handlers;
+            });
   }
 
   private void onWire(byte[] payload) {

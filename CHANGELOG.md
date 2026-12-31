@@ -90,6 +90,10 @@ occur between minor versions. The 1.0.0 release will mark API stability.
   to more than 1 MB.
 - Deleting a journal on NATS now removes its completion marker too. A new journal
   with the same name started out completed.
+- Memory leak: every atom, journal or mailbox key that was ever subscribed to
+  stayed in memory after its last subscription ended, until the application
+  restarted. An application that uses a new key per request, as most do with
+  mailboxes, grew without bound.
 
 ### Requirements
 
