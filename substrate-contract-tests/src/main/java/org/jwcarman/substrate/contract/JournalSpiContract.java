@@ -543,8 +543,9 @@ public abstract class JournalSpiContract {
       List<List<String>> appended = results.subList(0, WRITERS);
       List<String> read = results.getLast();
 
-      assertThat(read).isSortedAccordingTo(spi().idOrder()).doesNotHaveDuplicates();
       assertThat(read)
+          .isSortedAccordingTo(spi().idOrder())
+          .doesNotHaveDuplicates()
           .containsExactlyInAnyOrderElementsOf(appended.stream().flatMap(List::stream).toList());
       assertThat(appended).allSatisfy(ids -> assertThat(ids).isSortedAccordingTo(spi().idOrder()));
       assertThat(ids(all(journal))).isEqualTo(read);

@@ -263,7 +263,9 @@ class NatsJournalSpiIT extends AbstractNatsIT {
 
     @Test
     void find_throws() {
-      assertThatThrownBy(() -> disconnected.find(ref.key())).isInstanceOf(RuntimeException.class);
+      String key = ref.key();
+
+      assertThatThrownBy(() -> disconnected.find(key)).isInstanceOf(RuntimeException.class);
     }
   }
 
