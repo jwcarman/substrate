@@ -1,0 +1,66 @@
+# Substrate
+
+> Substrate gives Java 25 / Spring Boot 4 applications three distributed primitives on the infrastructure they already run: `Atom` (one leased current value with compare-and-set), `Journal` (an ordered, replayable stream) and `Mailbox` (one value delivered once). All three are read through the same subscriptions, by blocking on `next(Duration)` or with callbacks.
+
+Maven coordinates: `org.jwcarman.substrate`. Import `substrate-bom` and `codec-bom`
+(`org.jwcarman.codec`), then add `substrate-core`, `codec-spring-boot-starter`, a codec backend such
+as `codec-jackson`, and a backend module such as `substrate-redis`. Pre-1.0: a minor release may
+break the API, and the changelog says how. The rules an agent needs:
+
+- Inject `AtomFactory`, `JournalFactory` and `MailboxFactory`. Without a `CodecFactory` bean, which
+  the codec starter and a codec backend provide, none of them is registered.
+- `create(name, type, ..., ttl)` starts a primitive and `connect(name, type)` returns a handle to an
+  existing one. `connect` checks nothing: the first operation throws `AtomNotFoundException`,
+  `JournalNotFoundException` or `MailboxNotFoundException`. For a generic type, pass a
+  `org.jwcarman.specular.TypeRef` instead of a `Class`.
+- `AtomFactory.create` throws when the name is taken, and so does `JournalFactory.create` on most
+  backends. `MailboxFactory.create` replaces the existing mailbox, so use a unique name per exchange.
+- Everything expires. TTLs above a ceiling throw `IllegalArgumentException`: atoms 24 hours, mailboxes
+  30 minutes, journals 24 hours without an append, 7 days per entry and 30 days after `complete`. Raise
+  the `substrate.*` property when a use needs longer.
+- `atom.get()` returns `Snapshot<T>`, never `T`: call `.value()`. `compareAndSet(snapshot, value, ttl)`
+  returns `false` when another writer won; read again and retry. `touch(ttl)` renews the lease and
+  returns `false` when the atom is gone; `get`, `set` and `compareAndSet` throw
+  `AtomExpiredException`.
+- An atom's subscribers see the latest value and can miss the ones between. When every value matters,
+  use a `Journal`.
+- `journal.append(value, ttl)` returns the entry's ID. Save it as a checkpoint and resume with
+  `subscribeAfter(id)`; `subscribe()` starts from now and `subscribeLast(n)` from the last n entries.
+  Entries arrive as `JournalEntry<T>`: the value is `.data()`.
+- `mailbox.deliver(value)` succeeds once. A second call throws `MailboxFullException`.
+- `subscription.next(Duration)` returns a sealed `NextResult<T>`: `Value`, `Timeout`, `Completed`,
+  `Expired`, `Deleted`, `Errored` or `Cancelled`. Switch over all seven; only `Value` and `Timeout`
+  are not the end. Close the subscription, with try-with-resources.
+- For callbacks, pass a `Subscriber<T>` (a lambda is its `onNext`) to `subscribe`, `subscribeAfter` or
+  `subscribeLast`. To set the other callbacks too, use the builder forms, new in 0.13.0:
+  `subscribeWith(c -> c.onNext(...).onExpired(...))`, `subscribeAfterWith` and `subscribeLastWith`.
+- Backends differ. Not all support every primitive, and a primitive with no backend falls back to
+  memory with a logged warning, which does not work across nodes. Only PostgreSQL and the in-memory
+  backend enforce the whole journal lifecycle. Read the backend's page before relying on expiry.
+- Tests need no infrastructure: with no backend on the classpath, Spring Boot uses the in-memory one.
+
+## Setup
+
+- [Getting Started](https://jwcarman.org/substrate/guides/getting-started/index.md): the dependencies and a first Atom, Journal and Mailbox
+- [Choosing a Backend](https://jwcarman.org/substrate/backends/index.md): which module supports which primitive, combining modules, and notifiers
+- [Configuration](https://jwcarman.org/substrate/reference/configuration/index.md): every `substrate.*` property and its default
+- [Testing](https://jwcarman.org/substrate/guides/testing/index.md): the in-memory backend with and without Spring, and testing subscriptions
+
+## Primitives
+
+- [Concepts](https://jwcarman.org/substrate/concepts/index.md): subscriptions, `NextResult`, lifecycles, TTL ceilings and notifications
+- [Atom](https://jwcarman.org/substrate/primitives/atom/index.md): leases, compare-and-set and coalescing subscriptions
+- [Journal](https://jwcarman.org/substrate/primitives/journal/index.md): entries, checkpoints, completion and how backends differ
+- [Mailbox](https://jwcarman.org/substrate/primitives/mailbox/index.md): delivering once and waiting for the value
+- [Exceptions](https://jwcarman.org/substrate/reference/exceptions/index.md): every exception, which call throws it and when
+
+## Operating
+
+- [Operating in Production](https://jwcarman.org/substrate/guides/operating/index.md): subscription costs, sweeping, failures, shutdown and logging
+- [Encryption at Rest](https://jwcarman.org/substrate/guides/encryption/index.md): AES-GCM with `substrate-crypto`, and key rotation
+- [Native Images](https://jwcarman.org/substrate/guides/native/index.md): GraalVM and the hints you register
+
+## Optional
+
+- [Changelog](https://github.com/jwcarman/substrate/blob/main/CHANGELOG.md): what each version has; entries under Unreleased are in no release yet
+- [Every page in one file](https://jwcarman.org/substrate/llms-full.txt)

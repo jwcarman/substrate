@@ -31,12 +31,14 @@ validation:
 # Design specs, plans and working notes stay out of the site.
 exclude_docs: |
   /requirements.*
+  overrides/
   /superpowers/
   /plans/
   /native-image-hints.md
 
 theme:
   name: material
+  custom_dir: docs/overrides
   palette:
     - media: "(prefers-color-scheme: light)"
       scheme: default
