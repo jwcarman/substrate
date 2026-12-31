@@ -23,6 +23,7 @@ import org.jwcarman.substrate.atom.Atom;
 import org.jwcarman.substrate.atom.AtomFactory;
 import org.jwcarman.substrate.core.lifecycle.ShutdownCoordinator;
 import org.jwcarman.substrate.core.notifier.Notifier;
+import org.jwcarman.substrate.core.subscription.FeederSupport;
 import org.jwcarman.substrate.core.transform.PayloadTransformer;
 
 /** Default {@link AtomFactory}, creating and attaching {@link DefaultAtom} handles. */
@@ -32,7 +33,8 @@ public class DefaultAtomFactory implements AtomFactory {
   private final AtomContext context;
 
   /**
-   * Creates a factory that hands out atom handles over the given backend.
+   * Creates a factory that hands out atom handles over the given backend, whose subscriptions poll
+   * at {@link FeederSupport#DEFAULT_POLL_INTERVAL}.
    *
    * @param atomSpi the backend implementation
    * @param codecFactory supplies per-type codecs
@@ -48,8 +50,39 @@ public class DefaultAtomFactory implements AtomFactory {
       Notifier notifier,
       Duration maxTtl,
       ShutdownCoordinator shutdownCoordinator) {
+    this(
+        atomSpi,
+        codecFactory,
+        transformer,
+        notifier,
+        maxTtl,
+        FeederSupport.DEFAULT_POLL_INTERVAL,
+        shutdownCoordinator);
+  }
+
+  /**
+   * Creates a factory that hands out atom handles over the given backend.
+   *
+   * @param atomSpi the backend implementation
+   * @param codecFactory supplies per-type codecs
+   * @param transformer applied to payload bytes on the way to and from the backend
+   * @param notifier announces changes to subscribers
+   * @param maxTtl the TTL ceiling callers may request
+   * @param pollInterval how long an idle subscription waits before it reads the backend again
+   *     without having been notified
+   * @param shutdownCoordinator cancels this factory's subscriptions at context shutdown
+   */
+  public DefaultAtomFactory(
+      AtomSpi atomSpi,
+      CodecFactory codecFactory,
+      PayloadTransformer transformer,
+      Notifier notifier,
+      Duration maxTtl,
+      Duration pollInterval,
+      ShutdownCoordinator shutdownCoordinator) {
     this.codecFactory = codecFactory;
-    this.context = new AtomContext(atomSpi, transformer, notifier, maxTtl, shutdownCoordinator);
+    this.context =
+        new AtomContext(atomSpi, transformer, notifier, maxTtl, pollInterval, shutdownCoordinator);
   }
 
   @Override

@@ -286,18 +286,19 @@ subject and so on. A node with a subscription on that primitive wakes and reads 
 from the backend.
 
 Notifications are a wake-up call, not the data, and Substrate does not depend on them arriving.
-Each active subscription also re-reads its primitive at least once a second. A lost notification
-delays a change by up to a second; it never loses one.
+Each active subscription also re-reads its primitive every
+[poll interval](../reference/configuration.md#how-often-subscriptions-read), one second by default.
+A lost notification delays a change by up to that long; it never loses one.
 
 Two consequences:
 
-- **Every active subscription reads from the backend about once a second**, as well as on each
+- **Every active subscription reads from the backend every poll interval**, as well as on each
   notification. Plan backend capacity for the number of concurrent subscriptions, not just the
   write rate. See [Operating in Production](../guides/operating.md).
 - **The notifier can be a different technology from the storage.** A backend without a notifier
   of its own — MongoDB, DynamoDB, Cassandra, etcd — can be paired with one that has one, such as
   `substrate-sns` or `substrate-rabbitmq`. Without any notifier module, the in-memory notifier
-  only reaches the local node, and other nodes see changes through the once-a-second re-read. See
+  only reaches the local node, and other nodes see changes through the regular re-read. See
   [Choosing a Backend](../backends/index.md#notifiers).
 
 ## Threads and shutdown

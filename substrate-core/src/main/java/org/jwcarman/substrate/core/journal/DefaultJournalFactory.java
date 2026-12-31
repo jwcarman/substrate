@@ -20,6 +20,7 @@ import org.jwcarman.codec.CodecFactory;
 import org.jwcarman.specular.TypeRef;
 import org.jwcarman.substrate.core.lifecycle.ShutdownCoordinator;
 import org.jwcarman.substrate.core.notifier.Notifier;
+import org.jwcarman.substrate.core.subscription.FeederSupport;
 import org.jwcarman.substrate.core.transform.PayloadTransformer;
 import org.jwcarman.substrate.core.ttl.TtlBounds;
 import org.jwcarman.substrate.journal.Journal;
@@ -32,7 +33,8 @@ public class DefaultJournalFactory implements JournalFactory {
   private final JournalContext context;
 
   /**
-   * Creates a factory that hands out journal handles over the given backend.
+   * Creates a factory that hands out journal handles over the given backend, whose subscriptions
+   * poll at {@link FeederSupport#DEFAULT_POLL_INTERVAL}.
    *
    * @param journalSpi the backend implementation
    * @param codecFactory supplies per-type codecs
@@ -48,9 +50,40 @@ public class DefaultJournalFactory implements JournalFactory {
       Notifier notifier,
       JournalLimits limits,
       ShutdownCoordinator shutdownCoordinator) {
+    this(
+        journalSpi,
+        codecFactory,
+        transformer,
+        notifier,
+        limits,
+        FeederSupport.DEFAULT_POLL_INTERVAL,
+        shutdownCoordinator);
+  }
+
+  /**
+   * Creates a factory that hands out journal handles over the given backend.
+   *
+   * @param journalSpi the backend implementation
+   * @param codecFactory supplies per-type codecs
+   * @param transformer applied to payload bytes on the way to and from the backend
+   * @param notifier announces changes to subscribers
+   * @param limits the subscription and TTL ceilings callers may request
+   * @param pollInterval how long an idle subscription waits before it reads the backend again
+   *     without having been notified
+   * @param shutdownCoordinator cancels this factory's subscriptions at context shutdown
+   */
+  public DefaultJournalFactory(
+      JournalSpi journalSpi,
+      CodecFactory codecFactory,
+      PayloadTransformer transformer,
+      Notifier notifier,
+      JournalLimits limits,
+      Duration pollInterval,
+      ShutdownCoordinator shutdownCoordinator) {
     this.codecFactory = codecFactory;
     this.context =
-        new JournalContext(journalSpi, transformer, notifier, limits, shutdownCoordinator);
+        new JournalContext(
+            journalSpi, transformer, notifier, limits, pollInterval, shutdownCoordinator);
   }
 
   @Override

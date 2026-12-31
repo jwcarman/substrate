@@ -129,9 +129,9 @@ Two consequences of sweeping:
 ## Behaviour to know
 
 - **Notifications reach every node listening on the channel.** If the listening connection drops, the notifier reconnects; notifications sent while it
-  was down are lost, and subscriptions catch up on their next once-a-second read.
-- **Every subscription polls the database.** Each active subscription reads its row about once a
-  second. Many thousands of concurrent subscriptions mean many thousands of small queries per
+  was down are lost, and subscriptions catch up on their next regular read.
+- **Every subscription polls the database.** Each active subscription reads its row once every
+  [poll interval](../reference/configuration.md#how-often-subscriptions-read), one second by default. Many thousands of concurrent subscriptions mean many thousands of small queries per
   second; see [Operating in Production](../guides/operating.md).
 
 ## Local development

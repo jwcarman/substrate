@@ -138,6 +138,7 @@ public class SubstrateAutoConfiguration {
         payloadTransformer,
         notifier,
         properties.atom().maxTtl(),
+        properties.atom().subscription().pollInterval(),
         shutdownCoordinator);
   }
 
@@ -158,7 +159,13 @@ public class SubstrateAutoConfiguration {
             jp.maxEntryTtl(),
             jp.maxRetentionTtl());
     return new DefaultJournalFactory(
-        journalSpi, codecFactory, payloadTransformer, notifier, limits, shutdownCoordinator);
+        journalSpi,
+        codecFactory,
+        payloadTransformer,
+        notifier,
+        limits,
+        jp.subscription().pollInterval(),
+        shutdownCoordinator);
   }
 
   @Bean
@@ -176,6 +183,7 @@ public class SubstrateAutoConfiguration {
         payloadTransformer,
         notifier,
         properties.mailbox().maxTtl(),
+        properties.mailbox().subscription().pollInterval(),
         shutdownCoordinator);
   }
 

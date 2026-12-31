@@ -16,9 +16,11 @@
 package org.jwcarman.substrate.core.subscription;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatIllegalArgumentException;
 import static org.awaitility.Awaitility.await;
 
 import java.time.Duration;
+import java.time.temporal.ChronoUnit;
 import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicBoolean;
@@ -61,6 +63,7 @@ class FeederSupportTest {
             notifier::subscribeToAtom,
             handoff,
             "test-feeder",
+            FeederSupport.DEFAULT_POLL_INTERVAL,
             () -> {
               int count = invocations.incrementAndGet();
               if (count <= 3) {
@@ -87,6 +90,7 @@ class FeederSupportTest {
             notifier::subscribeToAtom,
             handoff,
             "test-feeder",
+            FeederSupport.DEFAULT_POLL_INTERVAL,
             () -> {
               handoff.deliver("only-once");
               return StepResult.DONE;
@@ -110,6 +114,7 @@ class FeederSupportTest {
             notifier::subscribeToAtom,
             handoff,
             "test-feeder",
+            FeederSupport.DEFAULT_POLL_INTERVAL,
             () -> {
               throw cause;
             });
@@ -132,6 +137,7 @@ class FeederSupportTest {
             notifier::subscribeToAtom,
             handoff,
             "test-feeder",
+            FeederSupport.DEFAULT_POLL_INTERVAL,
             () -> {
               stepEntered.countDown();
               return StepResult.CONTINUE;
@@ -158,6 +164,7 @@ class FeederSupportTest {
             notifier::subscribeToAtom,
             handoff,
             "test-feeder",
+            FeederSupport.DEFAULT_POLL_INTERVAL,
             () -> {
               invocations.incrementAndGet();
               return StepResult.CONTINUE;
@@ -187,6 +194,7 @@ class FeederSupportTest {
             notifier::subscribeToAtom,
             handoff,
             "test-feeder",
+            FeederSupport.DEFAULT_POLL_INTERVAL,
             () -> {
               stepEntered.countDown();
               return StepResult.CONTINUE;
@@ -218,6 +226,7 @@ class FeederSupportTest {
             notifier::subscribeToAtom,
             handoff,
             "test-feeder",
+            FeederSupport.DEFAULT_POLL_INTERVAL,
             () -> {
               stepEntered.countDown();
               try {
@@ -255,6 +264,7 @@ class FeederSupportTest {
             notifier::subscribeToAtom,
             handoff,
             "test-feeder",
+            FeederSupport.DEFAULT_POLL_INTERVAL,
             () -> {
               throw cause;
             });
@@ -275,6 +285,7 @@ class FeederSupportTest {
             notifier::subscribeToAtom,
             handoff,
             "test-feeder",
+            FeederSupport.DEFAULT_POLL_INTERVAL,
             () -> {
               stepCount.incrementAndGet();
               return StepResult.CONTINUE;
@@ -304,6 +315,7 @@ class FeederSupportTest {
           notifier::subscribeToAtom,
           handoff,
           "test-feeder",
+          FeederSupport.DEFAULT_POLL_INTERVAL,
           () -> {
             gone.countDown();
             return StepResult.GONE;
@@ -337,6 +349,68 @@ class FeederSupportTest {
       assertThat(handoff.poll(Duration.ofMillis(50))).isInstanceOf(NextResult.Timeout.class);
       notifier.notifyAtomDeleted(KEY);
       assertThat(handoff.poll(Duration.ofSeconds(2))).isInstanceOf(NextResult.Deleted.class);
+    }
+  }
+
+  @Nested
+  @DisplayNameGeneration(ReplaceUnderscores.class)
+  class Between_notifications {
+
+    private final SingleSlotHandoff<String> handoff = new SingleSlotHandoff<>();
+    private final AtomicInteger reads = new AtomicInteger();
+
+    private Runnable startReadingEvery(Duration pollInterval) {
+      return FeederSupport.start(
+          KEY,
+          notifier::subscribeToAtom,
+          handoff,
+          "test-feeder",
+          pollInterval,
+          () -> {
+            reads.incrementAndGet();
+            return StepResult.CONTINUE;
+          });
+    }
+
+    @Test
+    void waits_out_an_interval_longer_than_the_default() {
+      Runnable canceller = startReadingEvery(Duration.ofHours(1));
+
+      await()
+          .during(Duration.ofMillis(2500))
+          .atMost(Duration.ofSeconds(5))
+          .untilAsserted(() -> assertThat(reads).hasValue(1));
+
+      canceller.run();
+    }
+
+    @Test
+    void still_reads_at_once_when_notified() {
+      Runnable canceller = startReadingEvery(Duration.ofHours(1));
+      await().atMost(Duration.ofSeconds(5)).untilAsserted(() -> assertThat(reads).hasValue(1));
+
+      notifier.notifyAtomChanged(KEY);
+
+      await().atMost(Duration.ofSeconds(5)).untilAsserted(() -> assertThat(reads).hasValue(2));
+      canceller.run();
+    }
+
+    @Test
+    void accepts_an_interval_too_long_to_count_in_nanoseconds() {
+      Runnable canceller = startReadingEvery(ChronoUnit.FOREVER.getDuration());
+      await().atMost(Duration.ofSeconds(5)).untilAsserted(() -> assertThat(reads).hasValue(1));
+
+      notifier.notifyAtomChanged(KEY);
+
+      await().atMost(Duration.ofSeconds(5)).untilAsserted(() -> assertThat(reads).hasValue(2));
+      canceller.run();
+    }
+
+    @Test
+    void rejects_an_interval_of_zero() {
+      assertThatIllegalArgumentException()
+          .isThrownBy(() -> startReadingEvery(Duration.ZERO))
+          .withMessage("pollInterval must be positive: PT0S");
     }
   }
 }

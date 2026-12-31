@@ -49,6 +49,13 @@ occur between minor versions. The 1.0.0 release will mark API stability.
 
 ### Added
 
+- `substrate.atom.subscription.poll-interval`,
+  `substrate.journal.subscription.poll-interval` and
+  `substrate.mailbox.subscription.poll-interval` set how long an idle
+  subscription waits before it reads the backend again without a notification.
+  The default is still one second. A longer interval means fewer idle reads;
+  `Expired`, and changes whose notification was lost or never sent, can then
+  take that long to arrive.
 - Every module publishes a CycloneDX SBOM (`-cyclonedx.json`) to Maven Central
   beside its jar, signed like the jar.
 - Every push to `main` publishes the current `-SNAPSHOT` version to Maven

@@ -18,6 +18,7 @@ package org.jwcarman.substrate.core.atom;
 import java.time.Duration;
 import org.jwcarman.substrate.core.lifecycle.ShutdownCoordinator;
 import org.jwcarman.substrate.core.notifier.Notifier;
+import org.jwcarman.substrate.core.subscription.FeederSupport;
 import org.jwcarman.substrate.core.transform.PayloadTransformer;
 import org.jwcarman.substrate.core.ttl.TtlBounds;
 
@@ -30,6 +31,8 @@ import org.jwcarman.substrate.core.ttl.TtlBounds;
  * @param transformer the payload transformer applied to value bytes on write and read
  * @param notifier the notifier used to publish and subscribe to atom events
  * @param maxTtl the maximum TTL a caller may request when setting or touching an atom
+ * @param pollInterval how long an idle subscription waits before it reads the backend again without
+ *     having been notified
  * @param shutdownCoordinator the coordinator used to register subscription cancellers for clean
  *     shutdown
  */
@@ -38,7 +41,37 @@ public record AtomContext(
     PayloadTransformer transformer,
     Notifier notifier,
     Duration maxTtl,
+    Duration pollInterval,
     ShutdownCoordinator shutdownCoordinator) {
+  /** Rejects a poll interval that is not positive. */
+  public AtomContext {
+    FeederSupport.requirePositive(pollInterval);
+  }
+
+  /**
+   * Creates a context whose subscriptions poll at {@link FeederSupport#DEFAULT_POLL_INTERVAL}.
+   *
+   * @param spi the atom SPI used for backend operations
+   * @param transformer the payload transformer applied to bytes on write and read
+   * @param notifier the notifier used to publish and subscribe to atom events
+   * @param maxTtl the maximum TTL a caller may request when setting or touching an atom
+   * @param shutdownCoordinator the coordinator used to register subscription cancellers for clean
+   *     shutdown
+   */
+  public AtomContext(
+      AtomSpi spi,
+      PayloadTransformer transformer,
+      Notifier notifier,
+      Duration maxTtl,
+      ShutdownCoordinator shutdownCoordinator) {
+    this(
+        spi,
+        transformer,
+        notifier,
+        maxTtl,
+        FeederSupport.DEFAULT_POLL_INTERVAL,
+        shutdownCoordinator);
+  }
 
   /**
    * Validates a caller-supplied atom TTL against both bounds.

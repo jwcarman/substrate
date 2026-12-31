@@ -11,16 +11,36 @@ Every open subscription, blocking or callback, has:
 - for callback subscriptions, a second virtual thread that calls your `Subscriber`;
 - a registration with the node's notifier.
 
-The feeder reads when a notification arrives and, regardless, **at least once a second**. Load on
-the backend therefore grows with the number of open subscriptions across the cluster, even when
-nothing is being written. A thousand idle subscriptions are roughly a thousand small reads per
-second. Size the backend — and, for PostgreSQL, the connection pool — for your peak number of
-concurrent subscriptions.
+The feeder reads when a notification arrives and, regardless, **once every poll interval**, one
+second by default. Load on the backend therefore grows with the number of open subscriptions across
+the cluster, even when nothing is being written. By default, a thousand idle subscriptions are
+roughly a thousand small reads per second; a Journal read can take two commands, one for new
+entries and one to see whether the journal is complete. Size the backend — and, for PostgreSQL, the
+connection pool — for your peak number of concurrent subscriptions, or raise the interval.
 
 Close subscriptions you no longer need. `BlockingSubscription` is `AutoCloseable`, so
 try-with-resources does it for you; a callback `Subscription` needs an explicit `cancel()`.
 
 Writes cost one or two backend operations each, plus one notification.
+
+## Choosing a poll interval
+
+`substrate.atom.subscription.poll-interval`, `substrate.journal.subscription.poll-interval` and
+`substrate.mailbox.subscription.poll-interval` set how long an idle subscription waits before it
+reads again without a notification. Five seconds instead of one cuts the idle reads to a fifth:
+
+```properties
+substrate.journal.subscription.poll-interval=5s
+```
+
+Changes that are announced by a notification still arrive at once. The interval is the longest
+delay for everything else:
+
+- `Expired`, because nothing announces an expiry;
+- a change whose notification was lost, for example while a notifier reconnected;
+- every change made on another node, if you have **no notifier** that reaches it. MongoDB, DynamoDB,
+  Cassandra and etcd need [one from another module](../backends/index.md#notifiers); without it,
+  leave the interval short.
 
 ## Journal backpressure
 
@@ -102,7 +122,8 @@ Sweep failures are logged as warnings and retried on the next tick.
   `subscribeAfter` and the last ID you processed, and nothing is missed that the backend still
   holds.
 - **Notifiers** reconnect where their client does. Notifications missed meanwhile don't lose
-  changes: subscriptions still re-read every second.
+  changes: subscriptions still re-read every
+  [poll interval](#choosing-a-poll-interval).
 
 Feeder failures are logged at `WARN` by `org.jwcarman.substrate.core.subscription.FeederSupport`,
 with the primitive key, before the subscription ends.

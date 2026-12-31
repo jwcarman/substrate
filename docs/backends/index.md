@@ -82,8 +82,8 @@ A notifier carries short "this changed" messages between nodes so subscribers wa
 explains the mechanism. The notifier needn't be the storage technology:
 
 - **MongoDB, DynamoDB, Cassandra and etcd have no notifier.** On their own, a change made on one
-  node reaches subscribers on another within about a second, through the re-read every
-  subscription does. Add `substrate-sns`, `substrate-rabbitmq` or another notifier module when
+  node reaches subscribers on another within the [poll interval](../reference/configuration.md#how-often-subscriptions-read), one second by default,
+  through the re-read every subscription does. Add `substrate-sns`, `substrate-rabbitmq` or another notifier module when
   that delay matters. For `substrate-rabbitmq` as a notifier only, switch its Journal off
   ([RabbitMQ](rabbitmq.md#the-notifier)).
 - **Storage with a notifier, plus a different notifier.** Switch the storage module's notifier off

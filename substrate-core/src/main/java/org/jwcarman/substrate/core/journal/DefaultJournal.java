@@ -202,6 +202,7 @@ public class DefaultJournal<T> implements Journal<T> {
         context.notifier()::subscribeToJournal,
         handoff,
         "substrate-journal-feeder",
+        context.pollInterval(),
         () -> runOneIteration(handoff, checkpoint, preloaded, preload));
   }
 
