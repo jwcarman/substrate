@@ -96,7 +96,7 @@ classPath:
   hierarchicalHash: ee34c71a}
 - {name: org.jwcarman.substrate.core.journal.ConsumerEscapeHatchTest$1, hash: 1967140351,
   hierarchicalHash: 16374f519}
-- {name: org.jwcarman.substrate.core.journal.DefaultJournal, hash: 658829156, hierarchicalHash: 2744ef64}
+- {name: org.jwcarman.substrate.core.journal.DefaultJournal, hash: 668452751, hierarchicalHash: 27d7c78f}
 - {name: org.jwcarman.substrate.core.journal.DefaultJournalFactory, hash: 381441302,
   hierarchicalHash: 16bc5516}
 - {name: org.jwcarman.substrate.core.journal.DefaultJournalFactoryTest, hash: 483424437,
@@ -124,10 +124,16 @@ classPath:
   hierarchicalHash: 14fb3d9fb}
 - {name: org.jwcarman.substrate.core.journal.JournalStrictConnectEndToEndTest$2, hash: 3687405359,
   hierarchicalHash: 1beeff4c6}
-- {name: org.jwcarman.substrate.core.journal.JournalSubscriptionTest, hash: 2670951211,
-  hierarchicalHash: 9f337b2b}
-- {name: org.jwcarman.substrate.core.journal.JournalSubscriptionTest$1, hash: 2459905924,
-  hierarchicalHash: 131d2aaaf}
+- {name: org.jwcarman.substrate.core.journal.JournalSubscriptionTest, hash: 3280075991,
+  hierarchicalHash: c381fcd7}
+- {name: org.jwcarman.substrate.core.journal.JournalSubscriptionTest$1, hash: 3012702119,
+  hierarchicalHash: 177142c7e}
+- {name: org.jwcarman.substrate.core.journal.JournalSubscriptionTest$When_the_backend_reads_in_batches,
+  hash: 2312681453, hierarchicalHash: 14d5ab4c4}
+- {name: org.jwcarman.substrate.core.journal.JournalSubscriptionTest$When_the_backend_reads_in_batches$1,
+  hash: 3322355623, hierarchicalHash: 155d86579}
+- {name: org.jwcarman.substrate.core.journal.JournalSubscriptionTest$When_the_backend_reads_in_batches$2,
+  hash: 3838084118, hierarchicalHash: 17495c9e8}
 - {name: org.jwcarman.substrate.core.journal.RawJournalEntry, hash: 815621011, hierarchicalHash: 309d6393}
 - {name: org.jwcarman.substrate.core.journal.RawJournalEntryTest, hash: 660354033, hierarchicalHash: 275c33f1}
 - {name: org.jwcarman.substrate.core.lifecycle.ShutdownCoordinator, hash: 277454245,
@@ -220,22 +226,24 @@ classPath:
   hierarchicalHash: 7ee5673f}
 - {name: org.jwcarman.substrate.core.notifier.SubstrateRuntimeHintsTest, hash: 1548869732,
   hierarchicalHash: 5c51e064}
-- {name: org.jwcarman.substrate.core.subscription.AbstractHandoff, hash: 2064649367,
-  hierarchicalHash: 7b100c97}
+- {name: org.jwcarman.substrate.core.subscription.AbstractHandoff, hash: 473115047,
+  hierarchicalHash: 1c3329a7}
 - {name: org.jwcarman.substrate.core.subscription.BoundedQueueHandoff, hash: 2903820927,
-  hierarchicalHash: 12824d716}
+  hierarchicalHash: c947f426}
 - {name: org.jwcarman.substrate.core.subscription.BoundedQueueHandoffTest, hash: 2457672194,
   hierarchicalHash: 927d1a02}
-- {name: org.jwcarman.substrate.core.subscription.CallbackPumpSubscription, hash: 1736501432,
-  hierarchicalHash: 6780e8b8}
-- {name: org.jwcarman.substrate.core.subscription.CallbackPumpSubscriptionTest, hash: 659792788,
-  hierarchicalHash: 2753a394}
-- {name: org.jwcarman.substrate.core.subscription.CallbackPumpSubscriptionTest$1, hash: 1548325077,
-  hierarchicalHash: 839d3469}
-- {name: org.jwcarman.substrate.core.subscription.CallbackPumpSubscriptionTest$2, hash: 1610672792,
-  hierarchicalHash: 87548e2c}
-- {name: org.jwcarman.substrate.core.subscription.CallbackPumpSubscriptionTest$3, hash: 4062374931,
-  hierarchicalHash: 119768fa7}
+- {name: org.jwcarman.substrate.core.subscription.CallbackPumpSubscription, hash: 1804656146,
+  hierarchicalHash: 6b90de12}
+- {name: org.jwcarman.substrate.core.subscription.CallbackPumpSubscriptionTest, hash: 3591949967,
+  hierarchicalHash: d618ce8f}
+- {name: org.jwcarman.substrate.core.subscription.CallbackPumpSubscriptionTest$1, hash: 2998374199,
+  hierarchicalHash: 188d05dc6}
+- {name: org.jwcarman.substrate.core.subscription.CallbackPumpSubscriptionTest$2, hash: 4232243966,
+  hierarchicalHash: 1d25bb98d}
+- {name: org.jwcarman.substrate.core.subscription.CallbackPumpSubscriptionTest$3, hash: 2389961849,
+  hierarchicalHash: 1648cbb08}
+- {name: org.jwcarman.substrate.core.subscription.CallbackPumpSubscriptionTest$When_cancelled,
+  hash: 28101233, hierarchicalHash: d7c59900}
 - {name: org.jwcarman.substrate.core.subscription.ConfiguredSubscriber, hash: 2835851668,
   hierarchicalHash: a907a994}
 - {name: org.jwcarman.substrate.core.subscription.ConfiguredSubscriberTest, hash: 2855056581,
@@ -255,7 +263,7 @@ classPath:
   hierarchicalHash: b63776a}
 - {name: org.jwcarman.substrate.core.subscription.Handoff, hash: 4221607992, hierarchicalHash: fba0a038}
 - {name: org.jwcarman.substrate.core.subscription.SingleSlotHandoff, hash: 3596312641,
-  hierarchicalHash: 1516b6cd8}
+  hierarchicalHash: f28e89e8}
 - {name: org.jwcarman.substrate.core.subscription.SingleSlotHandoffTest, hash: 1701892241,
   hierarchicalHash: 6570d091}
 - {name: org.jwcarman.substrate.core.sweep.Sweepable, hash: 2100834830, hierarchicalHash: 7d38320e}
@@ -604,7 +612,46 @@ files:
         org.jwcarman.substrate.core.subscription.BoundedQueueHandoffTest, org.jwcarman.substrate.core.subscription.CallbackPumpSubscriptionTest,
         org.jwcarman.substrate.core.subscription.DefaultBlockingSubscriptionTest,
         org.jwcarman.substrate.core.subscription.SingleSlotHandoffTest, org.jwcarman.substrate.core.transform.PayloadTransformerRoundTripTest]
-    - line: 128
+    - line: 134
+      method: isTerminated
+      methodDesc: ()Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
+      indexes: [5]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.core.journal.JournalSubscriptionTest.[engine:junit-jupiter]/[class:org.jwcarman.substrate.core.journal.JournalSubscriptionTest]/[method:stackedNudgesAreBatchedEfficiently()]
+      killingTestClass: org.jwcarman.substrate.core.journal.JournalSubscriptionTest
+      coveringTestClasses: [org.jwcarman.substrate.core.journal.JournalSubscriptionTest]
+    - line: 136
+      method: isTerminated
+      methodDesc: ()Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [10]
+      status: TIMED_OUT
+      coveringTestClasses: [org.jwcarman.substrate.core.journal.JournalSubscriptionTest]
+    - line: 136
+      method: isTerminated
+      methodDesc: ()Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanFalseReturnValsMutator
+      indexes: [27]
+      status: TIMED_OUT
+      coveringTestClasses: [org.jwcarman.substrate.core.journal.JournalSubscriptionTest]
+    - line: 136
+      method: isTerminated
+      methodDesc: ()Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanTrueReturnValsMutator
+      indexes: [27]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.core.journal.JournalSubscriptionTest.[engine:junit-jupiter]/[class:org.jwcarman.substrate.core.journal.JournalSubscriptionTest]/[nested-class:When_the_backend_reads_in_batches]/[method:catches_up_without_waiting_between_batches()]
+      killingTestClass: org.jwcarman.substrate.core.journal.JournalSubscriptionTest
+      coveringTestClasses: [org.jwcarman.substrate.core.journal.JournalSubscriptionTest]
+    - line: 138
+      method: isTerminated
+      methodDesc: ()Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
+      indexes: [34, 23]
+      status: TIMED_OUT
+      coveringTestClasses: [org.jwcarman.substrate.core.journal.JournalSubscriptionTest]
+    - line: 143
       method: mark
       methodDesc: (Lorg/jwcarman/substrate/NextResult;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
@@ -621,7 +668,7 @@ files:
         org.jwcarman.substrate.core.subscription.CallbackPumpSubscriptionTest, org.jwcarman.substrate.core.subscription.DefaultBlockingSubscriptionTest,
         org.jwcarman.substrate.core.subscription.FeederSupportTest, org.jwcarman.substrate.core.subscription.SingleSlotHandoffTest,
         org.jwcarman.substrate.core.transform.PayloadTransformerRoundTripTest]
-    - line: 130
+    - line: 145
       method: mark
       methodDesc: (Lorg/jwcarman/substrate/NextResult;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
@@ -638,7 +685,7 @@ files:
         org.jwcarman.substrate.core.subscription.CallbackPumpSubscriptionTest, org.jwcarman.substrate.core.subscription.DefaultBlockingSubscriptionTest,
         org.jwcarman.substrate.core.subscription.FeederSupportTest, org.jwcarman.substrate.core.subscription.SingleSlotHandoffTest,
         org.jwcarman.substrate.core.transform.PayloadTransformerRoundTripTest]
-    - line: 130
+    - line: 145
       method: mark
       methodDesc: (Lorg/jwcarman/substrate/NextResult;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
@@ -655,7 +702,7 @@ files:
         org.jwcarman.substrate.core.subscription.CallbackPumpSubscriptionTest, org.jwcarman.substrate.core.subscription.DefaultBlockingSubscriptionTest,
         org.jwcarman.substrate.core.subscription.FeederSupportTest, org.jwcarman.substrate.core.subscription.SingleSlotHandoffTest,
         org.jwcarman.substrate.core.transform.PayloadTransformerRoundTripTest]
-    - line: 140
+    - line: 155
       method: mark
       methodDesc: (Lorg/jwcarman/substrate/NextResult;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
@@ -670,7 +717,7 @@ files:
         org.jwcarman.substrate.core.subscription.CallbackPumpSubscriptionTest, org.jwcarman.substrate.core.subscription.DefaultBlockingSubscriptionTest,
         org.jwcarman.substrate.core.subscription.FeederSupportTest, org.jwcarman.substrate.core.subscription.SingleSlotHandoffTest,
         org.jwcarman.substrate.core.transform.PayloadTransformerRoundTripTest]
-    - line: 141
+    - line: 156
       method: mark
       methodDesc: (Lorg/jwcarman/substrate/NextResult;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
@@ -687,7 +734,7 @@ files:
         org.jwcarman.substrate.core.subscription.CallbackPumpSubscriptionTest, org.jwcarman.substrate.core.subscription.DefaultBlockingSubscriptionTest,
         org.jwcarman.substrate.core.subscription.FeederSupportTest, org.jwcarman.substrate.core.subscription.SingleSlotHandoffTest,
         org.jwcarman.substrate.core.transform.PayloadTransformerRoundTripTest]
-    - line: 143
+    - line: 158
       method: mark
       methodDesc: (Lorg/jwcarman/substrate/NextResult;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
@@ -1010,13 +1057,13 @@ files:
         org.jwcarman.substrate.core.journal.DefaultJournalTest, org.jwcarman.substrate.core.journal.JournalFactoryTest,
         org.jwcarman.substrate.core.journal.JournalStrictConnectEndToEndTest, org.jwcarman.substrate.core.journal.JournalSubscriptionTest,
         org.jwcarman.substrate.core.lifecycle.ShutdownCoordinatorTest, org.jwcarman.substrate.core.subscription.BoundedQueueHandoffTest,
-        org.jwcarman.substrate.core.subscription.DefaultBlockingSubscriptionTest,
+        org.jwcarman.substrate.core.subscription.CallbackPumpSubscriptionTest, org.jwcarman.substrate.core.subscription.DefaultBlockingSubscriptionTest,
         org.jwcarman.substrate.core.transform.PayloadTransformerRoundTripTest]
 - name: CallbackPumpSubscription.java
   classes:
   - name: org.jwcarman.substrate.core.subscription.CallbackPumpSubscription
     mutants:
-    - line: 61
+    - line: 59
       method: lambda$new$0
       methodDesc: (Lorg/jwcarman/substrate/BlockingSubscription;Lorg/jwcarman/substrate/Subscriber;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
@@ -1027,7 +1074,7 @@ files:
       coveringTestClasses: [org.jwcarman.substrate.core.atom.DefaultAtomTest, org.jwcarman.substrate.core.journal.DefaultJournalTest,
         org.jwcarman.substrate.core.journal.JournalSubscriptionTest, org.jwcarman.substrate.core.mailbox.DefaultMailboxTest,
         org.jwcarman.substrate.core.subscription.CallbackPumpSubscriptionTest]
-    - line: 66
+    - line: 64
       method: isActive
       methodDesc: ()Z
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanFalseReturnValsMutator
@@ -1037,7 +1084,7 @@ files:
       killingTestClass: org.jwcarman.substrate.core.subscription.CallbackPumpSubscriptionTest
       coveringTestClasses: [org.jwcarman.substrate.core.atom.DefaultAtomTest, org.jwcarman.substrate.core.journal.DefaultJournalTest,
         org.jwcarman.substrate.core.mailbox.DefaultMailboxTest, org.jwcarman.substrate.core.subscription.CallbackPumpSubscriptionTest]
-    - line: 66
+    - line: 64
       method: isActive
       methodDesc: ()Z
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanTrueReturnValsMutator
@@ -1047,21 +1094,12 @@ files:
       killingTestClass: org.jwcarman.substrate.core.subscription.CallbackPumpSubscriptionTest
       coveringTestClasses: [org.jwcarman.substrate.core.atom.DefaultAtomTest, org.jwcarman.substrate.core.journal.DefaultJournalTest,
         org.jwcarman.substrate.core.mailbox.DefaultMailboxTest, org.jwcarman.substrate.core.subscription.CallbackPumpSubscriptionTest]
-    - line: 76
+    - line: 72
       method: cancel
       methodDesc: ()V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
       indexes: [5]
-      status: SURVIVED
-      coveringTestClasses: [org.jwcarman.substrate.core.atom.DefaultAtomTest, org.jwcarman.substrate.core.journal.DefaultJournalTest,
-        org.jwcarman.substrate.core.journal.JournalSubscriptionTest, org.jwcarman.substrate.core.mailbox.DefaultMailboxTest,
-        org.jwcarman.substrate.core.subscription.CallbackPumpSubscriptionTest]
-    - line: 77
-      method: cancel
-      methodDesc: ()V
-      mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
-      indexes: [10]
-      status: SURVIVED
+      status: TIMED_OUT
       coveringTestClasses: [org.jwcarman.substrate.core.atom.DefaultAtomTest, org.jwcarman.substrate.core.journal.DefaultJournalTest,
         org.jwcarman.substrate.core.journal.JournalSubscriptionTest, org.jwcarman.substrate.core.mailbox.DefaultMailboxTest,
         org.jwcarman.substrate.core.subscription.CallbackPumpSubscriptionTest]
@@ -1099,7 +1137,9 @@ files:
       methodDesc: (Lorg/jwcarman/substrate/BlockingSubscription;Lorg/jwcarman/substrate/Subscriber;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
       indexes: [26]
-      status: TIMED_OUT
+      status: KILLED
+      killingTest: org.jwcarman.substrate.core.subscription.CallbackPumpSubscriptionTest.[engine:junit-jupiter]/[class:org.jwcarman.substrate.core.subscription.CallbackPumpSubscriptionTest]/[nested-class:When_cancelled]/[method:while_idle_reports_it_without_the_interrupt_flag()]
+      killingTestClass: org.jwcarman.substrate.core.subscription.CallbackPumpSubscriptionTest
       coveringTestClasses: [org.jwcarman.substrate.core.atom.DefaultAtomTest, org.jwcarman.substrate.core.journal.DefaultJournalTest,
         org.jwcarman.substrate.core.journal.JournalSubscriptionTest, org.jwcarman.substrate.core.mailbox.DefaultMailboxTest,
         org.jwcarman.substrate.core.subscription.CallbackPumpSubscriptionTest]
@@ -1112,7 +1152,35 @@ files:
       coveringTestClasses: [org.jwcarman.substrate.core.atom.DefaultAtomTest, org.jwcarman.substrate.core.journal.DefaultJournalTest,
         org.jwcarman.substrate.core.journal.JournalSubscriptionTest, org.jwcarman.substrate.core.mailbox.DefaultMailboxTest,
         org.jwcarman.substrate.core.subscription.CallbackPumpSubscriptionTest]
-    - line: 97
+    - line: 94
+      method: pumpLoop
+      methodDesc: (Lorg/jwcarman/substrate/BlockingSubscription;Lorg/jwcarman/substrate/Subscriber;)V
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [31]
+      status: TIMED_OUT
+      coveringTestClasses: [org.jwcarman.substrate.core.atom.DefaultAtomTest, org.jwcarman.substrate.core.journal.DefaultJournalTest,
+        org.jwcarman.substrate.core.journal.JournalSubscriptionTest, org.jwcarman.substrate.core.mailbox.DefaultMailboxTest,
+        org.jwcarman.substrate.core.subscription.CallbackPumpSubscriptionTest]
+    - line: 94
+      method: pumpLoop
+      methodDesc: (Lorg/jwcarman/substrate/BlockingSubscription;Lorg/jwcarman/substrate/Subscriber;)V
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
+      indexes: [31]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.core.subscription.CallbackPumpSubscriptionTest.[engine:junit-jupiter]/[class:org.jwcarman.substrate.core.subscription.CallbackPumpSubscriptionTest]/[method:wrappingAnAlreadyCancelledSourceStillDeliversOnCancelled()]
+      killingTestClass: org.jwcarman.substrate.core.subscription.CallbackPumpSubscriptionTest
+      coveringTestClasses: [org.jwcarman.substrate.core.atom.DefaultAtomTest, org.jwcarman.substrate.core.journal.DefaultJournalTest,
+        org.jwcarman.substrate.core.journal.JournalSubscriptionTest, org.jwcarman.substrate.core.mailbox.DefaultMailboxTest,
+        org.jwcarman.substrate.core.subscription.CallbackPumpSubscriptionTest]
+    - line: 95
+      method: pumpLoop
+      methodDesc: (Lorg/jwcarman/substrate/BlockingSubscription;Lorg/jwcarman/substrate/Subscriber;)V
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
+      indexes: [40]
+      status: TIMED_OUT
+      coveringTestClasses: [org.jwcarman.substrate.core.journal.JournalSubscriptionTest,
+        org.jwcarman.substrate.core.subscription.CallbackPumpSubscriptionTest]
+    - line: 100
       method: dispatch
       methodDesc: (Lorg/jwcarman/substrate/NextResult;Lorg/jwcarman/substrate/Subscriber;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.experimental.SwitchMutator
@@ -1123,7 +1191,7 @@ files:
       coveringTestClasses: [org.jwcarman.substrate.core.atom.DefaultAtomTest, org.jwcarman.substrate.core.journal.DefaultJournalTest,
         org.jwcarman.substrate.core.journal.JournalSubscriptionTest, org.jwcarman.substrate.core.mailbox.DefaultMailboxTest,
         org.jwcarman.substrate.core.subscription.CallbackPumpSubscriptionTest]
-    - line: 98
+    - line: 101
       method: dispatch
       methodDesc: (Lorg/jwcarman/substrate/NextResult;Lorg/jwcarman/substrate/Subscriber;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
@@ -1133,7 +1201,7 @@ files:
       killingTestClass: org.jwcarman.substrate.core.subscription.CallbackPumpSubscriptionTest
       coveringTestClasses: [org.jwcarman.substrate.core.atom.DefaultAtomTest, org.jwcarman.substrate.core.journal.JournalSubscriptionTest,
         org.jwcarman.substrate.core.mailbox.DefaultMailboxTest, org.jwcarman.substrate.core.subscription.CallbackPumpSubscriptionTest]
-    - line: 102
+    - line: 105
       method: dispatch
       methodDesc: (Lorg/jwcarman/substrate/NextResult;Lorg/jwcarman/substrate/Subscriber;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
@@ -1141,7 +1209,7 @@ files:
       status: TIMED_OUT
       coveringTestClasses: [org.jwcarman.substrate.core.journal.JournalSubscriptionTest,
         org.jwcarman.substrate.core.mailbox.DefaultMailboxTest, org.jwcarman.substrate.core.subscription.CallbackPumpSubscriptionTest]
-    - line: 103
+    - line: 106
       method: dispatch
       methodDesc: (Lorg/jwcarman/substrate/NextResult;Lorg/jwcarman/substrate/Subscriber;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
@@ -1149,7 +1217,7 @@ files:
       status: TIMED_OUT
       coveringTestClasses: [org.jwcarman.substrate.core.atom.DefaultAtomTest, org.jwcarman.substrate.core.mailbox.DefaultMailboxTest,
         org.jwcarman.substrate.core.subscription.CallbackPumpSubscriptionTest]
-    - line: 104
+    - line: 107
       method: dispatch
       methodDesc: (Lorg/jwcarman/substrate/NextResult;Lorg/jwcarman/substrate/Subscriber;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
@@ -1157,7 +1225,7 @@ files:
       status: TIMED_OUT
       coveringTestClasses: [org.jwcarman.substrate.core.atom.DefaultAtomTest, org.jwcarman.substrate.core.mailbox.DefaultMailboxTest,
         org.jwcarman.substrate.core.subscription.CallbackPumpSubscriptionTest]
-    - line: 105
+    - line: 108
       method: dispatch
       methodDesc: (Lorg/jwcarman/substrate/NextResult;Lorg/jwcarman/substrate/Subscriber;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
@@ -1165,21 +1233,21 @@ files:
       status: TIMED_OUT
       coveringTestClasses: [org.jwcarman.substrate.core.atom.DefaultAtomTest, org.jwcarman.substrate.core.journal.DefaultJournalTest,
         org.jwcarman.substrate.core.journal.JournalSubscriptionTest, org.jwcarman.substrate.core.subscription.CallbackPumpSubscriptionTest]
-    - line: 107
+    - line: 110
       method: dispatch
       methodDesc: (Lorg/jwcarman/substrate/NextResult;Lorg/jwcarman/substrate/Subscriber;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
       indexes: [109]
       status: TIMED_OUT
       coveringTestClasses: [org.jwcarman.substrate.core.subscription.CallbackPumpSubscriptionTest]
-    - line: 107
+    - line: 110
       method: lambda$dispatch$0
       methodDesc: (Lorg/jwcarman/substrate/Subscriber;Ljava/lang/Throwable;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
       indexes: [5]
       status: TIMED_OUT
       coveringTestClasses: [org.jwcarman.substrate.core.subscription.CallbackPumpSubscriptionTest]
-    - line: 113
+    - line: 116
       method: safeOnNext
       methodDesc: (Lorg/jwcarman/substrate/Subscriber;Ljava/lang/Object;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
@@ -1189,7 +1257,7 @@ files:
       killingTestClass: org.jwcarman.substrate.core.subscription.CallbackPumpSubscriptionTest
       coveringTestClasses: [org.jwcarman.substrate.core.atom.DefaultAtomTest, org.jwcarman.substrate.core.journal.JournalSubscriptionTest,
         org.jwcarman.substrate.core.mailbox.DefaultMailboxTest, org.jwcarman.substrate.core.subscription.CallbackPumpSubscriptionTest]
-    - line: 121
+    - line: 124
       method: safeRun
       methodDesc: (Ljava/lang/Runnable;Ljava/lang/String;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
@@ -1211,7 +1279,8 @@ files:
       killingTest: org.jwcarman.substrate.core.subscription.ConfiguredSubscriberTest.[engine:junit-jupiter]/[class:org.jwcarman.substrate.core.subscription.ConfiguredSubscriberTest]/[method:onNextDispatchesToHandler()]
       killingTestClass: org.jwcarman.substrate.core.subscription.ConfiguredSubscriberTest
       coveringTestClasses: [org.jwcarman.substrate.core.atom.DefaultAtomTest, org.jwcarman.substrate.core.mailbox.DefaultMailboxTest,
-        org.jwcarman.substrate.core.subscription.ConfiguredSubscriberTest, org.jwcarman.substrate.core.subscription.DefaultSubscriberBuilderTest]
+        org.jwcarman.substrate.core.subscription.CallbackPumpSubscriptionTest, org.jwcarman.substrate.core.subscription.ConfiguredSubscriberTest,
+        org.jwcarman.substrate.core.subscription.DefaultSubscriberBuilderTest]
     - line: 44
       method: onNext
       methodDesc: (Ljava/lang/Object;)V
@@ -1221,7 +1290,8 @@ files:
       killingTest: org.jwcarman.substrate.core.subscription.ConfiguredSubscriberTest.[engine:junit-jupiter]/[class:org.jwcarman.substrate.core.subscription.ConfiguredSubscriberTest]/[method:onNextWithNullHandlerIsNoOp()]
       killingTestClass: org.jwcarman.substrate.core.subscription.ConfiguredSubscriberTest
       coveringTestClasses: [org.jwcarman.substrate.core.atom.DefaultAtomTest, org.jwcarman.substrate.core.mailbox.DefaultMailboxTest,
-        org.jwcarman.substrate.core.subscription.ConfiguredSubscriberTest, org.jwcarman.substrate.core.subscription.DefaultSubscriberBuilderTest]
+        org.jwcarman.substrate.core.subscription.CallbackPumpSubscriptionTest, org.jwcarman.substrate.core.subscription.ConfiguredSubscriberTest,
+        org.jwcarman.substrate.core.subscription.DefaultSubscriberBuilderTest]
     - line: 44
       method: onNext
       methodDesc: (Ljava/lang/Object;)V
@@ -1231,7 +1301,8 @@ files:
       killingTest: org.jwcarman.substrate.core.subscription.ConfiguredSubscriberTest.[engine:junit-jupiter]/[class:org.jwcarman.substrate.core.subscription.ConfiguredSubscriberTest]/[method:onNextDispatchesToHandler()]
       killingTestClass: org.jwcarman.substrate.core.subscription.ConfiguredSubscriberTest
       coveringTestClasses: [org.jwcarman.substrate.core.atom.DefaultAtomTest, org.jwcarman.substrate.core.mailbox.DefaultMailboxTest,
-        org.jwcarman.substrate.core.subscription.ConfiguredSubscriberTest, org.jwcarman.substrate.core.subscription.DefaultSubscriberBuilderTest]
+        org.jwcarman.substrate.core.subscription.CallbackPumpSubscriptionTest, org.jwcarman.substrate.core.subscription.ConfiguredSubscriberTest,
+        org.jwcarman.substrate.core.subscription.DefaultSubscriberBuilderTest]
     - line: 49
       method: onCompleted
       methodDesc: ()V
@@ -1979,7 +2050,7 @@ files:
       killingTest: org.jwcarman.substrate.core.subscription.DefaultBlockingSubscriptionTest.[engine:junit-jupiter]/[class:org.jwcarman.substrate.core.subscription.DefaultBlockingSubscriptionTest]/[method:preInterruptedThreadReturnsTimeoutAndFlipsDone()]
       killingTestClass: org.jwcarman.substrate.core.subscription.DefaultBlockingSubscriptionTest
       coveringTestClasses: [org.jwcarman.substrate.core.journal.DefaultJournalTest,
-        org.jwcarman.substrate.core.subscription.CallbackPumpSubscriptionTest, org.jwcarman.substrate.core.subscription.DefaultBlockingSubscriptionTest]
+        org.jwcarman.substrate.core.subscription.DefaultBlockingSubscriptionTest]
     - line: 61
       method: next
       methodDesc: (Ljava/time/Duration;)Lorg/jwcarman/substrate/NextResult;
@@ -2588,16 +2659,6 @@ files:
         org.jwcarman.substrate.core.journal.DefaultJournalTest, org.jwcarman.substrate.core.journal.JournalFactoryTest,
         org.jwcarman.substrate.core.journal.JournalStrictConnectEndToEndTest, org.jwcarman.substrate.core.journal.JournalSubscriptionTest,
         org.jwcarman.substrate.core.transform.PayloadTransformerRoundTripTest]
-    - line: 204
-      method: lambda$startFeeder$0
-      methodDesc: (Lorg/jwcarman/substrate/core/subscription/BoundedQueueHandoff;Ljava/util/concurrent/atomic/AtomicReference;Ljava/util/concurrent/atomic/AtomicBoolean;Ljava/util/List;)Z
-      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanFalseReturnValsMutator
-      indexes: [9]
-      status: TIMED_OUT
-      coveringTestClasses: [org.jwcarman.substrate.core.journal.ConsumerEscapeHatchTest,
-        org.jwcarman.substrate.core.journal.DefaultJournalTest, org.jwcarman.substrate.core.journal.JournalFactoryTest,
-        org.jwcarman.substrate.core.journal.JournalStrictConnectEndToEndTest, org.jwcarman.substrate.core.journal.JournalSubscriptionTest,
-        org.jwcarman.substrate.core.transform.PayloadTransformerRoundTripTest]
     - line: 212
       method: runOneIteration
       methodDesc: (Lorg/jwcarman/substrate/core/subscription/BoundedQueueHandoff;Ljava/util/concurrent/atomic/AtomicReference;Ljava/util/concurrent/atomic/AtomicBoolean;Ljava/util/List;)Z
@@ -2608,55 +2669,131 @@ files:
         org.jwcarman.substrate.core.journal.DefaultJournalTest, org.jwcarman.substrate.core.journal.JournalFactoryTest,
         org.jwcarman.substrate.core.journal.JournalStrictConnectEndToEndTest, org.jwcarman.substrate.core.journal.JournalSubscriptionTest,
         org.jwcarman.substrate.core.transform.PayloadTransformerRoundTripTest]
-    - line: 213
+    - line: 217
       method: runOneIteration
       methodDesc: (Lorg/jwcarman/substrate/core/subscription/BoundedQueueHandoff;Ljava/util/concurrent/atomic/AtomicReference;Ljava/util/concurrent/atomic/AtomicBoolean;Ljava/util/List;)Z
-      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
-      indexes: [15]
-      status: SURVIVED
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.ConditionalsBoundaryMutator
+      indexes: [17]
+      status: TIMED_OUT
       coveringTestClasses: [org.jwcarman.substrate.core.journal.ConsumerEscapeHatchTest,
         org.jwcarman.substrate.core.journal.DefaultJournalTest, org.jwcarman.substrate.core.journal.JournalFactoryTest,
         org.jwcarman.substrate.core.journal.JournalStrictConnectEndToEndTest, org.jwcarman.substrate.core.journal.JournalSubscriptionTest,
         org.jwcarman.substrate.core.transform.PayloadTransformerRoundTripTest]
-    - line: 213
+    - line: 217
+      method: runOneIteration
+      methodDesc: (Lorg/jwcarman/substrate/core/subscription/BoundedQueueHandoff;Ljava/util/concurrent/atomic/AtomicReference;Ljava/util/concurrent/atomic/AtomicBoolean;Ljava/util/List;)Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_ORDER_ELSE
+      indexes: [17]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.core.journal.JournalSubscriptionTest.[engine:junit-jupiter]/[class:org.jwcarman.substrate.core.journal.JournalSubscriptionTest]/[nested-class:When_the_backend_reads_in_batches]/[method:catches_up_without_waiting_between_batches()]
+      killingTestClass: org.jwcarman.substrate.core.journal.JournalSubscriptionTest
+      coveringTestClasses: [org.jwcarman.substrate.core.journal.ConsumerEscapeHatchTest,
+        org.jwcarman.substrate.core.journal.DefaultJournalTest, org.jwcarman.substrate.core.journal.JournalFactoryTest,
+        org.jwcarman.substrate.core.journal.JournalStrictConnectEndToEndTest, org.jwcarman.substrate.core.journal.JournalSubscriptionTest,
+        org.jwcarman.substrate.core.transform.PayloadTransformerRoundTripTest]
+    - line: 217
+      method: runOneIteration
+      methodDesc: (Lorg/jwcarman/substrate/core/subscription/BoundedQueueHandoff;Ljava/util/concurrent/atomic/AtomicReference;Ljava/util/concurrent/atomic/AtomicBoolean;Ljava/util/List;)Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [20]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.core.journal.JournalSubscriptionTest.[engine:junit-jupiter]/[class:org.jwcarman.substrate.core.journal.JournalSubscriptionTest]/[nested-class:When_the_backend_reads_in_batches]/[method:catches_up_without_waiting_between_batches()]
+      killingTestClass: org.jwcarman.substrate.core.journal.JournalSubscriptionTest
+      coveringTestClasses: [org.jwcarman.substrate.core.journal.JournalSubscriptionTest]
+    - line: 217
       method: runOneIteration
       methodDesc: (Lorg/jwcarman/substrate/core/subscription/BoundedQueueHandoff;Ljava/util/concurrent/atomic/AtomicReference;Ljava/util/concurrent/atomic/AtomicBoolean;Ljava/util/List;)Z
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
-      indexes: [15]
+      indexes: [20]
       status: TIMED_OUT
-      coveringTestClasses: [org.jwcarman.substrate.core.journal.ConsumerEscapeHatchTest,
-        org.jwcarman.substrate.core.journal.DefaultJournalTest, org.jwcarman.substrate.core.journal.JournalFactoryTest,
-        org.jwcarman.substrate.core.journal.JournalStrictConnectEndToEndTest, org.jwcarman.substrate.core.journal.JournalSubscriptionTest,
-        org.jwcarman.substrate.core.transform.PayloadTransformerRoundTripTest]
-    - line: 214
-      method: runOneIteration
-      methodDesc: (Lorg/jwcarman/substrate/core/subscription/BoundedQueueHandoff;Ljava/util/concurrent/atomic/AtomicReference;Ljava/util/concurrent/atomic/AtomicBoolean;Ljava/util/List;)Z
-      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanTrueReturnValsMutator
-      indexes: [19]
-      status: SURVIVED
-      coveringTestClasses: [org.jwcarman.substrate.core.journal.ConsumerEscapeHatchTest,
-        org.jwcarman.substrate.core.journal.DefaultJournalTest]
-    - line: 216
+      coveringTestClasses: [org.jwcarman.substrate.core.journal.JournalSubscriptionTest]
+    - line: 220
       method: runOneIteration
       methodDesc: (Lorg/jwcarman/substrate/core/subscription/BoundedQueueHandoff;Ljava/util/concurrent/atomic/AtomicReference;Ljava/util/concurrent/atomic/AtomicBoolean;Ljava/util/List;)Z
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
-      indexes: [27]
+      indexes: [31]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.core.journal.DefaultJournalTest.[engine:junit-jupiter]/[class:org.jwcarman.substrate.core.journal.DefaultJournalTest]/[method:subscribeCallbackReturnsActiveSubscription()]
+      killingTestClass: org.jwcarman.substrate.core.journal.DefaultJournalTest
+      coveringTestClasses: [org.jwcarman.substrate.core.journal.ConsumerEscapeHatchTest,
+        org.jwcarman.substrate.core.journal.DefaultJournalTest, org.jwcarman.substrate.core.journal.JournalFactoryTest,
+        org.jwcarman.substrate.core.journal.JournalStrictConnectEndToEndTest, org.jwcarman.substrate.core.journal.JournalSubscriptionTest,
+        org.jwcarman.substrate.core.transform.PayloadTransformerRoundTripTest]
+    - line: 220
+      method: runOneIteration
+      methodDesc: (Lorg/jwcarman/substrate/core/subscription/BoundedQueueHandoff;Ljava/util/concurrent/atomic/AtomicReference;Ljava/util/concurrent/atomic/AtomicBoolean;Ljava/util/List;)Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
+      indexes: [31]
       status: TIMED_OUT
       coveringTestClasses: [org.jwcarman.substrate.core.journal.ConsumerEscapeHatchTest,
         org.jwcarman.substrate.core.journal.DefaultJournalTest, org.jwcarman.substrate.core.journal.JournalFactoryTest,
         org.jwcarman.substrate.core.journal.JournalStrictConnectEndToEndTest, org.jwcarman.substrate.core.journal.JournalSubscriptionTest,
         org.jwcarman.substrate.core.transform.PayloadTransformerRoundTripTest]
-    - line: 216
+    - line: 221
       method: runOneIteration
       methodDesc: (Lorg/jwcarman/substrate/core/subscription/BoundedQueueHandoff;Ljava/util/concurrent/atomic/AtomicReference;Ljava/util/concurrent/atomic/AtomicBoolean;Ljava/util/List;)Z
-      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanTrueReturnValsMutator
-      indexes: [35]
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanFalseReturnValsMutator
+      indexes: [36]
       status: TIMED_OUT
       coveringTestClasses: [org.jwcarman.substrate.core.journal.ConsumerEscapeHatchTest,
         org.jwcarman.substrate.core.journal.DefaultJournalTest, org.jwcarman.substrate.core.journal.JournalFactoryTest,
         org.jwcarman.substrate.core.journal.JournalStrictConnectEndToEndTest, org.jwcarman.substrate.core.journal.JournalSubscriptionTest,
         org.jwcarman.substrate.core.transform.PayloadTransformerRoundTripTest]
     - line: 224
+      method: runOneIteration
+      methodDesc: (Lorg/jwcarman/substrate/core/subscription/BoundedQueueHandoff;Ljava/util/concurrent/atomic/AtomicReference;Ljava/util/concurrent/atomic/AtomicBoolean;Ljava/util/List;)Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.ConditionalsBoundaryMutator
+      indexes: [44]
+      status: TIMED_OUT
+      coveringTestClasses: [org.jwcarman.substrate.core.journal.DefaultJournalTest,
+        org.jwcarman.substrate.core.journal.JournalSubscriptionTest]
+    - line: 224
+      method: runOneIteration
+      methodDesc: (Lorg/jwcarman/substrate/core/subscription/BoundedQueueHandoff;Ljava/util/concurrent/atomic/AtomicReference;Ljava/util/concurrent/atomic/AtomicBoolean;Ljava/util/List;)Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_ORDER_ELSE
+      indexes: [44]
+      status: SURVIVED
+      coveringTestClasses: [org.jwcarman.substrate.core.journal.DefaultJournalTest,
+        org.jwcarman.substrate.core.journal.JournalSubscriptionTest]
+    - line: 224
+      method: runOneIteration
+      methodDesc: (Lorg/jwcarman/substrate/core/subscription/BoundedQueueHandoff;Ljava/util/concurrent/atomic/AtomicReference;Ljava/util/concurrent/atomic/AtomicBoolean;Ljava/util/List;)Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [47]
+      status: NO_COVERAGE
+      coveringTestClasses: []
+    - line: 224
+      method: runOneIteration
+      methodDesc: (Lorg/jwcarman/substrate/core/subscription/BoundedQueueHandoff;Ljava/util/concurrent/atomic/AtomicReference;Ljava/util/concurrent/atomic/AtomicBoolean;Ljava/util/List;)Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
+      indexes: [47]
+      status: NO_COVERAGE
+      coveringTestClasses: []
+    - line: 227
+      method: runOneIteration
+      methodDesc: (Lorg/jwcarman/substrate/core/subscription/BoundedQueueHandoff;Ljava/util/concurrent/atomic/AtomicReference;Ljava/util/concurrent/atomic/AtomicBoolean;Ljava/util/List;)Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
+      indexes: [53]
+      status: TIMED_OUT
+      coveringTestClasses: [org.jwcarman.substrate.core.journal.DefaultJournalTest,
+        org.jwcarman.substrate.core.journal.JournalSubscriptionTest]
+    - line: 229
+      method: runOneIteration
+      methodDesc: (Lorg/jwcarman/substrate/core/subscription/BoundedQueueHandoff;Ljava/util/concurrent/atomic/AtomicReference;Ljava/util/concurrent/atomic/AtomicBoolean;Ljava/util/List;)Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
+      indexes: [64]
+      status: TIMED_OUT
+      coveringTestClasses: [org.jwcarman.substrate.core.journal.ConsumerEscapeHatchTest,
+        org.jwcarman.substrate.core.journal.DefaultJournalTest]
+    - line: 231
+      method: runOneIteration
+      methodDesc: (Lorg/jwcarman/substrate/core/subscription/BoundedQueueHandoff;Ljava/util/concurrent/atomic/AtomicReference;Ljava/util/concurrent/atomic/AtomicBoolean;Ljava/util/List;)Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanTrueReturnValsMutator
+      indexes: [69]
+      status: SURVIVED
+      coveringTestClasses: [org.jwcarman.substrate.core.journal.ConsumerEscapeHatchTest,
+        org.jwcarman.substrate.core.journal.DefaultJournalTest, org.jwcarman.substrate.core.journal.JournalSubscriptionTest]
+    - line: 239
       method: pushPreloadIfNeeded
       methodDesc: (Lorg/jwcarman/substrate/core/subscription/BoundedQueueHandoff;Ljava/util/concurrent/atomic/AtomicReference;Ljava/util/concurrent/atomic/AtomicBoolean;Ljava/util/List;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
@@ -2668,7 +2805,7 @@ files:
         org.jwcarman.substrate.core.journal.DefaultJournalTest, org.jwcarman.substrate.core.journal.JournalFactoryTest,
         org.jwcarman.substrate.core.journal.JournalStrictConnectEndToEndTest, org.jwcarman.substrate.core.journal.JournalSubscriptionTest,
         org.jwcarman.substrate.core.transform.PayloadTransformerRoundTripTest]
-    - line: 224
+    - line: 239
       method: pushPreloadIfNeeded
       methodDesc: (Lorg/jwcarman/substrate/core/subscription/BoundedQueueHandoff;Ljava/util/concurrent/atomic/AtomicReference;Ljava/util/concurrent/atomic/AtomicBoolean;Ljava/util/List;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
@@ -2678,7 +2815,7 @@ files:
         org.jwcarman.substrate.core.journal.DefaultJournalTest, org.jwcarman.substrate.core.journal.JournalFactoryTest,
         org.jwcarman.substrate.core.journal.JournalStrictConnectEndToEndTest, org.jwcarman.substrate.core.journal.JournalSubscriptionTest,
         org.jwcarman.substrate.core.transform.PayloadTransformerRoundTripTest]
-    - line: 228
+    - line: 243
       method: pushPreloadIfNeeded
       methodDesc: (Lorg/jwcarman/substrate/core/subscription/BoundedQueueHandoff;Ljava/util/concurrent/atomic/AtomicReference;Ljava/util/concurrent/atomic/AtomicBoolean;Ljava/util/List;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
@@ -2686,7 +2823,7 @@ files:
       status: TIMED_OUT
       coveringTestClasses: [org.jwcarman.substrate.core.journal.DefaultJournalTest,
         org.jwcarman.substrate.core.journal.JournalSubscriptionTest, org.jwcarman.substrate.core.transform.PayloadTransformerRoundTripTest]
-    - line: 229
+    - line: 244
       method: pushPreloadIfNeeded
       methodDesc: (Lorg/jwcarman/substrate/core/subscription/BoundedQueueHandoff;Ljava/util/concurrent/atomic/AtomicReference;Ljava/util/concurrent/atomic/AtomicBoolean;Ljava/util/List;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
@@ -2694,9 +2831,9 @@ files:
       status: SURVIVED
       coveringTestClasses: [org.jwcarman.substrate.core.journal.DefaultJournalTest,
         org.jwcarman.substrate.core.journal.JournalSubscriptionTest, org.jwcarman.substrate.core.transform.PayloadTransformerRoundTripTest]
-    - line: 238
+    - line: 252
       method: readBatchAndPush
-      methodDesc: (Lorg/jwcarman/substrate/core/subscription/BoundedQueueHandoff;Ljava/util/concurrent/atomic/AtomicReference;)Z
+      methodDesc: (Lorg/jwcarman/substrate/core/subscription/BoundedQueueHandoff;Ljava/util/concurrent/atomic/AtomicReference;)I
       mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
       indexes: [29]
       status: KILLED
@@ -2705,9 +2842,9 @@ files:
       coveringTestClasses: [org.jwcarman.substrate.core.journal.ConsumerEscapeHatchTest,
         org.jwcarman.substrate.core.journal.DefaultJournalTest, org.jwcarman.substrate.core.journal.JournalFactoryTest,
         org.jwcarman.substrate.core.journal.JournalSubscriptionTest]
-    - line: 239
+    - line: 253
       method: readBatchAndPush
-      methodDesc: (Lorg/jwcarman/substrate/core/subscription/BoundedQueueHandoff;Ljava/util/concurrent/atomic/AtomicReference;)Z
+      methodDesc: (Lorg/jwcarman/substrate/core/subscription/BoundedQueueHandoff;Ljava/util/concurrent/atomic/AtomicReference;)I
       mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
       indexes: [35]
       status: KILLED
@@ -2715,110 +2852,20 @@ files:
       killingTestClass: org.jwcarman.substrate.core.journal.DefaultJournalTest
       coveringTestClasses: [org.jwcarman.substrate.core.journal.ConsumerEscapeHatchTest,
         org.jwcarman.substrate.core.journal.DefaultJournalTest, org.jwcarman.substrate.core.journal.JournalFactoryTest,
-        org.jwcarman.substrate.core.journal.JournalStrictConnectEndToEndTest, org.jwcarman.substrate.core.journal.JournalSubscriptionTest]
-    - line: 241
+        org.jwcarman.substrate.core.journal.JournalSubscriptionTest]
+    - line: 255
       method: readBatchAndPush
-      methodDesc: (Lorg/jwcarman/substrate/core/subscription/BoundedQueueHandoff;Ljava/util/concurrent/atomic/AtomicReference;)Z
-      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanFalseReturnValsMutator
+      methodDesc: (Lorg/jwcarman/substrate/core/subscription/BoundedQueueHandoff;Ljava/util/concurrent/atomic/AtomicReference;)I
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.PrimitiveReturnsMutator
       indexes: [44]
-      status: TIMED_OUT
-      coveringTestClasses: [org.jwcarman.substrate.core.journal.ConsumerEscapeHatchTest,
-        org.jwcarman.substrate.core.journal.DefaultJournalTest, org.jwcarman.substrate.core.journal.JournalFactoryTest,
-        org.jwcarman.substrate.core.journal.JournalStrictConnectEndToEndTest, org.jwcarman.substrate.core.journal.JournalSubscriptionTest,
-        org.jwcarman.substrate.core.transform.PayloadTransformerRoundTripTest]
-    - line: 243
-      method: readBatchAndPush
-      methodDesc: (Lorg/jwcarman/substrate/core/subscription/BoundedQueueHandoff;Ljava/util/concurrent/atomic/AtomicReference;)Z
-      mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
-      indexes: [52]
-      status: TIMED_OUT
-      coveringTestClasses: [org.jwcarman.substrate.core.journal.ConsumerEscapeHatchTest,
-        org.jwcarman.substrate.core.journal.DefaultJournalTest]
-    - line: 244
-      method: readBatchAndPush
-      methodDesc: (Lorg/jwcarman/substrate/core/subscription/BoundedQueueHandoff;Ljava/util/concurrent/atomic/AtomicReference;)Z
-      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanTrueReturnValsMutator
-      indexes: [56]
-      status: SURVIVED
-      coveringTestClasses: [org.jwcarman.substrate.core.journal.ConsumerEscapeHatchTest,
-        org.jwcarman.substrate.core.journal.DefaultJournalTest]
-    - line: 250
-      method: drainIfCompleted
-      methodDesc: (Lorg/jwcarman/substrate/core/subscription/BoundedQueueHandoff;Ljava/util/concurrent/atomic/AtomicReference;)Z
-      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
-      indexes: [9]
       status: KILLED
-      killingTest: org.jwcarman.substrate.core.journal.DefaultJournalTest.[engine:junit-jupiter]/[class:org.jwcarman.substrate.core.journal.DefaultJournalTest]/[method:subscribeLastCallbackWithCustomizerReturnsActiveSubscription()]
-      killingTestClass: org.jwcarman.substrate.core.journal.DefaultJournalTest
+      killingTest: org.jwcarman.substrate.core.journal.JournalSubscriptionTest.[engine:junit-jupiter]/[class:org.jwcarman.substrate.core.journal.JournalSubscriptionTest]/[nested-class:When_the_backend_reads_in_batches]/[method:catches_up_without_waiting_between_batches()]
+      killingTestClass: org.jwcarman.substrate.core.journal.JournalSubscriptionTest
       coveringTestClasses: [org.jwcarman.substrate.core.journal.ConsumerEscapeHatchTest,
         org.jwcarman.substrate.core.journal.DefaultJournalTest, org.jwcarman.substrate.core.journal.JournalFactoryTest,
         org.jwcarman.substrate.core.journal.JournalStrictConnectEndToEndTest, org.jwcarman.substrate.core.journal.JournalSubscriptionTest,
         org.jwcarman.substrate.core.transform.PayloadTransformerRoundTripTest]
-    - line: 250
-      method: drainIfCompleted
-      methodDesc: (Lorg/jwcarman/substrate/core/subscription/BoundedQueueHandoff;Ljava/util/concurrent/atomic/AtomicReference;)Z
-      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
-      indexes: [9]
-      status: TIMED_OUT
-      coveringTestClasses: [org.jwcarman.substrate.core.journal.ConsumerEscapeHatchTest,
-        org.jwcarman.substrate.core.journal.DefaultJournalTest, org.jwcarman.substrate.core.journal.JournalFactoryTest,
-        org.jwcarman.substrate.core.journal.JournalStrictConnectEndToEndTest, org.jwcarman.substrate.core.journal.JournalSubscriptionTest,
-        org.jwcarman.substrate.core.transform.PayloadTransformerRoundTripTest]
-    - line: 251
-      method: drainIfCompleted
-      methodDesc: (Lorg/jwcarman/substrate/core/subscription/BoundedQueueHandoff;Ljava/util/concurrent/atomic/AtomicReference;)Z
-      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanTrueReturnValsMutator
-      indexes: [13]
-      status: TIMED_OUT
-      coveringTestClasses: [org.jwcarman.substrate.core.journal.ConsumerEscapeHatchTest,
-        org.jwcarman.substrate.core.journal.DefaultJournalTest, org.jwcarman.substrate.core.journal.JournalFactoryTest,
-        org.jwcarman.substrate.core.journal.JournalStrictConnectEndToEndTest, org.jwcarman.substrate.core.journal.JournalSubscriptionTest,
-        org.jwcarman.substrate.core.transform.PayloadTransformerRoundTripTest]
-    - line: 256
-      method: drainIfCompleted
-      methodDesc: (Lorg/jwcarman/substrate/core/subscription/BoundedQueueHandoff;Ljava/util/concurrent/atomic/AtomicReference;)Z
-      mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
-      indexes: [43]
-      status: NO_COVERAGE
-      coveringTestClasses: []
-    - line: 257
-      method: drainIfCompleted
-      methodDesc: (Lorg/jwcarman/substrate/core/subscription/BoundedQueueHandoff;Ljava/util/concurrent/atomic/AtomicReference;)Z
-      mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
-      indexes: [49]
-      status: NO_COVERAGE
-      coveringTestClasses: []
-    - line: 260
-      method: drainIfCompleted
-      methodDesc: (Lorg/jwcarman/substrate/core/subscription/BoundedQueueHandoff;Ljava/util/concurrent/atomic/AtomicReference;)Z
-      mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
-      indexes: [64]
-      status: TIMED_OUT
-      coveringTestClasses: [org.jwcarman.substrate.core.journal.DefaultJournalTest]
-    - line: 261
-      method: drainIfCompleted
-      methodDesc: (Lorg/jwcarman/substrate/core/subscription/BoundedQueueHandoff;Ljava/util/concurrent/atomic/AtomicReference;)Z
-      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanFalseReturnValsMutator
-      indexes: [68]
-      status: SURVIVED
-      coveringTestClasses: [org.jwcarman.substrate.core.journal.DefaultJournalTest]
-    - line: 263
-      method: drainIfCompleted
-      methodDesc: (Lorg/jwcarman/substrate/core/subscription/BoundedQueueHandoff;Ljava/util/concurrent/atomic/AtomicReference;)Z
-      mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
-      indexes: [73]
-      status: TIMED_OUT
-      coveringTestClasses: [org.jwcarman.substrate.core.journal.DefaultJournalTest,
-        org.jwcarman.substrate.core.journal.JournalSubscriptionTest]
-    - line: 264
-      method: drainIfCompleted
-      methodDesc: (Lorg/jwcarman/substrate/core/subscription/BoundedQueueHandoff;Ljava/util/concurrent/atomic/AtomicReference;)Z
-      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanFalseReturnValsMutator
-      indexes: [77]
-      status: SURVIVED
-      coveringTestClasses: [org.jwcarman.substrate.core.journal.DefaultJournalTest,
-        org.jwcarman.substrate.core.journal.JournalSubscriptionTest]
-    - line: 268
+    - line: 259
       method: readAfterCheckpoint
       methodDesc: (Ljava/lang/String;)Ljava/util/List;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
@@ -2830,7 +2877,7 @@ files:
         org.jwcarman.substrate.core.journal.DefaultJournalTest, org.jwcarman.substrate.core.journal.JournalFactoryTest,
         org.jwcarman.substrate.core.journal.JournalStrictConnectEndToEndTest, org.jwcarman.substrate.core.journal.JournalSubscriptionTest,
         org.jwcarman.substrate.core.transform.PayloadTransformerRoundTripTest]
-    - line: 268
+    - line: 259
       method: readAfterCheckpoint
       methodDesc: (Ljava/lang/String;)Ljava/util/List;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
@@ -2840,7 +2887,7 @@ files:
         org.jwcarman.substrate.core.journal.DefaultJournalTest, org.jwcarman.substrate.core.journal.JournalFactoryTest,
         org.jwcarman.substrate.core.journal.JournalStrictConnectEndToEndTest, org.jwcarman.substrate.core.journal.JournalSubscriptionTest,
         org.jwcarman.substrate.core.transform.PayloadTransformerRoundTripTest]
-    - line: 269
+    - line: 260
       method: readAfterCheckpoint
       methodDesc: (Ljava/lang/String;)Ljava/util/List;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator
@@ -2851,7 +2898,7 @@ files:
       coveringTestClasses: [org.jwcarman.substrate.core.journal.ConsumerEscapeHatchTest,
         org.jwcarman.substrate.core.journal.DefaultJournalTest, org.jwcarman.substrate.core.journal.JournalFactoryTest,
         org.jwcarman.substrate.core.journal.JournalSubscriptionTest, org.jwcarman.substrate.core.transform.PayloadTransformerRoundTripTest]
-    - line: 271
+    - line: 262
       method: readAfterCheckpoint
       methodDesc: (Ljava/lang/String;)Ljava/util/List;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator
@@ -2859,7 +2906,7 @@ files:
       status: TIMED_OUT
       coveringTestClasses: [org.jwcarman.substrate.core.journal.DefaultJournalTest,
         org.jwcarman.substrate.core.journal.JournalStrictConnectEndToEndTest, org.jwcarman.substrate.core.journal.JournalSubscriptionTest]
-    - line: 275
+    - line: 266
       method: decode
       methodDesc: (Lorg/jwcarman/substrate/core/journal/RawJournalEntry;)Lorg/jwcarman/substrate/journal/JournalEntry;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
@@ -3112,7 +3159,7 @@ files:
       killingTestClass: org.jwcarman.substrate.core.mailbox.DefaultMailboxTest
       coveringTestClasses: [org.jwcarman.substrate.core.mailbox.DefaultMailboxFactoryTest,
         org.jwcarman.substrate.core.mailbox.DefaultMailboxTest, org.jwcarman.substrate.core.mailbox.MailboxFactoryTest,
-        org.jwcarman.substrate.core.transform.PayloadTransformerRoundTripTest]
+        org.jwcarman.substrate.core.mailbox.MailboxStrictConnectEndToEndTest, org.jwcarman.substrate.core.transform.PayloadTransformerRoundTripTest]
     - line: 116
       method: lambda$startFeeder$0
       methodDesc: (Lorg/jwcarman/substrate/core/subscription/SingleSlotHandoff;)Z
@@ -3123,7 +3170,7 @@ files:
       killingTestClass: org.jwcarman.substrate.core.mailbox.DefaultMailboxTest
       coveringTestClasses: [org.jwcarman.substrate.core.mailbox.DefaultMailboxFactoryTest,
         org.jwcarman.substrate.core.mailbox.DefaultMailboxTest, org.jwcarman.substrate.core.mailbox.MailboxFactoryTest,
-        org.jwcarman.substrate.core.transform.PayloadTransformerRoundTripTest]
+        org.jwcarman.substrate.core.mailbox.MailboxStrictConnectEndToEndTest, org.jwcarman.substrate.core.transform.PayloadTransformerRoundTripTest]
     - line: 117
       method: lambda$startFeeder$0
       methodDesc: (Lorg/jwcarman/substrate/core/subscription/SingleSlotHandoff;)Z
@@ -3161,7 +3208,8 @@ files:
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanFalseReturnValsMutator
       indexes: [43]
       status: TIMED_OUT
-      coveringTestClasses: [org.jwcarman.substrate.core.mailbox.DefaultMailboxTest]
+      coveringTestClasses: [org.jwcarman.substrate.core.mailbox.DefaultMailboxTest,
+        org.jwcarman.substrate.core.mailbox.MailboxStrictConnectEndToEndTest]
     - line: 124
       method: lambda$startFeeder$0
       methodDesc: (Lorg/jwcarman/substrate/core/subscription/SingleSlotHandoff;)Z
@@ -3989,8 +4037,8 @@ files:
         org.jwcarman.substrate.core.journal.DefaultJournalTest, org.jwcarman.substrate.core.journal.JournalFactoryTest,
         org.jwcarman.substrate.core.journal.JournalStrictConnectEndToEndTest, org.jwcarman.substrate.core.journal.JournalSubscriptionTest,
         org.jwcarman.substrate.core.mailbox.DefaultMailboxFactoryTest, org.jwcarman.substrate.core.mailbox.DefaultMailboxTest,
-        org.jwcarman.substrate.core.mailbox.MailboxFactoryTest, org.jwcarman.substrate.core.subscription.FeederSupportTest,
-        org.jwcarman.substrate.core.transform.PayloadTransformerRoundTripTest]
+        org.jwcarman.substrate.core.mailbox.MailboxFactoryTest, org.jwcarman.substrate.core.mailbox.MailboxStrictConnectEndToEndTest,
+        org.jwcarman.substrate.core.subscription.FeederSupportTest, org.jwcarman.substrate.core.transform.PayloadTransformerRoundTripTest]
     - line: 121
       method: runLoop
       methodDesc: (Ljava/util/concurrent/atomic/AtomicBoolean;Ljava/util/concurrent/Semaphore;Lorg/jwcarman/substrate/core/subscription/Handoff;Lorg/jwcarman/substrate/core/subscription/FeederSupport$FeederStep;Lorg/jwcarman/substrate/core/notifier/NotifierSubscription;Ljava/lang/String;Ljava/lang/String;)V
@@ -4001,8 +4049,8 @@ files:
         org.jwcarman.substrate.core.journal.DefaultJournalTest, org.jwcarman.substrate.core.journal.JournalFactoryTest,
         org.jwcarman.substrate.core.journal.JournalStrictConnectEndToEndTest, org.jwcarman.substrate.core.journal.JournalSubscriptionTest,
         org.jwcarman.substrate.core.mailbox.DefaultMailboxFactoryTest, org.jwcarman.substrate.core.mailbox.DefaultMailboxTest,
-        org.jwcarman.substrate.core.mailbox.MailboxFactoryTest, org.jwcarman.substrate.core.subscription.FeederSupportTest,
-        org.jwcarman.substrate.core.transform.PayloadTransformerRoundTripTest]
+        org.jwcarman.substrate.core.mailbox.MailboxFactoryTest, org.jwcarman.substrate.core.mailbox.MailboxStrictConnectEndToEndTest,
+        org.jwcarman.substrate.core.subscription.FeederSupportTest, org.jwcarman.substrate.core.transform.PayloadTransformerRoundTripTest]
     - line: 121
       method: runLoop
       methodDesc: (Ljava/util/concurrent/atomic/AtomicBoolean;Ljava/util/concurrent/Semaphore;Lorg/jwcarman/substrate/core/subscription/Handoff;Lorg/jwcarman/substrate/core/subscription/FeederSupport$FeederStep;Lorg/jwcarman/substrate/core/notifier/NotifierSubscription;Ljava/lang/String;Ljava/lang/String;)V
@@ -4013,19 +4061,19 @@ files:
         org.jwcarman.substrate.core.journal.DefaultJournalTest, org.jwcarman.substrate.core.journal.JournalFactoryTest,
         org.jwcarman.substrate.core.journal.JournalStrictConnectEndToEndTest, org.jwcarman.substrate.core.journal.JournalSubscriptionTest,
         org.jwcarman.substrate.core.mailbox.DefaultMailboxFactoryTest, org.jwcarman.substrate.core.mailbox.DefaultMailboxTest,
-        org.jwcarman.substrate.core.mailbox.MailboxFactoryTest, org.jwcarman.substrate.core.subscription.FeederSupportTest,
-        org.jwcarman.substrate.core.transform.PayloadTransformerRoundTripTest]
+        org.jwcarman.substrate.core.mailbox.MailboxFactoryTest, org.jwcarman.substrate.core.mailbox.MailboxStrictConnectEndToEndTest,
+        org.jwcarman.substrate.core.subscription.FeederSupportTest, org.jwcarman.substrate.core.transform.PayloadTransformerRoundTripTest]
     - line: 124
       method: runLoop
       methodDesc: (Ljava/util/concurrent/atomic/AtomicBoolean;Ljava/util/concurrent/Semaphore;Lorg/jwcarman/substrate/core/subscription/Handoff;Lorg/jwcarman/substrate/core/subscription/FeederSupport$FeederStep;Lorg/jwcarman/substrate/core/notifier/NotifierSubscription;Ljava/lang/String;Ljava/lang/String;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
       indexes: [55]
-      status: SURVIVED
+      status: TIMED_OUT
       coveringTestClasses: [org.jwcarman.substrate.core.atom.DefaultAtomTest, org.jwcarman.substrate.core.journal.ConsumerEscapeHatchTest,
         org.jwcarman.substrate.core.journal.DefaultJournalTest, org.jwcarman.substrate.core.journal.JournalFactoryTest,
         org.jwcarman.substrate.core.journal.JournalStrictConnectEndToEndTest, org.jwcarman.substrate.core.journal.JournalSubscriptionTest,
-        org.jwcarman.substrate.core.mailbox.DefaultMailboxTest, org.jwcarman.substrate.core.subscription.FeederSupportTest,
-        org.jwcarman.substrate.core.transform.PayloadTransformerRoundTripTest]
+        org.jwcarman.substrate.core.mailbox.DefaultMailboxTest, org.jwcarman.substrate.core.mailbox.MailboxStrictConnectEndToEndTest,
+        org.jwcarman.substrate.core.subscription.FeederSupportTest, org.jwcarman.substrate.core.transform.PayloadTransformerRoundTripTest]
     - line: 127
       method: runLoop
       methodDesc: (Ljava/util/concurrent/atomic/AtomicBoolean;Ljava/util/concurrent/Semaphore;Lorg/jwcarman/substrate/core/subscription/Handoff;Lorg/jwcarman/substrate/core/subscription/FeederSupport$FeederStep;Lorg/jwcarman/substrate/core/notifier/NotifierSubscription;Ljava/lang/String;Ljava/lang/String;)V
@@ -4178,7 +4226,8 @@ files:
         org.jwcarman.substrate.core.journal.DefaultJournalTest, org.jwcarman.substrate.core.journal.JournalFactoryTest,
         org.jwcarman.substrate.core.journal.JournalStrictConnectEndToEndTest, org.jwcarman.substrate.core.journal.JournalSubscriptionTest,
         org.jwcarman.substrate.core.mailbox.DefaultMailboxFactoryTest, org.jwcarman.substrate.core.mailbox.DefaultMailboxTest,
-        org.jwcarman.substrate.core.subscription.FeederSupportTest, org.jwcarman.substrate.core.transform.PayloadTransformerRoundTripTest]
+        org.jwcarman.substrate.core.mailbox.MailboxStrictConnectEndToEndTest, org.jwcarman.substrate.core.subscription.FeederSupportTest,
+        org.jwcarman.substrate.core.transform.PayloadTransformerRoundTripTest]
     - line: 160
       method: waitForNudge
       methodDesc: (Ljava/util/concurrent/Semaphore;)V
@@ -4189,7 +4238,8 @@ files:
         org.jwcarman.substrate.core.journal.DefaultJournalTest, org.jwcarman.substrate.core.journal.JournalFactoryTest,
         org.jwcarman.substrate.core.journal.JournalStrictConnectEndToEndTest, org.jwcarman.substrate.core.journal.JournalSubscriptionTest,
         org.jwcarman.substrate.core.mailbox.DefaultMailboxFactoryTest, org.jwcarman.substrate.core.mailbox.DefaultMailboxTest,
-        org.jwcarman.substrate.core.subscription.FeederSupportTest, org.jwcarman.substrate.core.transform.PayloadTransformerRoundTripTest]
+        org.jwcarman.substrate.core.mailbox.MailboxStrictConnectEndToEndTest, org.jwcarman.substrate.core.subscription.FeederSupportTest,
+        org.jwcarman.substrate.core.transform.PayloadTransformerRoundTripTest]
 - name: InMemoryAtomSpi.java
   classes:
   - name: org.jwcarman.substrate.core.memory.atom.InMemoryAtomSpi
@@ -5585,7 +5635,8 @@ files:
       killingTestClass: org.jwcarman.substrate.core.memory.mailbox.InMemoryMailboxSpiTest
       coveringTestClasses: [org.jwcarman.substrate.core.mailbox.DefaultMailboxFactoryTest,
         org.jwcarman.substrate.core.mailbox.DefaultMailboxTest, org.jwcarman.substrate.core.mailbox.MailboxFactoryTest,
-        org.jwcarman.substrate.core.memory.mailbox.InMemoryMailboxSpiTest, org.jwcarman.substrate.core.transform.PayloadTransformerRoundTripTest]
+        org.jwcarman.substrate.core.mailbox.MailboxStrictConnectEndToEndTest, org.jwcarman.substrate.core.memory.mailbox.InMemoryMailboxSpiTest,
+        org.jwcarman.substrate.core.transform.PayloadTransformerRoundTripTest]
     - line: 65
       method: get
       methodDesc: (Ljava/lang/String;)Ljava/util/Optional;
@@ -5596,7 +5647,8 @@ files:
       killingTestClass: org.jwcarman.substrate.core.memory.mailbox.InMemoryMailboxSpiTest
       coveringTestClasses: [org.jwcarman.substrate.core.mailbox.DefaultMailboxFactoryTest,
         org.jwcarman.substrate.core.mailbox.DefaultMailboxTest, org.jwcarman.substrate.core.mailbox.MailboxFactoryTest,
-        org.jwcarman.substrate.core.memory.mailbox.InMemoryMailboxSpiTest, org.jwcarman.substrate.core.transform.PayloadTransformerRoundTripTest]
+        org.jwcarman.substrate.core.mailbox.MailboxStrictConnectEndToEndTest, org.jwcarman.substrate.core.memory.mailbox.InMemoryMailboxSpiTest,
+        org.jwcarman.substrate.core.transform.PayloadTransformerRoundTripTest]
     - line: 66
       method: get
       methodDesc: (Ljava/lang/String;)Ljava/util/Optional;
@@ -5623,7 +5675,8 @@ files:
       killingTestClass: org.jwcarman.substrate.core.memory.mailbox.InMemoryMailboxSpiTest
       coveringTestClasses: [org.jwcarman.substrate.core.mailbox.DefaultMailboxFactoryTest,
         org.jwcarman.substrate.core.mailbox.DefaultMailboxTest, org.jwcarman.substrate.core.mailbox.MailboxFactoryTest,
-        org.jwcarman.substrate.core.memory.mailbox.InMemoryMailboxSpiTest, org.jwcarman.substrate.core.transform.PayloadTransformerRoundTripTest]
+        org.jwcarman.substrate.core.mailbox.MailboxStrictConnectEndToEndTest, org.jwcarman.substrate.core.memory.mailbox.InMemoryMailboxSpiTest,
+        org.jwcarman.substrate.core.transform.PayloadTransformerRoundTripTest]
     - line: 77
       method: exists
       methodDesc: (Ljava/lang/String;)Z

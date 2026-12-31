@@ -41,7 +41,7 @@ classPath:
 - {name: org.jwcarman.substrate.core.autoconfigure.SubstrateProperties$SweepProperties,
   hash: 313802222, hierarchicalHash: 7d9286d6}
 - {name: org.jwcarman.substrate.core.journal.AbstractJournalSpi, hash: 58843262, hierarchicalHash: 381e07e}
-- {name: org.jwcarman.substrate.core.journal.DefaultJournal, hash: 658829156, hierarchicalHash: 2744ef64}
+- {name: org.jwcarman.substrate.core.journal.DefaultJournal, hash: 668452751, hierarchicalHash: 27d7c78f}
 - {name: org.jwcarman.substrate.core.journal.DefaultJournalFactory, hash: 381441302,
   hierarchicalHash: 16bc5516}
 - {name: org.jwcarman.substrate.core.journal.JournalContext, hash: 2025051470, hierarchicalHash: 78b3d54e}
@@ -92,12 +92,12 @@ classPath:
 - {name: org.jwcarman.substrate.core.notifier.RawNotification, hash: 340984305, hierarchicalHash: 145301f1}
 - {name: org.jwcarman.substrate.core.notifier.SubstrateRuntimeHints, hash: 2128963391,
   hierarchicalHash: 7ee5673f}
-- {name: org.jwcarman.substrate.core.subscription.AbstractHandoff, hash: 2064649367,
-  hierarchicalHash: 7b100c97}
+- {name: org.jwcarman.substrate.core.subscription.AbstractHandoff, hash: 473115047,
+  hierarchicalHash: 1c3329a7}
 - {name: org.jwcarman.substrate.core.subscription.BoundedQueueHandoff, hash: 2903820927,
-  hierarchicalHash: 12824d716}
-- {name: org.jwcarman.substrate.core.subscription.CallbackPumpSubscription, hash: 1736501432,
-  hierarchicalHash: 6780e8b8}
+  hierarchicalHash: c947f426}
+- {name: org.jwcarman.substrate.core.subscription.CallbackPumpSubscription, hash: 1804656146,
+  hierarchicalHash: 6b90de12}
 - {name: org.jwcarman.substrate.core.subscription.ConfiguredSubscriber, hash: 2835851668,
   hierarchicalHash: a907a994}
 - {name: org.jwcarman.substrate.core.subscription.DefaultBlockingSubscription, hash: 403574425,
@@ -109,7 +109,7 @@ classPath:
   hierarchicalHash: 103d2311f}
 - {name: org.jwcarman.substrate.core.subscription.Handoff, hash: 4221607992, hierarchicalHash: fba0a038}
 - {name: org.jwcarman.substrate.core.subscription.SingleSlotHandoff, hash: 3596312641,
-  hierarchicalHash: 1516b6cd8}
+  hierarchicalHash: f28e89e8}
 - {name: org.jwcarman.substrate.core.sweep.Sweepable, hash: 2100834830, hierarchicalHash: 7d38320e}
 - {name: org.jwcarman.substrate.core.sweep.Sweeper, hash: 2430362637, hierarchicalHash: 90dc640d}
 - {name: org.jwcarman.substrate.core.transform.PayloadTransformer, hash: 3096022893,
@@ -173,10 +173,10 @@ classPath:
   hierarchicalHash: 3dad4a3}
 - {name: org.jwcarman.substrate.rabbitmq.notifier.RabbitMqNotifierPropertiesTest$Config,
   hash: 1711670020, hierarchicalHash: 69e0d7a7}
-- {name: org.jwcarman.substrate.rabbitmq.notifier.RabbitMqNotifierSpi, hash: 3651199007,
-  hierarchicalHash: d9a0e01f}
-- {name: org.jwcarman.substrate.rabbitmq.notifier.RabbitMqNotifierSpiIT, hash: 1744232303,
-  hierarchicalHash: 67f6df6f}
+- {name: org.jwcarman.substrate.rabbitmq.notifier.RabbitMqNotifierSpi, hash: 3321789113,
+  hierarchicalHash: c5fe7ab9}
+- {name: org.jwcarman.substrate.rabbitmq.notifier.RabbitMqNotifierSpiIT, hash: 4238588448,
+  hierarchicalHash: fca3ba20}
 - {name: org.jwcarman.substrate.rabbitmq.notifier.RabbitMqNotifierSpiTest, hash: 3375941441,
   hierarchicalHash: c938c741}
 files:
@@ -854,7 +854,15 @@ files:
   classes:
   - name: org.jwcarman.substrate.rabbitmq.notifier.RabbitMqNotifierSpi
     mutants:
-    - line: 56
+    - line: 62
+      method: <init>
+      methodDesc: (Lorg/springframework/amqp/rabbit/core/RabbitTemplate;Lorg/springframework/amqp/rabbit/connection/ConnectionFactory;Ljava/lang/String;)V
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
+      indexes: [63]
+      status: TIMED_OUT
+      coveringTestClasses: [org.jwcarman.substrate.rabbitmq.notifier.RabbitMqNotifierAutoConfigurationTest,
+        org.jwcarman.substrate.rabbitmq.notifier.RabbitMqNotifierSpiIT, org.jwcarman.substrate.rabbitmq.notifier.RabbitMqNotifierSpiTest]
+    - line: 67
       method: notify
       methodDesc: ([B)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
@@ -864,7 +872,7 @@ files:
       killingTestClass: org.jwcarman.substrate.rabbitmq.notifier.RabbitMqNotifierSpiTest
       coveringTestClasses: [org.jwcarman.substrate.rabbitmq.notifier.RabbitMqNotifierSpiIT,
         org.jwcarman.substrate.rabbitmq.notifier.RabbitMqNotifierSpiTest]
-    - line: 62
+    - line: 73
       method: subscribe
       methodDesc: (Ljava/util/function/Consumer;)Lorg/jwcarman/substrate/core/notifier/NotifierSubscription;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
@@ -872,65 +880,81 @@ files:
       status: SURVIVED
       coveringTestClasses: [org.jwcarman.substrate.rabbitmq.notifier.RabbitMqNotifierSpiIT,
         org.jwcarman.substrate.rabbitmq.notifier.RabbitMqNotifierSpiTest]
-    - line: 70
-      method: start
-      methodDesc: ()V
-      mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
-      indexes: [23]
-      status: SURVIVED
-      coveringTestClasses: [org.jwcarman.substrate.rabbitmq.notifier.RabbitMqNotifierAutoConfigurationTest,
-        org.jwcarman.substrate.rabbitmq.notifier.RabbitMqNotifierSpiIT]
-    - line: 75
-      method: start
-      methodDesc: ()V
-      mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
-      indexes: [47]
-      status: TIMED_OUT
-      coveringTestClasses: [org.jwcarman.substrate.rabbitmq.notifier.RabbitMqNotifierAutoConfigurationTest,
-        org.jwcarman.substrate.rabbitmq.notifier.RabbitMqNotifierSpiIT]
-    - line: 79
-      method: start
-      methodDesc: ()V
-      mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
-      indexes: [65]
-      status: TIMED_OUT
-      coveringTestClasses: [org.jwcarman.substrate.rabbitmq.notifier.RabbitMqNotifierAutoConfigurationTest,
-        org.jwcarman.substrate.rabbitmq.notifier.RabbitMqNotifierSpiIT]
-    - line: 80
-      method: start
-      methodDesc: ()V
-      mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
-      indexes: [71]
-      status: TIMED_OUT
-      coveringTestClasses: [org.jwcarman.substrate.rabbitmq.notifier.RabbitMqNotifierAutoConfigurationTest,
-        org.jwcarman.substrate.rabbitmq.notifier.RabbitMqNotifierSpiIT]
     - line: 81
       method: start
       methodDesc: ()V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
-      indexes: [75]
+      indexes: [5]
       status: TIMED_OUT
-      coveringTestClasses: [org.jwcarman.substrate.rabbitmq.notifier.RabbitMqNotifierAutoConfigurationTest,
-        org.jwcarman.substrate.rabbitmq.notifier.RabbitMqNotifierSpiIT]
-    - line: 82
-      method: start
-      methodDesc: ()V
-      mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
-      indexes: [81]
-      status: KILLED
-      killingTest: org.jwcarman.substrate.rabbitmq.notifier.RabbitMqNotifierSpiIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.rabbitmq.notifier.RabbitMqNotifierSpiIT]/[method:stopPreventsNewNotifications()]
-      killingTestClass: org.jwcarman.substrate.rabbitmq.notifier.RabbitMqNotifierSpiIT
       coveringTestClasses: [org.jwcarman.substrate.rabbitmq.notifier.RabbitMqNotifierAutoConfigurationTest,
         org.jwcarman.substrate.rabbitmq.notifier.RabbitMqNotifierSpiIT]
     - line: 84
       method: start
       methodDesc: ()V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
-      indexes: [87]
+      indexes: [21]
       status: SURVIVED
       coveringTestClasses: [org.jwcarman.substrate.rabbitmq.notifier.RabbitMqNotifierAutoConfigurationTest,
         org.jwcarman.substrate.rabbitmq.notifier.RabbitMqNotifierSpiIT]
     - line: 89
+      method: start
+      methodDesc: ()V
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
+      indexes: [48]
+      status: TIMED_OUT
+      coveringTestClasses: [org.jwcarman.substrate.rabbitmq.notifier.RabbitMqNotifierAutoConfigurationTest,
+        org.jwcarman.substrate.rabbitmq.notifier.RabbitMqNotifierSpiIT]
+    - line: 93
+      method: start
+      methodDesc: ()V
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
+      indexes: [67]
+      status: TIMED_OUT
+      coveringTestClasses: [org.jwcarman.substrate.rabbitmq.notifier.RabbitMqNotifierAutoConfigurationTest,
+        org.jwcarman.substrate.rabbitmq.notifier.RabbitMqNotifierSpiIT]
+    - line: 95
+      method: start
+      methodDesc: ()V
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
+      indexes: [72]
+      status: SURVIVED
+      coveringTestClasses: [org.jwcarman.substrate.rabbitmq.notifier.RabbitMqNotifierAutoConfigurationTest,
+        org.jwcarman.substrate.rabbitmq.notifier.RabbitMqNotifierSpiIT]
+    - line: 96
+      method: start
+      methodDesc: ()V
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
+      indexes: [78]
+      status: TIMED_OUT
+      coveringTestClasses: [org.jwcarman.substrate.rabbitmq.notifier.RabbitMqNotifierAutoConfigurationTest,
+        org.jwcarman.substrate.rabbitmq.notifier.RabbitMqNotifierSpiIT]
+    - line: 97
+      method: start
+      methodDesc: ()V
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
+      indexes: [82]
+      status: TIMED_OUT
+      coveringTestClasses: [org.jwcarman.substrate.rabbitmq.notifier.RabbitMqNotifierAutoConfigurationTest,
+        org.jwcarman.substrate.rabbitmq.notifier.RabbitMqNotifierSpiIT]
+    - line: 98
+      method: start
+      methodDesc: ()V
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
+      indexes: [88]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.rabbitmq.notifier.RabbitMqNotifierSpiIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.rabbitmq.notifier.RabbitMqNotifierSpiIT]/[method:stopPreventsNewNotifications()]
+      killingTestClass: org.jwcarman.substrate.rabbitmq.notifier.RabbitMqNotifierSpiIT
+      coveringTestClasses: [org.jwcarman.substrate.rabbitmq.notifier.RabbitMqNotifierAutoConfigurationTest,
+        org.jwcarman.substrate.rabbitmq.notifier.RabbitMqNotifierSpiIT]
+    - line: 100
+      method: start
+      methodDesc: ()V
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
+      indexes: [94]
+      status: SURVIVED
+      coveringTestClasses: [org.jwcarman.substrate.rabbitmq.notifier.RabbitMqNotifierAutoConfigurationTest,
+        org.jwcarman.substrate.rabbitmq.notifier.RabbitMqNotifierSpiIT]
+    - line: 105
       method: stop
       methodDesc: ()V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
@@ -938,7 +962,7 @@ files:
       status: SURVIVED
       coveringTestClasses: [org.jwcarman.substrate.rabbitmq.notifier.RabbitMqNotifierAutoConfigurationTest,
         org.jwcarman.substrate.rabbitmq.notifier.RabbitMqNotifierSpiIT, org.jwcarman.substrate.rabbitmq.notifier.RabbitMqNotifierSpiTest]
-    - line: 91
+    - line: 107
       method: stop
       methodDesc: ()V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
@@ -948,7 +972,7 @@ files:
       killingTestClass: org.jwcarman.substrate.rabbitmq.notifier.RabbitMqNotifierSpiIT
       coveringTestClasses: [org.jwcarman.substrate.rabbitmq.notifier.RabbitMqNotifierAutoConfigurationTest,
         org.jwcarman.substrate.rabbitmq.notifier.RabbitMqNotifierSpiIT, org.jwcarman.substrate.rabbitmq.notifier.RabbitMqNotifierSpiTest]
-    - line: 91
+    - line: 107
       method: stop
       methodDesc: ()V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
@@ -958,17 +982,25 @@ files:
       killingTestClass: org.jwcarman.substrate.rabbitmq.notifier.RabbitMqNotifierSpiTest
       coveringTestClasses: [org.jwcarman.substrate.rabbitmq.notifier.RabbitMqNotifierAutoConfigurationTest,
         org.jwcarman.substrate.rabbitmq.notifier.RabbitMqNotifierSpiIT, org.jwcarman.substrate.rabbitmq.notifier.RabbitMqNotifierSpiTest]
-    - line: 92
+    - line: 108
       method: stop
       methodDesc: ()V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
       indexes: [22]
+      status: SURVIVED
+      coveringTestClasses: [org.jwcarman.substrate.rabbitmq.notifier.RabbitMqNotifierAutoConfigurationTest,
+        org.jwcarman.substrate.rabbitmq.notifier.RabbitMqNotifierSpiIT]
+    - line: 109
+      method: stop
+      methodDesc: ()V
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
+      indexes: [26]
       status: KILLED
-      killingTest: org.jwcarman.substrate.rabbitmq.notifier.RabbitMqNotifierSpiIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.rabbitmq.notifier.RabbitMqNotifierSpiIT]/[method:stopPreventsNewNotifications()]
+      killingTest: org.jwcarman.substrate.rabbitmq.notifier.RabbitMqNotifierSpiIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.rabbitmq.notifier.RabbitMqNotifierSpiIT]/[method:leaves_no_queue_behind_when_stopped()]
       killingTestClass: org.jwcarman.substrate.rabbitmq.notifier.RabbitMqNotifierSpiIT
       coveringTestClasses: [org.jwcarman.substrate.rabbitmq.notifier.RabbitMqNotifierAutoConfigurationTest,
         org.jwcarman.substrate.rabbitmq.notifier.RabbitMqNotifierSpiIT]
-    - line: 98
+    - line: 115
       method: isRunning
       methodDesc: ()Z
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanFalseReturnValsMutator
@@ -976,7 +1008,7 @@ files:
       status: SURVIVED
       coveringTestClasses: [org.jwcarman.substrate.rabbitmq.notifier.RabbitMqNotifierAutoConfigurationTest,
         org.jwcarman.substrate.rabbitmq.notifier.RabbitMqNotifierSpiIT, org.jwcarman.substrate.rabbitmq.notifier.RabbitMqNotifierSpiTest]
-    - line: 98
+    - line: 115
       method: isRunning
       methodDesc: ()Z
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanTrueReturnValsMutator
@@ -986,7 +1018,16 @@ files:
       killingTestClass: org.jwcarman.substrate.rabbitmq.notifier.RabbitMqNotifierSpiTest
       coveringTestClasses: [org.jwcarman.substrate.rabbitmq.notifier.RabbitMqNotifierAutoConfigurationTest,
         org.jwcarman.substrate.rabbitmq.notifier.RabbitMqNotifierSpiIT, org.jwcarman.substrate.rabbitmq.notifier.RabbitMqNotifierSpiTest]
-    - line: 104
+    - line: 127
+      method: queueName
+      methodDesc: ()Ljava/lang/String;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator
+      indexes: [5]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.rabbitmq.notifier.RabbitMqNotifierSpiIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.rabbitmq.notifier.RabbitMqNotifierSpiIT]/[method:leaves_no_queue_behind_when_stopped()]
+      killingTestClass: org.jwcarman.substrate.rabbitmq.notifier.RabbitMqNotifierSpiIT
+      coveringTestClasses: [org.jwcarman.substrate.rabbitmq.notifier.RabbitMqNotifierSpiIT]
+    - line: 133
       method: handleMessage
       methodDesc: (Lorg/springframework/amqp/core/Message;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
