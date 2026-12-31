@@ -18,6 +18,7 @@ package org.jwcarman.substrate.core.journal;
 import java.time.Duration;
 import java.util.List;
 import java.util.Optional;
+import java.util.concurrent.atomic.AtomicReference;
 import java.util.function.Function;
 import org.apache.commons.logging.Log;
 import org.apache.commons.logging.LogFactory;
@@ -49,7 +50,7 @@ final class JournalFollower<T> {
   private final Outage outage;
 
   /** Written by this follower's thread only; read by whoever cancels the subscription. */
-  private volatile Member member;
+  private final AtomicReference<Member> member = new AtomicReference<>();
 
   private String position;
 
@@ -70,7 +71,7 @@ final class JournalFollower<T> {
     this.preload = preload;
     this.outage = new Outage(readers.timings().errorAfter());
     // Before the thread starts, so that a deletion right after subscribing is noticed.
-    this.member = readers.join(key, handoff);
+    this.member.set(readers.join(key, handoff));
   }
 
   /**
@@ -93,7 +94,7 @@ final class JournalFollower<T> {
         .name("substrate-journal-follower")
         .uncaughtExceptionHandler((_, e) -> follower.fail(e))
         .start(follower::run);
-    return () -> follower.member.wake();
+    return () -> follower.member.get().wake();
   }
 
   private void run() {
@@ -106,7 +107,7 @@ final class JournalFollower<T> {
     } catch (RuntimeException e) {
       fail(e);
     } finally {
-      member.leave();
+      member.get().leave();
     }
   }
 
@@ -114,15 +115,15 @@ final class JournalFollower<T> {
     try {
       while (!handoff.isTerminated()) {
         // Taken before looking, so that what is published in between ends the wait.
-        long seen = member.publications();
-        switch (member.look(position)) {
+        long seen = member.get().publications();
+        switch (member.get().look(position)) {
           case Look.Entries(List<RawJournalEntry> entries) -> {
             outage.succeeded();
             deliver(entries);
           }
           case Look.CaughtUp _ -> {
             outage.succeeded();
-            member.await(seen, UNTIL_THERE_IS_NEWS);
+            member.get().await(seen, UNTIL_THERE_IS_NEWS);
           }
           case Look.Completed(boolean caughtUp) -> finish(caughtUp);
           case Look.Elsewhere _ -> readOn(seen);
@@ -131,7 +132,7 @@ final class JournalFollower<T> {
       }
     } catch (JournalExpiredException _) {
       // A delete removes the data before it sends its notice, so this may be a deletion.
-      member.awaitEnd(readers.timings().deletionWait());
+      member.get().awaitEnd(readers.timings().deletionWait());
       handoff.markExpired();
     }
   }
@@ -144,9 +145,9 @@ final class JournalFollower<T> {
     }
     if (!read.get().isEmpty()) {
       deliver(read.get());
-    } else if (!member.seed(position)) {
+    } else if (!member.get().seed(position)) {
       // If the reader started since this looked, that counts as news, and this looks again at once.
-      member.await(seen, readers.timings().pollInterval());
+      member.get().await(seen, readers.timings().pollInterval());
     }
   }
 
@@ -164,9 +165,9 @@ final class JournalFollower<T> {
   }
 
   private void joinAgain() {
-    Member previous = member;
+    Member previous = member.get();
     // The new one first, so that no notice of a deletion falls in between.
-    member = readers.join(key, handoff);
+    member.set(readers.join(key, handoff));
     previous.leave();
   }
 
@@ -191,7 +192,7 @@ final class JournalFollower<T> {
       if (outage.isTooLongFor(startedAtNanos, now)) {
         throw e;
       }
-      member.awaitEnd(wait);
+      member.get().awaitEnd(wait);
       return Optional.empty();
     }
   }

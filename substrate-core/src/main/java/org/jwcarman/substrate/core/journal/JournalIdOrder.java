@@ -52,7 +52,7 @@ public final class JournalIdOrder {
       String[] right = require(NUMBER_AND_SEQUENCE, b).split("-");
       int byNumber =
           Long.compareUnsigned(Long.parseUnsignedLong(left[0]), Long.parseUnsignedLong(right[0]));
-      return byNumber != 0 ? byNumber : Long.compareUnsigned(sequence(left), sequence(right));
+      return byNumber == 0 ? Long.compareUnsigned(sequence(left), sequence(right)) : byNumber;
     };
   }
 
