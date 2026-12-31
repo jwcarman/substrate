@@ -30,5 +30,6 @@
     keeps running against the new schema.
   -->
   <include file="changes/0001-create-tables.xml" relativeToChangelogFile="true"/>
+  <include file="changes/0002-journal-token.xml" relativeToChangelogFile="true"/>
 
 </databaseChangeLog>
