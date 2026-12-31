@@ -177,7 +177,7 @@ public class DefaultAtom<T> implements Atom<T> {
     String lastToken = lastSeen == null ? null : lastSeen.token();
     Runnable leave = context.readers().join(key, lastToken, newest);
     return new DefaultBlockingSubscription<>(
-        new DecodingHandoff<>(newest, this::decodeOwnCopy, leave),
+        new DecodingHandoff<>("atom '" + key + "'", newest, this::decodeOwnCopy, leave),
         leave,
         context.shutdownCoordinator());
   }

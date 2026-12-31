@@ -202,9 +202,29 @@ final class JournalFollower<T> {
       if (handoff.isTerminated()) {
         return;
       }
-      handoff.deliver(decode.apply(entry));
+      JournalEntry<T> decoded;
+      try {
+        decoded = decode.apply(entry);
+      } catch (RuntimeException e) {
+        failToDecode(entry, e);
+        return;
+      }
+      handoff.deliver(decoded);
       position = entry.id();
     }
+  }
+
+  private void failToDecode(RawJournalEntry entry, RuntimeException cause) {
+    // Without the exception: codecs quote what they can't read. The subscriber gets all of it.
+    log.warn(
+        "Entry "
+            + entry.id()
+            + " of journal '"
+            + key
+            + "' could not be decoded ("
+            + cause.getClass().getName()
+            + "); the subscription ends");
+    handoff.error(cause);
   }
 
   private void fail(Throwable cause) {

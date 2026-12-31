@@ -33,6 +33,7 @@ public final class DecodingHandoff<S, T> implements Handoff<T> {
 
   private static final Log log = LogFactory.getLog(DecodingHandoff.class);
 
+  private final String source;
   private final Handoff<S> raw;
   private final Function<S, T> decode;
   private final Runnable leave;
@@ -42,11 +43,13 @@ public final class DecodingHandoff<S, T> implements Handoff<T> {
   /**
    * Creates a handoff on top of the one that states are delivered to.
    *
+   * @param source where the states come from, for the log, such as {@code "atom 'key'"}
    * @param raw receives the states and the end
    * @param decode turns a state into a value
    * @param leave run when a state can't be decoded, because nothing more is wanted then
    */
-  public DecodingHandoff(Handoff<S> raw, Function<S, T> decode, Runnable leave) {
+  public DecodingHandoff(String source, Handoff<S> raw, Function<S, T> decode, Runnable leave) {
+    this.source = source;
     this.raw = raw;
     this.decode = decode;
     this.leave = leave;
@@ -78,7 +81,11 @@ public final class DecodingHandoff<S, T> implements Handoff<T> {
     } catch (RuntimeException e) {
       // Without the exception: codecs quote what they can't read. The subscriber gets all of it.
       log.warn(
-          "A value could not be decoded (" + e.getClass().getName() + "); its subscription ends");
+          "The value of "
+              + source
+              + " could not be decoded ("
+              + e.getClass().getName()
+              + "); the subscription ends");
       failure = new NextResult.Errored<>(e);
       leave.run();
       raw.error(e);

@@ -183,9 +183,9 @@ Substrate publishes no metrics of its own. What it logs:
 |---|---|---|
 | `…core.autoconfigure.SubstrateAutoConfiguration` | `WARN` | A primitive fell back to the in-memory backend. In a cluster, treat this as a misconfiguration. |
 | `…core.subscription.StateReader` | `WARN` / `ERROR` | Reads of an atom or a mailbox started to fail / its reader ended unexpectedly. |
-| `…core.subscription.DecodingHandoff` | `WARN` | A value of an atom or a mailbox could not be decoded, which ended one subscription. Names the exception only; the subscriber gets all of it. |
+| `…core.subscription.DecodingHandoff` | `WARN` | A value of an atom or a mailbox could not be decoded, which ended one subscription. Names the exception's class only; the subscriber gets all of it. |
 | `…core.journal.JournalReader` | `WARN` / `ERROR` | Reads of a journal started to fail / its reader ended unexpectedly. |
-| `…core.journal.JournalFollower` | `WARN` | Reads for one Journal subscription started to fail, or it ended with an error. |
+| `…core.journal.JournalFollower` | `WARN` | Reads for one Journal subscription started to fail, or it ended with an error. An entry that could not be decoded is named by its ID, with the exception's class only; the subscriber gets all of it. |
 | `…core.subscription.CallbackPumpSubscription` | `WARN` | Your callback threw. |
 | `…core.notifier.DefaultNotifier` | `WARN` | A notification could not be decoded or a handler failed. |
 | `…core.sweep.Sweeper` | `WARN` / `DEBUG` | A sweep failed / how many records a sweep deleted. |
