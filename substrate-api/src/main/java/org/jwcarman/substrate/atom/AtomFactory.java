@@ -16,7 +16,7 @@
 package org.jwcarman.substrate.atom;
 
 import java.time.Duration;
-import org.jwcarman.codec.TypeRef;
+import org.jwcarman.specular.TypeRef;
 
 /**
  * Factory for constructing and connecting to {@link Atom} instances.
