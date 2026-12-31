@@ -29,6 +29,7 @@ import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.ThreadLocalRandom;
+import java.util.concurrent.TimeUnit;
 import java.util.function.Consumer;
 import java.util.stream.IntStream;
 import org.junit.jupiter.api.DisplayNameGeneration;
@@ -493,12 +494,17 @@ class SharedJournalSubscriptionTest {
     }
 
     @Test
-    void old_and_new_subscribers_have_readers_of_their_own() {
-      old.subscribe();
+    void old_and_new_subscribers_have_readers_of_their_own() throws InterruptedException {
+      String id = old.append("old", TTL);
+      // The old reader ends once it finds its journal gone, so it is kept from finding out.
+      var hold = spi.holdNextRead();
+      old.subscribeAfter(id);
+      assertThat(hold.reached.await(10, TimeUnit.SECONDS)).isTrue();
 
       replaced().subscribe();
 
       assertThat(readers.size()).isEqualTo(2);
+      hold.release();
     }
 
     @Test
