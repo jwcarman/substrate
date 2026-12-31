@@ -124,6 +124,21 @@ public abstract class AbstractHandoff<T> implements Handoff<T> {
     mark(new NextResult.Cancelled<>());
   }
 
+  /**
+   * Returns whether a terminal has been set, after which every delivered value is discarded. A
+   * feeder with more to read checks this to stop early.
+   *
+   * @return {@code true} once a terminal has been set
+   */
+  public final boolean isTerminated() {
+    lock.lock();
+    try {
+      return terminal != null;
+    } finally {
+      lock.unlock();
+    }
+  }
+
   private void mark(NextResult<T> t) {
     lock.lock();
     try {

@@ -210,10 +210,25 @@ public class DefaultJournal<T> implements Journal<T> {
       AtomicBoolean preloaded,
       List<RawJournalEntry> preload) {
     pushPreloadIfNeeded(handoff, checkpoint, preloaded, preload);
-    if (!readBatchAndPush(handoff, checkpoint)) {
-      return false;
+    try {
+      // A backend may return only part of what there is. More than one entry means this subscriber
+      // is behind, so read on at once; a single entry is the usual case for one that has caught up,
+      // and is not worth a second read.
+      while (readBatchAndPush(handoff, checkpoint) > 1 && !handoff.isTerminated()) {
+        // keep reading
+      }
+      if (!context.spi().isComplete(key)) {
+        return true;
+      }
+      // Nothing can be appended any more, so the first empty read is the end of the journal.
+      while (readBatchAndPush(handoff, checkpoint) > 0 && !handoff.isTerminated()) {
+        // keep reading
+      }
+      handoff.markCompleted();
+    } catch (JournalExpiredException _) {
+      handoff.markExpired();
     }
-    return !drainIfCompleted(handoff, checkpoint);
+    return false;
   }
 
   private void pushPreloadIfNeeded(
@@ -230,38 +245,14 @@ public class DefaultJournal<T> implements Journal<T> {
     }
   }
 
-  private boolean readBatchAndPush(
+  private int readBatchAndPush(
       BoundedQueueHandoff<JournalEntry<T>> handoff, AtomicReference<String> checkpoint) {
-    try {
-      List<RawJournalEntry> batch = readAfterCheckpoint(checkpoint.get());
-      for (RawJournalEntry raw : batch) {
-        handoff.deliver(decode(raw));
-        checkpoint.set(raw.id());
-      }
-      return true;
-    } catch (JournalExpiredException _) {
-      handoff.markExpired();
-      return false;
+    List<RawJournalEntry> batch = readAfterCheckpoint(checkpoint.get());
+    for (RawJournalEntry raw : batch) {
+      handoff.deliver(decode(raw));
+      checkpoint.set(raw.id());
     }
-  }
-
-  private boolean drainIfCompleted(
-      BoundedQueueHandoff<JournalEntry<T>> handoff, AtomicReference<String> checkpoint) {
-    if (!context.spi().isComplete(key)) {
-      return false;
-    }
-    try {
-      List<RawJournalEntry> finalBatch = readAfterCheckpoint(checkpoint.get());
-      for (RawJournalEntry raw : finalBatch) {
-        handoff.deliver(decode(raw));
-        checkpoint.set(raw.id());
-      }
-    } catch (JournalExpiredException _) {
-      handoff.markExpired();
-      return true;
-    }
-    handoff.markCompleted();
-    return true;
+    return batch.size();
   }
 
   private List<RawJournalEntry> readAfterCheckpoint(String cp) {

@@ -59,7 +59,9 @@ public interface JournalSpi extends Sweepable {
   String append(String key, byte[] data, Duration entryTtl);
 
   /**
-   * Read entries strictly after the given id.
+   * Read entries strictly after the given id, oldest first. An implementation may return only the
+   * first part of a long run of entries, and callers read again from the last id they were given;
+   * it must return at least one entry whenever there is one.
    *
    * @param key the backend storage key for the journal
    * @param afterId the exclusive lower bound cursor

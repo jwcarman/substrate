@@ -20,12 +20,19 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.awaitility.Awaitility.await;
 
 import java.time.Duration;
+import java.time.Instant;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.concurrent.CopyOnWriteArrayList;
 import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicBoolean;
+import java.util.concurrent.atomic.AtomicInteger;
+import java.util.stream.IntStream;
 import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.DisplayNameGeneration;
+import org.junit.jupiter.api.DisplayNameGenerator.ReplaceUnderscores;
+import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
 import org.jwcarman.codec.Codec;
 import org.jwcarman.codec.CodecFactory;
@@ -527,6 +534,128 @@ class JournalSubscriptionTest {
       assertThat(((NextResult.Value<JournalEntry<String>>) r3).value().data()).isEqualTo("e3");
     } finally {
       sub.cancel();
+    }
+  }
+
+  /** Like Redis and Hazelcast, whose reads return at most so many entries at a time. */
+  @Nested
+  @DisplayNameGeneration(ReplaceUnderscores.class)
+  class When_the_backend_reads_in_batches {
+
+    private static final String KEY = "substrate:journal:batched";
+    private static final int BATCH_SIZE = 10;
+    private static final int ENTRIES = 95;
+
+    private final AtomicInteger reads = new AtomicInteger();
+    private DefaultJournal<String> batched;
+    private String first;
+
+    @BeforeEach
+    void appendMoreThanOneRead() {
+      InMemoryJournalSpi inBatches =
+          new InMemoryJournalSpi() {
+            @Override
+            public List<RawJournalEntry> readAfter(String key, String afterId) {
+              reads.incrementAndGet();
+              return super.readAfter(key, afterId).stream().limit(BATCH_SIZE).toList();
+            }
+          };
+      inBatches.create(KEY, Duration.ofHours(24));
+      batched =
+          new DefaultJournal<>(
+              new JournalContext(
+                  inBatches, PayloadTransformer.IDENTITY, notifier, limits, coordinator),
+              KEY,
+              STRING_CODEC,
+              false);
+      first = batched.append("first", Duration.ofHours(1));
+      for (int i = 0; i < ENTRIES; i++) {
+        batched.append("entry-" + i, Duration.ofHours(1));
+      }
+    }
+
+    @Test
+    void delivers_every_entry_before_a_completed_journal_ends() {
+      batched.complete(Duration.ofHours(1));
+
+      try (BlockingSubscription<JournalEntry<String>> sub = batched.subscribeAfter(first)) {
+        assertThat(entriesUntilNoneArriveWithin(sub, Duration.ofSeconds(5)))
+            .containsExactlyElementsOf(everyEntry());
+        assertThat(sub.next(Duration.ofSeconds(5))).isInstanceOf(NextResult.Completed.class);
+      }
+    }
+
+    @Test
+    void catches_up_without_waiting_between_batches() {
+      try (BlockingSubscription<JournalEntry<String>> sub = batched.subscribeAfter(first)) {
+        assertThat(entriesUntilNoneArriveWithin(sub, Duration.ofMillis(500)))
+            .containsExactlyElementsOf(everyEntry());
+      }
+    }
+
+    @Test
+    void stops_reading_once_cancelled() {
+      batched.complete(Duration.ofHours(1));
+      var oneAtATime =
+          new JournalLimits(1, Duration.ofHours(24), Duration.ofDays(7), Duration.ofDays(30));
+      InMemoryJournalSpi endless =
+          new InMemoryJournalSpi() {
+            @Override
+            public List<RawJournalEntry> readAfter(String key, String afterId) {
+              reads.incrementAndGet();
+              return List.of(
+                  new RawJournalEntry("1", key, "again".getBytes(UTF_8), Instant.now()),
+                  new RawJournalEntry("2", key, "again".getBytes(UTF_8), Instant.now()));
+            }
+          };
+      var journalWithoutEnd =
+          new DefaultJournal<>(
+              new JournalContext(
+                  endless, PayloadTransformer.IDENTITY, notifier, oneAtATime, coordinator),
+              "substrate:journal:endless",
+              STRING_CODEC,
+              false);
+
+      BlockingSubscription<JournalEntry<String>> sub = journalWithoutEnd.subscribeAfter("0");
+      assertThat(sub.next(Duration.ofSeconds(5))).isInstanceOf(NextResult.Value.class);
+      sub.cancel();
+
+      await()
+          .atMost(Duration.ofSeconds(5))
+          .until(() -> {
+            int before = reads.get();
+            Thread.sleep(100);
+            return reads.get() == before;
+          });
+    }
+
+    @Test
+    void reads_once_for_each_entry_that_arrives_when_caught_up() {
+      try (BlockingSubscription<JournalEntry<String>> sub = batched.subscribe()) {
+        await().atMost(Duration.ofSeconds(5)).until(() -> reads.get() == 1);
+
+        batched.append("live", Duration.ofHours(1));
+
+        assertThat(sub.next(Duration.ofSeconds(5))).isInstanceOf(NextResult.Value.class);
+        await()
+            .during(Duration.ofMillis(300))
+            .atMost(Duration.ofMillis(900))
+            .until(() -> reads.get() == 2);
+      }
+    }
+
+    private List<String> everyEntry() {
+      return IntStream.range(0, ENTRIES).mapToObj(i -> "entry-" + i).toList();
+    }
+
+    private List<String> entriesUntilNoneArriveWithin(
+        BlockingSubscription<JournalEntry<String>> sub, Duration timeout) {
+      List<String> received = new ArrayList<>();
+      while (received.size() < ENTRIES
+          && sub.next(timeout) instanceof NextResult.Value<JournalEntry<String>>(var entry)) {
+        received.add(entry.data());
+      }
+      return received;
     }
   }
 }
