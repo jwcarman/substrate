@@ -26,11 +26,13 @@ holds one more for its pub/sub subscription.
 | Primitive | Storage |
 |---|---|
 | Atom | A hash per atom (`token`, `value`) with `EXPIRE`. Create, set and compare-and-set run as Lua scripts, so each is atomic. |
-| Journal | A Redis stream per journal (`XADD`), plus a `…:completed` key once completed. |
+| Journal | Two keys per journal: a hash that is its record, `{substrate:journal:<name>}:record`, and a stream of its entries, `{substrate:journal:<name>}:entries`. Every operation is one Lua script. |
 | Mailbox | A string key per mailbox with `EX`; delivery is a Lua script that writes only if nothing has been delivered. |
 | Notifier | `PUBLISH` and `SUBSCRIBE` on one channel, `substrate:notifications`. |
 
-Expiry is native: Redis deletes expired keys itself, and Substrate's sweeper has nothing to do.
+Expiry is native: Redis deletes expired keys itself, and Substrate's sweeper has nothing to do. A
+journal's two keys expire together. A single entry whose TTL has run out is no longer read from that
+moment on. Later appends remove it from the stream, or `max-len` does.
 
 ## Configuration
 
@@ -39,9 +41,8 @@ Expiry is native: Redis deletes expired keys itself, and Substrate's sweeper has
 | `substrate.redis.atom.enabled` | `true` | Serve Atom from Redis. |
 | `substrate.redis.atom.prefix` | `substrate:atom:` | Key prefix for atoms. |
 | `substrate.redis.journal.enabled` | `true` | Serve Journal from Redis. |
-| `substrate.redis.journal.prefix` | `substrate:journal:` | Key prefix for journal streams. |
+| `substrate.redis.journal.prefix` | `substrate:journal:` | What the names of journals begin with, inside the braces of their keys. |
 | `substrate.redis.journal.max-len` | `100000` | Approximate maximum entries per stream (`XADD MAXLEN ~`); older entries are trimmed. |
-| `substrate.redis.journal.default-ttl` | `1h` | Used only if an entry TTL is `null`, which the Journal API never passes. |
 | `substrate.redis.mailbox.enabled` | `true` | Serve Mailbox from Redis. |
 | `substrate.redis.mailbox.prefix` | `substrate:mailbox:` | Key prefix for mailboxes. |
 | `substrate.redis.notifier.enabled` | `true` | Use Redis pub/sub as the notifier. |
@@ -51,17 +52,18 @@ Expiry is native: Redis deletes expired keys itself, and Substrate's sweeper has
 
 - **TTLs are whole seconds.** Atom TTLs are rounded down to whole seconds, with a minimum of one.
   Mailbox TTLs are rounded down too, with no minimum: a mailbox TTL under one second fails.
-- **Completed journals drain at most about 200 entries.** A subscriber further behind than that
-  when a journal completes ends with `Completed` without the rest; see
-  [Completing](../primitives/journal.md#completing).
-- **Journal TTLs apply to the whole stream.** Redis expires keys, not stream entries. Each
-  `append` sets the stream's expiry to that entry's TTL, so the journal lives until the most
-  recent entry's TTL runs out, and older entries live exactly as long. An entry TTL of
-  `Duration.ZERO` leaves the stream's expiry unchanged. `complete` sets the stream's expiry to the
-  retention TTL.
-- **The Journal lifecycle is partly enforced.** `create` does not detect an existing journal, the
-  inactivity TTL is not enforced, `append` after `complete` is accepted, and a deleted or expired
-  journal reads as empty. See [How backends differ](../primitives/journal.md#how-backends-differ).
+- **Journals keep the whole contract:** `create` refuses a name in use, the inactivity and retention
+  TTLs end the journal, each entry has a TTL of its own, and `append` after `complete` throws. See
+  [Lifecycle](../primitives/journal.md#lifecycle-at-a-glance).
+- **Journals need a Redis that doesn't evict them.** Set `maxmemory-policy` to `noeviction`.
+  The `volatile-` policies don't protect journals, since their keys have a TTL. When Redis evicts one
+  of a journal's keys, the journal counts as expired: operations throw `JournalExpiredException` and subscriptions end with
+  `Expired`. It never looks like an empty journal.
+- **A failover can lose the latest writes.** Redis copies data to its replicas after it has answered.
+  What was appended just before the primary failed can be missing on the new one.
+- **An entry can be stored twice when the connection breaks.** Lettuce sends a command again if it was
+  cut off from the answer. If Redis had already run an append, the journal then has the entry twice,
+  with two IDs. If that matters, put an ID of your own into the entry.
 - **Trimming is silent.** A subscriber resuming with `subscribeAfter` from an entry that has been
   trimmed by `max-len` receives what remains, with no indication of the gap.
 - **Pub/sub is fire-and-forget.** A node that is disconnected when a notification is published

@@ -17,7 +17,6 @@ package org.jwcarman.substrate.redis.journal;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
-import java.time.Duration;
 import org.junit.jupiter.api.Test;
 import org.jwcarman.substrate.redis.RedisProperties;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -34,7 +33,6 @@ class RedisJournalPropertiesTest {
   void defaultsAreLoadedFromPropertiesFile() {
     assertThat(properties.journal().prefix()).isEqualTo("substrate:journal:");
     assertThat(properties.journal().maxLen()).isEqualTo(100_000);
-    assertThat(properties.journal().defaultTtl()).isEqualTo(Duration.ofHours(1));
   }
 
   @EnableConfigurationProperties(RedisProperties.class)

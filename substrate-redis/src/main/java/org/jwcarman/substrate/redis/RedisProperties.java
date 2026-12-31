@@ -15,7 +15,6 @@
  */
 package org.jwcarman.substrate.redis;
 
-import java.time.Duration;
 import org.springframework.boot.context.properties.ConfigurationProperties;
 
 @ConfigurationProperties(prefix = "substrate.redis")
@@ -24,8 +23,7 @@ public record RedisProperties(
     MailboxProperties mailbox,
     NotifierProperties notifier,
     AtomProperties atom) {
-  public record JournalProperties(
-      boolean enabled, String prefix, long maxLen, Duration defaultTtl) {}
+  public record JournalProperties(boolean enabled, String prefix, long maxLen) {}
 
   public record MailboxProperties(boolean enabled, String prefix) {}
 

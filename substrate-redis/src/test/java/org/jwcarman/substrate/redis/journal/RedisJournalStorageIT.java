@@ -210,7 +210,7 @@ class RedisJournalStorageIT {
   }
 
   private void addExpired(String id) {
-    commands.xadd(entries, new XAddArgs().id(id), Map.of("data", "", "expires", "1"));
+    commands.xadd(entries, new XAddArgs().id(id), "data", "", "expires", "1");
   }
 
   private void assertIsGone(JournalRef journal) {
