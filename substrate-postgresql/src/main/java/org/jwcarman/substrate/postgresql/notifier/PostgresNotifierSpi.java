@@ -16,7 +16,6 @@
 package org.jwcarman.substrate.postgresql.notifier;
 
 import java.sql.Connection;
-import java.sql.PreparedStatement;
 import java.sql.SQLException;
 import java.sql.Statement;
 import java.time.Duration;
@@ -30,6 +29,7 @@ import java.util.regex.Pattern;
 import javax.sql.DataSource;
 import org.jwcarman.substrate.core.notifier.NotifierSpi;
 import org.jwcarman.substrate.core.notifier.NotifierSubscription;
+import org.jwcarman.substrate.postgresql.CallersTransaction;
 import org.jwcarman.substrate.postgresql.OwnTransactions;
 import org.postgresql.PGConnection;
 import org.postgresql.PGNotification;
@@ -45,6 +45,8 @@ public class PostgresNotifierSpi implements NotifierSpi, SmartLifecycle {
 
   private static final Pattern VALID_CHANNEL = Pattern.compile("^[a-zA-Z_]\\w*$");
 
+  private static final String NOTIFY = "SELECT pg_notify(?, ?)";
+
   private static final Duration STOP_GRACE = Duration.ofSeconds(1);
 
   /**
@@ -55,7 +57,7 @@ public class PostgresNotifierSpi implements NotifierSpi, SmartLifecycle {
    */
   private static final int POLL_SLICE_MILLIS = 100;
 
-  private final JdbcTemplate jdbcTemplate;
+  private final CallersTransaction callersTransaction;
   private final DataSource dataSource;
   private final OwnTransactions ownTransactions;
   private final String channel;
@@ -71,7 +73,7 @@ public class PostgresNotifierSpi implements NotifierSpi, SmartLifecycle {
       throw new IllegalArgumentException(
           "Invalid PostgreSQL channel name: '" + channel + "'. Must match [a-zA-Z_][a-zA-Z0-9_]*");
     }
-    this.jdbcTemplate = jdbcTemplate;
+    this.callersTransaction = new CallersTransaction(jdbcTemplate);
     this.dataSource = dataSource;
     this.ownTransactions = new OwnTransactions(jdbcTemplate);
     this.channel = channel;
@@ -80,21 +82,14 @@ public class PostgresNotifierSpi implements NotifierSpi, SmartLifecycle {
   @Override
   public void notify(byte[] payload) {
     String encoded = Base64.getEncoder().encodeToString(payload);
-    jdbcTemplate.execute((Connection conn) -> {
-      try (PreparedStatement ps = conn.prepareStatement("SELECT pg_notify(?, ?)")) {
-        ps.setString(1, channel);
-        ps.setString(2, encoded);
-        ps.execute();
-        return null;
-      }
-    });
+    callersTransaction.query(NOTIFY, (_, _) -> encoded, channel, encoded);
   }
 
   @Override
   public void notifyAtOnce(byte[] payload) {
     String encoded = Base64.getEncoder().encodeToString(payload);
     try {
-      ownTransactions.query("SELECT pg_notify(?, ?)", (_, _) -> encoded, channel, encoded);
+      ownTransactions.query(NOTIFY, (_, _) -> encoded, channel, encoded);
     } catch (DataAccessException e) {
       log.warn("A notification was not sent; subscribers find the change at their next read", e);
     }

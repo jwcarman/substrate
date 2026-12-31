@@ -167,6 +167,10 @@ occur between minor versions. The 1.0.0 release will mark API stability.
   deleted, if it read the backend just before the deletion notice arrived. It
   now waits up to 250 milliseconds for the notice, so a real `Expired` comes that
   much later.
+- `substrate-postgresql`: with a connection pool that has auto-commit turned off,
+  what was written to atoms and mailboxes outside a transaction was lost, without
+  an error, and their notifications were never sent. Such writes are now
+  committed at once. Inside a transaction they still take part in it.
 - `substrate-postgresql`: a subscriber could miss an entry when several nodes or
   threads appended to one journal at once. Entries now become visible in the order
   of their IDs.
