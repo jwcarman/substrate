@@ -380,9 +380,11 @@ final class JournalReader {
           retryNow = false;
           return true;
         } else {
-          run.trim(now);
           long untilRead = nextReadAt - now;
-          work.awaitNanos(Math.min(untilRead, run.nanosUntilTrim(now).orElse(untilRead)));
+          long pause = Math.min(untilRead, run.nanosUntilTrim(now).orElse(untilRead));
+          if (work.awaitNanos(pause) <= 0) {
+            run.trim(System.nanoTime());
+          }
         }
       }
       return false;
