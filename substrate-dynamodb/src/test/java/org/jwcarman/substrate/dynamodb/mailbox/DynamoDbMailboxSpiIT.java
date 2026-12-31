@@ -16,6 +16,7 @@
 package org.jwcarman.substrate.dynamodb.mailbox;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.awaitility.Awaitility.await;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
 import java.nio.charset.StandardCharsets;
@@ -24,6 +25,9 @@ import java.util.Optional;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.stream.IntStream;
 import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.DisplayNameGeneration;
+import org.junit.jupiter.api.DisplayNameGenerator.ReplaceUnderscores;
+import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
 import org.jwcarman.substrate.dynamodb.AbstractDynamoDbIT;
 import org.jwcarman.substrate.mailbox.MailboxExpiredException;
@@ -162,5 +166,47 @@ class DynamoDbMailboxSpiIT extends AbstractDynamoDbIT {
     assertThat(successes.get()).isEqualTo(1);
     assertThat(failures.get()).isEqualTo(threadCount - 1);
     assertThat(mailbox.get(key)).isPresent();
+  }
+
+  /** DynamoDB removes an item long after its {@code ttl}, and only if that is turned on. */
+  @Nested
+  @DisplayNameGeneration(ReplaceUnderscores.class)
+  class Once_the_ttl_has_passed {
+
+    private String key;
+
+    @BeforeEach
+    void createAndOutlive() {
+      key = mailbox.mailboxKey("short-" + System.nanoTime());
+      mailbox.create(key, Duration.ofSeconds(1));
+      assertThat(mailbox.exists(key)).isTrue();
+      await().pollDelay(Duration.ofMillis(2100)).until(() -> true);
+    }
+
+    @Test
+    void get_reports_it_as_expired() {
+      assertThrows(MailboxExpiredException.class, () -> mailbox.get(key));
+    }
+
+    @Test
+    void it_no_longer_exists() {
+      assertThat(mailbox.exists(key)).isFalse();
+    }
+
+    @Test
+    void deliver_is_refused() {
+      byte[] value = "late".getBytes(StandardCharsets.UTF_8);
+      assertThrows(MailboxExpiredException.class, () -> mailbox.deliver(key, value));
+    }
+  }
+
+  @Test
+  void aTtlOfLessThanASecondIsNotOverAtOnce() {
+    for (int i = 0; i < 5; i++) {
+      String key = mailbox.mailboxKey("brief-" + System.nanoTime());
+      mailbox.create(key, Duration.ofMillis(300));
+      assertThat(mailbox.exists(key)).isTrue();
+      await().pollDelay(Duration.ofMillis(210)).until(() -> true);
+    }
   }
 }

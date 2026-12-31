@@ -76,8 +76,7 @@ public class DynamoDbMailboxSpi extends AbstractMailboxSpi {
     item.put(FIELD_KEY, AttributeValue.builder().s(key).build());
 
     if (!ttl.isZero()) {
-      long ttlEpoch = Instant.now().plus(ttl).getEpochSecond();
-      item.put(FIELD_TTL, AttributeValue.builder().n(String.valueOf(ttlEpoch)).build());
+      item.put(FIELD_TTL, epochSecond(expiresAt(ttl)));
     }
 
     client.putItem(PutItemRequest.builder().tableName(tableName).item(item).build());
@@ -91,19 +90,17 @@ public class DynamoDbMailboxSpi extends AbstractMailboxSpi {
               .tableName(tableName)
               .key(Map.of(FIELD_KEY, AttributeValue.builder().s(key).build()))
               .updateExpression("SET #v = :val")
-              .conditionExpression("attribute_exists(#k) AND attribute_not_exists(#v)")
-              .expressionAttributeNames(Map.of("#k", FIELD_KEY, "#v", FIELD_VALUE))
+              .conditionExpression(
+                  "attribute_exists(#k) AND attribute_not_exists(#v)"
+                      + " AND (attribute_not_exists(#t) OR #t > :now)")
+              .expressionAttributeNames(Map.of("#k", FIELD_KEY, "#v", FIELD_VALUE, "#t", FIELD_TTL))
               .expressionAttributeValues(
-                  Map.of(":val", AttributeValue.builder().b(SdkBytes.fromByteArray(value)).build()))
+                  Map.of(
+                      ":val", AttributeValue.builder().b(SdkBytes.fromByteArray(value)).build(),
+                      ":now", epochSecond(Instant.now().getEpochSecond())))
               .build());
     } catch (ConditionalCheckFailedException _) {
-      GetItemResponse existing =
-          client.getItem(
-              GetItemRequest.builder()
-                  .tableName(tableName)
-                  .key(Map.of(FIELD_KEY, AttributeValue.builder().s(key).build()))
-                  .build());
-      if (existing.hasItem() && !existing.item().isEmpty()) {
+      if (read(key).isPresent()) {
         throw new MailboxFullException(key);
       }
       throw new MailboxExpiredException(key);
@@ -112,21 +109,49 @@ public class DynamoDbMailboxSpi extends AbstractMailboxSpi {
 
   @Override
   public Optional<byte[]> get(String key) {
+    Map<String, AttributeValue> item =
+        read(key).orElseThrow(() -> new MailboxExpiredException(key));
+    return Optional.ofNullable(item.get(FIELD_VALUE)).map(value -> value.b().asByteArray());
+  }
+
+  /**
+   * Reads the item of a mailbox that hasn't expired. The read is strongly consistent: otherwise it
+   * could miss a mailbox that was just created, and end its subscribers.
+   */
+  private Optional<Map<String, AttributeValue>> read(String key) {
     GetItemResponse response =
         client.getItem(
             GetItemRequest.builder()
                 .tableName(tableName)
                 .key(Map.of(FIELD_KEY, AttributeValue.builder().s(key).build()))
+                .consistentRead(true)
                 .build());
+    return Optional.of(response.item()).filter(DynamoDbMailboxSpi::isLive);
+  }
 
-    if (!response.hasItem() || response.item().isEmpty()) {
-      throw new MailboxExpiredException(key);
-    }
+  /**
+   * Returns whether there is an item, and its {@code ttl} is still to come. DynamoDB removes
+   * expired items long after their time, and only if that is turned on for the table. An item
+   * without a {@code ttl} never expires.
+   */
+  private static boolean isLive(Map<String, AttributeValue> item) {
+    AttributeValue ttl = item.get(FIELD_TTL);
+    return !item.isEmpty()
+        && (ttl == null || Instant.now().getEpochSecond() < Long.parseLong(ttl.n()));
+  }
 
-    if (response.item().containsKey(FIELD_VALUE)) {
-      return Optional.of(response.item().get(FIELD_VALUE).b().asByteArray());
-    }
-    return Optional.empty();
+  /**
+   * Returns when a mailbox expires, in epoch seconds. Rounded up, so that a short TTL doesn't end
+   * in the second in which it began.
+   */
+  private static long expiresAt(Duration ttl) {
+    Instant now = Instant.now();
+    long nowCeiling = now.getNano() == 0 ? now.getEpochSecond() : now.getEpochSecond() + 1;
+    return nowCeiling + Math.max(1, ttl.toSeconds());
+  }
+
+  private static AttributeValue epochSecond(long value) {
+    return AttributeValue.builder().n(Long.toString(value)).build();
   }
 
   @Override
@@ -140,14 +165,6 @@ public class DynamoDbMailboxSpi extends AbstractMailboxSpi {
 
   @Override
   public boolean exists(String key) {
-    GetItemResponse response =
-        client.getItem(
-            GetItemRequest.builder()
-                .tableName(tableName)
-                .key(Map.of(FIELD_KEY, AttributeValue.builder().s(key).build()))
-                .projectionExpression("#k")
-                .expressionAttributeNames(Map.of("#k", FIELD_KEY))
-                .build());
-    return response.hasItem() && !response.item().isEmpty();
+    return read(key).isPresent();
   }
 }
