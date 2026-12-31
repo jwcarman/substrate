@@ -196,7 +196,7 @@ Calculated, not measured. A journal takes two calls: one for new entries, one fo
 
 ## With the journal contract
 
-This doesn't wait for the [journal contract](2026-12-31-journal-contract-design.md). It brings forward the
+This doesn't wait for the journal contract, a separate design that is not published yet. It brings forward the
 check of an ID's format and the end of the hidden errors. Two things meet:
 
 - Rule 9 of the contract says that an error while a subscription is reading ends it with `Errored`. It
