@@ -32,7 +32,6 @@ public record NatsProperties(
       boolean enabled,
       String prefix,
       String streamName,
-      Duration maxAge,
       long maxMessages,
       Duration fetchTimeout,
       int tailBatchSize) {}

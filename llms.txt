@@ -35,8 +35,8 @@ break the API, and the changelog says how. The rules an agent needs:
   `subscribeLast`. To set the other callbacks too, use the builder forms, new in 0.13.0:
   `subscribeWith(c -> c.onNext(...).onExpired(...))`, `subscribeAfterWith` and `subscribeLastWith`.
 - Backends differ. Not all support every primitive, and a primitive with no backend falls back to
-  memory with a logged warning, which does not work across nodes. Only PostgreSQL, Redis and the in-memory
-  backend enforce the whole journal lifecycle. Read the backend's page before relying on expiry.
+  memory with a logged warning, which does not work across nodes. Only PostgreSQL, Redis, NATS and the
+  in-memory backend enforce the whole journal lifecycle. Read the backend's page before relying on expiry.
 - Tests need no infrastructure: with no backend on the classpath, Spring Boot uses the in-memory one.
 
 ## Setup

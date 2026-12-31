@@ -29,7 +29,11 @@ public final class NatsTestContainer extends GenericContainer<NatsTestContainer>
   }
 
   public NatsTestContainer() {
-    super("nats:2.15.4");
+    this("2.15.4");
+  }
+
+  public NatsTestContainer(String version) {
+    super("nats:" + version);
     withCommand("--jetstream");
     withExposedPorts(4222);
   }

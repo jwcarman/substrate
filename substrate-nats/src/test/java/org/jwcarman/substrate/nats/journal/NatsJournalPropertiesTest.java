@@ -33,8 +33,8 @@ class NatsJournalPropertiesTest {
   @Test
   void defaultsAreLoadedFromPropertiesFile() {
     assertThat(properties.journal().prefix()).isEqualTo("substrate:journal:");
-    assertThat(properties.journal().streamName()).isEqualTo("substrate-journal");
-    assertThat(properties.journal().maxAge()).isEqualTo(Duration.ofHours(24));
+    assertThat(properties.journal().streamName()).isEqualTo("substrate-journals");
+    assertThat(properties.journal().fetchTimeout()).isEqualTo(Duration.ofSeconds(2));
     assertThat(properties.journal().maxMessages()).isEqualTo(100000);
   }
 

@@ -59,8 +59,8 @@ import org.jwcarman.substrate.journal.JournalExpiredException;
  *       caller. It is there when the call returns, and stays.
  * </ol>
  *
- * <p>{@code JournalSpiContract} in {@code substrate-contract-tests} checks them. PostgreSQL, Redis
- * and the in-memory backend keep them all. The other backends don't yet; the documentation of
+ * <p>{@code JournalSpiContract} in {@code substrate-contract-tests} checks them. PostgreSQL, Redis,
+ * NATS and the in-memory backend keep them all. The other backends don't yet; the documentation of
  * journals says where they differ.
  */
 public interface JournalSpi extends Sweepable {

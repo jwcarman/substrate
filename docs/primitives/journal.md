@@ -154,12 +154,12 @@ events.delete();
 
 `delete` removes the journal and all its entries at once, in any state, and notifies subscribers,
 which end with `Deleted`. A subscriber that misses the notification ends with `Expired` on
-PostgreSQL, Redis and the in-memory backend; on the others it keeps waiting, because its next read finds
+PostgreSQL, Redis, NATS and the in-memory backend; on the others it keeps waiting, because its next read finds
 nothing. Deleting a journal that doesn't exist does nothing.
 
 ## Using a name again
 
-Once a journal has expired or been deleted, `create` can use its name for a new one. On PostgreSQL, Redis and
+Once a journal has expired or been deleted, `create` can use its name for a new one. On PostgreSQL, Redis, NATS and
 the in-memory backend, whoever held the old journal still holds the old one:
 
 - Its handles throw `JournalExpiredException`. They never write to, read, complete or delete the new
@@ -180,23 +180,22 @@ On the other backends, a handle goes by the name alone and reaches whichever jou
 
 ## How backends differ
 
-!!! warning "The full lifecycle is enforced only by PostgreSQL, Redis and the in-memory backend"
+!!! warning "The full lifecycle is enforced only by PostgreSQL, Redis, NATS and the in-memory backend"
     The behaviour described above — name collisions on `create`, the inactivity TTL, rejecting
     `append` after `complete`, and ending subscriptions with `Expired` — is the Journal contract.
-    PostgreSQL, Redis and the in-memory backend implement all of it. The other backends store and replay
+    PostgreSQL, Redis, NATS and the in-memory backend implement all of it. The other backends store and replay
     entries in order and support `complete` and `delete`, but enforce less of the lifecycle. If
     your code relies on one of these behaviours, check this table for your backend.
 
 | Backend | `create` on a taken name | Inactivity TTL | `append` after `complete` | Entry TTL | Retention TTL | Expired or deleted journal |
 |---|---|---|---|---|---|---|
-| In-memory, [PostgreSQL](../backends/postgresql.md), [Redis](../backends/redis.md) | throws | enforced | throws | per entry | enforced | throws, and ends subscriptions |
+| In-memory, [PostgreSQL](../backends/postgresql.md), [Redis](../backends/redis.md), [NATS](../backends/nats.md) | throws | enforced | throws | per entry | enforced | throws, and ends subscriptions |
 | [Hazelcast](../backends/hazelcast.md) | not checked | not enforced | accepted | ignored; ring-buffer TTL and capacity apply | clears the completed flag only | reads as empty |
-| [NATS](../backends/nats.md) | not checked | not enforced | accepted | ignored; stream max age and size apply | ignored | reads as empty |
 | [MongoDB](../backends/mongodb.md) | not checked | not enforced | accepted | per entry | completion marker only | reads as empty |
 | [DynamoDB](../backends/dynamodb.md) | not checked | not enforced | accepted | stored but not enforced | completion marker only | reads as empty |
 | [Cassandra](../backends/cassandra.md) | not checked | not enforced | accepted | per entry | completion marker only | reads as empty |
 
-What the differences mean in practice on the backends other than PostgreSQL, Redis and in-memory:
+What the differences mean in practice on the backends other than PostgreSQL, Redis, NATS and in-memory:
 
 - A journal exists in storage only once something has been appended. Until then every operation on a
   `connect` handle but `delete` throws `JournalNotFoundException`, so append the first entry through the
@@ -267,7 +266,7 @@ try (var sub = lastSeen == null ? progress.subscribeLast(100) : progress.subscri
 }
 ```
 
-On PostgreSQL, Redis and the in-memory backend, the inactivity TTL also catches a worker that dies
+On PostgreSQL, Redis, NATS and the in-memory backend, the inactivity TTL also catches a worker that dies
 mid-job: if no progress is appended for 15 minutes, the journal expires and every client sees
 `Expired` instead of waiting forever. The other backends don't enforce the inactivity TTL (see
 [How backends differ](#how-backends-differ)); there, give the client its own deadline.
