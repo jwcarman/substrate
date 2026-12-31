@@ -16,7 +16,9 @@
 package org.jwcarman.substrate.core.journal;
 
 import java.time.Duration;
+import java.util.Comparator;
 import java.util.List;
+import java.util.Optional;
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.function.Consumer;
 import org.jwcarman.codec.Codec;
@@ -100,8 +102,8 @@ public class DefaultJournal<T> implements Journal<T> {
   @Override
   public BlockingSubscription<JournalEntry<T>> subscribe() {
     ensureExists();
-    List<RawJournalEntry> lastEntries = context.spi().readLast(key, 1);
-    String startingCheckpoint = lastEntries.isEmpty() ? null : lastEntries.getLast().id();
+    Optional<String> held = context.readers().newest(key);
+    String startingCheckpoint = endOf(context.spi().readLast(key, 1), held);
     return buildBlockingSubscription(startingCheckpoint, List.of());
   }
 
@@ -115,16 +117,17 @@ public class DefaultJournal<T> implements Journal<T> {
   @Override
   public BlockingSubscription<JournalEntry<T>> subscribeLast(int count) {
     ensureExists();
+    Optional<String> held = context.readers().newest(key);
     List<RawJournalEntry> preload = context.spi().readLast(key, count);
-    String startingCheckpoint = preload.isEmpty() ? null : preload.getLast().id();
+    String startingCheckpoint = endOf(preload, held);
     return buildBlockingSubscription(startingCheckpoint, preload);
   }
 
   @Override
   public Subscription subscribe(Subscriber<JournalEntry<T>> subscriber) {
     ensureExists();
-    List<RawJournalEntry> lastEntries = context.spi().readLast(key, 1);
-    String startingCheckpoint = lastEntries.isEmpty() ? null : lastEntries.getLast().id();
+    Optional<String> held = context.readers().newest(key);
+    String startingCheckpoint = endOf(context.spi().readLast(key, 1), held);
     return buildCallbackSubscription(startingCheckpoint, List.of(), subscriber);
   }
 
@@ -151,8 +154,9 @@ public class DefaultJournal<T> implements Journal<T> {
   @Override
   public Subscription subscribeLast(int count, Subscriber<JournalEntry<T>> subscriber) {
     ensureExists();
+    Optional<String> held = context.readers().newest(key);
     List<RawJournalEntry> preload = context.spi().readLast(key, count);
-    String startingCheckpoint = preload.isEmpty() ? null : preload.getLast().id();
+    String startingCheckpoint = endOf(preload, held);
     return buildCallbackSubscription(startingCheckpoint, preload, subscriber);
   }
 
@@ -194,6 +198,23 @@ public class DefaultJournal<T> implements Journal<T> {
       List<RawJournalEntry> preload) {
     return JournalFollower.start(
         key, context.spi(), context.readers(), handoff, this::decode, startingCheckpoint, preload);
+  }
+
+  /**
+   * Returns the ID of the last entry so far, or {@code null} if there is none. The shared reader
+   * may hold entries that have expired since, which the backend no longer returns; they are from
+   * before the subscription too, and must not be delivered as new.
+   *
+   * @param last the last entries that the backend returns
+   * @param held the newest entry that the shared reader held before {@code last} was read
+   */
+  private String endOf(List<RawJournalEntry> last, Optional<String> held) {
+    String stored = last.isEmpty() ? null : last.getLast().id();
+    Optional<Comparator<String>> order = context.spi().idOrder();
+    if (held.isEmpty() || order.isEmpty()) {
+      return stored;
+    }
+    return stored == null || order.get().compare(held.get(), stored) > 0 ? held.get() : stored;
   }
 
   /** Refuses an ID in another backend's format now, rather than when the entries are read. */

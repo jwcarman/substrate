@@ -133,6 +133,7 @@ public interface Journal<T> {
    *
    * @param afterId the entry ID to resume after (exclusive)
    * @return a blocking subscription starting after the given entry
+   * @throws IllegalArgumentException if the ID isn't in the backend's format
    */
   BlockingSubscription<JournalEntry<T>> subscribeAfter(String afterId);
 
@@ -167,6 +168,7 @@ public interface Journal<T> {
    * @param afterId the entry ID to resume after (exclusive)
    * @param subscriber the subscriber to deliver journal entries to
    * @return a cancellable subscription handle
+   * @throws IllegalArgumentException if the ID isn't in the backend's format
    */
   Subscription subscribeAfter(String afterId, Subscriber<JournalEntry<T>> subscriber);
 
@@ -176,6 +178,7 @@ public interface Journal<T> {
    * @param afterId the entry ID to resume after (exclusive)
    * @param customizer lambda that configures the subscriber's handlers
    * @return a cancellable subscription handle
+   * @throws IllegalArgumentException if the ID isn't in the backend's format
    */
   Subscription subscribeAfterWith(
       String afterId, Consumer<SubscriberConfig<JournalEntry<T>>> customizer);

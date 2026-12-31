@@ -274,6 +274,50 @@ class JournalReaderTest {
   }
 
   @Test
+  void a_member_behind_an_empty_run_moves_its_start_back() {
+    var readers = readers(LONG);
+    var ahead = join(readers);
+    var normal = join(readers);
+    normal.position = append("zero");
+    ahead.position = "999-0";
+    ahead.seed();
+    awaitReads(1);
+
+    assertThat(normal.member.seed(normal.position)).isTrue();
+
+    assertThat(normal.look()).isInstanceOf(Look.CaughtUp.class);
+    assertThat(ahead.look()).isInstanceOf(Look.CaughtUp.class);
+    String id = append("one");
+    notifier.notifyJournalChanged(KEY);
+    assertThat(normal.nextIds()).containsExactly(id);
+  }
+
+  @Test
+  void moving_the_start_back_during_the_last_read_loses_nothing() throws InterruptedException {
+    var readers = readers(LONG);
+    var ahead = join(readers);
+    var normal = join(readers);
+    normal.position = append("zero");
+    ahead.position = "999-0";
+    var firstRead = spi.holdNextRead();
+    ahead.seed();
+    firstRead.reached.await();
+    String id = append("one");
+    spi.complete(KEY, TTL);
+    var lastRead = spi.holdNextRead();
+    firstRead.release();
+    lastRead.reached.await();
+
+    normal.seed();
+    lastRead.release();
+
+    assertThat(normal.nextIds()).containsExactly(id);
+    await()
+        .atMost(SOON)
+        .until(() -> normal.look() instanceof Look.Completed(boolean caughtUp) && caughtUp);
+  }
+
+  @Test
   void a_deletion_ends_everyone_and_frees_the_key() {
     var readers = readers(LONG);
     var first = join(readers);

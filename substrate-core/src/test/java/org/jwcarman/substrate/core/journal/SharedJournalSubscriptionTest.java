@@ -280,6 +280,98 @@ class SharedJournalSubscriptionTest {
     assertThat(spi.reads).hasValueGreaterThan(1);
   }
 
+  @Test
+  void a_subscriber_ahead_of_the_journal_delays_nobody() {
+    a_subscriber_ahead_delays_nobody(spi);
+  }
+
+  @Test
+  void a_subscriber_ahead_delays_nobody_without_an_order_either() {
+    var unordered =
+        new ControlledJournalSpi() {
+          @Override
+          public Optional<Comparator<String>> idOrder() {
+            return Optional.empty();
+          }
+        };
+    unordered.create(KEY, TTL);
+    a_subscriber_ahead_delays_nobody(unordered);
+  }
+
+  private void a_subscriber_ahead_delays_nobody(ControlledJournalSpi backend) {
+    var journal = journal(backend, readers(backend, LONG), 1024).handle();
+    journal.append("zero", TTL);
+    var ahead = journal.subscribeAfter("999999999-0");
+    pause(Duration.ofMillis(300));
+    var normal = journal.subscribe();
+    pause(Duration.ofMillis(300));
+
+    assertThat(journal.append("one", TTL)).isEqualTo(nextId(normal));
+    ahead.cancel();
+    assertThat(journal.append("two", TTL)).isEqualTo(nextId(normal));
+  }
+
+  @Test
+  void a_new_subscriber_gets_nothing_from_before_it_subscribed() {
+    var journal = journal(readers(LONG));
+    var early = journal.subscribe();
+    pause(POLL);
+    String expiring = journal.append("expiring", Duration.ofMillis(50));
+    assertThat(nextId(early)).isEqualTo(expiring);
+    pause(POLL);
+
+    var late = journal.subscribe();
+
+    String id = journal.append("one", TTL);
+    assertThat(nextId(late)).isEqualTo(id);
+  }
+
+  @Test
+  void subscribing_to_the_last_entries_leaves_out_expired_ones() {
+    var journal = journal(readers(LONG));
+    var early = journal.subscribe();
+    pause(POLL);
+    String expiring = journal.append("expiring", Duration.ofMillis(50));
+    assertThat(nextId(early)).isEqualTo(expiring);
+    pause(POLL);
+
+    var late = journal.subscribeLast(5);
+
+    String id = journal.append("one", TTL);
+    assertThat(nextId(late)).isEqualTo(id);
+  }
+
+  @Test
+  void an_old_failure_does_not_shorten_a_new_outage() {
+    var timings =
+        new ReaderTimings(
+            LONG, Duration.ofSeconds(2), Duration.ofMillis(100), Duration.ofMillis(250));
+    var readers = new JournalReaders(spi, notifier, timings);
+    var journal = journal(readers);
+    spi.failWith(new IllegalStateException("first"));
+    var slow = journal(spi, readers, 1).handle().subscribeAfter("0-0");
+    await().atMost(SOON).until(() -> spi.reads.get() >= 1);
+    spi.recover();
+    journal.subscribeAfter("0-0"); // Seeds the reader, which from then on serves the slow one too.
+    pause(Duration.ofMillis(2500));
+    // Two rounds, each of which the reader drops before the slow one has taken it.
+    for (int i = 0; i < 6; i++) {
+      journal.append("entry " + i, TTL);
+      pause(Duration.ofMillis(150));
+    }
+    spi.failWith(new IllegalStateException("second"));
+    int before = spi.reads.get();
+
+    for (int i = 0; i < 2; i++) {
+      assertThat(slow.next(SOON)).isInstanceOf(NextResult.Value.class);
+    }
+    await().atMost(SOON).until(() -> spi.reads.get() > before);
+    pause(POLL);
+    spi.recover();
+
+    assertThat(slow.next(SOON)).isInstanceOf(NextResult.Value.class);
+  }
+
   @Nested
   @DisplayNameGeneration(ReplaceUnderscores.class)
   class Every_way_of_leaving_frees_the_reader {
