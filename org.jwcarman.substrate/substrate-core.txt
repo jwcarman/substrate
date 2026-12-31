@@ -1337,8 +1337,9 @@ files:
       status: KILLED
       killingTest: org.jwcarman.substrate.core.subscription.ConfiguredSubscriberTest.[engine:junit-jupiter]/[class:org.jwcarman.substrate.core.subscription.ConfiguredSubscriberTest]/[method:onCancelledDispatchesToHandler()]
       killingTestClass: org.jwcarman.substrate.core.subscription.ConfiguredSubscriberTest
-      coveringTestClasses: [org.jwcarman.substrate.core.atom.DefaultAtomTest, org.jwcarman.substrate.core.subscription.CallbackPumpSubscriptionTest,
-        org.jwcarman.substrate.core.subscription.ConfiguredSubscriberTest, org.jwcarman.substrate.core.subscription.DefaultSubscriberBuilderTest]
+      coveringTestClasses: [org.jwcarman.substrate.core.atom.DefaultAtomTest, org.jwcarman.substrate.core.journal.DefaultJournalTest,
+        org.jwcarman.substrate.core.subscription.CallbackPumpSubscriptionTest, org.jwcarman.substrate.core.subscription.ConfiguredSubscriberTest,
+        org.jwcarman.substrate.core.subscription.DefaultSubscriberBuilderTest]
     - line: 64
       method: onCancelled
       methodDesc: ()V
@@ -1347,8 +1348,9 @@ files:
       status: KILLED
       killingTest: org.jwcarman.substrate.core.subscription.ConfiguredSubscriberTest.[engine:junit-jupiter]/[class:org.jwcarman.substrate.core.subscription.ConfiguredSubscriberTest]/[method:onCancelledWithNullHandlerIsNoOp()]
       killingTestClass: org.jwcarman.substrate.core.subscription.ConfiguredSubscriberTest
-      coveringTestClasses: [org.jwcarman.substrate.core.atom.DefaultAtomTest, org.jwcarman.substrate.core.subscription.CallbackPumpSubscriptionTest,
-        org.jwcarman.substrate.core.subscription.ConfiguredSubscriberTest, org.jwcarman.substrate.core.subscription.DefaultSubscriberBuilderTest]
+      coveringTestClasses: [org.jwcarman.substrate.core.atom.DefaultAtomTest, org.jwcarman.substrate.core.journal.DefaultJournalTest,
+        org.jwcarman.substrate.core.subscription.CallbackPumpSubscriptionTest, org.jwcarman.substrate.core.subscription.ConfiguredSubscriberTest,
+        org.jwcarman.substrate.core.subscription.DefaultSubscriberBuilderTest]
     - line: 64
       method: onCancelled
       methodDesc: ()V
@@ -4103,9 +4105,10 @@ files:
       indexes: [7]
       status: TIMED_OUT
       coveringTestClasses: [org.jwcarman.substrate.core.atom.DefaultAtomTest, org.jwcarman.substrate.core.journal.ConsumerEscapeHatchTest,
-        org.jwcarman.substrate.core.journal.DefaultJournalTest, org.jwcarman.substrate.core.journal.JournalStrictConnectEndToEndTest,
-        org.jwcarman.substrate.core.journal.JournalSubscriptionTest, org.jwcarman.substrate.core.mailbox.DefaultMailboxTest,
-        org.jwcarman.substrate.core.subscription.FeederSupportTest, org.jwcarman.substrate.core.transform.PayloadTransformerRoundTripTest]
+        org.jwcarman.substrate.core.journal.DefaultJournalTest, org.jwcarman.substrate.core.journal.JournalFactoryTest,
+        org.jwcarman.substrate.core.journal.JournalStrictConnectEndToEndTest, org.jwcarman.substrate.core.journal.JournalSubscriptionTest,
+        org.jwcarman.substrate.core.mailbox.DefaultMailboxTest, org.jwcarman.substrate.core.subscription.FeederSupportTest,
+        org.jwcarman.substrate.core.transform.PayloadTransformerRoundTripTest]
     - line: 160
       method: waitForNudge
       methodDesc: (Ljava/util/concurrent/Semaphore;)V
@@ -4113,9 +4116,10 @@ files:
       indexes: [7]
       status: SURVIVED
       coveringTestClasses: [org.jwcarman.substrate.core.atom.DefaultAtomTest, org.jwcarman.substrate.core.journal.ConsumerEscapeHatchTest,
-        org.jwcarman.substrate.core.journal.DefaultJournalTest, org.jwcarman.substrate.core.journal.JournalStrictConnectEndToEndTest,
-        org.jwcarman.substrate.core.journal.JournalSubscriptionTest, org.jwcarman.substrate.core.mailbox.DefaultMailboxTest,
-        org.jwcarman.substrate.core.subscription.FeederSupportTest, org.jwcarman.substrate.core.transform.PayloadTransformerRoundTripTest]
+        org.jwcarman.substrate.core.journal.DefaultJournalTest, org.jwcarman.substrate.core.journal.JournalFactoryTest,
+        org.jwcarman.substrate.core.journal.JournalStrictConnectEndToEndTest, org.jwcarman.substrate.core.journal.JournalSubscriptionTest,
+        org.jwcarman.substrate.core.mailbox.DefaultMailboxTest, org.jwcarman.substrate.core.subscription.FeederSupportTest,
+        org.jwcarman.substrate.core.transform.PayloadTransformerRoundTripTest]
 - name: InMemoryAtomSpi.java
   classes:
   - name: org.jwcarman.substrate.core.memory.atom.InMemoryAtomSpi
