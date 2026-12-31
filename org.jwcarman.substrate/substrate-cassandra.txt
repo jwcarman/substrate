@@ -1,0 +1,906 @@
+classPath:
+- {name: org.jwcarman.substrate.BlockingSubscription, hash: 1150085764, hierarchicalHash: 448cea84}
+- {name: org.jwcarman.substrate.NextResult, hash: 3214937436, hierarchicalHash: bfa00d5c}
+- {name: org.jwcarman.substrate.NextResult$Cancelled, hash: 1180931422, hierarchicalHash: 10603a2ba}
+- {name: org.jwcarman.substrate.NextResult$Completed, hash: 51156408, hierarchicalHash: c2aca314}
+- {name: org.jwcarman.substrate.NextResult$Deleted, hash: 1965854620, hierarchicalHash: 134cc9cf8}
+- {name: org.jwcarman.substrate.NextResult$Errored, hash: 156021477, hierarchicalHash: c8ecc041}
+- {name: org.jwcarman.substrate.NextResult$Expired, hash: 2696384566, hierarchicalHash: 160579d92}
+- {name: org.jwcarman.substrate.NextResult$Timeout, hash: 1798805507, hierarchicalHash: 12ad7a55f}
+- {name: org.jwcarman.substrate.NextResult$Value, hash: 1480371879, hierarchicalHash: 117dcbc03}
+- {name: org.jwcarman.substrate.Subscriber, hash: 252232923, hierarchicalHash: f08c4db}
+- {name: org.jwcarman.substrate.SubscriberConfig, hash: 351070626, hierarchicalHash: 14ece9a2}
+- {name: org.jwcarman.substrate.Subscription, hash: 3070110223, hierarchicalHash: b6fe2a0f}
+- {name: org.jwcarman.substrate.atom.Atom, hash: 3682069734, hierarchicalHash: db77ece6}
+- {name: org.jwcarman.substrate.atom.AtomAlreadyExistsException, hash: 1123357691, hierarchicalHash: 42f513fb}
+- {name: org.jwcarman.substrate.atom.AtomExpiredException, hash: 2137329926, hierarchicalHash: 7f651106}
+- {name: org.jwcarman.substrate.atom.AtomFactory, hash: 923763258, hierarchicalHash: 370f823a}
+- {name: org.jwcarman.substrate.atom.AtomNotFoundException, hash: 662309781, hierarchicalHash: 277a0b95}
+- {name: org.jwcarman.substrate.atom.Snapshot, hash: 3757809175, hierarchicalHash: dffb9e17}
+- {name: org.jwcarman.substrate.atom.package-info, hash: 692134921, hierarchicalHash: '29412409'}
+- {name: org.jwcarman.substrate.cassandra.CassandraAutoConfiguration, hash: 1516318934,
+  hierarchicalHash: 5a6130d6}
+- {name: org.jwcarman.substrate.cassandra.CassandraDisablePropertyTest, hash: 3810563912,
+  hierarchicalHash: e3209748}
+- {name: org.jwcarman.substrate.cassandra.CassandraDisablePropertyTest$MockCqlSessionConfiguration,
+  hash: 3915238133, hierarchicalHash: 1cc7e623d}
+- {name: org.jwcarman.substrate.cassandra.CassandraProperties, hash: 856396566, hierarchicalHash: 330b9316}
+- {name: org.jwcarman.substrate.cassandra.CassandraProperties$AtomProperties, hash: 1917838260,
+  hierarchicalHash: a55b76ca}
+- {name: org.jwcarman.substrate.cassandra.CassandraProperties$JournalProperties, hash: 3132822238,
+  hierarchicalHash: edc6a5f4}
+- {name: org.jwcarman.substrate.cassandra.CassandraTestContainer, hash: 4201956804,
+  hierarchicalHash: fa74c5c4}
+- {name: org.jwcarman.substrate.cassandra.atom.CassandraAtomAutoConfiguration, hash: 3735203615,
+  hierarchicalHash: dea2af1f}
+- {name: org.jwcarman.substrate.cassandra.atom.CassandraAtomAutoConfigurationTest, hash: 2653374427,
+  hierarchicalHash: 9e2747db}
+- {name: org.jwcarman.substrate.cassandra.atom.CassandraAtomAutoConfigurationTest$MockCqlSessionConfiguration,
+  hash: 1927535285, hierarchicalHash: 1110b2290}
+- {name: org.jwcarman.substrate.cassandra.atom.CassandraAtomSpi, hash: 732429448, hierarchicalHash: 678131f3}
+- {name: org.jwcarman.substrate.cassandra.atom.CassandraAtomSpiIT, hash: 489638748,
+  hierarchicalHash: 1d2f4b5c}
+- {name: org.jwcarman.substrate.cassandra.atom.CassandraAtomSpiTest, hash: 1227271900,
+  hierarchicalHash: 4926aedc}
+- {name: org.jwcarman.substrate.cassandra.journal.CassandraJournalAutoConfiguration,
+  hash: 2897731449, hierarchicalHash: acb7df79}
+- {name: org.jwcarman.substrate.cassandra.journal.CassandraJournalAutoConfigurationTest,
+  hash: 297034873, hierarchicalHash: 11b46479}
+- {name: org.jwcarman.substrate.cassandra.journal.CassandraJournalAutoConfigurationTest$MockCqlSessionConfiguration,
+  hash: 971367376, hierarchicalHash: 4b9a4849}
+- {name: org.jwcarman.substrate.cassandra.journal.CassandraJournalPropertiesTest, hash: 282237096,
+  hierarchicalHash: 10d298a8}
+- {name: org.jwcarman.substrate.cassandra.journal.CassandraJournalPropertiesTest$Config,
+  hash: 3549365396, hierarchicalHash: e4619d3c}
+- {name: org.jwcarman.substrate.cassandra.journal.CassandraJournalSpi, hash: 3709236408,
+  hierarchicalHash: e0985536}
+- {name: org.jwcarman.substrate.cassandra.journal.CassandraJournalSpiIT, hash: 4063274748,
+  hierarchicalHash: f230a6fc}
+- {name: org.jwcarman.substrate.cassandra.journal.CassandraJournalSpiTest, hash: 108511165,
+  hierarchicalHash: 677bfbd}
+- {name: org.jwcarman.substrate.core.atom.AbstractAtomSpi, hash: 1004090731, hierarchicalHash: 3bd9356b}
+- {name: org.jwcarman.substrate.core.atom.AtomContext, hash: 507635032, hierarchicalHash: 1e41e558}
+- {name: org.jwcarman.substrate.core.atom.AtomSpi, hash: 3232176789, hierarchicalHash: c0a71a95}
+- {name: org.jwcarman.substrate.core.atom.CasResult, hash: 2988381700, hierarchicalHash: b21f1604}
+- {name: org.jwcarman.substrate.core.atom.DefaultAtom, hash: 3144189124, hierarchicalHash: bb6884c4}
+- {name: org.jwcarman.substrate.core.atom.DefaultAtom$1, hash: 3696415812, hierarchicalHash: 197bb5908}
+- {name: org.jwcarman.substrate.core.atom.DefaultAtomFactory, hash: 3450104241, hierarchicalHash: cda469b1}
+- {name: org.jwcarman.substrate.core.atom.RawAtom, hash: 982568714, hierarchicalHash: 3a90cf0a}
+- {name: org.jwcarman.substrate.core.autoconfigure.SubstrateAutoConfiguration, hash: 3234316871,
+  hierarchicalHash: c0c7c247}
+- {name: org.jwcarman.substrate.core.autoconfigure.SubstrateProperties, hash: 1792952552,
+  hierarchicalHash: 6ade48e8}
+- {name: org.jwcarman.substrate.core.autoconfigure.SubstrateProperties$AtomProperties,
+  hash: 2665449531, hierarchicalHash: 109bdd123}
+- {name: org.jwcarman.substrate.core.autoconfigure.SubstrateProperties$JournalProperties,
+  hash: 3292310025, hierarchicalHash: 12f1af2f1}
+- {name: org.jwcarman.substrate.core.autoconfigure.SubstrateProperties$MailboxProperties,
+  hash: 1863356885, hierarchicalHash: d9eedabd}
+- {name: org.jwcarman.substrate.core.autoconfigure.SubstrateProperties$SubscriptionProperties,
+  hash: 444618880, hierarchicalHash: 855ea168}
+- {name: org.jwcarman.substrate.core.autoconfigure.SubstrateProperties$SweepProperties,
+  hash: 313802222, hierarchicalHash: 7d9286d6}
+- {name: org.jwcarman.substrate.core.journal.AbstractJournalSpi, hash: 58843262, hierarchicalHash: 381e07e}
+- {name: org.jwcarman.substrate.core.journal.DefaultJournal, hash: 658829156, hierarchicalHash: 2744ef64}
+- {name: org.jwcarman.substrate.core.journal.DefaultJournalFactory, hash: 381441302,
+  hierarchicalHash: 16bc5516}
+- {name: org.jwcarman.substrate.core.journal.JournalContext, hash: 2025051470, hierarchicalHash: 78b3d54e}
+- {name: org.jwcarman.substrate.core.journal.JournalLimits, hash: 3480697966, hierarchicalHash: cf773c6e}
+- {name: org.jwcarman.substrate.core.journal.JournalSpi, hash: 3516999473, hierarchicalHash: d1a12731}
+- {name: org.jwcarman.substrate.core.journal.RawJournalEntry, hash: 815621011, hierarchicalHash: 309d6393}
+- {name: org.jwcarman.substrate.core.lifecycle.ShutdownCoordinator, hash: 277454245,
+  hierarchicalHash: 10899da5}
+- {name: org.jwcarman.substrate.core.mailbox.AbstractMailboxSpi, hash: 746209109, hierarchicalHash: 2c7a3f55}
+- {name: org.jwcarman.substrate.core.mailbox.DefaultMailbox, hash: 2097475460, hierarchicalHash: 7d04ef84}
+- {name: org.jwcarman.substrate.core.mailbox.DefaultMailboxFactory, hash: 2068305122,
+  hierarchicalHash: 7b47d4e2}
+- {name: org.jwcarman.substrate.core.mailbox.MailboxContext, hash: 777554751, hierarchicalHash: 2e588b3f}
+- {name: org.jwcarman.substrate.core.mailbox.MailboxSpi, hash: 4195134276, hierarchicalHash: fa0cab44}
+- {name: org.jwcarman.substrate.core.memory.ExpiringEntry, hash: 1454121817, hierarchicalHash: 56ac2359}
+- {name: org.jwcarman.substrate.core.memory.atom.InMemoryAtomSpi, hash: 149232604, hierarchicalHash: 44be5147}
+- {name: org.jwcarman.substrate.core.memory.journal.InMemoryJournalSpi, hash: 100175333,
+  hierarchicalHash: 97a6e63}
+- {name: org.jwcarman.substrate.core.memory.journal.InMemoryJournalSpi$Active, hash: 2439891951,
+  hierarchicalHash: 976659d4}
+- {name: org.jwcarman.substrate.core.memory.journal.InMemoryJournalSpi$BoundedEntryList,
+  hash: 535727385, hierarchicalHash: 25e71afe}
+- {name: org.jwcarman.substrate.core.memory.journal.InMemoryJournalSpi$Completed, hash: 1544874454,
+  hierarchicalHash: 620d77bb}
+- {name: org.jwcarman.substrate.core.memory.journal.InMemoryJournalSpi$State, hash: 3148674361,
+  hierarchicalHash: c1a5831e}
+- {name: org.jwcarman.substrate.core.memory.journal.InMemoryJournalSpi$TimedEntry, hash: 2512653036,
+  hierarchicalHash: 9bbc98d1}
+- {name: org.jwcarman.substrate.core.memory.mailbox.InMemoryMailboxSpi, hash: 2400925360,
+  hierarchicalHash: bb957605}
+- {name: org.jwcarman.substrate.core.memory.notifier.InMemoryNotifier, hash: 449802241,
+  hierarchicalHash: 1acf7001}
+- {name: org.jwcarman.substrate.core.notifier.DefaultNotifier, hash: 3310636178, hierarchicalHash: c5544c92}
+- {name: org.jwcarman.substrate.core.notifier.DefaultNotifier$1, hash: 2057429459, hierarchicalHash: 13ff62e65}
+- {name: org.jwcarman.substrate.core.notifier.EventType, hash: 381034034, hierarchicalHash: 16b61e32}
+- {name: org.jwcarman.substrate.core.notifier.Notification, hash: 1700499552, hierarchicalHash: 655b9060}
+- {name: org.jwcarman.substrate.core.notifier.Notification$Changed, hash: 2963377049,
+  hierarchicalHash: 115fd1bf9}
+- {name: org.jwcarman.substrate.core.notifier.Notification$Completed, hash: 3246690682,
+  hierarchicalHash: 126e021da}
+- {name: org.jwcarman.substrate.core.notifier.Notification$Deleted, hash: 1374850093,
+  hierarchicalHash: b74e1c8d}
+- {name: org.jwcarman.substrate.core.notifier.Notifier, hash: 2100949554, hierarchicalHash: 7d39f232}
+- {name: org.jwcarman.substrate.core.notifier.NotifierSpi, hash: 3573974693, hierarchicalHash: d50686a5}
+- {name: org.jwcarman.substrate.core.notifier.NotifierSubscription, hash: 1858226285,
+  hierarchicalHash: 6ec2486d}
+- {name: org.jwcarman.substrate.core.notifier.PrimitiveType, hash: 684402980, hierarchicalHash: 28cb2924}
+- {name: org.jwcarman.substrate.core.notifier.RawNotification, hash: 340984305, hierarchicalHash: 145301f1}
+- {name: org.jwcarman.substrate.core.notifier.SubstrateRuntimeHints, hash: 2128963391,
+  hierarchicalHash: 7ee5673f}
+- {name: org.jwcarman.substrate.core.subscription.AbstractHandoff, hash: 2064649367,
+  hierarchicalHash: 7b100c97}
+- {name: org.jwcarman.substrate.core.subscription.BoundedQueueHandoff, hash: 2903820927,
+  hierarchicalHash: 12824d716}
+- {name: org.jwcarman.substrate.core.subscription.CallbackPumpSubscription, hash: 1736501432,
+  hierarchicalHash: 6780e8b8}
+- {name: org.jwcarman.substrate.core.subscription.ConfiguredSubscriber, hash: 2835851668,
+  hierarchicalHash: a907a994}
+- {name: org.jwcarman.substrate.core.subscription.DefaultBlockingSubscription, hash: 403574425,
+  hierarchicalHash: 180e0e99}
+- {name: org.jwcarman.substrate.core.subscription.DefaultSubscriberBuilder, hash: 860208998,
+  hierarchicalHash: 3345bf66}
+- {name: org.jwcarman.substrate.core.subscription.FeederSupport, hash: 2696983991, hierarchicalHash: a0c0b5b7}
+- {name: org.jwcarman.substrate.core.subscription.FeederSupport$FeederStep, hash: 1662090088,
+  hierarchicalHash: 103d2311f}
+- {name: org.jwcarman.substrate.core.subscription.Handoff, hash: 4221607992, hierarchicalHash: fba0a038}
+- {name: org.jwcarman.substrate.core.subscription.SingleSlotHandoff, hash: 3596312641,
+  hierarchicalHash: 1516b6cd8}
+- {name: org.jwcarman.substrate.core.sweep.Sweepable, hash: 2100834830, hierarchicalHash: 7d38320e}
+- {name: org.jwcarman.substrate.core.sweep.Sweeper, hash: 2430362637, hierarchicalHash: 90dc640d}
+- {name: org.jwcarman.substrate.core.transform.PayloadTransformer, hash: 3096022893,
+  hierarchicalHash: b8898f6d}
+- {name: org.jwcarman.substrate.core.transform.PayloadTransformer$1, hash: 703175323,
+  hierarchicalHash: e2732a08}
+- {name: org.jwcarman.substrate.core.ttl.TtlBounds, hash: 2771437166, hierarchicalHash: a530c66e}
+- {name: org.jwcarman.substrate.journal.Journal, hash: 4070931754, hierarchicalHash: f2a57d2a}
+- {name: org.jwcarman.substrate.journal.JournalAlreadyExistsException, hash: 3845856199,
+  hierarchicalHash: e53b1bc7}
+- {name: org.jwcarman.substrate.journal.JournalCompletedException, hash: 3600553993,
+  hierarchicalHash: d69c1809}
+- {name: org.jwcarman.substrate.journal.JournalEntry, hash: 3600544563, hierarchicalHash: d69bf333}
+- {name: org.jwcarman.substrate.journal.JournalExpiredException, hash: 4239202512, hierarchicalHash: fcad18d0}
+- {name: org.jwcarman.substrate.journal.JournalFactory, hash: 2273413897, hierarchicalHash: 87818b09}
+- {name: org.jwcarman.substrate.journal.JournalNotFoundException, hash: 804983653, hierarchicalHash: 2ffb1365}
+- {name: org.jwcarman.substrate.journal.package-info, hash: 3500549462, hierarchicalHash: d0a62556}
+- {name: org.jwcarman.substrate.mailbox.Mailbox, hash: 4269411997, hierarchicalHash: fe7a0e9d}
+- {name: org.jwcarman.substrate.mailbox.MailboxExpiredException, hash: 255858802, hierarchicalHash: f401872}
+- {name: org.jwcarman.substrate.mailbox.MailboxFactory, hash: 3499328958, hierarchicalHash: d09385be}
+- {name: org.jwcarman.substrate.mailbox.MailboxFullException, hash: 1849300356, hierarchicalHash: 6e3a1584}
+- {name: org.jwcarman.substrate.mailbox.MailboxNotFoundException, hash: 1221726985,
+  hierarchicalHash: 48d21309}
+- {name: org.jwcarman.substrate.mailbox.package-info, hash: 3399755079, hierarchicalHash: caa42547}
+- {name: org.jwcarman.substrate.package-info, hash: 884744740, hierarchicalHash: 34bc2224}
+files:
+- name: CassandraAtomAutoConfiguration.java
+  classes:
+  - name: org.jwcarman.substrate.cassandra.atom.CassandraAtomAutoConfiguration
+    mutants:
+    - line: 46
+      method: cassandraAtom
+      methodDesc: (Lcom/datastax/oss/driver/api/core/CqlSession;Lorg/jwcarman/substrate/cassandra/CassandraProperties;)Lorg/jwcarman/substrate/cassandra/atom/CassandraAtomSpi;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [21]
+      status: SURVIVED
+      coveringTestClasses: [org.jwcarman.substrate.cassandra.CassandraDisablePropertyTest,
+        org.jwcarman.substrate.cassandra.atom.CassandraAtomAutoConfigurationTest]
+    - line: 46
+      method: cassandraAtom
+      methodDesc: (Lcom/datastax/oss/driver/api/core/CqlSession;Lorg/jwcarman/substrate/cassandra/CassandraProperties;)Lorg/jwcarman/substrate/cassandra/atom/CassandraAtomSpi;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
+      indexes: [21]
+      status: SURVIVED
+      coveringTestClasses: [org.jwcarman.substrate.cassandra.CassandraDisablePropertyTest,
+        org.jwcarman.substrate.cassandra.atom.CassandraAtomAutoConfigurationTest]
+    - line: 47
+      method: cassandraAtom
+      methodDesc: (Lcom/datastax/oss/driver/api/core/CqlSession;Lorg/jwcarman/substrate/cassandra/CassandraProperties;)Lorg/jwcarman/substrate/cassandra/atom/CassandraAtomSpi;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
+      indexes: [25]
+      status: SURVIVED
+      coveringTestClasses: [org.jwcarman.substrate.cassandra.CassandraDisablePropertyTest,
+        org.jwcarman.substrate.cassandra.atom.CassandraAtomAutoConfigurationTest]
+    - line: 50
+      method: cassandraAtom
+      methodDesc: (Lcom/datastax/oss/driver/api/core/CqlSession;Lorg/jwcarman/substrate/cassandra/CassandraProperties;)Lorg/jwcarman/substrate/cassandra/atom/CassandraAtomSpi;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
+      indexes: [30]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.cassandra.atom.CassandraAtomAutoConfigurationTest.[engine:junit-jupiter]/[class:org.jwcarman.substrate.cassandra.atom.CassandraAtomAutoConfigurationTest]/[method:cassandraAtomSuppressesInMemoryFallback()]
+      killingTestClass: org.jwcarman.substrate.cassandra.atom.CassandraAtomAutoConfigurationTest
+      coveringTestClasses: [org.jwcarman.substrate.cassandra.CassandraDisablePropertyTest,
+        org.jwcarman.substrate.cassandra.atom.CassandraAtomAutoConfigurationTest]
+- name: CassandraAtomSpi.java
+  classes:
+  - name: org.jwcarman.substrate.cassandra.atom.CassandraAtomSpi
+    mutants:
+    - line: 124
+      method: create
+      methodDesc: (Ljava/lang/String;[BLjava/lang/String;Ljava/time/Duration;)V
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [40]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.cassandra.atom.CassandraAtomSpiTest.[engine:junit-jupiter]/[class:org.jwcarman.substrate.cassandra.atom.CassandraAtomSpiTest]/[method:createThrowsWhenAlreadyExists()]
+      killingTestClass: org.jwcarman.substrate.cassandra.atom.CassandraAtomSpiTest
+      coveringTestClasses: [org.jwcarman.substrate.cassandra.atom.CassandraAtomSpiIT,
+        org.jwcarman.substrate.cassandra.atom.CassandraAtomSpiTest]
+    - line: 124
+      method: create
+      methodDesc: (Ljava/lang/String;[BLjava/lang/String;Ljava/time/Duration;)V
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [44]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.cassandra.atom.CassandraAtomSpiTest.[engine:junit-jupiter]/[class:org.jwcarman.substrate.cassandra.atom.CassandraAtomSpiTest]/[method:createThrowsWhenAlreadyExists()]
+      killingTestClass: org.jwcarman.substrate.cassandra.atom.CassandraAtomSpiTest
+      coveringTestClasses: [org.jwcarman.substrate.cassandra.atom.CassandraAtomSpiIT,
+        org.jwcarman.substrate.cassandra.atom.CassandraAtomSpiTest]
+    - line: 132
+      method: read
+      methodDesc: (Ljava/lang/String;)Ljava/util/Optional;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [21]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.cassandra.atom.CassandraAtomSpiTest.[engine:junit-jupiter]/[class:org.jwcarman.substrate.cassandra.atom.CassandraAtomSpiTest]/[method:readReturnsEmptyWhenRowIsNull()]
+      killingTestClass: org.jwcarman.substrate.cassandra.atom.CassandraAtomSpiTest
+      coveringTestClasses: [org.jwcarman.substrate.cassandra.atom.CassandraAtomSpiIT,
+        org.jwcarman.substrate.cassandra.atom.CassandraAtomSpiTest]
+    - line: 132
+      method: read
+      methodDesc: (Ljava/lang/String;)Ljava/util/Optional;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
+      indexes: [21]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.cassandra.atom.CassandraAtomSpiTest.[engine:junit-jupiter]/[class:org.jwcarman.substrate.cassandra.atom.CassandraAtomSpiTest]/[method:readReturnsAtomWhenRowExists()]
+      killingTestClass: org.jwcarman.substrate.cassandra.atom.CassandraAtomSpiTest
+      coveringTestClasses: [org.jwcarman.substrate.cassandra.atom.CassandraAtomSpiIT,
+        org.jwcarman.substrate.cassandra.atom.CassandraAtomSpiTest]
+    - line: 136
+      method: read
+      methodDesc: (Ljava/lang/String;)Ljava/util/Optional;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [36]
+      status: SURVIVED
+      coveringTestClasses: [org.jwcarman.substrate.cassandra.atom.CassandraAtomSpiIT,
+        org.jwcarman.substrate.cassandra.atom.CassandraAtomSpiTest]
+    - line: 136
+      method: read
+      methodDesc: (Ljava/lang/String;)Ljava/util/Optional;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
+      indexes: [36]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.cassandra.atom.CassandraAtomSpiTest.[engine:junit-jupiter]/[class:org.jwcarman.substrate.cassandra.atom.CassandraAtomSpiTest]/[method:readReturnsAtomWhenRowExists()]
+      killingTestClass: org.jwcarman.substrate.cassandra.atom.CassandraAtomSpiTest
+      coveringTestClasses: [org.jwcarman.substrate.cassandra.atom.CassandraAtomSpiIT,
+        org.jwcarman.substrate.cassandra.atom.CassandraAtomSpiTest]
+    - line: 139
+      method: read
+      methodDesc: (Ljava/lang/String;)Ljava/util/Optional;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator
+      indexes: [53]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.cassandra.atom.CassandraAtomSpiTest.[engine:junit-jupiter]/[class:org.jwcarman.substrate.cassandra.atom.CassandraAtomSpiTest]/[method:readReturnsAtomWhenRowExists()]
+      killingTestClass: org.jwcarman.substrate.cassandra.atom.CassandraAtomSpiTest
+      coveringTestClasses: [org.jwcarman.substrate.cassandra.atom.CassandraAtomSpiIT,
+        org.jwcarman.substrate.cassandra.atom.CassandraAtomSpiTest]
+    - line: 148
+      method: set
+      methodDesc: (Ljava/lang/String;[BLjava/lang/String;Ljava/time/Duration;)Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [40]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.cassandra.atom.CassandraAtomSpiTest.[engine:junit-jupiter]/[class:org.jwcarman.substrate.cassandra.atom.CassandraAtomSpiTest]/[method:setExecutesPreparedStatement()]
+      killingTestClass: org.jwcarman.substrate.cassandra.atom.CassandraAtomSpiTest
+      coveringTestClasses: [org.jwcarman.substrate.cassandra.atom.CassandraAtomSpiIT,
+        org.jwcarman.substrate.cassandra.atom.CassandraAtomSpiTest]
+    - line: 148
+      method: set
+      methodDesc: (Ljava/lang/String;[BLjava/lang/String;Ljava/time/Duration;)Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
+      indexes: [40]
+      status: SURVIVED
+      coveringTestClasses: [org.jwcarman.substrate.cassandra.atom.CassandraAtomSpiIT,
+        org.jwcarman.substrate.cassandra.atom.CassandraAtomSpiTest]
+    - line: 148
+      method: set
+      methodDesc: (Ljava/lang/String;[BLjava/lang/String;Ljava/time/Duration;)Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [44]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.cassandra.atom.CassandraAtomSpiTest.[engine:junit-jupiter]/[class:org.jwcarman.substrate.cassandra.atom.CassandraAtomSpiTest]/[method:setExecutesPreparedStatement()]
+      killingTestClass: org.jwcarman.substrate.cassandra.atom.CassandraAtomSpiTest
+      coveringTestClasses: [org.jwcarman.substrate.cassandra.atom.CassandraAtomSpiIT,
+        org.jwcarman.substrate.cassandra.atom.CassandraAtomSpiTest]
+    - line: 148
+      method: set
+      methodDesc: (Ljava/lang/String;[BLjava/lang/String;Ljava/time/Duration;)Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
+      indexes: [44]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.cassandra.atom.CassandraAtomSpiIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.cassandra.atom.CassandraAtomSpiIT]/[method:setReturnsFalseForAbsentKey()]
+      killingTestClass: org.jwcarman.substrate.cassandra.atom.CassandraAtomSpiIT
+      coveringTestClasses: [org.jwcarman.substrate.cassandra.atom.CassandraAtomSpiIT,
+        org.jwcarman.substrate.cassandra.atom.CassandraAtomSpiTest]
+    - line: 148
+      method: set
+      methodDesc: (Ljava/lang/String;[BLjava/lang/String;Ljava/time/Duration;)Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanTrueReturnValsMutator
+      indexes: [52]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.cassandra.atom.CassandraAtomSpiIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.cassandra.atom.CassandraAtomSpiIT]/[method:setReturnsFalseForAbsentKey()]
+      killingTestClass: org.jwcarman.substrate.cassandra.atom.CassandraAtomSpiIT
+      coveringTestClasses: [org.jwcarman.substrate.cassandra.atom.CassandraAtomSpiIT,
+        org.jwcarman.substrate.cassandra.atom.CassandraAtomSpiTest]
+    - line: 160
+      method: compareAndSet
+      methodDesc: (Ljava/lang/String;Ljava/lang/String;[BLjava/lang/String;Ljava/time/Duration;)Lorg/jwcarman/substrate/core/atom/CasResult;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [48]
+      status: SURVIVED
+      coveringTestClasses: [org.jwcarman.substrate.cassandra.atom.CassandraAtomSpiIT]
+    - line: 160
+      method: compareAndSet
+      methodDesc: (Ljava/lang/String;Ljava/lang/String;[BLjava/lang/String;Ljava/time/Duration;)Lorg/jwcarman/substrate/core/atom/CasResult;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
+      indexes: [48]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.cassandra.atom.CassandraAtomSpiIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.cassandra.atom.CassandraAtomSpiIT]/[method:compareAndSetCommitsWhenTokenMatches()]
+      killingTestClass: org.jwcarman.substrate.cassandra.atom.CassandraAtomSpiIT
+      coveringTestClasses: [org.jwcarman.substrate.cassandra.atom.CassandraAtomSpiIT]
+    - line: 161
+      method: compareAndSet
+      methodDesc: (Ljava/lang/String;Ljava/lang/String;[BLjava/lang/String;Ljava/time/Duration;)Lorg/jwcarman/substrate/core/atom/CasResult;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
+      indexes: [52]
+      status: NO_COVERAGE
+      coveringTestClasses: []
+    - line: 163
+      method: compareAndSet
+      methodDesc: (Ljava/lang/String;Ljava/lang/String;[BLjava/lang/String;Ljava/time/Duration;)Lorg/jwcarman/substrate/core/atom/CasResult;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [59]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.cassandra.atom.CassandraAtomSpiIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.cassandra.atom.CassandraAtomSpiIT]/[method:compareAndSetCommitsWhenTokenMatches()]
+      killingTestClass: org.jwcarman.substrate.cassandra.atom.CassandraAtomSpiIT
+      coveringTestClasses: [org.jwcarman.substrate.cassandra.atom.CassandraAtomSpiIT]
+    - line: 163
+      method: compareAndSet
+      methodDesc: (Ljava/lang/String;Ljava/lang/String;[BLjava/lang/String;Ljava/time/Duration;)Lorg/jwcarman/substrate/core/atom/CasResult;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
+      indexes: [59]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.cassandra.atom.CassandraAtomSpiIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.cassandra.atom.CassandraAtomSpiIT]/[method:compareAndSetReportsAbsentForNeverCreatedAtom()]
+      killingTestClass: org.jwcarman.substrate.cassandra.atom.CassandraAtomSpiIT
+      coveringTestClasses: [org.jwcarman.substrate.cassandra.atom.CassandraAtomSpiIT]
+    - line: 164
+      method: compareAndSet
+      methodDesc: (Ljava/lang/String;Ljava/lang/String;[BLjava/lang/String;Ljava/time/Duration;)Lorg/jwcarman/substrate/core/atom/CasResult;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
+      indexes: [63]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.cassandra.atom.CassandraAtomSpiIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.cassandra.atom.CassandraAtomSpiIT]/[method:compareAndSetCommitsWhenTokenMatches()]
+      killingTestClass: org.jwcarman.substrate.cassandra.atom.CassandraAtomSpiIT
+      coveringTestClasses: [org.jwcarman.substrate.cassandra.atom.CassandraAtomSpiIT]
+    - line: 166
+      method: compareAndSet
+      methodDesc: (Ljava/lang/String;Ljava/lang/String;[BLjava/lang/String;Ljava/time/Duration;)Lorg/jwcarman/substrate/core/atom/CasResult;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [71]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.cassandra.atom.CassandraAtomSpiIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.cassandra.atom.CassandraAtomSpiIT]/[method:compareAndSetReportsAbsentForNeverCreatedAtom()]
+      killingTestClass: org.jwcarman.substrate.cassandra.atom.CassandraAtomSpiIT
+      coveringTestClasses: [org.jwcarman.substrate.cassandra.atom.CassandraAtomSpiIT]
+    - line: 166
+      method: compareAndSet
+      methodDesc: (Ljava/lang/String;Ljava/lang/String;[BLjava/lang/String;Ljava/time/Duration;)Lorg/jwcarman/substrate/core/atom/CasResult;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
+      indexes: [71]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.cassandra.atom.CassandraAtomSpiIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.cassandra.atom.CassandraAtomSpiIT]/[method:compareAndSetReportsMismatchAndLeavesValueUntouched()]
+      killingTestClass: org.jwcarman.substrate.cassandra.atom.CassandraAtomSpiIT
+      coveringTestClasses: [org.jwcarman.substrate.cassandra.atom.CassandraAtomSpiIT]
+    - line: 167
+      method: compareAndSet
+      methodDesc: (Ljava/lang/String;Ljava/lang/String;[BLjava/lang/String;Ljava/time/Duration;)Lorg/jwcarman/substrate/core/atom/CasResult;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
+      indexes: [75]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.cassandra.atom.CassandraAtomSpiIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.cassandra.atom.CassandraAtomSpiIT]/[method:compareAndSetReportsAbsentForNeverCreatedAtom()]
+      killingTestClass: org.jwcarman.substrate.cassandra.atom.CassandraAtomSpiIT
+      coveringTestClasses: [org.jwcarman.substrate.cassandra.atom.CassandraAtomSpiIT]
+    - line: 169
+      method: compareAndSet
+      methodDesc: (Ljava/lang/String;Ljava/lang/String;[BLjava/lang/String;Ljava/time/Duration;)Lorg/jwcarman/substrate/core/atom/CasResult;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [82]
+      status: SURVIVED
+      coveringTestClasses: [org.jwcarman.substrate.cassandra.atom.CassandraAtomSpiIT]
+    - line: 169
+      method: compareAndSet
+      methodDesc: (Ljava/lang/String;Ljava/lang/String;[BLjava/lang/String;Ljava/time/Duration;)Lorg/jwcarman/substrate/core/atom/CasResult;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
+      indexes: [82]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.cassandra.atom.CassandraAtomSpiIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.cassandra.atom.CassandraAtomSpiIT]/[method:compareAndSetReportsMismatchAndLeavesValueUntouched()]
+      killingTestClass: org.jwcarman.substrate.cassandra.atom.CassandraAtomSpiIT
+      coveringTestClasses: [org.jwcarman.substrate.cassandra.atom.CassandraAtomSpiIT]
+    - line: 169
+      method: compareAndSet
+      methodDesc: (Ljava/lang/String;Ljava/lang/String;[BLjava/lang/String;Ljava/time/Duration;)Lorg/jwcarman/substrate/core/atom/CasResult;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
+      indexes: [90]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.cassandra.atom.CassandraAtomSpiIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.cassandra.atom.CassandraAtomSpiIT]/[method:compareAndSetReportsMismatchAndLeavesValueUntouched()]
+      killingTestClass: org.jwcarman.substrate.cassandra.atom.CassandraAtomSpiIT
+      coveringTestClasses: [org.jwcarman.substrate.cassandra.atom.CassandraAtomSpiIT]
+    - line: 175
+      method: touch
+      methodDesc: (Ljava/lang/String;Ljava/time/Duration;)Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [21]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.cassandra.atom.CassandraAtomSpiIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.cassandra.atom.CassandraAtomSpiIT]/[method:touchReturnsFalseForAbsentKey()]
+      killingTestClass: org.jwcarman.substrate.cassandra.atom.CassandraAtomSpiIT
+      coveringTestClasses: [org.jwcarman.substrate.cassandra.atom.CassandraAtomSpiIT]
+    - line: 175
+      method: touch
+      methodDesc: (Ljava/lang/String;Ljava/time/Duration;)Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
+      indexes: [21]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.cassandra.atom.CassandraAtomSpiIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.cassandra.atom.CassandraAtomSpiIT]/[method:touchExtendsExistingAtom()]
+      killingTestClass: org.jwcarman.substrate.cassandra.atom.CassandraAtomSpiIT
+      coveringTestClasses: [org.jwcarman.substrate.cassandra.atom.CassandraAtomSpiIT]
+    - line: 176
+      method: touch
+      methodDesc: (Ljava/lang/String;Ljava/time/Duration;)Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanTrueReturnValsMutator
+      indexes: [25]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.cassandra.atom.CassandraAtomSpiIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.cassandra.atom.CassandraAtomSpiIT]/[method:touchReturnsFalseForAbsentKey()]
+      killingTestClass: org.jwcarman.substrate.cassandra.atom.CassandraAtomSpiIT
+      coveringTestClasses: [org.jwcarman.substrate.cassandra.atom.CassandraAtomSpiIT]
+    - line: 179
+      method: touch
+      methodDesc: (Ljava/lang/String;Ljava/time/Duration;)Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [36]
+      status: SURVIVED
+      coveringTestClasses: [org.jwcarman.substrate.cassandra.atom.CassandraAtomSpiIT]
+    - line: 179
+      method: touch
+      methodDesc: (Ljava/lang/String;Ljava/time/Duration;)Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
+      indexes: [36]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.cassandra.atom.CassandraAtomSpiIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.cassandra.atom.CassandraAtomSpiIT]/[method:touchExtendsExistingAtom()]
+      killingTestClass: org.jwcarman.substrate.cassandra.atom.CassandraAtomSpiIT
+      coveringTestClasses: [org.jwcarman.substrate.cassandra.atom.CassandraAtomSpiIT]
+    - line: 180
+      method: touch
+      methodDesc: (Ljava/lang/String;Ljava/time/Duration;)Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanTrueReturnValsMutator
+      indexes: [40]
+      status: NO_COVERAGE
+      coveringTestClasses: []
+    - line: 185
+      method: touch
+      methodDesc: (Ljava/lang/String;Ljava/time/Duration;)Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [88]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.cassandra.atom.CassandraAtomSpiIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.cassandra.atom.CassandraAtomSpiIT]/[method:touchExtendsExistingAtom()]
+      killingTestClass: org.jwcarman.substrate.cassandra.atom.CassandraAtomSpiIT
+      coveringTestClasses: [org.jwcarman.substrate.cassandra.atom.CassandraAtomSpiIT]
+    - line: 185
+      method: touch
+      methodDesc: (Ljava/lang/String;Ljava/time/Duration;)Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
+      indexes: [88]
+      status: SURVIVED
+      coveringTestClasses: [org.jwcarman.substrate.cassandra.atom.CassandraAtomSpiIT]
+    - line: 185
+      method: touch
+      methodDesc: (Ljava/lang/String;Ljava/time/Duration;)Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [92]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.cassandra.atom.CassandraAtomSpiIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.cassandra.atom.CassandraAtomSpiIT]/[method:touchExtendsExistingAtom()]
+      killingTestClass: org.jwcarman.substrate.cassandra.atom.CassandraAtomSpiIT
+      coveringTestClasses: [org.jwcarman.substrate.cassandra.atom.CassandraAtomSpiIT]
+    - line: 185
+      method: touch
+      methodDesc: (Ljava/lang/String;Ljava/time/Duration;)Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
+      indexes: [92]
+      status: SURVIVED
+      coveringTestClasses: [org.jwcarman.substrate.cassandra.atom.CassandraAtomSpiIT]
+    - line: 185
+      method: touch
+      methodDesc: (Ljava/lang/String;Ljava/time/Duration;)Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanTrueReturnValsMutator
+      indexes: [100]
+      status: SURVIVED
+      coveringTestClasses: [org.jwcarman.substrate.cassandra.atom.CassandraAtomSpiIT]
+    - line: 196
+      method: exists
+      methodDesc: (Ljava/lang/String;)Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [21]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.cassandra.atom.CassandraAtomSpiIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.cassandra.atom.CassandraAtomSpiIT]/[method:existsReturnsTrueAfterCreate()]
+      killingTestClass: org.jwcarman.substrate.cassandra.atom.CassandraAtomSpiIT
+      coveringTestClasses: [org.jwcarman.substrate.cassandra.atom.CassandraAtomSpiIT]
+    - line: 196
+      method: exists
+      methodDesc: (Ljava/lang/String;)Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
+      indexes: [21]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.cassandra.atom.CassandraAtomSpiIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.cassandra.atom.CassandraAtomSpiIT]/[method:existsReturnsFalseForNeverCreatedKey()]
+      killingTestClass: org.jwcarman.substrate.cassandra.atom.CassandraAtomSpiIT
+      coveringTestClasses: [org.jwcarman.substrate.cassandra.atom.CassandraAtomSpiIT]
+    - line: 196
+      method: exists
+      methodDesc: (Ljava/lang/String;)Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [25]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.cassandra.atom.CassandraAtomSpiIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.cassandra.atom.CassandraAtomSpiIT]/[method:existsReturnsTrueAfterCreate()]
+      killingTestClass: org.jwcarman.substrate.cassandra.atom.CassandraAtomSpiIT
+      coveringTestClasses: [org.jwcarman.substrate.cassandra.atom.CassandraAtomSpiIT]
+    - line: 196
+      method: exists
+      methodDesc: (Ljava/lang/String;)Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
+      indexes: [25]
+      status: SURVIVED
+      coveringTestClasses: [org.jwcarman.substrate.cassandra.atom.CassandraAtomSpiIT]
+    - line: 196
+      method: exists
+      methodDesc: (Ljava/lang/String;)Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanTrueReturnValsMutator
+      indexes: [33]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.cassandra.atom.CassandraAtomSpiIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.cassandra.atom.CassandraAtomSpiIT]/[method:existsReturnsFalseForNeverCreatedKey()]
+      killingTestClass: org.jwcarman.substrate.cassandra.atom.CassandraAtomSpiIT
+      coveringTestClasses: [org.jwcarman.substrate.cassandra.atom.CassandraAtomSpiIT]
+    - line: 200
+      method: ttlSeconds
+      methodDesc: (Ljava/time/Duration;)I
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.PrimitiveReturnsMutator
+      indexes: [8]
+      status: TIMED_OUT
+      coveringTestClasses: [org.jwcarman.substrate.cassandra.atom.CassandraAtomSpiIT,
+        org.jwcarman.substrate.cassandra.atom.CassandraAtomSpiTest]
+    - line: 206
+      method: toByteArray
+      methodDesc: (Ljava/nio/ByteBuffer;)[B
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
+      indexes: [16]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.cassandra.atom.CassandraAtomSpiTest.[engine:junit-jupiter]/[class:org.jwcarman.substrate.cassandra.atom.CassandraAtomSpiTest]/[method:readReturnsAtomWhenRowExists()]
+      killingTestClass: org.jwcarman.substrate.cassandra.atom.CassandraAtomSpiTest
+      coveringTestClasses: [org.jwcarman.substrate.cassandra.atom.CassandraAtomSpiIT,
+        org.jwcarman.substrate.cassandra.atom.CassandraAtomSpiTest]
+    - line: 210
+      method: q
+      methodDesc: (Ljava/lang/String;)Ljava/lang/String;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator
+      indexes: [5]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.cassandra.atom.CassandraAtomSpiIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.cassandra.atom.CassandraAtomSpiIT]
+      coveringTestClasses: [org.jwcarman.substrate.cassandra.CassandraDisablePropertyTest,
+        org.jwcarman.substrate.cassandra.atom.CassandraAtomAutoConfigurationTest,
+        org.jwcarman.substrate.cassandra.atom.CassandraAtomSpiIT, org.jwcarman.substrate.cassandra.atom.CassandraAtomSpiTest]
+- name: CassandraJournalAutoConfiguration.java
+  classes:
+  - name: org.jwcarman.substrate.cassandra.journal.CassandraJournalAutoConfiguration
+    mutants:
+    - line: 51
+      method: cassandraJournal
+      methodDesc: (Lcom/datastax/oss/driver/api/core/CqlSession;Lorg/jwcarman/substrate/cassandra/CassandraProperties;)Lorg/jwcarman/substrate/cassandra/journal/CassandraJournalSpi;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [28]
+      status: SURVIVED
+      coveringTestClasses: [org.jwcarman.substrate.cassandra.CassandraDisablePropertyTest,
+        org.jwcarman.substrate.cassandra.journal.CassandraJournalAutoConfigurationTest]
+    - line: 51
+      method: cassandraJournal
+      methodDesc: (Lcom/datastax/oss/driver/api/core/CqlSession;Lorg/jwcarman/substrate/cassandra/CassandraProperties;)Lorg/jwcarman/substrate/cassandra/journal/CassandraJournalSpi;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
+      indexes: [28]
+      status: SURVIVED
+      coveringTestClasses: [org.jwcarman.substrate.cassandra.CassandraDisablePropertyTest,
+        org.jwcarman.substrate.cassandra.journal.CassandraJournalAutoConfigurationTest]
+    - line: 52
+      method: cassandraJournal
+      methodDesc: (Lcom/datastax/oss/driver/api/core/CqlSession;Lorg/jwcarman/substrate/cassandra/CassandraProperties;)Lorg/jwcarman/substrate/cassandra/journal/CassandraJournalSpi;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
+      indexes: [32]
+      status: SURVIVED
+      coveringTestClasses: [org.jwcarman.substrate.cassandra.CassandraDisablePropertyTest,
+        org.jwcarman.substrate.cassandra.journal.CassandraJournalAutoConfigurationTest]
+    - line: 55
+      method: cassandraJournal
+      methodDesc: (Lcom/datastax/oss/driver/api/core/CqlSession;Lorg/jwcarman/substrate/cassandra/CassandraProperties;)Lorg/jwcarman/substrate/cassandra/journal/CassandraJournalSpi;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
+      indexes: [37]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.cassandra.journal.CassandraJournalAutoConfigurationTest.[engine:junit-jupiter]/[class:org.jwcarman.substrate.cassandra.journal.CassandraJournalAutoConfigurationTest]/[method:cassandraJournalSuppressesInMemoryFallback()]
+      killingTestClass: org.jwcarman.substrate.cassandra.journal.CassandraJournalAutoConfigurationTest
+      coveringTestClasses: [org.jwcarman.substrate.cassandra.CassandraDisablePropertyTest,
+        org.jwcarman.substrate.cassandra.journal.CassandraJournalAutoConfigurationTest]
+- name: CassandraJournalSpi.java
+  classes:
+  - name: org.jwcarman.substrate.cassandra.journal.CassandraJournalSpi
+    mutants:
+    - line: 159
+      method: append
+      methodDesc: (Ljava/lang/String;[BLjava/time/Duration;)Ljava/lang/String;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [17]
+      status: SURVIVED
+      coveringTestClasses: [org.jwcarman.substrate.cassandra.journal.CassandraJournalSpiIT,
+        org.jwcarman.substrate.cassandra.journal.CassandraJournalSpiTest]
+    - line: 159
+      method: append
+      methodDesc: (Ljava/lang/String;[BLjava/time/Duration;)Ljava/lang/String;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
+      indexes: [17]
+      status: SURVIVED
+      coveringTestClasses: [org.jwcarman.substrate.cassandra.journal.CassandraJournalSpiIT,
+        org.jwcarman.substrate.cassandra.journal.CassandraJournalSpiTest]
+    - line: 160
+      method: append
+      methodDesc: (Ljava/lang/String;[BLjava/time/Duration;)Ljava/lang/String;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [30]
+      status: SURVIVED
+      coveringTestClasses: [org.jwcarman.substrate.cassandra.journal.CassandraJournalSpiIT,
+        org.jwcarman.substrate.cassandra.journal.CassandraJournalSpiTest]
+    - line: 160
+      method: append
+      methodDesc: (Ljava/lang/String;[BLjava/time/Duration;)Ljava/lang/String;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [33]
+      status: SURVIVED
+      coveringTestClasses: [org.jwcarman.substrate.cassandra.journal.CassandraJournalSpiIT,
+        org.jwcarman.substrate.cassandra.journal.CassandraJournalSpiTest]
+    - line: 168
+      method: append
+      methodDesc: (Ljava/lang/String;[BLjava/time/Duration;)Ljava/lang/String;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator
+      indexes: [108]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.cassandra.journal.CassandraJournalSpiTest.[engine:junit-jupiter]/[class:org.jwcarman.substrate.cassandra.journal.CassandraJournalSpiTest]/[method:appendReturnsTimeuuidId()]
+      killingTestClass: org.jwcarman.substrate.cassandra.journal.CassandraJournalSpiTest
+      coveringTestClasses: [org.jwcarman.substrate.cassandra.journal.CassandraJournalSpiIT,
+        org.jwcarman.substrate.cassandra.journal.CassandraJournalSpiTest]
+    - line: 178
+      method: readAfter
+      methodDesc: (Ljava/lang/String;Ljava/lang/String;)Ljava/util/List;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [52]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.cassandra.journal.CassandraJournalSpiTest.[engine:junit-jupiter]/[class:org.jwcarman.substrate.cassandra.journal.CassandraJournalSpiTest]/[method:mapRowWithNullByteBufferReturnsEmptyArray()]
+      killingTestClass: org.jwcarman.substrate.cassandra.journal.CassandraJournalSpiTest
+      coveringTestClasses: [org.jwcarman.substrate.cassandra.journal.CassandraJournalSpiIT,
+        org.jwcarman.substrate.cassandra.journal.CassandraJournalSpiTest]
+    - line: 178
+      method: readAfter
+      methodDesc: (Ljava/lang/String;Ljava/lang/String;)Ljava/util/List;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
+      indexes: [52]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.cassandra.journal.CassandraJournalSpiTest.[engine:junit-jupiter]/[class:org.jwcarman.substrate.cassandra.journal.CassandraJournalSpiTest]/[method:readAfterFiltersOutCompletedDataRows()]
+      killingTestClass: org.jwcarman.substrate.cassandra.journal.CassandraJournalSpiTest
+      coveringTestClasses: [org.jwcarman.substrate.cassandra.journal.CassandraJournalSpiIT,
+        org.jwcarman.substrate.cassandra.journal.CassandraJournalSpiTest]
+    - line: 182
+      method: readAfter
+      methodDesc: (Ljava/lang/String;Ljava/lang/String;)Ljava/util/List;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator
+      indexes: [70]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.cassandra.journal.CassandraJournalSpiTest.[engine:junit-jupiter]/[class:org.jwcarman.substrate.cassandra.journal.CassandraJournalSpiTest]/[method:mapRowWithNullByteBufferReturnsEmptyArray()]
+      killingTestClass: org.jwcarman.substrate.cassandra.journal.CassandraJournalSpiTest
+      coveringTestClasses: [org.jwcarman.substrate.cassandra.journal.CassandraJournalSpiIT,
+        org.jwcarman.substrate.cassandra.journal.CassandraJournalSpiTest]
+    - line: 188
+      method: readLast
+      methodDesc: (Ljava/lang/String;I)Ljava/util/List;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.MathMutator
+      indexes: [17]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.cassandra.journal.CassandraJournalSpiIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.cassandra.journal.CassandraJournalSpiIT]/[method:appendWithTtlDoesNotError()]
+      killingTestClass: org.jwcarman.substrate.cassandra.journal.CassandraJournalSpiIT
+      coveringTestClasses: [org.jwcarman.substrate.cassandra.journal.CassandraJournalSpiIT,
+        org.jwcarman.substrate.cassandra.journal.CassandraJournalSpiTest]
+    - line: 192
+      method: readLast
+      methodDesc: (Ljava/lang/String;I)Ljava/util/List;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [50]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.cassandra.journal.CassandraJournalSpiTest.[engine:junit-jupiter]/[class:org.jwcarman.substrate.cassandra.journal.CassandraJournalSpiTest]/[method:readLastFiltersOutCompletedDataAndReversesOrder()]
+      killingTestClass: org.jwcarman.substrate.cassandra.journal.CassandraJournalSpiTest
+      coveringTestClasses: [org.jwcarman.substrate.cassandra.journal.CassandraJournalSpiIT,
+        org.jwcarman.substrate.cassandra.journal.CassandraJournalSpiTest]
+    - line: 192
+      method: readLast
+      methodDesc: (Ljava/lang/String;I)Ljava/util/List;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
+      indexes: [50]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.cassandra.journal.CassandraJournalSpiIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.cassandra.journal.CassandraJournalSpiIT]/[method:completeMarksJournalAsDone()]
+      killingTestClass: org.jwcarman.substrate.cassandra.journal.CassandraJournalSpiIT
+      coveringTestClasses: [org.jwcarman.substrate.cassandra.journal.CassandraJournalSpiIT,
+        org.jwcarman.substrate.cassandra.journal.CassandraJournalSpiTest]
+    - line: 197
+      method: readLast
+      methodDesc: (Ljava/lang/String;I)Ljava/util/List;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.ConditionalsBoundaryMutator
+      indexes: [70]
+      status: SURVIVED
+      coveringTestClasses: [org.jwcarman.substrate.cassandra.journal.CassandraJournalSpiIT,
+        org.jwcarman.substrate.cassandra.journal.CassandraJournalSpiTest]
+    - line: 197
+      method: readLast
+      methodDesc: (Ljava/lang/String;I)Ljava/util/List;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_ORDER_ELSE
+      indexes: [70]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.cassandra.journal.CassandraJournalSpiTest.[engine:junit-jupiter]/[class:org.jwcarman.substrate.cassandra.journal.CassandraJournalSpiTest]/[method:readLastTruncatesWhenMoreThanCount()]
+      killingTestClass: org.jwcarman.substrate.cassandra.journal.CassandraJournalSpiTest
+      coveringTestClasses: [org.jwcarman.substrate.cassandra.journal.CassandraJournalSpiIT,
+        org.jwcarman.substrate.cassandra.journal.CassandraJournalSpiTest]
+    - line: 200
+      method: readLast
+      methodDesc: (Ljava/lang/String;I)Ljava/util/List;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
+      indexes: [82]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.cassandra.journal.CassandraJournalSpiTest.[engine:junit-jupiter]/[class:org.jwcarman.substrate.cassandra.journal.CassandraJournalSpiTest]/[method:readLastFiltersOutCompletedDataAndReversesOrder()]
+      killingTestClass: org.jwcarman.substrate.cassandra.journal.CassandraJournalSpiTest
+      coveringTestClasses: [org.jwcarman.substrate.cassandra.journal.CassandraJournalSpiIT,
+        org.jwcarman.substrate.cassandra.journal.CassandraJournalSpiTest]
+    - line: 201
+      method: readLast
+      methodDesc: (Ljava/lang/String;I)Ljava/util/List;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator
+      indexes: [86]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.cassandra.journal.CassandraJournalSpiTest.[engine:junit-jupiter]/[class:org.jwcarman.substrate.cassandra.journal.CassandraJournalSpiTest]/[method:readLastFiltersOutCompletedDataAndReversesOrder()]
+      killingTestClass: org.jwcarman.substrate.cassandra.journal.CassandraJournalSpiTest
+      coveringTestClasses: [org.jwcarman.substrate.cassandra.journal.CassandraJournalSpiIT,
+        org.jwcarman.substrate.cassandra.journal.CassandraJournalSpiTest]
+    - line: 210
+      method: complete
+      methodDesc: (Ljava/lang/String;Ljava/time/Duration;)V
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [17]
+      status: SURVIVED
+      coveringTestClasses: [org.jwcarman.substrate.cassandra.journal.CassandraJournalSpiIT,
+        org.jwcarman.substrate.cassandra.journal.CassandraJournalSpiTest]
+    - line: 210
+      method: complete
+      methodDesc: (Ljava/lang/String;Ljava/time/Duration;)V
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
+      indexes: [17]
+      status: SURVIVED
+      coveringTestClasses: [org.jwcarman.substrate.cassandra.journal.CassandraJournalSpiIT,
+        org.jwcarman.substrate.cassandra.journal.CassandraJournalSpiTest]
+    - line: 211
+      method: complete
+      methodDesc: (Ljava/lang/String;Ljava/time/Duration;)V
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [30]
+      status: SURVIVED
+      coveringTestClasses: [org.jwcarman.substrate.cassandra.journal.CassandraJournalSpiIT,
+        org.jwcarman.substrate.cassandra.journal.CassandraJournalSpiTest]
+    - line: 211
+      method: complete
+      methodDesc: (Ljava/lang/String;Ljava/time/Duration;)V
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [33]
+      status: SURVIVED
+      coveringTestClasses: [org.jwcarman.substrate.cassandra.journal.CassandraJournalSpiIT,
+        org.jwcarman.substrate.cassandra.journal.CassandraJournalSpiTest]
+    - line: 225
+      method: isComplete
+      methodDesc: (Ljava/lang/String;)Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [39]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.cassandra.journal.CassandraJournalSpiTest.[engine:junit-jupiter]/[class:org.jwcarman.substrate.cassandra.journal.CassandraJournalSpiTest]/[method:isCompleteReturnsTrueWhenCompletedDataExists()]
+      killingTestClass: org.jwcarman.substrate.cassandra.journal.CassandraJournalSpiTest
+      coveringTestClasses: [org.jwcarman.substrate.cassandra.journal.CassandraJournalSpiTest]
+    - line: 225
+      method: isComplete
+      methodDesc: (Ljava/lang/String;)Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
+      indexes: [39]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.cassandra.journal.CassandraJournalSpiTest.[engine:junit-jupiter]/[class:org.jwcarman.substrate.cassandra.journal.CassandraJournalSpiTest]/[method:isCompleteReturnsFalseWhenNoCompletedData()]
+      killingTestClass: org.jwcarman.substrate.cassandra.journal.CassandraJournalSpiTest
+      coveringTestClasses: [org.jwcarman.substrate.cassandra.journal.CassandraJournalSpiTest]
+    - line: 226
+      method: isComplete
+      methodDesc: (Ljava/lang/String;)Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanFalseReturnValsMutator
+      indexes: [43]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.cassandra.journal.CassandraJournalSpiTest.[engine:junit-jupiter]/[class:org.jwcarman.substrate.cassandra.journal.CassandraJournalSpiTest]/[method:isCompleteReturnsTrueWhenCompletedDataExists()]
+      killingTestClass: org.jwcarman.substrate.cassandra.journal.CassandraJournalSpiTest
+      coveringTestClasses: [org.jwcarman.substrate.cassandra.journal.CassandraJournalSpiTest]
+    - line: 229
+      method: isComplete
+      methodDesc: (Ljava/lang/String;)Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanTrueReturnValsMutator
+      indexes: [52]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.cassandra.journal.CassandraJournalSpiTest.[engine:junit-jupiter]/[class:org.jwcarman.substrate.cassandra.journal.CassandraJournalSpiTest]/[method:isCompleteReturnsFalseWhenEmpty()]
+      killingTestClass: org.jwcarman.substrate.cassandra.journal.CassandraJournalSpiTest
+      coveringTestClasses: [org.jwcarman.substrate.cassandra.journal.CassandraJournalSpiTest]
+    - line: 239
+      method: exists
+      methodDesc: (Ljava/lang/String;)Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [16]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.cassandra.journal.CassandraJournalSpiIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.cassandra.journal.CassandraJournalSpiIT]/[method:existsReturnsTrueAfterAppend()]
+      killingTestClass: org.jwcarman.substrate.cassandra.journal.CassandraJournalSpiIT
+      coveringTestClasses: [org.jwcarman.substrate.cassandra.journal.CassandraJournalSpiIT]
+    - line: 239
+      method: exists
+      methodDesc: (Ljava/lang/String;)Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanTrueReturnValsMutator
+      indexes: [24]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.cassandra.journal.CassandraJournalSpiIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.cassandra.journal.CassandraJournalSpiIT]/[method:existsReturnsFalseForNeverCreatedKey()]
+      killingTestClass: org.jwcarman.substrate.cassandra.journal.CassandraJournalSpiIT
+      coveringTestClasses: [org.jwcarman.substrate.cassandra.journal.CassandraJournalSpiIT]
+    - line: 245
+      method: mapRow
+      methodDesc: (Ljava/lang/String;Lcom/datastax/oss/driver/api/core/cql/Row;)Lorg/jwcarman/substrate/core/journal/RawJournalEntry;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [16]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.cassandra.journal.CassandraJournalSpiIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.cassandra.journal.CassandraJournalSpiIT]/[method:appendWithTtlDoesNotError()]
+      killingTestClass: org.jwcarman.substrate.cassandra.journal.CassandraJournalSpiIT
+      coveringTestClasses: [org.jwcarman.substrate.cassandra.journal.CassandraJournalSpiIT,
+        org.jwcarman.substrate.cassandra.journal.CassandraJournalSpiTest]
+    - line: 245
+      method: mapRow
+      methodDesc: (Ljava/lang/String;Lcom/datastax/oss/driver/api/core/cql/Row;)Lorg/jwcarman/substrate/core/journal/RawJournalEntry;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
+      indexes: [16]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.cassandra.journal.CassandraJournalSpiTest.[engine:junit-jupiter]/[class:org.jwcarman.substrate.cassandra.journal.CassandraJournalSpiTest]/[method:mapRowWithNullByteBufferReturnsEmptyArray()]
+      killingTestClass: org.jwcarman.substrate.cassandra.journal.CassandraJournalSpiTest
+      coveringTestClasses: [org.jwcarman.substrate.cassandra.journal.CassandraJournalSpiIT,
+        org.jwcarman.substrate.cassandra.journal.CassandraJournalSpiTest]
+    - line: 247
+      method: mapRow
+      methodDesc: (Ljava/lang/String;Lcom/datastax/oss/driver/api/core/cql/Row;)Lorg/jwcarman/substrate/core/journal/RawJournalEntry;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
+      indexes: [43]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.cassandra.journal.CassandraJournalSpiTest.[engine:junit-jupiter]/[class:org.jwcarman.substrate.cassandra.journal.CassandraJournalSpiTest]/[method:mapRowWithNullByteBufferReturnsEmptyArray()]
+      killingTestClass: org.jwcarman.substrate.cassandra.journal.CassandraJournalSpiTest
+      coveringTestClasses: [org.jwcarman.substrate.cassandra.journal.CassandraJournalSpiIT,
+        org.jwcarman.substrate.cassandra.journal.CassandraJournalSpiTest]
+    - line: 253
+      method: toByteArray
+      methodDesc: (Ljava/nio/ByteBuffer;)[B
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
+      indexes: [16]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.cassandra.journal.CassandraJournalSpiIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.cassandra.journal.CassandraJournalSpiIT]/[method:appendWithTtlDoesNotError()]
+      killingTestClass: org.jwcarman.substrate.cassandra.journal.CassandraJournalSpiIT
+      coveringTestClasses: [org.jwcarman.substrate.cassandra.journal.CassandraJournalSpiIT,
+        org.jwcarman.substrate.cassandra.journal.CassandraJournalSpiTest]

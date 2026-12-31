@@ -1,0 +1,1377 @@
+classPath:
+- {name: org.jwcarman.substrate.BlockingSubscription, hash: 1150085764, hierarchicalHash: 448cea84}
+- {name: org.jwcarman.substrate.NextResult, hash: 3214937436, hierarchicalHash: bfa00d5c}
+- {name: org.jwcarman.substrate.NextResult$Cancelled, hash: 1180931422, hierarchicalHash: 10603a2ba}
+- {name: org.jwcarman.substrate.NextResult$Completed, hash: 51156408, hierarchicalHash: c2aca314}
+- {name: org.jwcarman.substrate.NextResult$Deleted, hash: 1965854620, hierarchicalHash: 134cc9cf8}
+- {name: org.jwcarman.substrate.NextResult$Errored, hash: 156021477, hierarchicalHash: c8ecc041}
+- {name: org.jwcarman.substrate.NextResult$Expired, hash: 2696384566, hierarchicalHash: 160579d92}
+- {name: org.jwcarman.substrate.NextResult$Timeout, hash: 1798805507, hierarchicalHash: 12ad7a55f}
+- {name: org.jwcarman.substrate.NextResult$Value, hash: 1480371879, hierarchicalHash: 117dcbc03}
+- {name: org.jwcarman.substrate.Subscriber, hash: 252232923, hierarchicalHash: f08c4db}
+- {name: org.jwcarman.substrate.SubscriberConfig, hash: 351070626, hierarchicalHash: 14ece9a2}
+- {name: org.jwcarman.substrate.Subscription, hash: 3070110223, hierarchicalHash: b6fe2a0f}
+- {name: org.jwcarman.substrate.atom.Atom, hash: 3682069734, hierarchicalHash: db77ece6}
+- {name: org.jwcarman.substrate.atom.AtomAlreadyExistsException, hash: 1123357691, hierarchicalHash: 42f513fb}
+- {name: org.jwcarman.substrate.atom.AtomExpiredException, hash: 2137329926, hierarchicalHash: 7f651106}
+- {name: org.jwcarman.substrate.atom.AtomFactory, hash: 923763258, hierarchicalHash: 370f823a}
+- {name: org.jwcarman.substrate.atom.AtomNotFoundException, hash: 662309781, hierarchicalHash: 277a0b95}
+- {name: org.jwcarman.substrate.atom.Snapshot, hash: 3757809175, hierarchicalHash: dffb9e17}
+- {name: org.jwcarman.substrate.atom.package-info, hash: 692134921, hierarchicalHash: '29412409'}
+- {name: org.jwcarman.substrate.core.atom.AbstractAtomSpi, hash: 1004090731, hierarchicalHash: 3bd9356b}
+- {name: org.jwcarman.substrate.core.atom.AtomContext, hash: 507635032, hierarchicalHash: 1e41e558}
+- {name: org.jwcarman.substrate.core.atom.AtomSpi, hash: 3232176789, hierarchicalHash: c0a71a95}
+- {name: org.jwcarman.substrate.core.atom.CasResult, hash: 2988381700, hierarchicalHash: b21f1604}
+- {name: org.jwcarman.substrate.core.atom.DefaultAtom, hash: 3144189124, hierarchicalHash: bb6884c4}
+- {name: org.jwcarman.substrate.core.atom.DefaultAtom$1, hash: 3696415812, hierarchicalHash: 197bb5908}
+- {name: org.jwcarman.substrate.core.atom.DefaultAtomFactory, hash: 3450104241, hierarchicalHash: cda469b1}
+- {name: org.jwcarman.substrate.core.atom.RawAtom, hash: 982568714, hierarchicalHash: 3a90cf0a}
+- {name: org.jwcarman.substrate.core.autoconfigure.SubstrateAutoConfiguration, hash: 3234316871,
+  hierarchicalHash: c0c7c247}
+- {name: org.jwcarman.substrate.core.autoconfigure.SubstrateProperties, hash: 1792952552,
+  hierarchicalHash: 6ade48e8}
+- {name: org.jwcarman.substrate.core.autoconfigure.SubstrateProperties$AtomProperties,
+  hash: 2665449531, hierarchicalHash: 109bdd123}
+- {name: org.jwcarman.substrate.core.autoconfigure.SubstrateProperties$JournalProperties,
+  hash: 3292310025, hierarchicalHash: 12f1af2f1}
+- {name: org.jwcarman.substrate.core.autoconfigure.SubstrateProperties$MailboxProperties,
+  hash: 1863356885, hierarchicalHash: d9eedabd}
+- {name: org.jwcarman.substrate.core.autoconfigure.SubstrateProperties$SubscriptionProperties,
+  hash: 444618880, hierarchicalHash: 855ea168}
+- {name: org.jwcarman.substrate.core.autoconfigure.SubstrateProperties$SweepProperties,
+  hash: 313802222, hierarchicalHash: 7d9286d6}
+- {name: org.jwcarman.substrate.core.journal.AbstractJournalSpi, hash: 58843262, hierarchicalHash: 381e07e}
+- {name: org.jwcarman.substrate.core.journal.DefaultJournal, hash: 658829156, hierarchicalHash: 2744ef64}
+- {name: org.jwcarman.substrate.core.journal.DefaultJournalFactory, hash: 381441302,
+  hierarchicalHash: 16bc5516}
+- {name: org.jwcarman.substrate.core.journal.JournalContext, hash: 2025051470, hierarchicalHash: 78b3d54e}
+- {name: org.jwcarman.substrate.core.journal.JournalLimits, hash: 3480697966, hierarchicalHash: cf773c6e}
+- {name: org.jwcarman.substrate.core.journal.JournalSpi, hash: 3516999473, hierarchicalHash: d1a12731}
+- {name: org.jwcarman.substrate.core.journal.RawJournalEntry, hash: 815621011, hierarchicalHash: 309d6393}
+- {name: org.jwcarman.substrate.core.lifecycle.ShutdownCoordinator, hash: 277454245,
+  hierarchicalHash: 10899da5}
+- {name: org.jwcarman.substrate.core.mailbox.AbstractMailboxSpi, hash: 746209109, hierarchicalHash: 2c7a3f55}
+- {name: org.jwcarman.substrate.core.mailbox.DefaultMailbox, hash: 2097475460, hierarchicalHash: 7d04ef84}
+- {name: org.jwcarman.substrate.core.mailbox.DefaultMailboxFactory, hash: 2068305122,
+  hierarchicalHash: 7b47d4e2}
+- {name: org.jwcarman.substrate.core.mailbox.MailboxContext, hash: 777554751, hierarchicalHash: 2e588b3f}
+- {name: org.jwcarman.substrate.core.mailbox.MailboxSpi, hash: 4195134276, hierarchicalHash: fa0cab44}
+- {name: org.jwcarman.substrate.core.memory.ExpiringEntry, hash: 1454121817, hierarchicalHash: 56ac2359}
+- {name: org.jwcarman.substrate.core.memory.atom.InMemoryAtomSpi, hash: 149232604, hierarchicalHash: 44be5147}
+- {name: org.jwcarman.substrate.core.memory.journal.InMemoryJournalSpi, hash: 100175333,
+  hierarchicalHash: 97a6e63}
+- {name: org.jwcarman.substrate.core.memory.journal.InMemoryJournalSpi$Active, hash: 2439891951,
+  hierarchicalHash: 976659d4}
+- {name: org.jwcarman.substrate.core.memory.journal.InMemoryJournalSpi$BoundedEntryList,
+  hash: 535727385, hierarchicalHash: 25e71afe}
+- {name: org.jwcarman.substrate.core.memory.journal.InMemoryJournalSpi$Completed, hash: 1544874454,
+  hierarchicalHash: 620d77bb}
+- {name: org.jwcarman.substrate.core.memory.journal.InMemoryJournalSpi$State, hash: 3148674361,
+  hierarchicalHash: c1a5831e}
+- {name: org.jwcarman.substrate.core.memory.journal.InMemoryJournalSpi$TimedEntry, hash: 2512653036,
+  hierarchicalHash: 9bbc98d1}
+- {name: org.jwcarman.substrate.core.memory.mailbox.InMemoryMailboxSpi, hash: 2400925360,
+  hierarchicalHash: bb957605}
+- {name: org.jwcarman.substrate.core.memory.notifier.InMemoryNotifier, hash: 449802241,
+  hierarchicalHash: 1acf7001}
+- {name: org.jwcarman.substrate.core.notifier.DefaultNotifier, hash: 3310636178, hierarchicalHash: c5544c92}
+- {name: org.jwcarman.substrate.core.notifier.DefaultNotifier$1, hash: 2057429459, hierarchicalHash: 13ff62e65}
+- {name: org.jwcarman.substrate.core.notifier.EventType, hash: 381034034, hierarchicalHash: 16b61e32}
+- {name: org.jwcarman.substrate.core.notifier.Notification, hash: 1700499552, hierarchicalHash: 655b9060}
+- {name: org.jwcarman.substrate.core.notifier.Notification$Changed, hash: 2963377049,
+  hierarchicalHash: 115fd1bf9}
+- {name: org.jwcarman.substrate.core.notifier.Notification$Completed, hash: 3246690682,
+  hierarchicalHash: 126e021da}
+- {name: org.jwcarman.substrate.core.notifier.Notification$Deleted, hash: 1374850093,
+  hierarchicalHash: b74e1c8d}
+- {name: org.jwcarman.substrate.core.notifier.Notifier, hash: 2100949554, hierarchicalHash: 7d39f232}
+- {name: org.jwcarman.substrate.core.notifier.NotifierSpi, hash: 3573974693, hierarchicalHash: d50686a5}
+- {name: org.jwcarman.substrate.core.notifier.NotifierSubscription, hash: 1858226285,
+  hierarchicalHash: 6ec2486d}
+- {name: org.jwcarman.substrate.core.notifier.PrimitiveType, hash: 684402980, hierarchicalHash: 28cb2924}
+- {name: org.jwcarman.substrate.core.notifier.RawNotification, hash: 340984305, hierarchicalHash: 145301f1}
+- {name: org.jwcarman.substrate.core.notifier.SubstrateRuntimeHints, hash: 2128963391,
+  hierarchicalHash: 7ee5673f}
+- {name: org.jwcarman.substrate.core.subscription.AbstractHandoff, hash: 2064649367,
+  hierarchicalHash: 7b100c97}
+- {name: org.jwcarman.substrate.core.subscription.BoundedQueueHandoff, hash: 2903820927,
+  hierarchicalHash: 12824d716}
+- {name: org.jwcarman.substrate.core.subscription.CallbackPumpSubscription, hash: 1736501432,
+  hierarchicalHash: 6780e8b8}
+- {name: org.jwcarman.substrate.core.subscription.ConfiguredSubscriber, hash: 2835851668,
+  hierarchicalHash: a907a994}
+- {name: org.jwcarman.substrate.core.subscription.DefaultBlockingSubscription, hash: 403574425,
+  hierarchicalHash: 180e0e99}
+- {name: org.jwcarman.substrate.core.subscription.DefaultSubscriberBuilder, hash: 860208998,
+  hierarchicalHash: 3345bf66}
+- {name: org.jwcarman.substrate.core.subscription.FeederSupport, hash: 2696983991, hierarchicalHash: a0c0b5b7}
+- {name: org.jwcarman.substrate.core.subscription.FeederSupport$FeederStep, hash: 1662090088,
+  hierarchicalHash: 103d2311f}
+- {name: org.jwcarman.substrate.core.subscription.Handoff, hash: 4221607992, hierarchicalHash: fba0a038}
+- {name: org.jwcarman.substrate.core.subscription.SingleSlotHandoff, hash: 3596312641,
+  hierarchicalHash: 1516b6cd8}
+- {name: org.jwcarman.substrate.core.sweep.Sweepable, hash: 2100834830, hierarchicalHash: 7d38320e}
+- {name: org.jwcarman.substrate.core.sweep.Sweeper, hash: 2430362637, hierarchicalHash: 90dc640d}
+- {name: org.jwcarman.substrate.core.transform.PayloadTransformer, hash: 3096022893,
+  hierarchicalHash: b8898f6d}
+- {name: org.jwcarman.substrate.core.transform.PayloadTransformer$1, hash: 703175323,
+  hierarchicalHash: e2732a08}
+- {name: org.jwcarman.substrate.core.ttl.TtlBounds, hash: 2771437166, hierarchicalHash: a530c66e}
+- {name: org.jwcarman.substrate.journal.Journal, hash: 4070931754, hierarchicalHash: f2a57d2a}
+- {name: org.jwcarman.substrate.journal.JournalAlreadyExistsException, hash: 3845856199,
+  hierarchicalHash: e53b1bc7}
+- {name: org.jwcarman.substrate.journal.JournalCompletedException, hash: 3600553993,
+  hierarchicalHash: d69c1809}
+- {name: org.jwcarman.substrate.journal.JournalEntry, hash: 3600544563, hierarchicalHash: d69bf333}
+- {name: org.jwcarman.substrate.journal.JournalExpiredException, hash: 4239202512, hierarchicalHash: fcad18d0}
+- {name: org.jwcarman.substrate.journal.JournalFactory, hash: 2273413897, hierarchicalHash: 87818b09}
+- {name: org.jwcarman.substrate.journal.JournalNotFoundException, hash: 804983653, hierarchicalHash: 2ffb1365}
+- {name: org.jwcarman.substrate.journal.package-info, hash: 3500549462, hierarchicalHash: d0a62556}
+- {name: org.jwcarman.substrate.mailbox.Mailbox, hash: 4269411997, hierarchicalHash: fe7a0e9d}
+- {name: org.jwcarman.substrate.mailbox.MailboxExpiredException, hash: 255858802, hierarchicalHash: f401872}
+- {name: org.jwcarman.substrate.mailbox.MailboxFactory, hash: 3499328958, hierarchicalHash: d09385be}
+- {name: org.jwcarman.substrate.mailbox.MailboxFullException, hash: 1849300356, hierarchicalHash: 6e3a1584}
+- {name: org.jwcarman.substrate.mailbox.MailboxNotFoundException, hash: 1221726985,
+  hierarchicalHash: 48d21309}
+- {name: org.jwcarman.substrate.mailbox.package-info, hash: 3399755079, hierarchicalHash: caa42547}
+- {name: org.jwcarman.substrate.nats.AbstractNatsIT, hash: 4197319230, hierarchicalHash: fa2e023e}
+- {name: org.jwcarman.substrate.nats.NatsAutoConfiguration, hash: 983177723, hierarchicalHash: 3a9a19fb}
+- {name: org.jwcarman.substrate.nats.NatsDisablePropertyTest, hash: 2833471863, hierarchicalHash: a8e35977}
+- {name: org.jwcarman.substrate.nats.NatsDisablePropertyTest$MockNatsConfiguration,
+  hash: 4149014811, hierarchicalHash: 1a0304a92}
+- {name: org.jwcarman.substrate.nats.NatsKvSupport, hash: 358526118, hierarchicalHash: 155eaca6}
+- {name: org.jwcarman.substrate.nats.NatsProperties, hash: 2527350565, hierarchicalHash: 96a44f25}
+- {name: org.jwcarman.substrate.nats.NatsProperties$AtomProperties, hash: 1143070054,
+  hierarchicalHash: dac62c8b}
+- {name: org.jwcarman.substrate.nats.NatsProperties$JournalProperties, hash: 1933386318,
+  hierarchicalHash: '109e17173'}
+- {name: org.jwcarman.substrate.nats.NatsProperties$MailboxProperties, hash: 2809849146,
+  hierarchicalHash: 13e1f345f}
+- {name: org.jwcarman.substrate.nats.NatsProperties$NotifierProperties, hash: 885959660,
+  hierarchicalHash: cb72fb11}
+- {name: org.jwcarman.substrate.nats.NatsTestContainer, hash: 517408555, hierarchicalHash: 1ed7072b}
+- {name: org.jwcarman.substrate.nats.SilencePullStatusWarnings, hash: 1582296468, hierarchicalHash: 90144d55}
+- {name: org.jwcarman.substrate.nats.SilencePullStatusWarningsTest, hash: 3661407059,
+  hierarchicalHash: da3ca353}
+- {name: org.jwcarman.substrate.nats.SilencePullStatusWarningsTest$1, hash: 2145855677,
+  hierarchicalHash: 15a23cc10}
+- {name: org.jwcarman.substrate.nats.atom.NatsAtomAutoConfiguration, hash: 2229292351,
+  hierarchicalHash: 84e04d3f}
+- {name: org.jwcarman.substrate.nats.atom.NatsAtomAutoConfigurationTest, hash: 3272941312,
+  hierarchicalHash: c3151f00}
+- {name: org.jwcarman.substrate.nats.atom.NatsAtomAutoConfigurationTest$MockNatsConfiguration,
+  hash: 1758257641, hierarchicalHash: 12be200e9}
+- {name: org.jwcarman.substrate.nats.atom.NatsAtomIT, hash: 831248920, hierarchicalHash: 12bb9dc56}
+- {name: org.jwcarman.substrate.nats.atom.NatsAtomSpi, hash: 2566471297, hierarchicalHash: d4d273ec}
+- {name: org.jwcarman.substrate.nats.atom.NatsAtomSpiTest, hash: 3640489530, hierarchicalHash: d8fd763a}
+- {name: org.jwcarman.substrate.nats.journal.NatsJournalAutoConfiguration, hash: 1079084073,
+  hierarchicalHash: '40518429'}
+- {name: org.jwcarman.substrate.nats.journal.NatsJournalAutoConfigurationTest, hash: 3123359359,
+  hierarchicalHash: ba2aae7f}
+- {name: org.jwcarman.substrate.nats.journal.NatsJournalAutoConfigurationTest$MockNatsConfiguration,
+  hash: 3860857976, hierarchicalHash: 1a04ab2f7}
+- {name: org.jwcarman.substrate.nats.journal.NatsJournalPropertiesTest, hash: 255549062,
+  hierarchicalHash: f3b5e86}
+- {name: org.jwcarman.substrate.nats.journal.NatsJournalPropertiesTest$Config, hash: 4197118095,
+  hierarchicalHash: 109664f15}
+- {name: org.jwcarman.substrate.nats.journal.NatsJournalSpi, hash: 1926949631, hierarchicalHash: 765ccb7d}
+- {name: org.jwcarman.substrate.nats.journal.NatsJournalSpiIT, hash: 4174284707, hierarchicalHash: 1f2fc89e1}
+- {name: org.jwcarman.substrate.nats.journal.NatsJournalSpiTest, hash: 3736354573, hierarchicalHash: deb43f0d}
+- {name: org.jwcarman.substrate.nats.mailbox.NatsMailboxAutoConfiguration, hash: 2973721634,
+  hierarchicalHash: b13f6422}
+- {name: org.jwcarman.substrate.nats.mailbox.NatsMailboxAutoConfigurationTest, hash: 1066904910,
+  hierarchicalHash: 3f97ad4e}
+- {name: org.jwcarman.substrate.nats.mailbox.NatsMailboxAutoConfigurationTest$MockNatsConfiguration,
+  hash: 3418622314, hierarchicalHash: 10b5bb6b8}
+- {name: org.jwcarman.substrate.nats.mailbox.NatsMailboxPropertiesTest, hash: 1266036609,
+  hierarchicalHash: 4b762f81}
+- {name: org.jwcarman.substrate.nats.mailbox.NatsMailboxPropertiesTest$Config, hash: 718729253,
+  hierarchicalHash: 764d1fa6}
+- {name: org.jwcarman.substrate.nats.mailbox.NatsMailboxSpi, hash: 225365399, hierarchicalHash: 39e90cec}
+- {name: org.jwcarman.substrate.nats.mailbox.NatsMailboxSpiIT, hash: 3967736128, hierarchicalHash: 1e6acdb7e}
+- {name: org.jwcarman.substrate.nats.mailbox.NatsMailboxSpiTest, hash: 1888860478, hierarchicalHash: 7095b93e}
+- {name: org.jwcarman.substrate.nats.notifier.NatsNotifierAutoConfiguration, hash: 3894489620,
+  hierarchicalHash: e8213214}
+- {name: org.jwcarman.substrate.nats.notifier.NatsNotifierAutoConfigurationTest, hash: 446936270,
+  hierarchicalHash: 1aa3b4ce}
+- {name: org.jwcarman.substrate.nats.notifier.NatsNotifierAutoConfigurationTest$MockNatsConfiguration,
+  hash: 3920940363, hierarchicalHash: '104588219'}
+- {name: org.jwcarman.substrate.nats.notifier.NatsNotifierPropertiesTest, hash: 1564457779,
+  hierarchicalHash: 5d3fbb33}
+- {name: org.jwcarman.substrate.nats.notifier.NatsNotifierPropertiesTest$Config, hash: 1240658773,
+  hierarchicalHash: a732ae88}
+- {name: org.jwcarman.substrate.nats.notifier.NatsNotifierSpi, hash: 445542572, hierarchicalHash: 1a8e70ac}
+- {name: org.jwcarman.substrate.nats.notifier.NatsNotifierSpiIT, hash: 3150607762, hierarchicalHash: 1b5f877d0}
+- {name: org.jwcarman.substrate.nats.notifier.NatsNotifierSpiTest, hash: 4034900892,
+  hierarchicalHash: f07fb39c}
+- {name: org.jwcarman.substrate.package-info, hash: 884744740, hierarchicalHash: 34bc2224}
+files:
+- name: NatsAtomAutoConfiguration.java
+  classes:
+  - name: org.jwcarman.substrate.nats.atom.NatsAtomAutoConfiguration
+    mutants:
+    - line: 40
+      method: natsAtom
+      methodDesc: (Lio/nats/client/Connection;Lorg/jwcarman/substrate/nats/NatsProperties;)Lorg/jwcarman/substrate/nats/atom/NatsAtomSpi;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
+      indexes: [18]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.nats.atom.NatsAtomAutoConfigurationTest.[engine:junit-jupiter]/[class:org.jwcarman.substrate.nats.atom.NatsAtomAutoConfigurationTest]/[method:natsAtomSuppressesInMemoryFallback()]
+      killingTestClass: org.jwcarman.substrate.nats.atom.NatsAtomAutoConfigurationTest
+      coveringTestClasses: [org.jwcarman.substrate.nats.atom.NatsAtomAutoConfigurationTest]
+- name: NatsAtomSpi.java
+  classes:
+  - name: org.jwcarman.substrate.nats.atom.NatsAtomSpi
+    mutants:
+    - line: 44
+      method: <init>
+      methodDesc: (Lio/nats/client/Connection;Ljava/lang/String;Ljava/lang/String;Ljava/time/Duration;)V
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
+      indexes: [21]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.nats.atom.NatsAtomSpiTest.[engine:junit-jupiter]/[class:org.jwcarman.substrate.nats.atom.NatsAtomSpiTest]/[method:atomKeyUsesConfiguredPrefix()]
+      killingTestClass: org.jwcarman.substrate.nats.atom.NatsAtomSpiTest
+      coveringTestClasses: [org.jwcarman.substrate.nats.atom.NatsAtomAutoConfigurationTest,
+        org.jwcarman.substrate.nats.atom.NatsAtomIT, org.jwcarman.substrate.nats.atom.NatsAtomSpiTest]
+    - line: 53
+      method: create
+      methodDesc: (Ljava/lang/String;[BLjava/lang/String;Ljava/time/Duration;)V
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [30]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.nats.atom.NatsAtomSpiTest.[engine:junit-jupiter]/[class:org.jwcarman.substrate.nats.atom.NatsAtomSpiTest]/[method:createThrowsAtomAlreadyExistsOnKeyExists()]
+      killingTestClass: org.jwcarman.substrate.nats.atom.NatsAtomSpiTest
+      coveringTestClasses: [org.jwcarman.substrate.nats.atom.NatsAtomIT, org.jwcarman.substrate.nats.atom.NatsAtomSpiTest]
+    - line: 53
+      method: create
+      methodDesc: (Ljava/lang/String;[BLjava/lang/String;Ljava/time/Duration;)V
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
+      indexes: [30]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.nats.atom.NatsAtomSpiTest.[engine:junit-jupiter]/[class:org.jwcarman.substrate.nats.atom.NatsAtomSpiTest]/[method:createThrowsIllegalStateOnOtherApiError()]
+      killingTestClass: org.jwcarman.substrate.nats.atom.NatsAtomSpiTest
+      coveringTestClasses: [org.jwcarman.substrate.nats.atom.NatsAtomIT, org.jwcarman.substrate.nats.atom.NatsAtomSpiTest]
+    - line: 67
+      method: read
+      methodDesc: (Ljava/lang/String;)Ljava/util/Optional;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [19]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.nats.atom.NatsAtomSpiTest.[engine:junit-jupiter]/[class:org.jwcarman.substrate.nats.atom.NatsAtomSpiTest]/[method:readReturnsValueWhenPresent()]
+      killingTestClass: org.jwcarman.substrate.nats.atom.NatsAtomSpiTest
+      coveringTestClasses: [org.jwcarman.substrate.nats.atom.NatsAtomIT, org.jwcarman.substrate.nats.atom.NatsAtomSpiTest]
+    - line: 67
+      method: read
+      methodDesc: (Ljava/lang/String;)Ljava/util/Optional;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [23]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.nats.atom.NatsAtomSpiTest.[engine:junit-jupiter]/[class:org.jwcarman.substrate.nats.atom.NatsAtomSpiTest]/[method:readReturnsEmptyWhenDeleted()]
+      killingTestClass: org.jwcarman.substrate.nats.atom.NatsAtomSpiTest
+      coveringTestClasses: [org.jwcarman.substrate.nats.atom.NatsAtomIT, org.jwcarman.substrate.nats.atom.NatsAtomSpiTest]
+    - line: 70
+      method: read
+      methodDesc: (Ljava/lang/String;)Ljava/util/Optional;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator
+      indexes: [38]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.nats.atom.NatsAtomSpiTest.[engine:junit-jupiter]/[class:org.jwcarman.substrate.nats.atom.NatsAtomSpiTest]/[method:readReturnsValueWhenPresent()]
+      killingTestClass: org.jwcarman.substrate.nats.atom.NatsAtomSpiTest
+      coveringTestClasses: [org.jwcarman.substrate.nats.atom.NatsAtomIT, org.jwcarman.substrate.nats.atom.NatsAtomSpiTest]
+    - line: 83
+      method: set
+      methodDesc: (Ljava/lang/String;[BLjava/lang/String;Ljava/time/Duration;)Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [19]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.nats.atom.NatsAtomSpiTest.[engine:junit-jupiter]/[class:org.jwcarman.substrate.nats.atom.NatsAtomSpiTest]/[method:setThrowsUncheckedIOExceptionOnIOError()]
+      killingTestClass: org.jwcarman.substrate.nats.atom.NatsAtomSpiTest
+      coveringTestClasses: [org.jwcarman.substrate.nats.atom.NatsAtomIT, org.jwcarman.substrate.nats.atom.NatsAtomSpiTest]
+    - line: 83
+      method: set
+      methodDesc: (Ljava/lang/String;[BLjava/lang/String;Ljava/time/Duration;)Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [23]
+      status: SURVIVED
+      coveringTestClasses: [org.jwcarman.substrate.nats.atom.NatsAtomIT, org.jwcarman.substrate.nats.atom.NatsAtomSpiTest]
+    - line: 84
+      method: set
+      methodDesc: (Ljava/lang/String;[BLjava/lang/String;Ljava/time/Duration;)Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanTrueReturnValsMutator
+      indexes: [29]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.nats.atom.NatsAtomSpiTest.[engine:junit-jupiter]/[class:org.jwcarman.substrate.nats.atom.NatsAtomSpiTest]/[method:setReturnsFalseWhenAbsent()]
+      killingTestClass: org.jwcarman.substrate.nats.atom.NatsAtomSpiTest
+      coveringTestClasses: [org.jwcarman.substrate.nats.atom.NatsAtomIT, org.jwcarman.substrate.nats.atom.NatsAtomSpiTest]
+    - line: 87
+      method: set
+      methodDesc: (Ljava/lang/String;[BLjava/lang/String;Ljava/time/Duration;)Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanFalseReturnValsMutator
+      indexes: [45]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.nats.atom.NatsAtomSpiTest.[engine:junit-jupiter]/[class:org.jwcarman.substrate.nats.atom.NatsAtomSpiTest]/[method:setPutsNewValue()]
+      killingTestClass: org.jwcarman.substrate.nats.atom.NatsAtomSpiTest
+      coveringTestClasses: [org.jwcarman.substrate.nats.atom.NatsAtomIT, org.jwcarman.substrate.nats.atom.NatsAtomSpiTest]
+    - line: 112
+      method: compareAndSet
+      methodDesc: (Ljava/lang/String;Ljava/lang/String;[BLjava/lang/String;Ljava/time/Duration;)Lorg/jwcarman/substrate/core/atom/CasResult;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [19]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.nats.atom.NatsAtomIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.nats.atom.NatsAtomIT]/[method:compareAndSetCommitsWhenTokenMatches()]
+      killingTestClass: org.jwcarman.substrate.nats.atom.NatsAtomIT
+      coveringTestClasses: [org.jwcarman.substrate.nats.atom.NatsAtomIT]
+    - line: 112
+      method: compareAndSet
+      methodDesc: (Ljava/lang/String;Ljava/lang/String;[BLjava/lang/String;Ljava/time/Duration;)Lorg/jwcarman/substrate/core/atom/CasResult;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [23]
+      status: SURVIVED
+      coveringTestClasses: [org.jwcarman.substrate.nats.atom.NatsAtomIT]
+    - line: 113
+      method: compareAndSet
+      methodDesc: (Ljava/lang/String;Ljava/lang/String;[BLjava/lang/String;Ljava/time/Duration;)Lorg/jwcarman/substrate/core/atom/CasResult;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
+      indexes: [29]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.nats.atom.NatsAtomIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.nats.atom.NatsAtomIT]/[method:compareAndSetReportsAbsentForNeverCreatedAtom()]
+      killingTestClass: org.jwcarman.substrate.nats.atom.NatsAtomIT
+      coveringTestClasses: [org.jwcarman.substrate.nats.atom.NatsAtomIT]
+    - line: 115
+      method: compareAndSet
+      methodDesc: (Ljava/lang/String;Ljava/lang/String;[BLjava/lang/String;Ljava/time/Duration;)Lorg/jwcarman/substrate/core/atom/CasResult;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [39]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.nats.atom.NatsAtomIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.nats.atom.NatsAtomIT]/[method:compareAndSetReportsMismatchAndLeavesValueUntouched()]
+      killingTestClass: org.jwcarman.substrate.nats.atom.NatsAtomIT
+      coveringTestClasses: [org.jwcarman.substrate.nats.atom.NatsAtomIT]
+    - line: 115
+      method: compareAndSet
+      methodDesc: (Ljava/lang/String;Ljava/lang/String;[BLjava/lang/String;Ljava/time/Duration;)Lorg/jwcarman/substrate/core/atom/CasResult;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
+      indexes: [39]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.nats.atom.NatsAtomIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.nats.atom.NatsAtomIT]/[method:compareAndSetCommitsWhenTokenMatches()]
+      killingTestClass: org.jwcarman.substrate.nats.atom.NatsAtomIT
+      coveringTestClasses: [org.jwcarman.substrate.nats.atom.NatsAtomIT]
+    - line: 116
+      method: compareAndSet
+      methodDesc: (Ljava/lang/String;Ljava/lang/String;[BLjava/lang/String;Ljava/time/Duration;)Lorg/jwcarman/substrate/core/atom/CasResult;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
+      indexes: [44]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.nats.atom.NatsAtomIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.nats.atom.NatsAtomIT]/[method:compareAndSetReportsMismatchAndLeavesValueUntouched()]
+      killingTestClass: org.jwcarman.substrate.nats.atom.NatsAtomIT
+      coveringTestClasses: [org.jwcarman.substrate.nats.atom.NatsAtomIT]
+    - line: 118
+      method: compareAndSet
+      methodDesc: (Ljava/lang/String;Ljava/lang/String;[BLjava/lang/String;Ljava/time/Duration;)Lorg/jwcarman/substrate/core/atom/CasResult;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
+      indexes: [57]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.nats.atom.NatsAtomIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.nats.atom.NatsAtomIT]/[method:compareAndSetCommitsWhenTokenMatches()]
+      killingTestClass: org.jwcarman.substrate.nats.atom.NatsAtomIT
+      coveringTestClasses: [org.jwcarman.substrate.nats.atom.NatsAtomIT]
+    - line: 136
+      method: updateAtRevision
+      methodDesc: (Lio/nats/client/KeyValue;Ljava/lang/String;[BLjava/lang/String;J)Lorg/jwcarman/substrate/core/atom/CasResult;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
+      indexes: [16]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.nats.atom.NatsAtomIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.nats.atom.NatsAtomIT]/[method:compareAndSetCommitsWhenTokenMatches()]
+      killingTestClass: org.jwcarman.substrate.nats.atom.NatsAtomIT
+      coveringTestClasses: [org.jwcarman.substrate.nats.atom.NatsAtomIT]
+    - line: 138
+      method: updateAtRevision
+      methodDesc: (Lio/nats/client/KeyValue;Ljava/lang/String;[BLjava/lang/String;J)Lorg/jwcarman/substrate/core/atom/CasResult;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [25]
+      status: NO_COVERAGE
+      coveringTestClasses: []
+    - line: 138
+      method: updateAtRevision
+      methodDesc: (Lio/nats/client/KeyValue;Ljava/lang/String;[BLjava/lang/String;J)Lorg/jwcarman/substrate/core/atom/CasResult;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
+      indexes: [25]
+      status: NO_COVERAGE
+      coveringTestClasses: []
+    - line: 142
+      method: updateAtRevision
+      methodDesc: (Lio/nats/client/KeyValue;Ljava/lang/String;[BLjava/lang/String;J)Lorg/jwcarman/substrate/core/atom/CasResult;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [45]
+      status: NO_COVERAGE
+      coveringTestClasses: []
+    - line: 142
+      method: updateAtRevision
+      methodDesc: (Lio/nats/client/KeyValue;Ljava/lang/String;[BLjava/lang/String;J)Lorg/jwcarman/substrate/core/atom/CasResult;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [49]
+      status: NO_COVERAGE
+      coveringTestClasses: []
+    - line: 142
+      method: updateAtRevision
+      methodDesc: (Lio/nats/client/KeyValue;Ljava/lang/String;[BLjava/lang/String;J)Lorg/jwcarman/substrate/core/atom/CasResult;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
+      indexes: [62]
+      status: NO_COVERAGE
+      coveringTestClasses: []
+    - line: 153
+      method: touch
+      methodDesc: (Ljava/lang/String;Ljava/time/Duration;)Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [19]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.nats.atom.NatsAtomSpiTest.[engine:junit-jupiter]/[class:org.jwcarman.substrate.nats.atom.NatsAtomSpiTest]/[method:touchReturnsTrueWhenPresent()]
+      killingTestClass: org.jwcarman.substrate.nats.atom.NatsAtomSpiTest
+      coveringTestClasses: [org.jwcarman.substrate.nats.atom.NatsAtomIT, org.jwcarman.substrate.nats.atom.NatsAtomSpiTest]
+    - line: 153
+      method: touch
+      methodDesc: (Ljava/lang/String;Ljava/time/Duration;)Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [23]
+      status: SURVIVED
+      coveringTestClasses: [org.jwcarman.substrate.nats.atom.NatsAtomIT, org.jwcarman.substrate.nats.atom.NatsAtomSpiTest]
+    - line: 154
+      method: touch
+      methodDesc: (Ljava/lang/String;Ljava/time/Duration;)Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanTrueReturnValsMutator
+      indexes: [29]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.nats.atom.NatsAtomSpiTest.[engine:junit-jupiter]/[class:org.jwcarman.substrate.nats.atom.NatsAtomSpiTest]/[method:touchReturnsFalseWhenAbsent()]
+      killingTestClass: org.jwcarman.substrate.nats.atom.NatsAtomSpiTest
+      coveringTestClasses: [org.jwcarman.substrate.nats.atom.NatsAtomIT, org.jwcarman.substrate.nats.atom.NatsAtomSpiTest]
+    - line: 157
+      method: touch
+      methodDesc: (Ljava/lang/String;Ljava/time/Duration;)Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanFalseReturnValsMutator
+      indexes: [44]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.nats.atom.NatsAtomSpiTest.[engine:junit-jupiter]/[class:org.jwcarman.substrate.nats.atom.NatsAtomSpiTest]/[method:touchReturnsTrueWhenPresent()]
+      killingTestClass: org.jwcarman.substrate.nats.atom.NatsAtomSpiTest
+      coveringTestClasses: [org.jwcarman.substrate.nats.atom.NatsAtomIT, org.jwcarman.substrate.nats.atom.NatsAtomSpiTest]
+    - line: 169
+      method: delete
+      methodDesc: (Ljava/lang/String;)V
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
+      indexes: [14]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.nats.atom.NatsAtomSpiTest.[engine:junit-jupiter]/[class:org.jwcarman.substrate.nats.atom.NatsAtomSpiTest]/[method:deleteCallsKvDelete()]
+      killingTestClass: org.jwcarman.substrate.nats.atom.NatsAtomSpiTest
+      coveringTestClasses: [org.jwcarman.substrate.nats.atom.NatsAtomIT, org.jwcarman.substrate.nats.atom.NatsAtomSpiTest]
+    - line: 182
+      method: exists
+      methodDesc: (Ljava/lang/String;)Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [19]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.nats.atom.NatsAtomIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.nats.atom.NatsAtomIT]/[method:existsReturnsTrueAfterCreate()]
+      killingTestClass: org.jwcarman.substrate.nats.atom.NatsAtomIT
+      coveringTestClasses: [org.jwcarman.substrate.nats.atom.NatsAtomIT]
+    - line: 182
+      method: exists
+      methodDesc: (Ljava/lang/String;)Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
+      indexes: [19]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.nats.atom.NatsAtomIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.nats.atom.NatsAtomIT]/[method:existsReturnsFalseForNeverCreatedKey()]
+      killingTestClass: org.jwcarman.substrate.nats.atom.NatsAtomIT
+      coveringTestClasses: [org.jwcarman.substrate.nats.atom.NatsAtomIT]
+    - line: 182
+      method: exists
+      methodDesc: (Ljava/lang/String;)Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [23]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.nats.atom.NatsAtomIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.nats.atom.NatsAtomIT]/[method:existsReturnsTrueAfterCreate()]
+      killingTestClass: org.jwcarman.substrate.nats.atom.NatsAtomIT
+      coveringTestClasses: [org.jwcarman.substrate.nats.atom.NatsAtomIT]
+    - line: 182
+      method: exists
+      methodDesc: (Ljava/lang/String;)Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
+      indexes: [23]
+      status: SURVIVED
+      coveringTestClasses: [org.jwcarman.substrate.nats.atom.NatsAtomIT]
+    - line: 182
+      method: exists
+      methodDesc: (Ljava/lang/String;)Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanTrueReturnValsMutator
+      indexes: [31]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.nats.atom.NatsAtomIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.nats.atom.NatsAtomIT]/[method:existsReturnsFalseForNeverCreatedKey()]
+      killingTestClass: org.jwcarman.substrate.nats.atom.NatsAtomIT
+      coveringTestClasses: [org.jwcarman.substrate.nats.atom.NatsAtomIT]
+    - line: 191
+      method: toKvKey
+      methodDesc: (Ljava/lang/String;)Ljava/lang/String;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator
+      indexes: [5]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.nats.atom.NatsAtomIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.nats.atom.NatsAtomIT]/[method:existsReturnsFalseForNeverCreatedKey()]
+      killingTestClass: org.jwcarman.substrate.nats.atom.NatsAtomIT
+      coveringTestClasses: [org.jwcarman.substrate.nats.atom.NatsAtomIT, org.jwcarman.substrate.nats.atom.NatsAtomSpiTest]
+    - line: 195
+      method: isKeyExists
+      methodDesc: (Lio/nats/client/JetStreamApiException;)Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [6]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.nats.atom.NatsAtomSpiTest.[engine:junit-jupiter]/[class:org.jwcarman.substrate.nats.atom.NatsAtomSpiTest]/[method:createThrowsAtomAlreadyExistsOnKeyExists()]
+      killingTestClass: org.jwcarman.substrate.nats.atom.NatsAtomSpiTest
+      coveringTestClasses: [org.jwcarman.substrate.nats.atom.NatsAtomIT, org.jwcarman.substrate.nats.atom.NatsAtomSpiTest]
+    - line: 195
+      method: isKeyExists
+      methodDesc: (Lio/nats/client/JetStreamApiException;)Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanTrueReturnValsMutator
+      indexes: [14]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.nats.atom.NatsAtomSpiTest.[engine:junit-jupiter]/[class:org.jwcarman.substrate.nats.atom.NatsAtomSpiTest]/[method:createThrowsIllegalStateOnOtherApiError()]
+      killingTestClass: org.jwcarman.substrate.nats.atom.NatsAtomSpiTest
+      coveringTestClasses: [org.jwcarman.substrate.nats.atom.NatsAtomIT, org.jwcarman.substrate.nats.atom.NatsAtomSpiTest]
+    - line: 199
+      method: isWrongLastSequence
+      methodDesc: (Lio/nats/client/JetStreamApiException;)Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [6]
+      status: NO_COVERAGE
+      coveringTestClasses: []
+    - line: 199
+      method: isWrongLastSequence
+      methodDesc: (Lio/nats/client/JetStreamApiException;)Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanTrueReturnValsMutator
+      indexes: [14]
+      status: NO_COVERAGE
+      coveringTestClasses: []
+    - line: 204
+      method: encode
+      methodDesc: ([BLjava/lang/String;)[B
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.MathMutator
+      indexes: [12]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.nats.atom.NatsAtomSpiTest.[engine:junit-jupiter]/[class:org.jwcarman.substrate.nats.atom.NatsAtomSpiTest]/[method:encodeDecodeRoundTrip()]
+      killingTestClass: org.jwcarman.substrate.nats.atom.NatsAtomSpiTest
+      coveringTestClasses: [org.jwcarman.substrate.nats.atom.NatsAtomIT, org.jwcarman.substrate.nats.atom.NatsAtomSpiTest]
+    - line: 204
+      method: encode
+      methodDesc: ([BLjava/lang/String;)[B
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.MathMutator
+      indexes: [15]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.nats.atom.NatsAtomSpiTest.[engine:junit-jupiter]/[class:org.jwcarman.substrate.nats.atom.NatsAtomSpiTest]/[method:encodeDecodeRoundTrip()]
+      killingTestClass: org.jwcarman.substrate.nats.atom.NatsAtomSpiTest
+      coveringTestClasses: [org.jwcarman.substrate.nats.atom.NatsAtomIT, org.jwcarman.substrate.nats.atom.NatsAtomSpiTest]
+    - line: 208
+      method: encode
+      methodDesc: ([BLjava/lang/String;)[B
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
+      indexes: [41]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.nats.atom.NatsAtomSpiTest.[engine:junit-jupiter]/[class:org.jwcarman.substrate.nats.atom.NatsAtomSpiTest]/[method:encodeDecodeRoundTrip()]
+      killingTestClass: org.jwcarman.substrate.nats.atom.NatsAtomSpiTest
+      coveringTestClasses: [org.jwcarman.substrate.nats.atom.NatsAtomIT, org.jwcarman.substrate.nats.atom.NatsAtomSpiTest]
+    - line: 218
+      method: decode
+      methodDesc: ([B)Lorg/jwcarman/substrate/core/atom/RawAtom;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
+      indexes: [45]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.nats.atom.NatsAtomSpiTest.[engine:junit-jupiter]/[class:org.jwcarman.substrate.nats.atom.NatsAtomSpiTest]/[method:encodeDecodeRoundTrip()]
+      killingTestClass: org.jwcarman.substrate.nats.atom.NatsAtomSpiTest
+      coveringTestClasses: [org.jwcarman.substrate.nats.atom.NatsAtomIT, org.jwcarman.substrate.nats.atom.NatsAtomSpiTest]
+- name: NatsJournalAutoConfiguration.java
+  classes:
+  - name: org.jwcarman.substrate.nats.journal.NatsJournalAutoConfiguration
+    mutants:
+    - line: 40
+      method: natsJournal
+      methodDesc: (Lio/nats/client/Connection;Lorg/jwcarman/substrate/nats/NatsProperties;)Lorg/jwcarman/substrate/nats/journal/NatsJournalSpi;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
+      indexes: [38]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.nats.journal.NatsJournalAutoConfigurationTest.[engine:junit-jupiter]/[class:org.jwcarman.substrate.nats.journal.NatsJournalAutoConfigurationTest]/[method:natsJournalSuppressesInMemoryFallback()]
+      killingTestClass: org.jwcarman.substrate.nats.journal.NatsJournalAutoConfigurationTest
+      coveringTestClasses: [org.jwcarman.substrate.nats.journal.NatsJournalAutoConfigurationTest]
+- name: NatsJournalSpi.java
+  classes:
+  - name: org.jwcarman.substrate.nats.journal.NatsJournalSpi
+    mutants:
+    - line: 73
+      method: <init>
+      methodDesc: (Lio/nats/client/Connection;Ljava/lang/String;Ljava/lang/String;Ljava/time/Duration;JLjava/time/Duration;I)V
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
+      indexes: [43]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.nats.journal.NatsJournalSpiTest.[engine:junit-jupiter]/[class:org.jwcarman.substrate.nats.journal.NatsJournalSpiTest]/[method:constructorThrowsIllegalStateOnNon10058ApiError()]
+      killingTestClass: org.jwcarman.substrate.nats.journal.NatsJournalSpiTest
+      coveringTestClasses: [org.jwcarman.substrate.nats.journal.NatsJournalAutoConfigurationTest,
+        org.jwcarman.substrate.nats.journal.NatsJournalSpiIT, org.jwcarman.substrate.nats.journal.NatsJournalSpiTest]
+    - line: 95
+      method: append
+      methodDesc: (Ljava/lang/String;[BLjava/time/Duration;)Ljava/lang/String;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator
+      indexes: [62]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.nats.journal.NatsJournalSpiTest.[engine:junit-jupiter]/[class:org.jwcarman.substrate.nats.journal.NatsJournalSpiTest]/[method:appendReturnsSequenceNumber()]
+      killingTestClass: org.jwcarman.substrate.nats.journal.NatsJournalSpiTest
+      coveringTestClasses: [org.jwcarman.substrate.nats.journal.NatsJournalSpiIT,
+        org.jwcarman.substrate.nats.journal.NatsJournalSpiTest]
+    - line: 105
+      method: readAfter
+      methodDesc: (Ljava/lang/String;Ljava/lang/String;)Ljava/util/List;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.MathMutator
+      indexes: [6]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.nats.journal.NatsJournalSpiIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.nats.journal.NatsJournalSpiIT]/[method:readAfterReturnsEntriesInOrder()]
+      killingTestClass: org.jwcarman.substrate.nats.journal.NatsJournalSpiIT
+      coveringTestClasses: [org.jwcarman.substrate.nats.journal.NatsJournalSpiIT,
+        org.jwcarman.substrate.nats.journal.NatsJournalSpiTest]
+    - line: 111
+      method: readAfter
+      methodDesc: (Ljava/lang/String;Ljava/lang/String;)Ljava/util/List;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.ConditionalsBoundaryMutator
+      indexes: [33]
+      status: SURVIVED
+      coveringTestClasses: [org.jwcarman.substrate.nats.journal.NatsJournalSpiIT]
+    - line: 111
+      method: readAfter
+      methodDesc: (Ljava/lang/String;Ljava/lang/String;)Ljava/util/List;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_ORDER_ELSE
+      indexes: [33]
+      status: SURVIVED
+      coveringTestClasses: [org.jwcarman.substrate.nats.journal.NatsJournalSpiIT]
+    - line: 114
+      method: readAfter
+      methodDesc: (Ljava/lang/String;Ljava/lang/String;)Ljava/util/List;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator
+      indexes: [49]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.nats.journal.NatsJournalSpiIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.nats.journal.NatsJournalSpiIT]/[method:readAfterReturnsEntriesInOrder()]
+      killingTestClass: org.jwcarman.substrate.nats.journal.NatsJournalSpiIT
+      coveringTestClasses: [org.jwcarman.substrate.nats.journal.NatsJournalSpiIT]
+    - line: 126
+      method: readLast
+      methodDesc: (Ljava/lang/String;I)Ljava/util/List;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [18]
+      status: SURVIVED
+      coveringTestClasses: [org.jwcarman.substrate.nats.journal.NatsJournalSpiIT]
+    - line: 126
+      method: readLast
+      methodDesc: (Ljava/lang/String;I)Ljava/util/List;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
+      indexes: [18]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.nats.journal.NatsJournalSpiIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.nats.journal.NatsJournalSpiIT]/[method:timestampIsPreserved()]
+      killingTestClass: org.jwcarman.substrate.nats.journal.NatsJournalSpiIT
+      coveringTestClasses: [org.jwcarman.substrate.nats.journal.NatsJournalSpiIT]
+    - line: 131
+      method: readLast
+      methodDesc: (Ljava/lang/String;I)Ljava/util/List;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.MathMutator
+      indexes: [38]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.nats.journal.NatsJournalSpiIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.nats.journal.NatsJournalSpiIT]/[method:timestampIsPreserved()]
+      killingTestClass: org.jwcarman.substrate.nats.journal.NatsJournalSpiIT
+      coveringTestClasses: [org.jwcarman.substrate.nats.journal.NatsJournalSpiIT]
+    - line: 132
+      method: readLast
+      methodDesc: (Ljava/lang/String;I)Ljava/util/List;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator
+      indexes: [50]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.nats.journal.NatsJournalSpiIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.nats.journal.NatsJournalSpiIT]/[method:timestampIsPreserved()]
+      killingTestClass: org.jwcarman.substrate.nats.journal.NatsJournalSpiIT
+      coveringTestClasses: [org.jwcarman.substrate.nats.journal.NatsJournalSpiIT]
+    - line: 136
+      method: readLast
+      methodDesc: (Ljava/lang/String;I)Ljava/util/List;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
+      indexes: [66]
+      status: NO_COVERAGE
+      coveringTestClasses: []
+    - line: 144
+      method: complete
+      methodDesc: (Ljava/lang/String;Ljava/time/Duration;)V
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
+      indexes: [4]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.nats.journal.NatsJournalSpiTest.[engine:junit-jupiter]/[class:org.jwcarman.substrate.nats.journal.NatsJournalSpiTest]/[method:completeThrowsUncheckedIOExceptionOnIOError()]
+      killingTestClass: org.jwcarman.substrate.nats.journal.NatsJournalSpiTest
+      coveringTestClasses: [org.jwcarman.substrate.nats.journal.NatsJournalSpiTest]
+    - line: 167
+      method: isComplete
+      methodDesc: (Ljava/lang/String;)Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
+      indexes: [4]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.nats.journal.NatsJournalSpiTest.[engine:junit-jupiter]/[class:org.jwcarman.substrate.nats.journal.NatsJournalSpiTest]/[method:isCompleteReturnsFalseOnIOException()]
+      killingTestClass: org.jwcarman.substrate.nats.journal.NatsJournalSpiTest
+      coveringTestClasses: [org.jwcarman.substrate.nats.journal.NatsJournalSpiTest]
+    - line: 170
+      method: isComplete
+      methodDesc: (Ljava/lang/String;)Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [24]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.nats.journal.NatsJournalSpiTest.[engine:junit-jupiter]/[class:org.jwcarman.substrate.nats.journal.NatsJournalSpiTest]/[method:isCompleteReturnsTrueWhenEntryExists()]
+      killingTestClass: org.jwcarman.substrate.nats.journal.NatsJournalSpiTest
+      coveringTestClasses: [org.jwcarman.substrate.nats.journal.NatsJournalSpiTest]
+    - line: 170
+      method: isComplete
+      methodDesc: (Ljava/lang/String;)Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanTrueReturnValsMutator
+      indexes: [32]
+      status: SURVIVED
+      coveringTestClasses: [org.jwcarman.substrate.nats.journal.NatsJournalSpiTest]
+    - line: 172
+      method: isComplete
+      methodDesc: (Ljava/lang/String;)Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanTrueReturnValsMutator
+      indexes: [40]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.nats.journal.NatsJournalSpiTest.[engine:junit-jupiter]/[class:org.jwcarman.substrate.nats.journal.NatsJournalSpiTest]/[method:isCompleteReturnsFalseOnIOException()]
+      killingTestClass: org.jwcarman.substrate.nats.journal.NatsJournalSpiTest
+      coveringTestClasses: [org.jwcarman.substrate.nats.journal.NatsJournalSpiTest]
+    - line: 179
+      method: exists
+      methodDesc: (Ljava/lang/String;)Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.ConditionalsBoundaryMutator
+      indexes: [10]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.nats.journal.NatsJournalSpiIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.nats.journal.NatsJournalSpiIT]/[method:existsReturnsFalseForNeverCreatedKey()]
+      killingTestClass: org.jwcarman.substrate.nats.journal.NatsJournalSpiIT
+      coveringTestClasses: [org.jwcarman.substrate.nats.journal.NatsJournalSpiIT]
+    - line: 179
+      method: exists
+      methodDesc: (Ljava/lang/String;)Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_ORDER_ELSE
+      indexes: [10]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.nats.journal.NatsJournalSpiIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.nats.journal.NatsJournalSpiIT]/[method:existsReturnsTrueAfterAppend()]
+      killingTestClass: org.jwcarman.substrate.nats.journal.NatsJournalSpiIT
+      coveringTestClasses: [org.jwcarman.substrate.nats.journal.NatsJournalSpiIT]
+    - line: 179
+      method: exists
+      methodDesc: (Ljava/lang/String;)Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanTrueReturnValsMutator
+      indexes: [18]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.nats.journal.NatsJournalSpiIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.nats.journal.NatsJournalSpiIT]/[method:existsReturnsFalseForNeverCreatedKey()]
+      killingTestClass: org.jwcarman.substrate.nats.journal.NatsJournalSpiIT
+      coveringTestClasses: [org.jwcarman.substrate.nats.journal.NatsJournalSpiIT]
+    - line: 181
+      method: exists
+      methodDesc: (Ljava/lang/String;)Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanTrueReturnValsMutator
+      indexes: [26]
+      status: NO_COVERAGE
+      coveringTestClasses: []
+    - line: 208
+      method: ensureStreamExists
+      methodDesc: (Ljava/time/Duration;J)V
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [57]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.nats.journal.NatsJournalSpiTest.[engine:junit-jupiter]/[class:org.jwcarman.substrate.nats.journal.NatsJournalSpiTest]/[method:constructorThrowsIllegalStateWhenUpdateStreamFailsWithApiException()]
+      killingTestClass: org.jwcarman.substrate.nats.journal.NatsJournalSpiTest
+      coveringTestClasses: [org.jwcarman.substrate.nats.journal.NatsJournalSpiTest]
+    - line: 208
+      method: ensureStreamExists
+      methodDesc: (Ljava/time/Duration;J)V
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
+      indexes: [57]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.nats.journal.NatsJournalSpiTest.[engine:junit-jupiter]/[class:org.jwcarman.substrate.nats.journal.NatsJournalSpiTest]/[method:constructorThrowsIllegalStateOnNon10058ApiError()]
+      killingTestClass: org.jwcarman.substrate.nats.journal.NatsJournalSpiTest
+      coveringTestClasses: [org.jwcarman.substrate.nats.journal.NatsJournalSpiTest]
+    - line: 225
+      method: toSubject
+      methodDesc: (Ljava/lang/String;)Ljava/lang/String;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator
+      indexes: [8]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.nats.journal.NatsJournalSpiIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.nats.journal.NatsJournalSpiIT]/[method:appendReturnsSequenceId()]
+      killingTestClass: org.jwcarman.substrate.nats.journal.NatsJournalSpiIT
+      coveringTestClasses: [org.jwcarman.substrate.nats.journal.NatsJournalSpiIT,
+        org.jwcarman.substrate.nats.journal.NatsJournalSpiTest]
+    - line: 233
+      method: fetchMessages
+      methodDesc: (Ljava/lang/String;Lio/nats/client/api/DeliverPolicy;JLjava/lang/String;)Ljava/util/List;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [13]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.nats.journal.NatsJournalSpiIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.nats.journal.NatsJournalSpiIT]/[method:readAfterReturnsEntriesInOrder()]
+      killingTestClass: org.jwcarman.substrate.nats.journal.NatsJournalSpiIT
+      coveringTestClasses: [org.jwcarman.substrate.nats.journal.NatsJournalSpiIT]
+    - line: 233
+      method: fetchMessages
+      methodDesc: (Ljava/lang/String;Lio/nats/client/api/DeliverPolicy;JLjava/lang/String;)Ljava/util/List;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
+      indexes: [13]
+      status: SURVIVED
+      coveringTestClasses: [org.jwcarman.substrate.nats.journal.NatsJournalSpiIT]
+    - line: 246
+      method: fetchMessages
+      methodDesc: (Ljava/lang/String;Lio/nats/client/api/DeliverPolicy;JLjava/lang/String;)Ljava/util/List;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
+      indexes: [60]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.nats.journal.NatsJournalSpiIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.nats.journal.NatsJournalSpiIT]/[method:readAfterReturnsEntriesInOrder()]
+      killingTestClass: org.jwcarman.substrate.nats.journal.NatsJournalSpiIT
+      coveringTestClasses: [org.jwcarman.substrate.nats.journal.NatsJournalSpiIT]
+    - line: 248
+      method: fetchMessages
+      methodDesc: (Ljava/lang/String;Lio/nats/client/api/DeliverPolicy;JLjava/lang/String;)Ljava/util/List;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
+      indexes: [64, 74]
+      status: SURVIVED
+      coveringTestClasses: [org.jwcarman.substrate.nats.journal.NatsJournalSpiIT]
+    - line: 250
+      method: fetchMessages
+      methodDesc: (Ljava/lang/String;Lio/nats/client/api/DeliverPolicy;JLjava/lang/String;)Ljava/util/List;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator
+      indexes: [84]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.nats.journal.NatsJournalSpiIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.nats.journal.NatsJournalSpiIT]/[method:readAfterReturnsEntriesInOrder()]
+      killingTestClass: org.jwcarman.substrate.nats.journal.NatsJournalSpiIT
+      coveringTestClasses: [org.jwcarman.substrate.nats.journal.NatsJournalSpiIT]
+    - line: 254
+      method: fetchMessages
+      methodDesc: (Ljava/lang/String;Lio/nats/client/api/DeliverPolicy;JLjava/lang/String;)Ljava/util/List;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
+      indexes: [100]
+      status: NO_COVERAGE
+      coveringTestClasses: []
+    - line: 274
+      method: fetchAllForSubject
+      methodDesc: (Ljava/lang/String;Ljava/lang/String;)Ljava/util/List;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
+      indexes: [51]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.nats.journal.NatsJournalSpiIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.nats.journal.NatsJournalSpiIT]/[method:timestampIsPreserved()]
+      killingTestClass: org.jwcarman.substrate.nats.journal.NatsJournalSpiIT
+      coveringTestClasses: [org.jwcarman.substrate.nats.journal.NatsJournalSpiIT]
+    - line: 276
+      method: fetchAllForSubject
+      methodDesc: (Ljava/lang/String;Ljava/lang/String;)Ljava/util/List;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
+      indexes: [65, 55]
+      status: SURVIVED
+      coveringTestClasses: [org.jwcarman.substrate.nats.journal.NatsJournalSpiIT]
+    - line: 278
+      method: fetchAllForSubject
+      methodDesc: (Ljava/lang/String;Ljava/lang/String;)Ljava/util/List;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator
+      indexes: [74]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.nats.journal.NatsJournalSpiIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.nats.journal.NatsJournalSpiIT]/[method:timestampIsPreserved()]
+      killingTestClass: org.jwcarman.substrate.nats.journal.NatsJournalSpiIT
+      coveringTestClasses: [org.jwcarman.substrate.nats.journal.NatsJournalSpiIT]
+    - line: 286
+      method: drainAvailable
+      methodDesc: (Lio/nats/client/JetStreamSubscription;Ljava/lang/String;Ljava/util/List;I)V
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
+      indexes: [12]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.nats.journal.NatsJournalSpiIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.nats.journal.NatsJournalSpiIT]/[method:timestampIsPreserved()]
+      killingTestClass: org.jwcarman.substrate.nats.journal.NatsJournalSpiIT
+      coveringTestClasses: [org.jwcarman.substrate.nats.journal.NatsJournalSpiIT]
+    - line: 290
+      method: drainAvailable
+      methodDesc: (Lio/nats/client/JetStreamSubscription;Ljava/lang/String;Ljava/util/List;I)V
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [28]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.nats.journal.NatsJournalSpiIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.nats.journal.NatsJournalSpiIT]/[method:timestampIsPreserved()]
+      killingTestClass: org.jwcarman.substrate.nats.journal.NatsJournalSpiIT
+      coveringTestClasses: [org.jwcarman.substrate.nats.journal.NatsJournalSpiIT]
+    - line: 290
+      method: drainAvailable
+      methodDesc: (Lio/nats/client/JetStreamSubscription;Ljava/lang/String;Ljava/util/List;I)V
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [31]
+      status: SURVIVED
+      coveringTestClasses: [org.jwcarman.substrate.nats.journal.NatsJournalSpiIT]
+    - line: 294
+      method: drainAvailable
+      methodDesc: (Lio/nats/client/JetStreamSubscription;Ljava/lang/String;Ljava/util/List;I)V
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.IncrementsMutator
+      indexes: [47]
+      status: SURVIVED
+      coveringTestClasses: [org.jwcarman.substrate.nats.journal.NatsJournalSpiIT]
+    - line: 296
+      method: drainAvailable
+      methodDesc: (Lio/nats/client/JetStreamSubscription;Ljava/lang/String;Ljava/util/List;I)V
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.ConditionalsBoundaryMutator
+      indexes: [56]
+      status: SURVIVED
+      coveringTestClasses: [org.jwcarman.substrate.nats.journal.NatsJournalSpiIT]
+    - line: 296
+      method: drainAvailable
+      methodDesc: (Lio/nats/client/JetStreamSubscription;Ljava/lang/String;Ljava/util/List;I)V
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_ORDER_ELSE
+      indexes: [56]
+      status: TIMED_OUT
+      coveringTestClasses: [org.jwcarman.substrate.nats.journal.NatsJournalSpiIT]
+    - line: 305
+      method: getSubjectMessageCount
+      methodDesc: (Ljava/lang/String;)J
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [21]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.nats.journal.NatsJournalSpiIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.nats.journal.NatsJournalSpiIT]/[method:existsReturnsFalseForNeverCreatedKey()]
+      killingTestClass: org.jwcarman.substrate.nats.journal.NatsJournalSpiIT
+      coveringTestClasses: [org.jwcarman.substrate.nats.journal.NatsJournalSpiIT]
+    - line: 305
+      method: getSubjectMessageCount
+      methodDesc: (Ljava/lang/String;)J
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
+      indexes: [21]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.nats.journal.NatsJournalSpiIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.nats.journal.NatsJournalSpiIT]/[method:existsReturnsTrueAfterAppend()]
+      killingTestClass: org.jwcarman.substrate.nats.journal.NatsJournalSpiIT
+      coveringTestClasses: [org.jwcarman.substrate.nats.journal.NatsJournalSpiIT]
+    - line: 308
+      method: getSubjectMessageCount
+      methodDesc: (Ljava/lang/String;)J
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.PrimitiveReturnsMutator
+      indexes: [33]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.nats.journal.NatsJournalSpiIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.nats.journal.NatsJournalSpiIT]/[method:existsReturnsTrueAfterAppend()]
+      killingTestClass: org.jwcarman.substrate.nats.journal.NatsJournalSpiIT
+      coveringTestClasses: [org.jwcarman.substrate.nats.journal.NatsJournalSpiIT]
+    - line: 312
+      method: toJournalEntry
+      methodDesc: (Lio/nats/client/Message;Ljava/lang/String;)Lorg/jwcarman/substrate/core/journal/RawJournalEntry;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [5]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.nats.journal.NatsJournalSpiIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.nats.journal.NatsJournalSpiIT]/[method:readAfterReturnsEntriesInOrder()]
+      killingTestClass: org.jwcarman.substrate.nats.journal.NatsJournalSpiIT
+      coveringTestClasses: [org.jwcarman.substrate.nats.journal.NatsJournalSpiIT]
+    - line: 312
+      method: toJournalEntry
+      methodDesc: (Lio/nats/client/Message;Ljava/lang/String;)Lorg/jwcarman/substrate/core/journal/RawJournalEntry;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
+      indexes: [5]
+      status: SURVIVED
+      coveringTestClasses: [org.jwcarman.substrate.nats.journal.NatsJournalSpiIT]
+    - line: 315
+      method: toJournalEntry
+      methodDesc: (Lio/nats/client/Message;Ljava/lang/String;)Lorg/jwcarman/substrate/core/journal/RawJournalEntry;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [24]
+      status: SURVIVED
+      coveringTestClasses: [org.jwcarman.substrate.nats.journal.NatsJournalSpiIT]
+    - line: 315
+      method: toJournalEntry
+      methodDesc: (Lio/nats/client/Message;Ljava/lang/String;)Lorg/jwcarman/substrate/core/journal/RawJournalEntry;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
+      indexes: [24]
+      status: SURVIVED
+      coveringTestClasses: [org.jwcarman.substrate.nats.journal.NatsJournalSpiIT]
+    - line: 316
+      method: toJournalEntry
+      methodDesc: (Lio/nats/client/Message;Ljava/lang/String;)Lorg/jwcarman/substrate/core/journal/RawJournalEntry;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [39]
+      status: SURVIVED
+      coveringTestClasses: [org.jwcarman.substrate.nats.journal.NatsJournalSpiIT]
+    - line: 316
+      method: toJournalEntry
+      methodDesc: (Lio/nats/client/Message;Ljava/lang/String;)Lorg/jwcarman/substrate/core/journal/RawJournalEntry;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
+      indexes: [39]
+      status: SURVIVED
+      coveringTestClasses: [org.jwcarman.substrate.nats.journal.NatsJournalSpiIT]
+    - line: 318
+      method: toJournalEntry
+      methodDesc: (Lio/nats/client/Message;Ljava/lang/String;)Lorg/jwcarman/substrate/core/journal/RawJournalEntry;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
+      indexes: [65]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.nats.journal.NatsJournalSpiIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.nats.journal.NatsJournalSpiIT]/[method:timestampIsPreserved()]
+      killingTestClass: org.jwcarman.substrate.nats.journal.NatsJournalSpiIT
+      coveringTestClasses: [org.jwcarman.substrate.nats.journal.NatsJournalSpiIT]
+    - line: 324
+      method: getSingleHeader
+      methodDesc: (Lio/nats/client/impl/Headers;Ljava/lang/String;)Ljava/lang/String;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [10]
+      status: SURVIVED
+      coveringTestClasses: [org.jwcarman.substrate.nats.journal.NatsJournalSpiIT]
+    - line: 324
+      method: getSingleHeader
+      methodDesc: (Lio/nats/client/impl/Headers;Ljava/lang/String;)Ljava/lang/String;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [13]
+      status: SURVIVED
+      coveringTestClasses: [org.jwcarman.substrate.nats.journal.NatsJournalSpiIT]
+    - line: 324
+      method: getSingleHeader
+      methodDesc: (Lio/nats/client/impl/Headers;Ljava/lang/String;)Ljava/lang/String;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator
+      indexes: [23]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.nats.journal.NatsJournalSpiIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.nats.journal.NatsJournalSpiIT]/[method:timestampIsPreserved()]
+      killingTestClass: org.jwcarman.substrate.nats.journal.NatsJournalSpiIT
+      coveringTestClasses: [org.jwcarman.substrate.nats.journal.NatsJournalSpiIT]
+- name: NatsKvSupport.java
+  classes:
+  - name: org.jwcarman.substrate.nats.NatsKvSupport
+    mutants:
+    - line: 49
+      method: ensureBucketExists
+      methodDesc: (Lio/nats/client/Connection;Ljava/lang/String;Ljava/time/Duration;)V
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
+      indexes: [7]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.nats.mailbox.NatsMailboxSpiTest.[engine:junit-jupiter]/[class:org.jwcarman.substrate.nats.mailbox.NatsMailboxSpiTest]/[method:mailboxKeyUsesConfiguredPrefix()]
+      killingTestClass: org.jwcarman.substrate.nats.mailbox.NatsMailboxSpiTest
+      coveringTestClasses: [org.jwcarman.substrate.nats.atom.NatsAtomAutoConfigurationTest,
+        org.jwcarman.substrate.nats.atom.NatsAtomIT, org.jwcarman.substrate.nats.atom.NatsAtomSpiTest,
+        org.jwcarman.substrate.nats.mailbox.NatsMailboxAutoConfigurationTest, org.jwcarman.substrate.nats.mailbox.NatsMailboxSpiIT,
+        org.jwcarman.substrate.nats.mailbox.NatsMailboxSpiTest]
+    - line: 85
+      method: toKvKey
+      methodDesc: (Ljava/lang/String;)Ljava/lang/String;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator
+      indexes: [10]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.nats.atom.NatsAtomIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.nats.atom.NatsAtomIT]/[method:existsReturnsFalseForNeverCreatedKey()]
+      killingTestClass: org.jwcarman.substrate.nats.atom.NatsAtomIT
+      coveringTestClasses: [org.jwcarman.substrate.nats.atom.NatsAtomIT, org.jwcarman.substrate.nats.atom.NatsAtomSpiTest,
+        org.jwcarman.substrate.nats.mailbox.NatsMailboxSpiIT, org.jwcarman.substrate.nats.mailbox.NatsMailboxSpiTest]
+- name: NatsMailboxAutoConfiguration.java
+  classes:
+  - name: org.jwcarman.substrate.nats.mailbox.NatsMailboxAutoConfiguration
+    mutants:
+    - line: 40
+      method: natsMailbox
+      methodDesc: (Lio/nats/client/Connection;Lorg/jwcarman/substrate/nats/NatsProperties;)Lorg/jwcarman/substrate/nats/mailbox/NatsMailboxSpi;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
+      indexes: [22]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.nats.mailbox.NatsMailboxAutoConfigurationTest.[engine:junit-jupiter]/[class:org.jwcarman.substrate.nats.mailbox.NatsMailboxAutoConfigurationTest]/[method:natsMailboxSuppressesInMemoryFallback()]
+      killingTestClass: org.jwcarman.substrate.nats.mailbox.NatsMailboxAutoConfigurationTest
+      coveringTestClasses: [org.jwcarman.substrate.nats.mailbox.NatsMailboxAutoConfigurationTest]
+- name: NatsMailboxSpi.java
+  classes:
+  - name: org.jwcarman.substrate.nats.mailbox.NatsMailboxSpi
+    mutants:
+    - line: 42
+      method: <init>
+      methodDesc: (Lio/nats/client/Connection;Ljava/lang/String;Ljava/lang/String;Ljava/time/Duration;)V
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
+      indexes: [21]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.nats.mailbox.NatsMailboxSpiTest.[engine:junit-jupiter]/[class:org.jwcarman.substrate.nats.mailbox.NatsMailboxSpiTest]/[method:constructorThrowsUncheckedIOExceptionWhenBucketCreationFails()]
+      killingTestClass: org.jwcarman.substrate.nats.mailbox.NatsMailboxSpiTest
+      coveringTestClasses: [org.jwcarman.substrate.nats.mailbox.NatsMailboxAutoConfigurationTest,
+        org.jwcarman.substrate.nats.mailbox.NatsMailboxSpiIT, org.jwcarman.substrate.nats.mailbox.NatsMailboxSpiTest]
+    - line: 62
+      method: deliver
+      methodDesc: (Ljava/lang/String;[B)V
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [19]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.nats.mailbox.NatsMailboxSpiTest.[engine:junit-jupiter]/[class:org.jwcarman.substrate.nats.mailbox.NatsMailboxSpiTest]/[method:deliverThrowsMailboxExpiredWhenEntryIsNull()]
+      killingTestClass: org.jwcarman.substrate.nats.mailbox.NatsMailboxSpiTest
+      coveringTestClasses: [org.jwcarman.substrate.nats.mailbox.NatsMailboxSpiIT,
+        org.jwcarman.substrate.nats.mailbox.NatsMailboxSpiTest]
+    - line: 62
+      method: deliver
+      methodDesc: (Ljava/lang/String;[B)V
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
+      indexes: [19]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.nats.mailbox.NatsMailboxSpiTest.[engine:junit-jupiter]/[class:org.jwcarman.substrate.nats.mailbox.NatsMailboxSpiTest]/[method:deliverUpdatesWithRevision()]
+      killingTestClass: org.jwcarman.substrate.nats.mailbox.NatsMailboxSpiTest
+      coveringTestClasses: [org.jwcarman.substrate.nats.mailbox.NatsMailboxSpiIT,
+        org.jwcarman.substrate.nats.mailbox.NatsMailboxSpiTest]
+    - line: 65
+      method: deliver
+      methodDesc: (Ljava/lang/String;[B)V
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [32]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.nats.mailbox.NatsMailboxSpiTest.[engine:junit-jupiter]/[class:org.jwcarman.substrate.nats.mailbox.NatsMailboxSpiTest]/[method:deliverThrowsFullWhenAlreadyDelivered()]
+      killingTestClass: org.jwcarman.substrate.nats.mailbox.NatsMailboxSpiTest
+      coveringTestClasses: [org.jwcarman.substrate.nats.mailbox.NatsMailboxSpiIT,
+        org.jwcarman.substrate.nats.mailbox.NatsMailboxSpiTest]
+    - line: 65
+      method: deliver
+      methodDesc: (Ljava/lang/String;[B)V
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [37]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.nats.mailbox.NatsMailboxSpiTest.[engine:junit-jupiter]/[class:org.jwcarman.substrate.nats.mailbox.NatsMailboxSpiTest]/[method:deliverThrowsFullWhenAlreadyDelivered()]
+      killingTestClass: org.jwcarman.substrate.nats.mailbox.NatsMailboxSpiTest
+      coveringTestClasses: [org.jwcarman.substrate.nats.mailbox.NatsMailboxSpiIT,
+        org.jwcarman.substrate.nats.mailbox.NatsMailboxSpiTest]
+    - line: 82
+      method: get
+      methodDesc: (Ljava/lang/String;)Ljava/util/Optional;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [19]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.nats.mailbox.NatsMailboxSpiTest.[engine:junit-jupiter]/[class:org.jwcarman.substrate.nats.mailbox.NatsMailboxSpiTest]/[method:getReturnsEmptyWhenCreatedButNotDelivered()]
+      killingTestClass: org.jwcarman.substrate.nats.mailbox.NatsMailboxSpiTest
+      coveringTestClasses: [org.jwcarman.substrate.nats.mailbox.NatsMailboxSpiIT,
+        org.jwcarman.substrate.nats.mailbox.NatsMailboxSpiTest]
+    - line: 82
+      method: get
+      methodDesc: (Ljava/lang/String;)Ljava/util/Optional;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [22]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.nats.mailbox.NatsMailboxSpiTest.[engine:junit-jupiter]/[class:org.jwcarman.substrate.nats.mailbox.NatsMailboxSpiTest]/[method:getThrowsMailboxExpiredWhenEntryHasNullValue()]
+      killingTestClass: org.jwcarman.substrate.nats.mailbox.NatsMailboxSpiTest
+      coveringTestClasses: [org.jwcarman.substrate.nats.mailbox.NatsMailboxSpiIT,
+        org.jwcarman.substrate.nats.mailbox.NatsMailboxSpiTest]
+    - line: 85
+      method: get
+      methodDesc: (Ljava/lang/String;)Ljava/util/Optional;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [38]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.nats.mailbox.NatsMailboxSpiTest.[engine:junit-jupiter]/[class:org.jwcarman.substrate.nats.mailbox.NatsMailboxSpiTest]/[method:getReturnsEmptyWhenCreatedButNotDelivered()]
+      killingTestClass: org.jwcarman.substrate.nats.mailbox.NatsMailboxSpiTest
+      coveringTestClasses: [org.jwcarman.substrate.nats.mailbox.NatsMailboxSpiIT,
+        org.jwcarman.substrate.nats.mailbox.NatsMailboxSpiTest]
+    - line: 85
+      method: get
+      methodDesc: (Ljava/lang/String;)Ljava/util/Optional;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
+      indexes: [38]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.nats.mailbox.NatsMailboxSpiTest.[engine:junit-jupiter]/[class:org.jwcarman.substrate.nats.mailbox.NatsMailboxSpiTest]/[method:getReturnsValueWhenPresent()]
+      killingTestClass: org.jwcarman.substrate.nats.mailbox.NatsMailboxSpiTest
+      coveringTestClasses: [org.jwcarman.substrate.nats.mailbox.NatsMailboxSpiIT,
+        org.jwcarman.substrate.nats.mailbox.NatsMailboxSpiTest]
+    - line: 88
+      method: get
+      methodDesc: (Ljava/lang/String;)Ljava/util/Optional;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator
+      indexes: [51]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.nats.mailbox.NatsMailboxSpiTest.[engine:junit-jupiter]/[class:org.jwcarman.substrate.nats.mailbox.NatsMailboxSpiTest]/[method:getReturnsValueWhenPresent()]
+      killingTestClass: org.jwcarman.substrate.nats.mailbox.NatsMailboxSpiTest
+      coveringTestClasses: [org.jwcarman.substrate.nats.mailbox.NatsMailboxSpiIT,
+        org.jwcarman.substrate.nats.mailbox.NatsMailboxSpiTest]
+    - line: 100
+      method: delete
+      methodDesc: (Ljava/lang/String;)V
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
+      indexes: [14]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.nats.mailbox.NatsMailboxSpiTest.[engine:junit-jupiter]/[class:org.jwcarman.substrate.nats.mailbox.NatsMailboxSpiTest]/[method:deleteThrowsUncheckedIOExceptionOnIOError()]
+      killingTestClass: org.jwcarman.substrate.nats.mailbox.NatsMailboxSpiTest
+      coveringTestClasses: [org.jwcarman.substrate.nats.mailbox.NatsMailboxSpiIT,
+        org.jwcarman.substrate.nats.mailbox.NatsMailboxSpiTest]
+    - line: 113
+      method: exists
+      methodDesc: (Ljava/lang/String;)Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [19]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.nats.mailbox.NatsMailboxSpiIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.nats.mailbox.NatsMailboxSpiIT]/[method:existsReturnsTrueAfterCreate()]
+      killingTestClass: org.jwcarman.substrate.nats.mailbox.NatsMailboxSpiIT
+      coveringTestClasses: [org.jwcarman.substrate.nats.mailbox.NatsMailboxSpiIT]
+    - line: 113
+      method: exists
+      methodDesc: (Ljava/lang/String;)Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
+      indexes: [19]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.nats.mailbox.NatsMailboxSpiIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.nats.mailbox.NatsMailboxSpiIT]/[method:existsReturnsFalseForNeverCreatedKey()]
+      killingTestClass: org.jwcarman.substrate.nats.mailbox.NatsMailboxSpiIT
+      coveringTestClasses: [org.jwcarman.substrate.nats.mailbox.NatsMailboxSpiIT]
+    - line: 113
+      method: exists
+      methodDesc: (Ljava/lang/String;)Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [22]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.nats.mailbox.NatsMailboxSpiIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.nats.mailbox.NatsMailboxSpiIT]/[method:existsReturnsTrueAfterCreate()]
+      killingTestClass: org.jwcarman.substrate.nats.mailbox.NatsMailboxSpiIT
+      coveringTestClasses: [org.jwcarman.substrate.nats.mailbox.NatsMailboxSpiIT]
+    - line: 113
+      method: exists
+      methodDesc: (Ljava/lang/String;)Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
+      indexes: [22]
+      status: SURVIVED
+      coveringTestClasses: [org.jwcarman.substrate.nats.mailbox.NatsMailboxSpiIT]
+    - line: 113
+      method: exists
+      methodDesc: (Ljava/lang/String;)Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanTrueReturnValsMutator
+      indexes: [30]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.nats.mailbox.NatsMailboxSpiIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.nats.mailbox.NatsMailboxSpiIT]/[method:existsReturnsFalseForNeverCreatedKey()]
+      killingTestClass: org.jwcarman.substrate.nats.mailbox.NatsMailboxSpiIT
+      coveringTestClasses: [org.jwcarman.substrate.nats.mailbox.NatsMailboxSpiIT]
+    - line: 122
+      method: toKvKey
+      methodDesc: (Ljava/lang/String;)Ljava/lang/String;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator
+      indexes: [5]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.nats.mailbox.NatsMailboxSpiIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.nats.mailbox.NatsMailboxSpiIT]/[method:getThrowsWhenMailboxDoesNotExist()]
+      killingTestClass: org.jwcarman.substrate.nats.mailbox.NatsMailboxSpiIT
+      coveringTestClasses: [org.jwcarman.substrate.nats.mailbox.NatsMailboxSpiIT,
+        org.jwcarman.substrate.nats.mailbox.NatsMailboxSpiTest]
+- name: NatsNotifierAutoConfiguration.java
+  classes:
+  - name: org.jwcarman.substrate.nats.notifier.NatsNotifierAutoConfiguration
+    mutants:
+    - line: 39
+      method: natsNotifier
+      methodDesc: (Lio/nats/client/Connection;Lorg/jwcarman/substrate/nats/NatsProperties;)Lorg/jwcarman/substrate/nats/notifier/NatsNotifierSpi;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
+      indexes: [10]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.nats.notifier.NatsNotifierAutoConfigurationTest.[engine:junit-jupiter]/[class:org.jwcarman.substrate.nats.notifier.NatsNotifierAutoConfigurationTest]/[method:natsNotifierSuppressesInMemoryFallback()]
+      killingTestClass: org.jwcarman.substrate.nats.notifier.NatsNotifierAutoConfigurationTest
+      coveringTestClasses: [org.jwcarman.substrate.nats.notifier.NatsNotifierAutoConfigurationTest]
+- name: NatsNotifierSpi.java
+  classes:
+  - name: org.jwcarman.substrate.nats.notifier.NatsNotifierSpi
+    mutants:
+    - line: 45
+      method: notify
+      methodDesc: ([B)V
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
+      indexes: [8]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.nats.notifier.NatsNotifierSpiTest.[engine:junit-jupiter]/[class:org.jwcarman.substrate.nats.notifier.NatsNotifierSpiTest]/[method:notifyPublishesToCorrectSubject()]
+      killingTestClass: org.jwcarman.substrate.nats.notifier.NatsNotifierSpiTest
+      coveringTestClasses: [org.jwcarman.substrate.nats.notifier.NatsNotifierSpiIT,
+        org.jwcarman.substrate.nats.notifier.NatsNotifierSpiTest]
+    - line: 51
+      method: subscribe
+      methodDesc: (Ljava/util/function/Consumer;)Lorg/jwcarman/substrate/core/notifier/NotifierSubscription;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
+      indexes: [13]
+      status: SURVIVED
+      coveringTestClasses: [org.jwcarman.substrate.nats.notifier.NatsNotifierSpiIT,
+        org.jwcarman.substrate.nats.notifier.NatsNotifierSpiTest]
+    - line: 60
+      method: lambda$start$0
+      methodDesc: (Lio/nats/client/Message;)V
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
+      indexes: [25]
+      status: TIMED_OUT
+      coveringTestClasses: [org.jwcarman.substrate.nats.notifier.NatsNotifierSpiIT]
+    - line: 64
+      method: start
+      methodDesc: ()V
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
+      indexes: [23]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.nats.notifier.NatsNotifierSpiTest.[engine:junit-jupiter]/[class:org.jwcarman.substrate.nats.notifier.NatsNotifierSpiTest]/[method:stopClosesDispatcherAndBecomesNotRunning()]
+      killingTestClass: org.jwcarman.substrate.nats.notifier.NatsNotifierSpiTest
+      coveringTestClasses: [org.jwcarman.substrate.nats.notifier.NatsNotifierAutoConfigurationTest,
+        org.jwcarman.substrate.nats.notifier.NatsNotifierSpiIT, org.jwcarman.substrate.nats.notifier.NatsNotifierSpiTest]
+    - line: 65
+      method: start
+      methodDesc: ()V
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
+      indexes: [29]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.nats.notifier.NatsNotifierSpiTest.[engine:junit-jupiter]/[class:org.jwcarman.substrate.nats.notifier.NatsNotifierSpiTest]/[method:startCreatesDispatcherAndSubscribes()]
+      killingTestClass: org.jwcarman.substrate.nats.notifier.NatsNotifierSpiTest
+      coveringTestClasses: [org.jwcarman.substrate.nats.notifier.NatsNotifierAutoConfigurationTest,
+        org.jwcarman.substrate.nats.notifier.NatsNotifierSpiIT, org.jwcarman.substrate.nats.notifier.NatsNotifierSpiTest]
+    - line: 70
+      method: stop
+      methodDesc: ()V
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
+      indexes: [6]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.nats.notifier.NatsNotifierSpiTest.[engine:junit-jupiter]/[class:org.jwcarman.substrate.nats.notifier.NatsNotifierSpiTest]/[method:stopClosesDispatcherAndBecomesNotRunning()]
+      killingTestClass: org.jwcarman.substrate.nats.notifier.NatsNotifierSpiTest
+      coveringTestClasses: [org.jwcarman.substrate.nats.notifier.NatsNotifierAutoConfigurationTest,
+        org.jwcarman.substrate.nats.notifier.NatsNotifierSpiIT, org.jwcarman.substrate.nats.notifier.NatsNotifierSpiTest]
+    - line: 72
+      method: stop
+      methodDesc: ()V
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [18]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.nats.notifier.NatsNotifierSpiTest.[engine:junit-jupiter]/[class:org.jwcarman.substrate.nats.notifier.NatsNotifierSpiTest]/[method:stopClosesDispatcherAndBecomesNotRunning()]
+      killingTestClass: org.jwcarman.substrate.nats.notifier.NatsNotifierSpiTest
+      coveringTestClasses: [org.jwcarman.substrate.nats.notifier.NatsNotifierAutoConfigurationTest,
+        org.jwcarman.substrate.nats.notifier.NatsNotifierSpiIT, org.jwcarman.substrate.nats.notifier.NatsNotifierSpiTest]
+    - line: 72
+      method: stop
+      methodDesc: ()V
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
+      indexes: [18]
+      status: SURVIVED
+      coveringTestClasses: [org.jwcarman.substrate.nats.notifier.NatsNotifierAutoConfigurationTest,
+        org.jwcarman.substrate.nats.notifier.NatsNotifierSpiIT, org.jwcarman.substrate.nats.notifier.NatsNotifierSpiTest]
+    - line: 73
+      method: stop
+      methodDesc: ()V
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
+      indexes: [24]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.nats.notifier.NatsNotifierSpiTest.[engine:junit-jupiter]/[class:org.jwcarman.substrate.nats.notifier.NatsNotifierSpiTest]/[method:stopClosesDispatcherAndBecomesNotRunning()]
+      killingTestClass: org.jwcarman.substrate.nats.notifier.NatsNotifierSpiTest
+      coveringTestClasses: [org.jwcarman.substrate.nats.notifier.NatsNotifierAutoConfigurationTest,
+        org.jwcarman.substrate.nats.notifier.NatsNotifierSpiIT, org.jwcarman.substrate.nats.notifier.NatsNotifierSpiTest]
+    - line: 79
+      method: isRunning
+      methodDesc: ()Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanFalseReturnValsMutator
+      indexes: [6]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.nats.notifier.NatsNotifierSpiTest.[engine:junit-jupiter]/[class:org.jwcarman.substrate.nats.notifier.NatsNotifierSpiTest]/[method:startCreatesDispatcherAndSubscribes()]
+      killingTestClass: org.jwcarman.substrate.nats.notifier.NatsNotifierSpiTest
+      coveringTestClasses: [org.jwcarman.substrate.nats.notifier.NatsNotifierAutoConfigurationTest,
+        org.jwcarman.substrate.nats.notifier.NatsNotifierSpiIT, org.jwcarman.substrate.nats.notifier.NatsNotifierSpiTest]
+    - line: 79
+      method: isRunning
+      methodDesc: ()Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanTrueReturnValsMutator
+      indexes: [6]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.nats.notifier.NatsNotifierSpiTest.[engine:junit-jupiter]/[class:org.jwcarman.substrate.nats.notifier.NatsNotifierSpiTest]/[method:stopWhenNotRunningIsNoOp()]
+      killingTestClass: org.jwcarman.substrate.nats.notifier.NatsNotifierSpiTest
+      coveringTestClasses: [org.jwcarman.substrate.nats.notifier.NatsNotifierAutoConfigurationTest,
+        org.jwcarman.substrate.nats.notifier.NatsNotifierSpiIT, org.jwcarman.substrate.nats.notifier.NatsNotifierSpiTest]
+- name: SilencePullStatusWarnings.java
+  classes:
+  - name: org.jwcarman.substrate.nats.SilencePullStatusWarnings
+    mutants:
+    - line: 44
+      method: pullStatusWarning
+      methodDesc: (Lio/nats/client/Connection;Lio/nats/client/JetStreamSubscription;Lio/nats/client/support/Status;)V
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [4]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.nats.SilencePullStatusWarningsTest.[engine:junit-jupiter]/[class:org.jwcarman.substrate.nats.SilencePullStatusWarningsTest]/[method:suppresses404NoMessages()]
+      killingTestClass: org.jwcarman.substrate.nats.SilencePullStatusWarningsTest
+      coveringTestClasses: [org.jwcarman.substrate.nats.SilencePullStatusWarningsTest]
+    - line: 44
+      method: pullStatusWarning
+      methodDesc: (Lio/nats/client/Connection;Lio/nats/client/JetStreamSubscription;Lio/nats/client/support/Status;)V
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [8]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.nats.SilencePullStatusWarningsTest.[engine:junit-jupiter]/[class:org.jwcarman.substrate.nats.SilencePullStatusWarningsTest]/[method:suppresses404NoMessages()]
+      killingTestClass: org.jwcarman.substrate.nats.SilencePullStatusWarningsTest
+      coveringTestClasses: [org.jwcarman.substrate.nats.SilencePullStatusWarningsTest]
+    - line: 47
+      method: pullStatusWarning
+      methodDesc: (Lio/nats/client/Connection;Lio/nats/client/JetStreamSubscription;Lio/nats/client/support/Status;)V
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
+      indexes: [19]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.nats.SilencePullStatusWarningsTest.[engine:junit-jupiter]/[class:org.jwcarman.substrate.nats.SilencePullStatusWarningsTest]/[method:tolerantOfNullStatus()]
+      killingTestClass: org.jwcarman.substrate.nats.SilencePullStatusWarningsTest
+      coveringTestClasses: [org.jwcarman.substrate.nats.SilencePullStatusWarningsTest]

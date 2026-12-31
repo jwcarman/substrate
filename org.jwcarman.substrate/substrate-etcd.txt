@@ -1,0 +1,804 @@
+classPath:
+- {name: org.jwcarman.substrate.BlockingSubscription, hash: 1150085764, hierarchicalHash: 448cea84}
+- {name: org.jwcarman.substrate.NextResult, hash: 3214937436, hierarchicalHash: bfa00d5c}
+- {name: org.jwcarman.substrate.NextResult$Cancelled, hash: 1180931422, hierarchicalHash: 10603a2ba}
+- {name: org.jwcarman.substrate.NextResult$Completed, hash: 51156408, hierarchicalHash: c2aca314}
+- {name: org.jwcarman.substrate.NextResult$Deleted, hash: 1965854620, hierarchicalHash: 134cc9cf8}
+- {name: org.jwcarman.substrate.NextResult$Errored, hash: 156021477, hierarchicalHash: c8ecc041}
+- {name: org.jwcarman.substrate.NextResult$Expired, hash: 2696384566, hierarchicalHash: 160579d92}
+- {name: org.jwcarman.substrate.NextResult$Timeout, hash: 1798805507, hierarchicalHash: 12ad7a55f}
+- {name: org.jwcarman.substrate.NextResult$Value, hash: 1480371879, hierarchicalHash: 117dcbc03}
+- {name: org.jwcarman.substrate.Subscriber, hash: 252232923, hierarchicalHash: f08c4db}
+- {name: org.jwcarman.substrate.SubscriberConfig, hash: 351070626, hierarchicalHash: 14ece9a2}
+- {name: org.jwcarman.substrate.Subscription, hash: 3070110223, hierarchicalHash: b6fe2a0f}
+- {name: org.jwcarman.substrate.atom.Atom, hash: 3682069734, hierarchicalHash: db77ece6}
+- {name: org.jwcarman.substrate.atom.AtomAlreadyExistsException, hash: 1123357691, hierarchicalHash: 42f513fb}
+- {name: org.jwcarman.substrate.atom.AtomExpiredException, hash: 2137329926, hierarchicalHash: 7f651106}
+- {name: org.jwcarman.substrate.atom.AtomFactory, hash: 923763258, hierarchicalHash: 370f823a}
+- {name: org.jwcarman.substrate.atom.AtomNotFoundException, hash: 662309781, hierarchicalHash: 277a0b95}
+- {name: org.jwcarman.substrate.atom.Snapshot, hash: 3757809175, hierarchicalHash: dffb9e17}
+- {name: org.jwcarman.substrate.atom.package-info, hash: 692134921, hierarchicalHash: '29412409'}
+- {name: org.jwcarman.substrate.core.atom.AbstractAtomSpi, hash: 1004090731, hierarchicalHash: 3bd9356b}
+- {name: org.jwcarman.substrate.core.atom.AtomContext, hash: 507635032, hierarchicalHash: 1e41e558}
+- {name: org.jwcarman.substrate.core.atom.AtomSpi, hash: 3232176789, hierarchicalHash: c0a71a95}
+- {name: org.jwcarman.substrate.core.atom.CasResult, hash: 2988381700, hierarchicalHash: b21f1604}
+- {name: org.jwcarman.substrate.core.atom.DefaultAtom, hash: 3144189124, hierarchicalHash: bb6884c4}
+- {name: org.jwcarman.substrate.core.atom.DefaultAtom$1, hash: 3696415812, hierarchicalHash: 197bb5908}
+- {name: org.jwcarman.substrate.core.atom.DefaultAtomFactory, hash: 3450104241, hierarchicalHash: cda469b1}
+- {name: org.jwcarman.substrate.core.atom.RawAtom, hash: 982568714, hierarchicalHash: 3a90cf0a}
+- {name: org.jwcarman.substrate.core.autoconfigure.SubstrateAutoConfiguration, hash: 3234316871,
+  hierarchicalHash: c0c7c247}
+- {name: org.jwcarman.substrate.core.autoconfigure.SubstrateProperties, hash: 1792952552,
+  hierarchicalHash: 6ade48e8}
+- {name: org.jwcarman.substrate.core.autoconfigure.SubstrateProperties$AtomProperties,
+  hash: 2665449531, hierarchicalHash: 109bdd123}
+- {name: org.jwcarman.substrate.core.autoconfigure.SubstrateProperties$JournalProperties,
+  hash: 3292310025, hierarchicalHash: 12f1af2f1}
+- {name: org.jwcarman.substrate.core.autoconfigure.SubstrateProperties$MailboxProperties,
+  hash: 1863356885, hierarchicalHash: d9eedabd}
+- {name: org.jwcarman.substrate.core.autoconfigure.SubstrateProperties$SubscriptionProperties,
+  hash: 444618880, hierarchicalHash: 855ea168}
+- {name: org.jwcarman.substrate.core.autoconfigure.SubstrateProperties$SweepProperties,
+  hash: 313802222, hierarchicalHash: 7d9286d6}
+- {name: org.jwcarman.substrate.core.journal.AbstractJournalSpi, hash: 58843262, hierarchicalHash: 381e07e}
+- {name: org.jwcarman.substrate.core.journal.DefaultJournal, hash: 658829156, hierarchicalHash: 2744ef64}
+- {name: org.jwcarman.substrate.core.journal.DefaultJournalFactory, hash: 381441302,
+  hierarchicalHash: 16bc5516}
+- {name: org.jwcarman.substrate.core.journal.JournalContext, hash: 2025051470, hierarchicalHash: 78b3d54e}
+- {name: org.jwcarman.substrate.core.journal.JournalLimits, hash: 3480697966, hierarchicalHash: cf773c6e}
+- {name: org.jwcarman.substrate.core.journal.JournalSpi, hash: 3516999473, hierarchicalHash: d1a12731}
+- {name: org.jwcarman.substrate.core.journal.RawJournalEntry, hash: 815621011, hierarchicalHash: 309d6393}
+- {name: org.jwcarman.substrate.core.lifecycle.ShutdownCoordinator, hash: 277454245,
+  hierarchicalHash: 10899da5}
+- {name: org.jwcarman.substrate.core.mailbox.AbstractMailboxSpi, hash: 746209109, hierarchicalHash: 2c7a3f55}
+- {name: org.jwcarman.substrate.core.mailbox.DefaultMailbox, hash: 2097475460, hierarchicalHash: 7d04ef84}
+- {name: org.jwcarman.substrate.core.mailbox.DefaultMailboxFactory, hash: 2068305122,
+  hierarchicalHash: 7b47d4e2}
+- {name: org.jwcarman.substrate.core.mailbox.MailboxContext, hash: 777554751, hierarchicalHash: 2e588b3f}
+- {name: org.jwcarman.substrate.core.mailbox.MailboxSpi, hash: 4195134276, hierarchicalHash: fa0cab44}
+- {name: org.jwcarman.substrate.core.memory.ExpiringEntry, hash: 1454121817, hierarchicalHash: 56ac2359}
+- {name: org.jwcarman.substrate.core.memory.atom.InMemoryAtomSpi, hash: 149232604, hierarchicalHash: 44be5147}
+- {name: org.jwcarman.substrate.core.memory.journal.InMemoryJournalSpi, hash: 100175333,
+  hierarchicalHash: 97a6e63}
+- {name: org.jwcarman.substrate.core.memory.journal.InMemoryJournalSpi$Active, hash: 2439891951,
+  hierarchicalHash: 976659d4}
+- {name: org.jwcarman.substrate.core.memory.journal.InMemoryJournalSpi$BoundedEntryList,
+  hash: 535727385, hierarchicalHash: 25e71afe}
+- {name: org.jwcarman.substrate.core.memory.journal.InMemoryJournalSpi$Completed, hash: 1544874454,
+  hierarchicalHash: 620d77bb}
+- {name: org.jwcarman.substrate.core.memory.journal.InMemoryJournalSpi$State, hash: 3148674361,
+  hierarchicalHash: c1a5831e}
+- {name: org.jwcarman.substrate.core.memory.journal.InMemoryJournalSpi$TimedEntry, hash: 2512653036,
+  hierarchicalHash: 9bbc98d1}
+- {name: org.jwcarman.substrate.core.memory.mailbox.InMemoryMailboxSpi, hash: 2400925360,
+  hierarchicalHash: bb957605}
+- {name: org.jwcarman.substrate.core.memory.notifier.InMemoryNotifier, hash: 449802241,
+  hierarchicalHash: 1acf7001}
+- {name: org.jwcarman.substrate.core.notifier.DefaultNotifier, hash: 3310636178, hierarchicalHash: c5544c92}
+- {name: org.jwcarman.substrate.core.notifier.DefaultNotifier$1, hash: 2057429459, hierarchicalHash: 13ff62e65}
+- {name: org.jwcarman.substrate.core.notifier.EventType, hash: 381034034, hierarchicalHash: 16b61e32}
+- {name: org.jwcarman.substrate.core.notifier.Notification, hash: 1700499552, hierarchicalHash: 655b9060}
+- {name: org.jwcarman.substrate.core.notifier.Notification$Changed, hash: 2963377049,
+  hierarchicalHash: 115fd1bf9}
+- {name: org.jwcarman.substrate.core.notifier.Notification$Completed, hash: 3246690682,
+  hierarchicalHash: 126e021da}
+- {name: org.jwcarman.substrate.core.notifier.Notification$Deleted, hash: 1374850093,
+  hierarchicalHash: b74e1c8d}
+- {name: org.jwcarman.substrate.core.notifier.Notifier, hash: 2100949554, hierarchicalHash: 7d39f232}
+- {name: org.jwcarman.substrate.core.notifier.NotifierSpi, hash: 3573974693, hierarchicalHash: d50686a5}
+- {name: org.jwcarman.substrate.core.notifier.NotifierSubscription, hash: 1858226285,
+  hierarchicalHash: 6ec2486d}
+- {name: org.jwcarman.substrate.core.notifier.PrimitiveType, hash: 684402980, hierarchicalHash: 28cb2924}
+- {name: org.jwcarman.substrate.core.notifier.RawNotification, hash: 340984305, hierarchicalHash: 145301f1}
+- {name: org.jwcarman.substrate.core.notifier.SubstrateRuntimeHints, hash: 2128963391,
+  hierarchicalHash: 7ee5673f}
+- {name: org.jwcarman.substrate.core.subscription.AbstractHandoff, hash: 2064649367,
+  hierarchicalHash: 7b100c97}
+- {name: org.jwcarman.substrate.core.subscription.BoundedQueueHandoff, hash: 2903820927,
+  hierarchicalHash: 12824d716}
+- {name: org.jwcarman.substrate.core.subscription.CallbackPumpSubscription, hash: 1736501432,
+  hierarchicalHash: 6780e8b8}
+- {name: org.jwcarman.substrate.core.subscription.ConfiguredSubscriber, hash: 2835851668,
+  hierarchicalHash: a907a994}
+- {name: org.jwcarman.substrate.core.subscription.DefaultBlockingSubscription, hash: 403574425,
+  hierarchicalHash: 180e0e99}
+- {name: org.jwcarman.substrate.core.subscription.DefaultSubscriberBuilder, hash: 860208998,
+  hierarchicalHash: 3345bf66}
+- {name: org.jwcarman.substrate.core.subscription.FeederSupport, hash: 2696983991, hierarchicalHash: a0c0b5b7}
+- {name: org.jwcarman.substrate.core.subscription.FeederSupport$FeederStep, hash: 1662090088,
+  hierarchicalHash: 103d2311f}
+- {name: org.jwcarman.substrate.core.subscription.Handoff, hash: 4221607992, hierarchicalHash: fba0a038}
+- {name: org.jwcarman.substrate.core.subscription.SingleSlotHandoff, hash: 3596312641,
+  hierarchicalHash: 1516b6cd8}
+- {name: org.jwcarman.substrate.core.sweep.Sweepable, hash: 2100834830, hierarchicalHash: 7d38320e}
+- {name: org.jwcarman.substrate.core.sweep.Sweeper, hash: 2430362637, hierarchicalHash: 90dc640d}
+- {name: org.jwcarman.substrate.core.transform.PayloadTransformer, hash: 3096022893,
+  hierarchicalHash: b8898f6d}
+- {name: org.jwcarman.substrate.core.transform.PayloadTransformer$1, hash: 703175323,
+  hierarchicalHash: e2732a08}
+- {name: org.jwcarman.substrate.core.ttl.TtlBounds, hash: 2771437166, hierarchicalHash: a530c66e}
+- {name: org.jwcarman.substrate.etcd.EtcdAutoConfiguration, hash: 3646166794, hierarchicalHash: d954170a}
+- {name: org.jwcarman.substrate.etcd.EtcdProperties, hash: 2558713800, hierarchicalHash: 9882dfc8}
+- {name: org.jwcarman.substrate.etcd.EtcdProperties$AtomProperties, hash: 3603341150,
+  hierarchicalHash: 16f497f26}
+- {name: org.jwcarman.substrate.etcd.atom.AtomPayload, hash: 1201554760, hierarchicalHash: '479e4548'}
+- {name: org.jwcarman.substrate.etcd.atom.AtomPayloadTest, hash: 3921350901, hierarchicalHash: e9bb10f5}
+- {name: org.jwcarman.substrate.etcd.atom.EtcdAtomAutoConfiguration, hash: 1943938338,
+  hierarchicalHash: 73de2522}
+- {name: org.jwcarman.substrate.etcd.atom.EtcdAtomAutoConfigurationTest, hash: 3650622042,
+  hierarchicalHash: d998125a}
+- {name: org.jwcarman.substrate.etcd.atom.EtcdAtomAutoConfigurationTest$MockEtcdConfiguration,
+  hash: 3242067543, hierarchicalHash: 19ad618b1}
+- {name: org.jwcarman.substrate.etcd.atom.EtcdAtomSpi, hash: 1318912547, hierarchicalHash: 8a76378e}
+- {name: org.jwcarman.substrate.etcd.atom.EtcdAtomSpiErrorsTest, hash: 910378272, hierarchicalHash: '36434520'}
+- {name: org.jwcarman.substrate.etcd.atom.EtcdAtomSpiIT, hash: 3747364115, hierarchicalHash: df5c3d13}
+- {name: org.jwcarman.substrate.journal.Journal, hash: 4070931754, hierarchicalHash: f2a57d2a}
+- {name: org.jwcarman.substrate.journal.JournalAlreadyExistsException, hash: 3845856199,
+  hierarchicalHash: e53b1bc7}
+- {name: org.jwcarman.substrate.journal.JournalCompletedException, hash: 3600553993,
+  hierarchicalHash: d69c1809}
+- {name: org.jwcarman.substrate.journal.JournalEntry, hash: 3600544563, hierarchicalHash: d69bf333}
+- {name: org.jwcarman.substrate.journal.JournalExpiredException, hash: 4239202512, hierarchicalHash: fcad18d0}
+- {name: org.jwcarman.substrate.journal.JournalFactory, hash: 2273413897, hierarchicalHash: 87818b09}
+- {name: org.jwcarman.substrate.journal.JournalNotFoundException, hash: 804983653, hierarchicalHash: 2ffb1365}
+- {name: org.jwcarman.substrate.journal.package-info, hash: 3500549462, hierarchicalHash: d0a62556}
+- {name: org.jwcarman.substrate.mailbox.Mailbox, hash: 4269411997, hierarchicalHash: fe7a0e9d}
+- {name: org.jwcarman.substrate.mailbox.MailboxExpiredException, hash: 255858802, hierarchicalHash: f401872}
+- {name: org.jwcarman.substrate.mailbox.MailboxFactory, hash: 3499328958, hierarchicalHash: d09385be}
+- {name: org.jwcarman.substrate.mailbox.MailboxFullException, hash: 1849300356, hierarchicalHash: 6e3a1584}
+- {name: org.jwcarman.substrate.mailbox.MailboxNotFoundException, hash: 1221726985,
+  hierarchicalHash: 48d21309}
+- {name: org.jwcarman.substrate.mailbox.package-info, hash: 3399755079, hierarchicalHash: caa42547}
+- {name: org.jwcarman.substrate.package-info, hash: 884744740, hierarchicalHash: 34bc2224}
+files:
+- name: AtomPayload.java
+  classes:
+  - name: org.jwcarman.substrate.etcd.atom.AtomPayload
+    mutants:
+    - line: 28
+      method: encode
+      methodDesc: ([BLjava/lang/String;)[B
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.MathMutator
+      indexes: [12]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.etcd.atom.AtomPayloadTest.[engine:junit-jupiter]/[class:org.jwcarman.substrate.etcd.atom.AtomPayloadTest]/[method:roundTripHandlesBinaryValueWithZeroBytes()]
+      killingTestClass: org.jwcarman.substrate.etcd.atom.AtomPayloadTest
+      coveringTestClasses: [org.jwcarman.substrate.etcd.atom.AtomPayloadTest, org.jwcarman.substrate.etcd.atom.EtcdAtomSpiErrorsTest,
+        org.jwcarman.substrate.etcd.atom.EtcdAtomSpiIT]
+    - line: 28
+      method: encode
+      methodDesc: ([BLjava/lang/String;)[B
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.MathMutator
+      indexes: [15]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.etcd.atom.AtomPayloadTest.[engine:junit-jupiter]/[class:org.jwcarman.substrate.etcd.atom.AtomPayloadTest]/[method:roundTripHandlesBinaryValueWithZeroBytes()]
+      killingTestClass: org.jwcarman.substrate.etcd.atom.AtomPayloadTest
+      coveringTestClasses: [org.jwcarman.substrate.etcd.atom.AtomPayloadTest, org.jwcarman.substrate.etcd.atom.EtcdAtomSpiErrorsTest,
+        org.jwcarman.substrate.etcd.atom.EtcdAtomSpiIT]
+    - line: 32
+      method: encode
+      methodDesc: ([BLjava/lang/String;)[B
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
+      indexes: [41]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.etcd.atom.AtomPayloadTest.[engine:junit-jupiter]/[class:org.jwcarman.substrate.etcd.atom.AtomPayloadTest]/[method:roundTripHandlesBinaryValueWithZeroBytes()]
+      killingTestClass: org.jwcarman.substrate.etcd.atom.AtomPayloadTest
+      coveringTestClasses: [org.jwcarman.substrate.etcd.atom.AtomPayloadTest, org.jwcarman.substrate.etcd.atom.EtcdAtomSpiErrorsTest,
+        org.jwcarman.substrate.etcd.atom.EtcdAtomSpiIT]
+    - line: 42
+      method: decode
+      methodDesc: ([B)Lorg/jwcarman/substrate/core/atom/RawAtom;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
+      indexes: [45]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.etcd.atom.AtomPayloadTest.[engine:junit-jupiter]/[class:org.jwcarman.substrate.etcd.atom.AtomPayloadTest]/[method:roundTripHandlesBinaryValueWithZeroBytes()]
+      killingTestClass: org.jwcarman.substrate.etcd.atom.AtomPayloadTest
+      coveringTestClasses: [org.jwcarman.substrate.etcd.atom.AtomPayloadTest, org.jwcarman.substrate.etcd.atom.EtcdAtomSpiIT]
+- name: EtcdAtomAutoConfiguration.java
+  classes:
+  - name: org.jwcarman.substrate.etcd.atom.EtcdAtomAutoConfiguration
+    mutants:
+    - line: 41
+      method: etcdAtomSpi
+      methodDesc: (Lio/etcd/jetcd/Client;Lorg/jwcarman/substrate/etcd/EtcdProperties;)Lorg/jwcarman/substrate/etcd/atom/EtcdAtomSpi;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
+      indexes: [10]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.etcd.atom.EtcdAtomAutoConfigurationTest.[engine:junit-jupiter]/[class:org.jwcarman.substrate.etcd.atom.EtcdAtomAutoConfigurationTest]/[method:customPrefixIsApplied()]
+      killingTestClass: org.jwcarman.substrate.etcd.atom.EtcdAtomAutoConfigurationTest
+      coveringTestClasses: [org.jwcarman.substrate.etcd.atom.EtcdAtomAutoConfigurationTest]
+- name: EtcdAtomSpi.java
+  classes:
+  - name: org.jwcarman.substrate.etcd.atom.EtcdAtomSpi
+    mutants:
+    - line: 65
+      method: lambda$create$0
+      methodDesc: (Lio/etcd/jetcd/ByteSequence;[BLjava/lang/String;J)Lio/etcd/jetcd/op/Op;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
+      indexes: [11]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.etcd.atom.EtcdAtomSpiIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.etcd.atom.EtcdAtomSpiIT]/[method:compareAndSetReportsAbsentForDeletedAtom()]
+      killingTestClass: org.jwcarman.substrate.etcd.atom.EtcdAtomSpiIT
+      coveringTestClasses: [org.jwcarman.substrate.etcd.atom.EtcdAtomSpiErrorsTest,
+        org.jwcarman.substrate.etcd.atom.EtcdAtomSpiIT]
+    - line: 69
+      method: create
+      methodDesc: (Ljava/lang/String;[BLjava/lang/String;Ljava/time/Duration;)V
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [32]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.etcd.atom.EtcdAtomSpiIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.etcd.atom.EtcdAtomSpiIT]/[method:createThrowsWhenKeyAlreadyExists()]
+      killingTestClass: org.jwcarman.substrate.etcd.atom.EtcdAtomSpiIT
+      coveringTestClasses: [org.jwcarman.substrate.etcd.atom.EtcdAtomSpiErrorsTest,
+        org.jwcarman.substrate.etcd.atom.EtcdAtomSpiIT]
+    - line: 69
+      method: create
+      methodDesc: (Ljava/lang/String;[BLjava/lang/String;Ljava/time/Duration;)V
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
+      indexes: [32]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.etcd.atom.EtcdAtomSpiErrorsTest.[engine:junit-jupiter]/[class:org.jwcarman.substrate.etcd.atom.EtcdAtomSpiErrorsTest]/[method:ttlOfZeroCoercesToOneSecond()]
+      killingTestClass: org.jwcarman.substrate.etcd.atom.EtcdAtomSpiErrorsTest
+      coveringTestClasses: [org.jwcarman.substrate.etcd.atom.EtcdAtomSpiErrorsTest,
+        org.jwcarman.substrate.etcd.atom.EtcdAtomSpiIT]
+    - line: 79
+      method: read
+      methodDesc: (Ljava/lang/String;)Ljava/util/Optional;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [21]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.etcd.atom.EtcdAtomSpiIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.etcd.atom.EtcdAtomSpiIT]/[method:readReturnsEmptyForAbsentKey()]
+      killingTestClass: org.jwcarman.substrate.etcd.atom.EtcdAtomSpiIT
+      coveringTestClasses: [org.jwcarman.substrate.etcd.atom.EtcdAtomSpiIT]
+    - line: 79
+      method: read
+      methodDesc: (Ljava/lang/String;)Ljava/util/Optional;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
+      indexes: [21]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.etcd.atom.EtcdAtomSpiIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.etcd.atom.EtcdAtomSpiIT]/[method:createAndReadRoundTrip()]
+      killingTestClass: org.jwcarman.substrate.etcd.atom.EtcdAtomSpiIT
+      coveringTestClasses: [org.jwcarman.substrate.etcd.atom.EtcdAtomSpiIT]
+    - line: 82
+      method: read
+      methodDesc: (Ljava/lang/String;)Ljava/util/Optional;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator
+      indexes: [39]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.etcd.atom.EtcdAtomSpiIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.etcd.atom.EtcdAtomSpiIT]/[method:createAndReadRoundTrip()]
+      killingTestClass: org.jwcarman.substrate.etcd.atom.EtcdAtomSpiIT
+      coveringTestClasses: [org.jwcarman.substrate.etcd.atom.EtcdAtomSpiIT]
+    - line: 84
+      method: read
+      methodDesc: (Ljava/lang/String;)Ljava/util/Optional;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
+      indexes: [47]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.etcd.atom.EtcdAtomSpiErrorsTest.[engine:junit-jupiter]/[class:org.jwcarman.substrate.etcd.atom.EtcdAtomSpiErrorsTest]/[method:readInterruptWrapsAndSetsInterrupt()]
+      killingTestClass: org.jwcarman.substrate.etcd.atom.EtcdAtomSpiErrorsTest
+      coveringTestClasses: [org.jwcarman.substrate.etcd.atom.EtcdAtomSpiErrorsTest]
+    - line: 95
+      method: set
+      methodDesc: (Ljava/lang/String;[BLjava/lang/String;Ljava/time/Duration;)Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [17]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.etcd.atom.EtcdAtomSpiErrorsTest.[engine:junit-jupiter]/[class:org.jwcarman.substrate.etcd.atom.EtcdAtomSpiErrorsTest]/[method:setReturnsFalseWhenKeyAbsent()]
+      killingTestClass: org.jwcarman.substrate.etcd.atom.EtcdAtomSpiErrorsTest
+      coveringTestClasses: [org.jwcarman.substrate.etcd.atom.EtcdAtomSpiErrorsTest,
+        org.jwcarman.substrate.etcd.atom.EtcdAtomSpiIT]
+    - line: 95
+      method: set
+      methodDesc: (Ljava/lang/String;[BLjava/lang/String;Ljava/time/Duration;)Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
+      indexes: [17]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.etcd.atom.EtcdAtomSpiErrorsTest.[engine:junit-jupiter]/[class:org.jwcarman.substrate.etcd.atom.EtcdAtomSpiErrorsTest]/[method:setWrapsTxnExecutionFailure()]
+      killingTestClass: org.jwcarman.substrate.etcd.atom.EtcdAtomSpiErrorsTest
+      coveringTestClasses: [org.jwcarman.substrate.etcd.atom.EtcdAtomSpiErrorsTest,
+        org.jwcarman.substrate.etcd.atom.EtcdAtomSpiIT]
+    - line: 96
+      method: set
+      methodDesc: (Ljava/lang/String;[BLjava/lang/String;Ljava/time/Duration;)Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanTrueReturnValsMutator
+      indexes: [21]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.etcd.atom.EtcdAtomSpiErrorsTest.[engine:junit-jupiter]/[class:org.jwcarman.substrate.etcd.atom.EtcdAtomSpiErrorsTest]/[method:setReturnsFalseWhenKeyAbsent()]
+      killingTestClass: org.jwcarman.substrate.etcd.atom.EtcdAtomSpiErrorsTest
+      coveringTestClasses: [org.jwcarman.substrate.etcd.atom.EtcdAtomSpiErrorsTest,
+        org.jwcarman.substrate.etcd.atom.EtcdAtomSpiIT]
+    - line: 98
+      method: set
+      methodDesc: (Ljava/lang/String;[BLjava/lang/String;Ljava/time/Duration;)Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanFalseReturnValsMutator
+      indexes: [45]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.etcd.atom.EtcdAtomSpiIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.etcd.atom.EtcdAtomSpiIT]/[method:setUpdatesExistingKey()]
+      killingTestClass: org.jwcarman.substrate.etcd.atom.EtcdAtomSpiIT
+      coveringTestClasses: [org.jwcarman.substrate.etcd.atom.EtcdAtomSpiErrorsTest,
+        org.jwcarman.substrate.etcd.atom.EtcdAtomSpiIT]
+    - line: 98
+      method: set
+      methodDesc: (Ljava/lang/String;[BLjava/lang/String;Ljava/time/Duration;)Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanTrueReturnValsMutator
+      indexes: [45]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.etcd.atom.EtcdAtomSpiErrorsTest.[engine:junit-jupiter]/[class:org.jwcarman.substrate.etcd.atom.EtcdAtomSpiErrorsTest]/[method:setReturnsFalseWhenTxnFails()]
+      killingTestClass: org.jwcarman.substrate.etcd.atom.EtcdAtomSpiErrorsTest
+      coveringTestClasses: [org.jwcarman.substrate.etcd.atom.EtcdAtomSpiErrorsTest,
+        org.jwcarman.substrate.etcd.atom.EtcdAtomSpiIT]
+    - line: 100
+      method: lambda$set$0
+      methodDesc: (Lio/etcd/jetcd/ByteSequence;[BLjava/lang/String;J)Lio/etcd/jetcd/op/Op;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
+      indexes: [11]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.etcd.atom.EtcdAtomSpiIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.etcd.atom.EtcdAtomSpiIT]/[method:setUpdatesExistingKey()]
+      killingTestClass: org.jwcarman.substrate.etcd.atom.EtcdAtomSpiIT
+      coveringTestClasses: [org.jwcarman.substrate.etcd.atom.EtcdAtomSpiErrorsTest,
+        org.jwcarman.substrate.etcd.atom.EtcdAtomSpiIT]
+    - line: 121
+      method: compareAndSet
+      methodDesc: (Ljava/lang/String;Ljava/lang/String;[BLjava/lang/String;Ljava/time/Duration;)Lorg/jwcarman/substrate/core/atom/CasResult;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [15]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.etcd.atom.EtcdAtomSpiIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.etcd.atom.EtcdAtomSpiIT]/[method:compareAndSetReportsAbsentForNeverCreatedAtom()]
+      killingTestClass: org.jwcarman.substrate.etcd.atom.EtcdAtomSpiIT
+      coveringTestClasses: [org.jwcarman.substrate.etcd.atom.EtcdAtomSpiIT]
+    - line: 121
+      method: compareAndSet
+      methodDesc: (Ljava/lang/String;Ljava/lang/String;[BLjava/lang/String;Ljava/time/Duration;)Lorg/jwcarman/substrate/core/atom/CasResult;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
+      indexes: [15]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.etcd.atom.EtcdAtomSpiIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.etcd.atom.EtcdAtomSpiIT]/[method:compareAndSetReportsMismatchAndLeavesValueUntouched()]
+      killingTestClass: org.jwcarman.substrate.etcd.atom.EtcdAtomSpiIT
+      coveringTestClasses: [org.jwcarman.substrate.etcd.atom.EtcdAtomSpiIT]
+    - line: 122
+      method: compareAndSet
+      methodDesc: (Ljava/lang/String;Ljava/lang/String;[BLjava/lang/String;Ljava/time/Duration;)Lorg/jwcarman/substrate/core/atom/CasResult;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
+      indexes: [19]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.etcd.atom.EtcdAtomSpiIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.etcd.atom.EtcdAtomSpiIT]/[method:compareAndSetReportsAbsentForNeverCreatedAtom()]
+      killingTestClass: org.jwcarman.substrate.etcd.atom.EtcdAtomSpiIT
+      coveringTestClasses: [org.jwcarman.substrate.etcd.atom.EtcdAtomSpiIT]
+    - line: 125
+      method: compareAndSet
+      methodDesc: (Ljava/lang/String;Ljava/lang/String;[BLjava/lang/String;Ljava/time/Duration;)Lorg/jwcarman/substrate/core/atom/CasResult;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [34]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.etcd.atom.EtcdAtomSpiIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.etcd.atom.EtcdAtomSpiIT]/[method:compareAndSetReportsMismatchAndLeavesValueUntouched()]
+      killingTestClass: org.jwcarman.substrate.etcd.atom.EtcdAtomSpiIT
+      coveringTestClasses: [org.jwcarman.substrate.etcd.atom.EtcdAtomSpiIT]
+    - line: 125
+      method: compareAndSet
+      methodDesc: (Ljava/lang/String;Ljava/lang/String;[BLjava/lang/String;Ljava/time/Duration;)Lorg/jwcarman/substrate/core/atom/CasResult;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
+      indexes: [34]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.etcd.atom.EtcdAtomSpiIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.etcd.atom.EtcdAtomSpiIT]/[method:compareAndSetCommitsWhenTokenMatches()]
+      killingTestClass: org.jwcarman.substrate.etcd.atom.EtcdAtomSpiIT
+      coveringTestClasses: [org.jwcarman.substrate.etcd.atom.EtcdAtomSpiIT]
+    - line: 126
+      method: compareAndSet
+      methodDesc: (Ljava/lang/String;Ljava/lang/String;[BLjava/lang/String;Ljava/time/Duration;)Lorg/jwcarman/substrate/core/atom/CasResult;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
+      indexes: [38]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.etcd.atom.EtcdAtomSpiIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.etcd.atom.EtcdAtomSpiIT]/[method:compareAndSetReportsMismatchAndLeavesValueUntouched()]
+      killingTestClass: org.jwcarman.substrate.etcd.atom.EtcdAtomSpiIT
+      coveringTestClasses: [org.jwcarman.substrate.etcd.atom.EtcdAtomSpiIT]
+    - line: 132
+      method: lambda$compareAndSet$0
+      methodDesc: (Lio/etcd/jetcd/ByteSequence;[BLjava/lang/String;J)Lio/etcd/jetcd/op/Op;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
+      indexes: [11]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.etcd.atom.EtcdAtomSpiIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.etcd.atom.EtcdAtomSpiIT]/[method:compareAndSetCommitsWhenTokenMatches()]
+      killingTestClass: org.jwcarman.substrate.etcd.atom.EtcdAtomSpiIT
+      coveringTestClasses: [org.jwcarman.substrate.etcd.atom.EtcdAtomSpiIT]
+    - line: 136
+      method: compareAndSet
+      methodDesc: (Ljava/lang/String;Ljava/lang/String;[BLjava/lang/String;Ljava/time/Duration;)Lorg/jwcarman/substrate/core/atom/CasResult;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [70]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.etcd.atom.EtcdAtomSpiIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.etcd.atom.EtcdAtomSpiIT]/[method:compareAndSetCommitsWhenTokenMatches()]
+      killingTestClass: org.jwcarman.substrate.etcd.atom.EtcdAtomSpiIT
+      coveringTestClasses: [org.jwcarman.substrate.etcd.atom.EtcdAtomSpiIT]
+    - line: 136
+      method: compareAndSet
+      methodDesc: (Ljava/lang/String;Ljava/lang/String;[BLjava/lang/String;Ljava/time/Duration;)Lorg/jwcarman/substrate/core/atom/CasResult;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
+      indexes: [70]
+      status: SURVIVED
+      coveringTestClasses: [org.jwcarman.substrate.etcd.atom.EtcdAtomSpiIT]
+    - line: 137
+      method: compareAndSet
+      methodDesc: (Ljava/lang/String;Ljava/lang/String;[BLjava/lang/String;Ljava/time/Duration;)Lorg/jwcarman/substrate/core/atom/CasResult;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
+      indexes: [74]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.etcd.atom.EtcdAtomSpiIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.etcd.atom.EtcdAtomSpiIT]/[method:compareAndSetCommitsWhenTokenMatches()]
+      killingTestClass: org.jwcarman.substrate.etcd.atom.EtcdAtomSpiIT
+      coveringTestClasses: [org.jwcarman.substrate.etcd.atom.EtcdAtomSpiIT]
+    - line: 139
+      method: compareAndSet
+      methodDesc: (Ljava/lang/String;Ljava/lang/String;[BLjava/lang/String;Ljava/time/Duration;)Lorg/jwcarman/substrate/core/atom/CasResult;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [81]
+      status: NO_COVERAGE
+      coveringTestClasses: []
+    - line: 139
+      method: compareAndSet
+      methodDesc: (Ljava/lang/String;Ljava/lang/String;[BLjava/lang/String;Ljava/time/Duration;)Lorg/jwcarman/substrate/core/atom/CasResult;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
+      indexes: [81]
+      status: NO_COVERAGE
+      coveringTestClasses: []
+    - line: 139
+      method: compareAndSet
+      methodDesc: (Ljava/lang/String;Ljava/lang/String;[BLjava/lang/String;Ljava/time/Duration;)Lorg/jwcarman/substrate/core/atom/CasResult;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
+      indexes: [89]
+      status: NO_COVERAGE
+      coveringTestClasses: []
+    - line: 146
+      method: touch
+      methodDesc: (Ljava/lang/String;Ljava/time/Duration;)Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [15]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.etcd.atom.EtcdAtomSpiErrorsTest.[engine:junit-jupiter]/[class:org.jwcarman.substrate.etcd.atom.EtcdAtomSpiErrorsTest]/[method:touchReturnsFalseWhenKeyAbsent()]
+      killingTestClass: org.jwcarman.substrate.etcd.atom.EtcdAtomSpiErrorsTest
+      coveringTestClasses: [org.jwcarman.substrate.etcd.atom.EtcdAtomSpiErrorsTest,
+        org.jwcarman.substrate.etcd.atom.EtcdAtomSpiIT]
+    - line: 146
+      method: touch
+      methodDesc: (Ljava/lang/String;Ljava/time/Duration;)Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
+      indexes: [15]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.etcd.atom.EtcdAtomSpiErrorsTest.[engine:junit-jupiter]/[class:org.jwcarman.substrate.etcd.atom.EtcdAtomSpiErrorsTest]/[method:touchReturnsTrueWhenCasLosesButKeyStillAlive()]
+      killingTestClass: org.jwcarman.substrate.etcd.atom.EtcdAtomSpiErrorsTest
+      coveringTestClasses: [org.jwcarman.substrate.etcd.atom.EtcdAtomSpiErrorsTest,
+        org.jwcarman.substrate.etcd.atom.EtcdAtomSpiIT]
+    - line: 147
+      method: touch
+      methodDesc: (Ljava/lang/String;Ljava/time/Duration;)Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanTrueReturnValsMutator
+      indexes: [19]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.etcd.atom.EtcdAtomSpiErrorsTest.[engine:junit-jupiter]/[class:org.jwcarman.substrate.etcd.atom.EtcdAtomSpiErrorsTest]/[method:touchReturnsFalseWhenKeyAbsent()]
+      killingTestClass: org.jwcarman.substrate.etcd.atom.EtcdAtomSpiErrorsTest
+      coveringTestClasses: [org.jwcarman.substrate.etcd.atom.EtcdAtomSpiErrorsTest,
+        org.jwcarman.substrate.etcd.atom.EtcdAtomSpiIT]
+    - line: 155
+      method: lambda$touch$0
+      methodDesc: (Lio/etcd/jetcd/ByteSequence;Lio/etcd/jetcd/KeyValue;J)Lio/etcd/jetcd/op/Op;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
+      indexes: [9]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.etcd.atom.EtcdAtomSpiIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.etcd.atom.EtcdAtomSpiIT]/[method:touchExtendsTtl()]
+      killingTestClass: org.jwcarman.substrate.etcd.atom.EtcdAtomSpiIT
+      coveringTestClasses: [org.jwcarman.substrate.etcd.atom.EtcdAtomSpiErrorsTest,
+        org.jwcarman.substrate.etcd.atom.EtcdAtomSpiIT]
+    - line: 159
+      method: touch
+      methodDesc: (Ljava/lang/String;Ljava/time/Duration;)Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [50]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.etcd.atom.EtcdAtomSpiErrorsTest.[engine:junit-jupiter]/[class:org.jwcarman.substrate.etcd.atom.EtcdAtomSpiErrorsTest]/[method:touchReturnsFalseWhenCasLosesAndKeyIsGone()]
+      killingTestClass: org.jwcarman.substrate.etcd.atom.EtcdAtomSpiErrorsTest
+      coveringTestClasses: [org.jwcarman.substrate.etcd.atom.EtcdAtomSpiErrorsTest,
+        org.jwcarman.substrate.etcd.atom.EtcdAtomSpiIT]
+    - line: 159
+      method: touch
+      methodDesc: (Ljava/lang/String;Ljava/time/Duration;)Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
+      indexes: [50]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.etcd.atom.EtcdAtomSpiIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.etcd.atom.EtcdAtomSpiIT]/[method:touchExtendsTtl()]
+      killingTestClass: org.jwcarman.substrate.etcd.atom.EtcdAtomSpiIT
+      coveringTestClasses: [org.jwcarman.substrate.etcd.atom.EtcdAtomSpiErrorsTest,
+        org.jwcarman.substrate.etcd.atom.EtcdAtomSpiIT]
+    - line: 159
+      method: touch
+      methodDesc: (Ljava/lang/String;Ljava/time/Duration;)Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [54]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.etcd.atom.EtcdAtomSpiErrorsTest.[engine:junit-jupiter]/[class:org.jwcarman.substrate.etcd.atom.EtcdAtomSpiErrorsTest]/[method:touchReturnsTrueWhenCasLosesButKeyStillAlive()]
+      killingTestClass: org.jwcarman.substrate.etcd.atom.EtcdAtomSpiErrorsTest
+      coveringTestClasses: [org.jwcarman.substrate.etcd.atom.EtcdAtomSpiErrorsTest,
+        org.jwcarman.substrate.etcd.atom.EtcdAtomSpiIT]
+    - line: 159
+      method: touch
+      methodDesc: (Ljava/lang/String;Ljava/time/Duration;)Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
+      indexes: [54]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.etcd.atom.EtcdAtomSpiErrorsTest.[engine:junit-jupiter]/[class:org.jwcarman.substrate.etcd.atom.EtcdAtomSpiErrorsTest]/[method:touchReturnsFalseWhenCasLosesAndKeyIsGone()]
+      killingTestClass: org.jwcarman.substrate.etcd.atom.EtcdAtomSpiErrorsTest
+      coveringTestClasses: [org.jwcarman.substrate.etcd.atom.EtcdAtomSpiErrorsTest,
+        org.jwcarman.substrate.etcd.atom.EtcdAtomSpiIT]
+    - line: 159
+      method: touch
+      methodDesc: (Ljava/lang/String;Ljava/time/Duration;)Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanTrueReturnValsMutator
+      indexes: [64]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.etcd.atom.EtcdAtomSpiErrorsTest.[engine:junit-jupiter]/[class:org.jwcarman.substrate.etcd.atom.EtcdAtomSpiErrorsTest]/[method:touchReturnsFalseWhenCasLosesAndKeyIsGone()]
+      killingTestClass: org.jwcarman.substrate.etcd.atom.EtcdAtomSpiErrorsTest
+      coveringTestClasses: [org.jwcarman.substrate.etcd.atom.EtcdAtomSpiErrorsTest,
+        org.jwcarman.substrate.etcd.atom.EtcdAtomSpiIT]
+    - line: 178
+      method: leasedWrite
+      methodDesc: (Lio/etcd/jetcd/op/Cmp;Ljava/util/function/LongFunction;JLjava/time/Duration;Ljava/lang/String;)Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [40]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.etcd.atom.EtcdAtomSpiErrorsTest.[engine:junit-jupiter]/[class:org.jwcarman.substrate.etcd.atom.EtcdAtomSpiErrorsTest]/[method:setReturnsFalseWhenTxnFails()]
+      killingTestClass: org.jwcarman.substrate.etcd.atom.EtcdAtomSpiErrorsTest
+      coveringTestClasses: [org.jwcarman.substrate.etcd.atom.EtcdAtomSpiErrorsTest,
+        org.jwcarman.substrate.etcd.atom.EtcdAtomSpiIT]
+    - line: 178
+      method: leasedWrite
+      methodDesc: (Lio/etcd/jetcd/op/Cmp;Ljava/util/function/LongFunction;JLjava/time/Duration;Ljava/lang/String;)Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
+      indexes: [40]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.etcd.atom.EtcdAtomSpiErrorsTest.[engine:junit-jupiter]/[class:org.jwcarman.substrate.etcd.atom.EtcdAtomSpiErrorsTest]/[method:ttlOfZeroCoercesToOneSecond()]
+      killingTestClass: org.jwcarman.substrate.etcd.atom.EtcdAtomSpiErrorsTest
+      coveringTestClasses: [org.jwcarman.substrate.etcd.atom.EtcdAtomSpiErrorsTest,
+        org.jwcarman.substrate.etcd.atom.EtcdAtomSpiIT]
+    - line: 179
+      method: leasedWrite
+      methodDesc: (Lio/etcd/jetcd/op/Cmp;Ljava/util/function/LongFunction;JLjava/time/Duration;Ljava/lang/String;)Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
+      indexes: [45]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.etcd.atom.EtcdAtomSpiIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.etcd.atom.EtcdAtomSpiIT]/[method:createThrowsWhenKeyAlreadyExists()]
+      killingTestClass: org.jwcarman.substrate.etcd.atom.EtcdAtomSpiIT
+      coveringTestClasses: [org.jwcarman.substrate.etcd.atom.EtcdAtomSpiErrorsTest,
+        org.jwcarman.substrate.etcd.atom.EtcdAtomSpiIT]
+    - line: 180
+      method: leasedWrite
+      methodDesc: (Lio/etcd/jetcd/op/Cmp;Ljava/util/function/LongFunction;JLjava/time/Duration;Ljava/lang/String;)Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanTrueReturnValsMutator
+      indexes: [50]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.etcd.atom.EtcdAtomSpiErrorsTest.[engine:junit-jupiter]/[class:org.jwcarman.substrate.etcd.atom.EtcdAtomSpiErrorsTest]/[method:touchReturnsFalseWhenCasLosesAndKeyIsGone()]
+      killingTestClass: org.jwcarman.substrate.etcd.atom.EtcdAtomSpiErrorsTest
+      coveringTestClasses: [org.jwcarman.substrate.etcd.atom.EtcdAtomSpiErrorsTest,
+        org.jwcarman.substrate.etcd.atom.EtcdAtomSpiIT]
+    - line: 182
+      method: leasedWrite
+      methodDesc: (Lio/etcd/jetcd/op/Cmp;Ljava/util/function/LongFunction;JLjava/time/Duration;Ljava/lang/String;)Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
+      indexes: [56]
+      status: TIMED_OUT
+      coveringTestClasses: [org.jwcarman.substrate.etcd.atom.EtcdAtomSpiErrorsTest,
+        org.jwcarman.substrate.etcd.atom.EtcdAtomSpiIT]
+    - line: 183
+      method: leasedWrite
+      methodDesc: (Lio/etcd/jetcd/op/Cmp;Ljava/util/function/LongFunction;JLjava/time/Duration;Ljava/lang/String;)Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanFalseReturnValsMutator
+      indexes: [61]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.etcd.atom.EtcdAtomSpiErrorsTest.[engine:junit-jupiter]/[class:org.jwcarman.substrate.etcd.atom.EtcdAtomSpiErrorsTest]/[method:ttlOfZeroCoercesToOneSecond()]
+      killingTestClass: org.jwcarman.substrate.etcd.atom.EtcdAtomSpiErrorsTest
+      coveringTestClasses: [org.jwcarman.substrate.etcd.atom.EtcdAtomSpiErrorsTest,
+        org.jwcarman.substrate.etcd.atom.EtcdAtomSpiIT]
+    - line: 185
+      method: leasedWrite
+      methodDesc: (Lio/etcd/jetcd/op/Cmp;Ljava/util/function/LongFunction;JLjava/time/Duration;Ljava/lang/String;)Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
+      indexes: [70]
+      status: SURVIVED
+      coveringTestClasses: [org.jwcarman.substrate.etcd.atom.EtcdAtomSpiErrorsTest]
+    - line: 186
+      method: leasedWrite
+      methodDesc: (Lio/etcd/jetcd/op/Cmp;Ljava/util/function/LongFunction;JLjava/time/Duration;Ljava/lang/String;)Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
+      indexes: [74]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.etcd.atom.EtcdAtomSpiErrorsTest.[engine:junit-jupiter]/[class:org.jwcarman.substrate.etcd.atom.EtcdAtomSpiErrorsTest]/[method:setInterruptWrapsAndSetsInterrupt()]
+      killingTestClass: org.jwcarman.substrate.etcd.atom.EtcdAtomSpiErrorsTest
+      coveringTestClasses: [org.jwcarman.substrate.etcd.atom.EtcdAtomSpiErrorsTest]
+    - line: 189
+      method: leasedWrite
+      methodDesc: (Lio/etcd/jetcd/op/Cmp;Ljava/util/function/LongFunction;JLjava/time/Duration;Ljava/lang/String;)Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
+      indexes: [92]
+      status: SURVIVED
+      coveringTestClasses: [org.jwcarman.substrate.etcd.atom.EtcdAtomSpiErrorsTest]
+    - line: 196
+      method: exists
+      methodDesc: (Ljava/lang/String;)Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanFalseReturnValsMutator
+      indexes: [7]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.etcd.atom.EtcdAtomSpiIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.etcd.atom.EtcdAtomSpiIT]/[method:existsReturnsTrueAfterCreate()]
+      killingTestClass: org.jwcarman.substrate.etcd.atom.EtcdAtomSpiIT
+      coveringTestClasses: [org.jwcarman.substrate.etcd.atom.EtcdAtomSpiIT]
+    - line: 196
+      method: exists
+      methodDesc: (Ljava/lang/String;)Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanTrueReturnValsMutator
+      indexes: [7]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.etcd.atom.EtcdAtomSpiIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.etcd.atom.EtcdAtomSpiIT]/[method:existsReturnsFalseForNeverCreatedKey()]
+      killingTestClass: org.jwcarman.substrate.etcd.atom.EtcdAtomSpiIT
+      coveringTestClasses: [org.jwcarman.substrate.etcd.atom.EtcdAtomSpiIT]
+    - line: 204
+      method: delete
+      methodDesc: (Ljava/lang/String;)V
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
+      indexes: [21]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.etcd.atom.EtcdAtomSpiErrorsTest.[engine:junit-jupiter]/[class:org.jwcarman.substrate.etcd.atom.EtcdAtomSpiErrorsTest]/[method:deleteInterruptWrapsAndSetsInterrupt()]
+      killingTestClass: org.jwcarman.substrate.etcd.atom.EtcdAtomSpiErrorsTest
+      coveringTestClasses: [org.jwcarman.substrate.etcd.atom.EtcdAtomSpiErrorsTest]
+    - line: 214
+      method: grantLease
+      methodDesc: (Ljava/time/Duration;)J
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.PrimitiveReturnsMutator
+      indexes: [19]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.etcd.atom.EtcdAtomSpiIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.etcd.atom.EtcdAtomSpiIT]/[method:createThrowsWhenKeyAlreadyExists()]
+      killingTestClass: org.jwcarman.substrate.etcd.atom.EtcdAtomSpiIT
+      coveringTestClasses: [org.jwcarman.substrate.etcd.atom.EtcdAtomSpiErrorsTest,
+        org.jwcarman.substrate.etcd.atom.EtcdAtomSpiIT]
+    - line: 216
+      method: grantLease
+      methodDesc: (Ljava/time/Duration;)J
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
+      indexes: [27]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.etcd.atom.EtcdAtomSpiErrorsTest.[engine:junit-jupiter]/[class:org.jwcarman.substrate.etcd.atom.EtcdAtomSpiErrorsTest]/[method:grantLeaseInterruptWrapsAndSetsInterrupt()]
+      killingTestClass: org.jwcarman.substrate.etcd.atom.EtcdAtomSpiErrorsTest
+      coveringTestClasses: [org.jwcarman.substrate.etcd.atom.EtcdAtomSpiErrorsTest]
+    - line: 224
+      method: revokeQuiet
+      methodDesc: (J)V
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.ConditionalsBoundaryMutator
+      indexes: [6]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.etcd.atom.EtcdAtomSpiIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.etcd.atom.EtcdAtomSpiIT]/[method:createThrowsWhenKeyAlreadyExists()]
+      killingTestClass: org.jwcarman.substrate.etcd.atom.EtcdAtomSpiIT
+      coveringTestClasses: [org.jwcarman.substrate.etcd.atom.EtcdAtomSpiErrorsTest,
+        org.jwcarman.substrate.etcd.atom.EtcdAtomSpiIT]
+    - line: 224
+      method: revokeQuiet
+      methodDesc: (J)V
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_ORDER_IF
+      indexes: [6]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.etcd.atom.EtcdAtomSpiIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.etcd.atom.EtcdAtomSpiIT]/[method:createThrowsWhenKeyAlreadyExists()]
+      killingTestClass: org.jwcarman.substrate.etcd.atom.EtcdAtomSpiIT
+      coveringTestClasses: [org.jwcarman.substrate.etcd.atom.EtcdAtomSpiErrorsTest,
+        org.jwcarman.substrate.etcd.atom.EtcdAtomSpiIT]
+    - line: 232
+      method: currentLeaseId
+      methodDesc: (Lio/etcd/jetcd/ByteSequence;)J
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [10]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.etcd.atom.EtcdAtomSpiErrorsTest.[engine:junit-jupiter]/[class:org.jwcarman.substrate.etcd.atom.EtcdAtomSpiErrorsTest]/[method:setReturnsFalseWhenKeyAbsent()]
+      killingTestClass: org.jwcarman.substrate.etcd.atom.EtcdAtomSpiErrorsTest
+      coveringTestClasses: [org.jwcarman.substrate.etcd.atom.EtcdAtomSpiErrorsTest,
+        org.jwcarman.substrate.etcd.atom.EtcdAtomSpiIT]
+    - line: 232
+      method: currentLeaseId
+      methodDesc: (Lio/etcd/jetcd/ByteSequence;)J
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
+      indexes: [10]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.etcd.atom.EtcdAtomSpiErrorsTest.[engine:junit-jupiter]/[class:org.jwcarman.substrate.etcd.atom.EtcdAtomSpiErrorsTest]/[method:setWrapsTxnExecutionFailure()]
+      killingTestClass: org.jwcarman.substrate.etcd.atom.EtcdAtomSpiErrorsTest
+      coveringTestClasses: [org.jwcarman.substrate.etcd.atom.EtcdAtomSpiErrorsTest,
+        org.jwcarman.substrate.etcd.atom.EtcdAtomSpiIT]
+    - line: 232
+      method: currentLeaseId
+      methodDesc: (Lio/etcd/jetcd/ByteSequence;)J
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.PrimitiveReturnsMutator
+      indexes: [19]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.etcd.atom.EtcdAtomSpiErrorsTest.[engine:junit-jupiter]/[class:org.jwcarman.substrate.etcd.atom.EtcdAtomSpiErrorsTest]/[method:setReturnsFalseWhenKeyAbsent()]
+      killingTestClass: org.jwcarman.substrate.etcd.atom.EtcdAtomSpiErrorsTest
+      coveringTestClasses: [org.jwcarman.substrate.etcd.atom.EtcdAtomSpiErrorsTest,
+        org.jwcarman.substrate.etcd.atom.EtcdAtomSpiIT]
+    - line: 236
+      method: atomExists
+      methodDesc: (Lio/etcd/jetcd/ByteSequence;)Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [6]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.etcd.atom.EtcdAtomSpiErrorsTest.[engine:junit-jupiter]/[class:org.jwcarman.substrate.etcd.atom.EtcdAtomSpiErrorsTest]/[method:touchReturnsTrueWhenCasLosesButKeyStillAlive()]
+      killingTestClass: org.jwcarman.substrate.etcd.atom.EtcdAtomSpiErrorsTest
+      coveringTestClasses: [org.jwcarman.substrate.etcd.atom.EtcdAtomSpiErrorsTest,
+        org.jwcarman.substrate.etcd.atom.EtcdAtomSpiIT]
+    - line: 236
+      method: atomExists
+      methodDesc: (Lio/etcd/jetcd/ByteSequence;)Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanTrueReturnValsMutator
+      indexes: [14]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.etcd.atom.EtcdAtomSpiIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.etcd.atom.EtcdAtomSpiIT]/[method:existsReturnsFalseForNeverCreatedKey()]
+      killingTestClass: org.jwcarman.substrate.etcd.atom.EtcdAtomSpiIT
+      coveringTestClasses: [org.jwcarman.substrate.etcd.atom.EtcdAtomSpiErrorsTest,
+        org.jwcarman.substrate.etcd.atom.EtcdAtomSpiIT]
+    - line: 243
+      method: currentKv
+      methodDesc: (Lio/etcd/jetcd/ByteSequence;)Lio/etcd/jetcd/KeyValue;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [21]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.etcd.atom.EtcdAtomSpiErrorsTest.[engine:junit-jupiter]/[class:org.jwcarman.substrate.etcd.atom.EtcdAtomSpiErrorsTest]/[method:setReturnsFalseWhenKeyAbsent()]
+      killingTestClass: org.jwcarman.substrate.etcd.atom.EtcdAtomSpiErrorsTest
+      coveringTestClasses: [org.jwcarman.substrate.etcd.atom.EtcdAtomSpiErrorsTest,
+        org.jwcarman.substrate.etcd.atom.EtcdAtomSpiIT]
+    - line: 243
+      method: currentKv
+      methodDesc: (Lio/etcd/jetcd/ByteSequence;)Lio/etcd/jetcd/KeyValue;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
+      indexes: [21]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.etcd.atom.EtcdAtomSpiErrorsTest.[engine:junit-jupiter]/[class:org.jwcarman.substrate.etcd.atom.EtcdAtomSpiErrorsTest]/[method:setWrapsTxnExecutionFailure()]
+      killingTestClass: org.jwcarman.substrate.etcd.atom.EtcdAtomSpiErrorsTest
+      coveringTestClasses: [org.jwcarman.substrate.etcd.atom.EtcdAtomSpiErrorsTest,
+        org.jwcarman.substrate.etcd.atom.EtcdAtomSpiIT]
+    - line: 243
+      method: currentKv
+      methodDesc: (Lio/etcd/jetcd/ByteSequence;)Lio/etcd/jetcd/KeyValue;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
+      indexes: [32]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.etcd.atom.EtcdAtomSpiErrorsTest.[engine:junit-jupiter]/[class:org.jwcarman.substrate.etcd.atom.EtcdAtomSpiErrorsTest]/[method:setWrapsTxnExecutionFailure()]
+      killingTestClass: org.jwcarman.substrate.etcd.atom.EtcdAtomSpiErrorsTest
+      coveringTestClasses: [org.jwcarman.substrate.etcd.atom.EtcdAtomSpiErrorsTest,
+        org.jwcarman.substrate.etcd.atom.EtcdAtomSpiIT]
+    - line: 245
+      method: currentKv
+      methodDesc: (Lio/etcd/jetcd/ByteSequence;)Lio/etcd/jetcd/KeyValue;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
+      indexes: [40]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.etcd.atom.EtcdAtomSpiErrorsTest.[engine:junit-jupiter]/[class:org.jwcarman.substrate.etcd.atom.EtcdAtomSpiErrorsTest]/[method:currentKvInterruptWrapsAndSetsInterrupt()]
+      killingTestClass: org.jwcarman.substrate.etcd.atom.EtcdAtomSpiErrorsTest
+      coveringTestClasses: [org.jwcarman.substrate.etcd.atom.EtcdAtomSpiErrorsTest]
+    - line: 253
+      method: bs
+      methodDesc: (Ljava/lang/String;)Lio/etcd/jetcd/ByteSequence;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
+      indexes: [6]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.etcd.atom.EtcdAtomSpiErrorsTest.[engine:junit-jupiter]/[class:org.jwcarman.substrate.etcd.atom.EtcdAtomSpiErrorsTest]/[method:touchWrapsCurrentKvExecutionFailure()]
+      killingTestClass: org.jwcarman.substrate.etcd.atom.EtcdAtomSpiErrorsTest
+      coveringTestClasses: [org.jwcarman.substrate.etcd.atom.EtcdAtomSpiErrorsTest,
+        org.jwcarman.substrate.etcd.atom.EtcdAtomSpiIT]
+    - line: 257
+      method: bs
+      methodDesc: ([B)Lio/etcd/jetcd/ByteSequence;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
+      indexes: [5]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.etcd.atom.EtcdAtomSpiErrorsTest.[engine:junit-jupiter]/[class:org.jwcarman.substrate.etcd.atom.EtcdAtomSpiErrorsTest]/[method:createWrapsTxnExecutionFailure()]
+      killingTestClass: org.jwcarman.substrate.etcd.atom.EtcdAtomSpiErrorsTest
+      coveringTestClasses: [org.jwcarman.substrate.etcd.atom.EtcdAtomSpiErrorsTest,
+        org.jwcarman.substrate.etcd.atom.EtcdAtomSpiIT]
+    - line: 261
+      method: withLease
+      methodDesc: (J)Lio/etcd/jetcd/options/PutOption;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
+      indexes: [7]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.etcd.atom.EtcdAtomSpiIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.etcd.atom.EtcdAtomSpiIT]/[method:compareAndSetReportsAbsentForDeletedAtom()]
+      killingTestClass: org.jwcarman.substrate.etcd.atom.EtcdAtomSpiIT
+      coveringTestClasses: [org.jwcarman.substrate.etcd.atom.EtcdAtomSpiErrorsTest,
+        org.jwcarman.substrate.etcd.atom.EtcdAtomSpiIT]

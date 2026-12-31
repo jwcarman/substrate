@@ -1,0 +1,106 @@
+classPath:
+- {name: org.jwcarman.substrate.BlockingSubscription, hash: 1150085764, hierarchicalHash: 448cea84}
+- {name: org.jwcarman.substrate.BlockingSubscriptionTest, hash: 1949582066, hierarchicalHash: 743442f2}
+- {name: org.jwcarman.substrate.BlockingSubscriptionTest$1, hash: 1630178838, hierarchicalHash: d55ed108}
+- {name: org.jwcarman.substrate.NextResult, hash: 3214937436, hierarchicalHash: bfa00d5c}
+- {name: org.jwcarman.substrate.NextResult$Cancelled, hash: 1180931422, hierarchicalHash: 10603a2ba}
+- {name: org.jwcarman.substrate.NextResult$Completed, hash: 51156408, hierarchicalHash: c2aca314}
+- {name: org.jwcarman.substrate.NextResult$Deleted, hash: 1965854620, hierarchicalHash: 134cc9cf8}
+- {name: org.jwcarman.substrate.NextResult$Errored, hash: 156021477, hierarchicalHash: c8ecc041}
+- {name: org.jwcarman.substrate.NextResult$Expired, hash: 2696384566, hierarchicalHash: 160579d92}
+- {name: org.jwcarman.substrate.NextResult$Timeout, hash: 1798805507, hierarchicalHash: 12ad7a55f}
+- {name: org.jwcarman.substrate.NextResult$Value, hash: 1480371879, hierarchicalHash: 117dcbc03}
+- {name: org.jwcarman.substrate.NextResultTest, hash: 883935134, hierarchicalHash: 34afc79e}
+- {name: org.jwcarman.substrate.Subscriber, hash: 252232923, hierarchicalHash: f08c4db}
+- {name: org.jwcarman.substrate.SubscriberConfig, hash: 351070626, hierarchicalHash: 14ece9a2}
+- {name: org.jwcarman.substrate.SubscriberTest, hash: 3653512520, hierarchicalHash: d9c42d48}
+- {name: org.jwcarman.substrate.Subscription, hash: 3070110223, hierarchicalHash: b6fe2a0f}
+- {name: org.jwcarman.substrate.atom.Atom, hash: 3682069734, hierarchicalHash: db77ece6}
+- {name: org.jwcarman.substrate.atom.AtomAlreadyExistsException, hash: 1123357691, hierarchicalHash: 42f513fb}
+- {name: org.jwcarman.substrate.atom.AtomAlreadyExistsExceptionTest, hash: 2130466812,
+  hierarchicalHash: 7efc57fc}
+- {name: org.jwcarman.substrate.atom.AtomExpiredException, hash: 2137329926, hierarchicalHash: 7f651106}
+- {name: org.jwcarman.substrate.atom.AtomExpiredExceptionTest, hash: 986532777, hierarchicalHash: 3acd4ba9}
+- {name: org.jwcarman.substrate.atom.AtomFactory, hash: 923763258, hierarchicalHash: 370f823a}
+- {name: org.jwcarman.substrate.atom.AtomNotFoundException, hash: 662309781, hierarchicalHash: 277a0b95}
+- {name: org.jwcarman.substrate.atom.Snapshot, hash: 3757809175, hierarchicalHash: dffb9e17}
+- {name: org.jwcarman.substrate.atom.SnapshotTest, hash: 2899282367, hierarchicalHash: accf89bf}
+- {name: org.jwcarman.substrate.atom.package-info, hash: 692134921, hierarchicalHash: '29412409'}
+- {name: org.jwcarman.substrate.journal.Journal, hash: 4070931754, hierarchicalHash: f2a57d2a}
+- {name: org.jwcarman.substrate.journal.JournalAlreadyExistsException, hash: 3845856199,
+  hierarchicalHash: e53b1bc7}
+- {name: org.jwcarman.substrate.journal.JournalAlreadyExistsExceptionTest, hash: 1720017841,
+  hierarchicalHash: 668563b1}
+- {name: org.jwcarman.substrate.journal.JournalCompletedException, hash: 3600553993,
+  hierarchicalHash: d69c1809}
+- {name: org.jwcarman.substrate.journal.JournalCompletedExceptionTest, hash: 3122682724,
+  hierarchicalHash: ba205b64}
+- {name: org.jwcarman.substrate.journal.JournalEntry, hash: 3600544563, hierarchicalHash: d69bf333}
+- {name: org.jwcarman.substrate.journal.JournalEntryTest, hash: 171253852, hierarchicalHash: a35205c}
+- {name: org.jwcarman.substrate.journal.JournalExpiredException, hash: 4239202512, hierarchicalHash: fcad18d0}
+- {name: org.jwcarman.substrate.journal.JournalExpiredExceptionTest, hash: 3371194206,
+  hierarchicalHash: c8f0575e}
+- {name: org.jwcarman.substrate.journal.JournalFactory, hash: 2273413897, hierarchicalHash: 87818b09}
+- {name: org.jwcarman.substrate.journal.JournalNotFoundException, hash: 804983653, hierarchicalHash: 2ffb1365}
+- {name: org.jwcarman.substrate.journal.package-info, hash: 3500549462, hierarchicalHash: d0a62556}
+- {name: org.jwcarman.substrate.mailbox.Mailbox, hash: 4269411997, hierarchicalHash: fe7a0e9d}
+- {name: org.jwcarman.substrate.mailbox.MailboxExpiredException, hash: 255858802, hierarchicalHash: f401872}
+- {name: org.jwcarman.substrate.mailbox.MailboxExpiredExceptionTest, hash: 4016461527,
+  hierarchicalHash: ef6656d7}
+- {name: org.jwcarman.substrate.mailbox.MailboxFactory, hash: 3499328958, hierarchicalHash: d09385be}
+- {name: org.jwcarman.substrate.mailbox.MailboxFullException, hash: 1849300356, hierarchicalHash: 6e3a1584}
+- {name: org.jwcarman.substrate.mailbox.MailboxFullExceptionTest, hash: 2686341266,
+  hierarchicalHash: a01e5092}
+- {name: org.jwcarman.substrate.mailbox.MailboxNotFoundException, hash: 1221726985,
+  hierarchicalHash: 48d21309}
+- {name: org.jwcarman.substrate.mailbox.package-info, hash: 3399755079, hierarchicalHash: caa42547}
+- {name: org.jwcarman.substrate.package-info, hash: 884744740, hierarchicalHash: 34bc2224}
+files:
+- name: BlockingSubscription.java
+  classes:
+  - name: org.jwcarman.substrate.BlockingSubscription
+    mutants:
+    - line: 71
+      method: close
+      methodDesc: ()V
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
+      indexes: [4]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.BlockingSubscriptionTest.[engine:junit-jupiter]/[class:org.jwcarman.substrate.BlockingSubscriptionTest]/[method:closeDelegatesToCancel()]
+      killingTestClass: org.jwcarman.substrate.BlockingSubscriptionTest
+      coveringTestClasses: [org.jwcarman.substrate.BlockingSubscriptionTest]
+- name: NextResult.java
+  classes:
+  - name: org.jwcarman.substrate.NextResult
+    mutants:
+    - line: 58
+      method: isTerminal
+      methodDesc: ()Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanFalseReturnValsMutator
+      indexes: [4]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.NextResultTest.[engine:junit-jupiter]/[class:org.jwcarman.substrate.NextResultTest]/[method:completedIsTerminal()]
+      killingTestClass: org.jwcarman.substrate.NextResultTest
+      coveringTestClasses: [org.jwcarman.substrate.NextResultTest]
+  - name: org.jwcarman.substrate.NextResult$Timeout
+    mutants:
+    - line: 86
+      method: isTerminal
+      methodDesc: ()Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanTrueReturnValsMutator
+      indexes: [4]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.NextResultTest.[engine:junit-jupiter]/[class:org.jwcarman.substrate.NextResultTest]/[method:timeoutIsNotTerminal()]
+      killingTestClass: org.jwcarman.substrate.NextResultTest
+      coveringTestClasses: [org.jwcarman.substrate.NextResultTest]
+  - name: org.jwcarman.substrate.NextResult$Value
+    mutants:
+    - line: 72
+      method: isTerminal
+      methodDesc: ()Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanTrueReturnValsMutator
+      indexes: [4]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.NextResultTest.[engine:junit-jupiter]/[class:org.jwcarman.substrate.NextResultTest]/[method:valueIsNotTerminal()]
+      killingTestClass: org.jwcarman.substrate.NextResultTest
+      coveringTestClasses: [org.jwcarman.substrate.NextResultTest]

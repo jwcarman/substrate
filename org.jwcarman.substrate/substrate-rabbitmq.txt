@@ -1,0 +1,995 @@
+classPath:
+- {name: org.jwcarman.substrate.BlockingSubscription, hash: 1150085764, hierarchicalHash: 448cea84}
+- {name: org.jwcarman.substrate.NextResult, hash: 3214937436, hierarchicalHash: bfa00d5c}
+- {name: org.jwcarman.substrate.NextResult$Cancelled, hash: 1180931422, hierarchicalHash: 10603a2ba}
+- {name: org.jwcarman.substrate.NextResult$Completed, hash: 51156408, hierarchicalHash: c2aca314}
+- {name: org.jwcarman.substrate.NextResult$Deleted, hash: 1965854620, hierarchicalHash: 134cc9cf8}
+- {name: org.jwcarman.substrate.NextResult$Errored, hash: 156021477, hierarchicalHash: c8ecc041}
+- {name: org.jwcarman.substrate.NextResult$Expired, hash: 2696384566, hierarchicalHash: 160579d92}
+- {name: org.jwcarman.substrate.NextResult$Timeout, hash: 1798805507, hierarchicalHash: 12ad7a55f}
+- {name: org.jwcarman.substrate.NextResult$Value, hash: 1480371879, hierarchicalHash: 117dcbc03}
+- {name: org.jwcarman.substrate.Subscriber, hash: 252232923, hierarchicalHash: f08c4db}
+- {name: org.jwcarman.substrate.SubscriberConfig, hash: 351070626, hierarchicalHash: 14ece9a2}
+- {name: org.jwcarman.substrate.Subscription, hash: 3070110223, hierarchicalHash: b6fe2a0f}
+- {name: org.jwcarman.substrate.atom.Atom, hash: 3682069734, hierarchicalHash: db77ece6}
+- {name: org.jwcarman.substrate.atom.AtomAlreadyExistsException, hash: 1123357691, hierarchicalHash: 42f513fb}
+- {name: org.jwcarman.substrate.atom.AtomExpiredException, hash: 2137329926, hierarchicalHash: 7f651106}
+- {name: org.jwcarman.substrate.atom.AtomFactory, hash: 923763258, hierarchicalHash: 370f823a}
+- {name: org.jwcarman.substrate.atom.AtomNotFoundException, hash: 662309781, hierarchicalHash: 277a0b95}
+- {name: org.jwcarman.substrate.atom.Snapshot, hash: 3757809175, hierarchicalHash: dffb9e17}
+- {name: org.jwcarman.substrate.atom.package-info, hash: 692134921, hierarchicalHash: '29412409'}
+- {name: org.jwcarman.substrate.core.atom.AbstractAtomSpi, hash: 1004090731, hierarchicalHash: 3bd9356b}
+- {name: org.jwcarman.substrate.core.atom.AtomContext, hash: 507635032, hierarchicalHash: 1e41e558}
+- {name: org.jwcarman.substrate.core.atom.AtomSpi, hash: 3232176789, hierarchicalHash: c0a71a95}
+- {name: org.jwcarman.substrate.core.atom.CasResult, hash: 2988381700, hierarchicalHash: b21f1604}
+- {name: org.jwcarman.substrate.core.atom.DefaultAtom, hash: 3144189124, hierarchicalHash: bb6884c4}
+- {name: org.jwcarman.substrate.core.atom.DefaultAtom$1, hash: 3696415812, hierarchicalHash: 197bb5908}
+- {name: org.jwcarman.substrate.core.atom.DefaultAtomFactory, hash: 3450104241, hierarchicalHash: cda469b1}
+- {name: org.jwcarman.substrate.core.atom.RawAtom, hash: 982568714, hierarchicalHash: 3a90cf0a}
+- {name: org.jwcarman.substrate.core.autoconfigure.SubstrateAutoConfiguration, hash: 3234316871,
+  hierarchicalHash: c0c7c247}
+- {name: org.jwcarman.substrate.core.autoconfigure.SubstrateProperties, hash: 1792952552,
+  hierarchicalHash: 6ade48e8}
+- {name: org.jwcarman.substrate.core.autoconfigure.SubstrateProperties$AtomProperties,
+  hash: 2665449531, hierarchicalHash: 109bdd123}
+- {name: org.jwcarman.substrate.core.autoconfigure.SubstrateProperties$JournalProperties,
+  hash: 3292310025, hierarchicalHash: 12f1af2f1}
+- {name: org.jwcarman.substrate.core.autoconfigure.SubstrateProperties$MailboxProperties,
+  hash: 1863356885, hierarchicalHash: d9eedabd}
+- {name: org.jwcarman.substrate.core.autoconfigure.SubstrateProperties$SubscriptionProperties,
+  hash: 444618880, hierarchicalHash: 855ea168}
+- {name: org.jwcarman.substrate.core.autoconfigure.SubstrateProperties$SweepProperties,
+  hash: 313802222, hierarchicalHash: 7d9286d6}
+- {name: org.jwcarman.substrate.core.journal.AbstractJournalSpi, hash: 58843262, hierarchicalHash: 381e07e}
+- {name: org.jwcarman.substrate.core.journal.DefaultJournal, hash: 658829156, hierarchicalHash: 2744ef64}
+- {name: org.jwcarman.substrate.core.journal.DefaultJournalFactory, hash: 381441302,
+  hierarchicalHash: 16bc5516}
+- {name: org.jwcarman.substrate.core.journal.JournalContext, hash: 2025051470, hierarchicalHash: 78b3d54e}
+- {name: org.jwcarman.substrate.core.journal.JournalLimits, hash: 3480697966, hierarchicalHash: cf773c6e}
+- {name: org.jwcarman.substrate.core.journal.JournalSpi, hash: 3516999473, hierarchicalHash: d1a12731}
+- {name: org.jwcarman.substrate.core.journal.RawJournalEntry, hash: 815621011, hierarchicalHash: 309d6393}
+- {name: org.jwcarman.substrate.core.lifecycle.ShutdownCoordinator, hash: 277454245,
+  hierarchicalHash: 10899da5}
+- {name: org.jwcarman.substrate.core.mailbox.AbstractMailboxSpi, hash: 746209109, hierarchicalHash: 2c7a3f55}
+- {name: org.jwcarman.substrate.core.mailbox.DefaultMailbox, hash: 2097475460, hierarchicalHash: 7d04ef84}
+- {name: org.jwcarman.substrate.core.mailbox.DefaultMailboxFactory, hash: 2068305122,
+  hierarchicalHash: 7b47d4e2}
+- {name: org.jwcarman.substrate.core.mailbox.MailboxContext, hash: 777554751, hierarchicalHash: 2e588b3f}
+- {name: org.jwcarman.substrate.core.mailbox.MailboxSpi, hash: 4195134276, hierarchicalHash: fa0cab44}
+- {name: org.jwcarman.substrate.core.memory.ExpiringEntry, hash: 1454121817, hierarchicalHash: 56ac2359}
+- {name: org.jwcarman.substrate.core.memory.atom.InMemoryAtomSpi, hash: 149232604, hierarchicalHash: 44be5147}
+- {name: org.jwcarman.substrate.core.memory.journal.InMemoryJournalSpi, hash: 100175333,
+  hierarchicalHash: 97a6e63}
+- {name: org.jwcarman.substrate.core.memory.journal.InMemoryJournalSpi$Active, hash: 2439891951,
+  hierarchicalHash: 976659d4}
+- {name: org.jwcarman.substrate.core.memory.journal.InMemoryJournalSpi$BoundedEntryList,
+  hash: 535727385, hierarchicalHash: 25e71afe}
+- {name: org.jwcarman.substrate.core.memory.journal.InMemoryJournalSpi$Completed, hash: 1544874454,
+  hierarchicalHash: 620d77bb}
+- {name: org.jwcarman.substrate.core.memory.journal.InMemoryJournalSpi$State, hash: 3148674361,
+  hierarchicalHash: c1a5831e}
+- {name: org.jwcarman.substrate.core.memory.journal.InMemoryJournalSpi$TimedEntry, hash: 2512653036,
+  hierarchicalHash: 9bbc98d1}
+- {name: org.jwcarman.substrate.core.memory.mailbox.InMemoryMailboxSpi, hash: 2400925360,
+  hierarchicalHash: bb957605}
+- {name: org.jwcarman.substrate.core.memory.notifier.InMemoryNotifier, hash: 449802241,
+  hierarchicalHash: 1acf7001}
+- {name: org.jwcarman.substrate.core.notifier.DefaultNotifier, hash: 3310636178, hierarchicalHash: c5544c92}
+- {name: org.jwcarman.substrate.core.notifier.DefaultNotifier$1, hash: 2057429459, hierarchicalHash: 13ff62e65}
+- {name: org.jwcarman.substrate.core.notifier.EventType, hash: 381034034, hierarchicalHash: 16b61e32}
+- {name: org.jwcarman.substrate.core.notifier.Notification, hash: 1700499552, hierarchicalHash: 655b9060}
+- {name: org.jwcarman.substrate.core.notifier.Notification$Changed, hash: 2963377049,
+  hierarchicalHash: 115fd1bf9}
+- {name: org.jwcarman.substrate.core.notifier.Notification$Completed, hash: 3246690682,
+  hierarchicalHash: 126e021da}
+- {name: org.jwcarman.substrate.core.notifier.Notification$Deleted, hash: 1374850093,
+  hierarchicalHash: b74e1c8d}
+- {name: org.jwcarman.substrate.core.notifier.Notifier, hash: 2100949554, hierarchicalHash: 7d39f232}
+- {name: org.jwcarman.substrate.core.notifier.NotifierSpi, hash: 3573974693, hierarchicalHash: d50686a5}
+- {name: org.jwcarman.substrate.core.notifier.NotifierSubscription, hash: 1858226285,
+  hierarchicalHash: 6ec2486d}
+- {name: org.jwcarman.substrate.core.notifier.PrimitiveType, hash: 684402980, hierarchicalHash: 28cb2924}
+- {name: org.jwcarman.substrate.core.notifier.RawNotification, hash: 340984305, hierarchicalHash: 145301f1}
+- {name: org.jwcarman.substrate.core.notifier.SubstrateRuntimeHints, hash: 2128963391,
+  hierarchicalHash: 7ee5673f}
+- {name: org.jwcarman.substrate.core.subscription.AbstractHandoff, hash: 2064649367,
+  hierarchicalHash: 7b100c97}
+- {name: org.jwcarman.substrate.core.subscription.BoundedQueueHandoff, hash: 2903820927,
+  hierarchicalHash: 12824d716}
+- {name: org.jwcarman.substrate.core.subscription.CallbackPumpSubscription, hash: 1736501432,
+  hierarchicalHash: 6780e8b8}
+- {name: org.jwcarman.substrate.core.subscription.ConfiguredSubscriber, hash: 2835851668,
+  hierarchicalHash: a907a994}
+- {name: org.jwcarman.substrate.core.subscription.DefaultBlockingSubscription, hash: 403574425,
+  hierarchicalHash: 180e0e99}
+- {name: org.jwcarman.substrate.core.subscription.DefaultSubscriberBuilder, hash: 860208998,
+  hierarchicalHash: 3345bf66}
+- {name: org.jwcarman.substrate.core.subscription.FeederSupport, hash: 2696983991, hierarchicalHash: a0c0b5b7}
+- {name: org.jwcarman.substrate.core.subscription.FeederSupport$FeederStep, hash: 1662090088,
+  hierarchicalHash: 103d2311f}
+- {name: org.jwcarman.substrate.core.subscription.Handoff, hash: 4221607992, hierarchicalHash: fba0a038}
+- {name: org.jwcarman.substrate.core.subscription.SingleSlotHandoff, hash: 3596312641,
+  hierarchicalHash: 1516b6cd8}
+- {name: org.jwcarman.substrate.core.sweep.Sweepable, hash: 2100834830, hierarchicalHash: 7d38320e}
+- {name: org.jwcarman.substrate.core.sweep.Sweeper, hash: 2430362637, hierarchicalHash: 90dc640d}
+- {name: org.jwcarman.substrate.core.transform.PayloadTransformer, hash: 3096022893,
+  hierarchicalHash: b8898f6d}
+- {name: org.jwcarman.substrate.core.transform.PayloadTransformer$1, hash: 703175323,
+  hierarchicalHash: e2732a08}
+- {name: org.jwcarman.substrate.core.ttl.TtlBounds, hash: 2771437166, hierarchicalHash: a530c66e}
+- {name: org.jwcarman.substrate.journal.Journal, hash: 4070931754, hierarchicalHash: f2a57d2a}
+- {name: org.jwcarman.substrate.journal.JournalAlreadyExistsException, hash: 3845856199,
+  hierarchicalHash: e53b1bc7}
+- {name: org.jwcarman.substrate.journal.JournalCompletedException, hash: 3600553993,
+  hierarchicalHash: d69c1809}
+- {name: org.jwcarman.substrate.journal.JournalEntry, hash: 3600544563, hierarchicalHash: d69bf333}
+- {name: org.jwcarman.substrate.journal.JournalExpiredException, hash: 4239202512, hierarchicalHash: fcad18d0}
+- {name: org.jwcarman.substrate.journal.JournalFactory, hash: 2273413897, hierarchicalHash: 87818b09}
+- {name: org.jwcarman.substrate.journal.JournalNotFoundException, hash: 804983653, hierarchicalHash: 2ffb1365}
+- {name: org.jwcarman.substrate.journal.package-info, hash: 3500549462, hierarchicalHash: d0a62556}
+- {name: org.jwcarman.substrate.mailbox.Mailbox, hash: 4269411997, hierarchicalHash: fe7a0e9d}
+- {name: org.jwcarman.substrate.mailbox.MailboxExpiredException, hash: 255858802, hierarchicalHash: f401872}
+- {name: org.jwcarman.substrate.mailbox.MailboxFactory, hash: 3499328958, hierarchicalHash: d09385be}
+- {name: org.jwcarman.substrate.mailbox.MailboxFullException, hash: 1849300356, hierarchicalHash: 6e3a1584}
+- {name: org.jwcarman.substrate.mailbox.MailboxNotFoundException, hash: 1221726985,
+  hierarchicalHash: 48d21309}
+- {name: org.jwcarman.substrate.mailbox.package-info, hash: 3399755079, hierarchicalHash: caa42547}
+- {name: org.jwcarman.substrate.package-info, hash: 884744740, hierarchicalHash: 34bc2224}
+- {name: org.jwcarman.substrate.rabbitmq.RabbitMqAutoConfiguration, hash: 2060779399,
+  hierarchicalHash: 7ad4ff87}
+- {name: org.jwcarman.substrate.rabbitmq.RabbitMqDisablePropertyTest, hash: 2831317432,
+  hierarchicalHash: a8c279b8}
+- {name: org.jwcarman.substrate.rabbitmq.RabbitMqDisablePropertyTest$MockConfiguration,
+  hash: 1548292072, hierarchicalHash: 1050b89a0}
+- {name: org.jwcarman.substrate.rabbitmq.RabbitMqProperties, hash: 1884132055, hierarchicalHash: 704d92d7}
+- {name: org.jwcarman.substrate.rabbitmq.RabbitMqProperties$JournalProperties, hash: 469103684,
+  hierarchicalHash: 8c43871b}
+- {name: org.jwcarman.substrate.rabbitmq.RabbitMqProperties$NotifierProperties, hash: 1590281080,
+  hierarchicalHash: cf17564f}
+- {name: org.jwcarman.substrate.rabbitmq.RabbitMqTestContainer, hash: 1257987203, hierarchicalHash: 4afb5c83}
+- {name: org.jwcarman.substrate.rabbitmq.journal.RabbitMqJournalAutoConfiguration, hash: 3985615848,
+  hierarchicalHash: ed8fabe8}
+- {name: org.jwcarman.substrate.rabbitmq.journal.RabbitMqJournalAutoConfigurationTest,
+  hash: 4025994091, hierarchicalHash: eff7cb6b}
+- {name: org.jwcarman.substrate.rabbitmq.journal.RabbitMqJournalAutoConfigurationTest$MockRabbitMqConfiguration,
+  hash: 2511612451, hierarchicalHash: 185abf58e}
+- {name: org.jwcarman.substrate.rabbitmq.journal.RabbitMqJournalPropertiesTest, hash: 4276381373,
+  hierarchicalHash: fee466bd}
+- {name: org.jwcarman.substrate.rabbitmq.journal.RabbitMqJournalPropertiesTest$Config,
+  hash: 2803171389, hierarchicalHash: 1a5f966fa}
+- {name: org.jwcarman.substrate.rabbitmq.journal.RabbitMqJournalSpi, hash: 800052350,
+  hierarchicalHash: 3331b4fc}
+- {name: org.jwcarman.substrate.rabbitmq.journal.RabbitMqJournalSpiIT, hash: 3357984549,
+  hierarchicalHash: c826c725}
+- {name: org.jwcarman.substrate.rabbitmq.journal.RabbitMqJournalSpiTest, hash: 3739559811,
+  hierarchicalHash: dee52783}
+- {name: org.jwcarman.substrate.rabbitmq.notifier.RabbitMqNotifierAutoConfiguration,
+  hash: 1845815229, hierarchicalHash: 6e04e7bd}
+- {name: org.jwcarman.substrate.rabbitmq.notifier.RabbitMqNotifierAutoConfigurationTest,
+  hash: 459330158, hierarchicalHash: 1b60d26e}
+- {name: org.jwcarman.substrate.rabbitmq.notifier.RabbitMqNotifierAutoConfigurationTest$MockRabbitMqConfiguration,
+  hash: 563154515, hierarchicalHash: 3cf1e0c1}
+- {name: org.jwcarman.substrate.rabbitmq.notifier.RabbitMqNotifierPropertiesTest, hash: 64672931,
+  hierarchicalHash: 3dad4a3}
+- {name: org.jwcarman.substrate.rabbitmq.notifier.RabbitMqNotifierPropertiesTest$Config,
+  hash: 1711670020, hierarchicalHash: 69e0d7a7}
+- {name: org.jwcarman.substrate.rabbitmq.notifier.RabbitMqNotifierSpi, hash: 3651199007,
+  hierarchicalHash: d9a0e01f}
+- {name: org.jwcarman.substrate.rabbitmq.notifier.RabbitMqNotifierSpiIT, hash: 1744232303,
+  hierarchicalHash: 67f6df6f}
+- {name: org.jwcarman.substrate.rabbitmq.notifier.RabbitMqNotifierSpiTest, hash: 3375941441,
+  hierarchicalHash: c938c741}
+files:
+- name: RabbitMqJournalAutoConfiguration.java
+  classes:
+  - name: org.jwcarman.substrate.rabbitmq.journal.RabbitMqJournalAutoConfiguration
+    mutants:
+    - line: 45
+      method: rabbitMqJournal
+      methodDesc: (Lcom/rabbitmq/stream/Environment;Lorg/jwcarman/substrate/rabbitmq/RabbitMqProperties;)Lorg/jwcarman/substrate/rabbitmq/journal/RabbitMqJournalSpi;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
+      indexes: [22]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.rabbitmq.journal.RabbitMqJournalAutoConfigurationTest.[engine:junit-jupiter]/[class:org.jwcarman.substrate.rabbitmq.journal.RabbitMqJournalAutoConfigurationTest]/[method:rabbitMqJournalSuppressesInMemoryFallback()]
+      killingTestClass: org.jwcarman.substrate.rabbitmq.journal.RabbitMqJournalAutoConfigurationTest
+      coveringTestClasses: [org.jwcarman.substrate.rabbitmq.journal.RabbitMqJournalAutoConfigurationTest]
+- name: RabbitMqJournalSpi.java
+  classes:
+  - name: org.jwcarman.substrate.rabbitmq.journal.RabbitMqJournalSpi
+    mutants:
+    - line: 65
+      method: append
+      methodDesc: (Ljava/lang/String;[BLjava/time/Duration;)Ljava/lang/String;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
+      indexes: [11]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.rabbitmq.journal.RabbitMqJournalSpiTest.[engine:junit-jupiter]/[class:org.jwcarman.substrate.rabbitmq.journal.RabbitMqJournalSpiTest]/[method:deleteClosesProducerAndDeletesStream()]
+      killingTestClass: org.jwcarman.substrate.rabbitmq.journal.RabbitMqJournalSpiTest
+      coveringTestClasses: [org.jwcarman.substrate.rabbitmq.journal.RabbitMqJournalSpiIT,
+        org.jwcarman.substrate.rabbitmq.journal.RabbitMqJournalSpiTest]
+    - line: 70
+      method: append
+      methodDesc: (Ljava/lang/String;[BLjava/time/Duration;)Ljava/lang/String;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
+      indexes: [37]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.rabbitmq.journal.RabbitMqJournalSpiTest.[engine:junit-jupiter]/[class:org.jwcarman.substrate.rabbitmq.journal.RabbitMqJournalSpiTest]/[method:deleteClosesProducerAndDeletesStream()]
+      killingTestClass: org.jwcarman.substrate.rabbitmq.journal.RabbitMqJournalSpiTest
+      coveringTestClasses: [org.jwcarman.substrate.rabbitmq.journal.RabbitMqJournalSpiIT,
+        org.jwcarman.substrate.rabbitmq.journal.RabbitMqJournalSpiTest]
+    - line: 72
+      method: append
+      methodDesc: (Ljava/lang/String;[BLjava/time/Duration;)Ljava/lang/String;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator
+      indexes: [41]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.rabbitmq.journal.RabbitMqJournalSpiIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.rabbitmq.journal.RabbitMqJournalSpiIT]/[method:appendReturnsUuidV7Id()]
+      killingTestClass: org.jwcarman.substrate.rabbitmq.journal.RabbitMqJournalSpiIT
+      coveringTestClasses: [org.jwcarman.substrate.rabbitmq.journal.RabbitMqJournalSpiIT,
+        org.jwcarman.substrate.rabbitmq.journal.RabbitMqJournalSpiTest]
+    - line: 77
+      method: lambda$readAfter$0
+      methodDesc: (Ljava/lang/String;Lorg/jwcarman/substrate/core/journal/RawJournalEntry;)Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.ConditionalsBoundaryMutator
+      indexes: [7]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.rabbitmq.journal.RabbitMqJournalSpiTest.[engine:junit-jupiter]/[class:org.jwcarman.substrate.rabbitmq.journal.RabbitMqJournalSpiTest]/[method:readAfterFiltersEntriesByComparingIds()]
+      killingTestClass: org.jwcarman.substrate.rabbitmq.journal.RabbitMqJournalSpiTest
+      coveringTestClasses: [org.jwcarman.substrate.rabbitmq.journal.RabbitMqJournalSpiIT,
+        org.jwcarman.substrate.rabbitmq.journal.RabbitMqJournalSpiTest]
+    - line: 77
+      method: lambda$readAfter$0
+      methodDesc: (Ljava/lang/String;Lorg/jwcarman/substrate/core/journal/RawJournalEntry;)Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_ORDER_ELSE
+      indexes: [7]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.rabbitmq.journal.RabbitMqJournalSpiTest.[engine:junit-jupiter]/[class:org.jwcarman.substrate.rabbitmq.journal.RabbitMqJournalSpiTest]/[method:readAfterFiltersEntriesByComparingIds()]
+      killingTestClass: org.jwcarman.substrate.rabbitmq.journal.RabbitMqJournalSpiTest
+      coveringTestClasses: [org.jwcarman.substrate.rabbitmq.journal.RabbitMqJournalSpiIT,
+        org.jwcarman.substrate.rabbitmq.journal.RabbitMqJournalSpiTest]
+    - line: 77
+      method: lambda$readAfter$0
+      methodDesc: (Ljava/lang/String;Lorg/jwcarman/substrate/core/journal/RawJournalEntry;)Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanTrueReturnValsMutator
+      indexes: [15]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.rabbitmq.journal.RabbitMqJournalSpiTest.[engine:junit-jupiter]/[class:org.jwcarman.substrate.rabbitmq.journal.RabbitMqJournalSpiTest]/[method:readAfterFiltersEntriesByComparingIds()]
+      killingTestClass: org.jwcarman.substrate.rabbitmq.journal.RabbitMqJournalSpiTest
+      coveringTestClasses: [org.jwcarman.substrate.rabbitmq.journal.RabbitMqJournalSpiIT,
+        org.jwcarman.substrate.rabbitmq.journal.RabbitMqJournalSpiTest]
+    - line: 77
+      method: readAfter
+      methodDesc: (Ljava/lang/String;Ljava/lang/String;)Ljava/util/List;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator
+      indexes: [11]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.rabbitmq.journal.RabbitMqJournalSpiTest.[engine:junit-jupiter]/[class:org.jwcarman.substrate.rabbitmq.journal.RabbitMqJournalSpiTest]/[method:readAfterFiltersEntriesByComparingIds()]
+      killingTestClass: org.jwcarman.substrate.rabbitmq.journal.RabbitMqJournalSpiTest
+      coveringTestClasses: [org.jwcarman.substrate.rabbitmq.journal.RabbitMqJournalSpiIT,
+        org.jwcarman.substrate.rabbitmq.journal.RabbitMqJournalSpiTest]
+    - line: 83
+      method: readLast
+      methodDesc: (Ljava/lang/String;I)Ljava/util/List;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.MathMutator
+      indexes: [13]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.rabbitmq.journal.RabbitMqJournalSpiTest.[engine:junit-jupiter]/[class:org.jwcarman.substrate.rabbitmq.journal.RabbitMqJournalSpiTest]/[method:readLastReturnsEmptyForNonExistentStream()]
+      killingTestClass: org.jwcarman.substrate.rabbitmq.journal.RabbitMqJournalSpiTest
+      coveringTestClasses: [org.jwcarman.substrate.rabbitmq.journal.RabbitMqJournalSpiIT,
+        org.jwcarman.substrate.rabbitmq.journal.RabbitMqJournalSpiTest]
+    - line: 84
+      method: readLast
+      methodDesc: (Ljava/lang/String;I)Ljava/util/List;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator
+      indexes: [24]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.rabbitmq.journal.RabbitMqJournalSpiTest.[engine:junit-jupiter]/[class:org.jwcarman.substrate.rabbitmq.journal.RabbitMqJournalSpiTest]/[method:deserializeEntryWithMissingTimestampUsesCurrentTime()]
+      killingTestClass: org.jwcarman.substrate.rabbitmq.journal.RabbitMqJournalSpiTest
+      coveringTestClasses: [org.jwcarman.substrate.rabbitmq.journal.RabbitMqJournalSpiIT,
+        org.jwcarman.substrate.rabbitmq.journal.RabbitMqJournalSpiTest]
+    - line: 90
+      method: complete
+      methodDesc: (Ljava/lang/String;Ljava/time/Duration;)V
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
+      indexes: [11]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.rabbitmq.journal.RabbitMqJournalSpiTest.[engine:junit-jupiter]/[class:org.jwcarman.substrate.rabbitmq.journal.RabbitMqJournalSpiTest]/[method:completePublishesCompletedMarker()]
+      killingTestClass: org.jwcarman.substrate.rabbitmq.journal.RabbitMqJournalSpiTest
+      coveringTestClasses: [org.jwcarman.substrate.rabbitmq.journal.RabbitMqJournalSpiIT,
+        org.jwcarman.substrate.rabbitmq.journal.RabbitMqJournalSpiTest]
+    - line: 104
+      method: complete
+      methodDesc: (Ljava/lang/String;Ljava/time/Duration;)V
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
+      indexes: [61]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.rabbitmq.journal.RabbitMqJournalSpiTest.[engine:junit-jupiter]/[class:org.jwcarman.substrate.rabbitmq.journal.RabbitMqJournalSpiTest]/[method:completePublishesCompletedMarker()]
+      killingTestClass: org.jwcarman.substrate.rabbitmq.journal.RabbitMqJournalSpiTest
+      coveringTestClasses: [org.jwcarman.substrate.rabbitmq.journal.RabbitMqJournalSpiIT,
+        org.jwcarman.substrate.rabbitmq.journal.RabbitMqJournalSpiTest]
+    - line: 111
+      method: isComplete
+      methodDesc: (Ljava/lang/String;)Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [12]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.rabbitmq.journal.RabbitMqJournalSpiTest.[engine:junit-jupiter]/[class:org.jwcarman.substrate.rabbitmq.journal.RabbitMqJournalSpiTest]/[method:isCompleteReturnsFalseForNonExistentStream()]
+      killingTestClass: org.jwcarman.substrate.rabbitmq.journal.RabbitMqJournalSpiTest
+      coveringTestClasses: [org.jwcarman.substrate.rabbitmq.journal.RabbitMqJournalSpiIT,
+        org.jwcarman.substrate.rabbitmq.journal.RabbitMqJournalSpiTest]
+    - line: 111
+      method: isComplete
+      methodDesc: (Ljava/lang/String;)Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
+      indexes: [12]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.rabbitmq.journal.RabbitMqJournalSpiTest.[engine:junit-jupiter]/[class:org.jwcarman.substrate.rabbitmq.journal.RabbitMqJournalSpiTest]/[method:isCompleteReturnsTrueWhenCompletedMarkerExists()]
+      killingTestClass: org.jwcarman.substrate.rabbitmq.journal.RabbitMqJournalSpiTest
+      coveringTestClasses: [org.jwcarman.substrate.rabbitmq.journal.RabbitMqJournalSpiIT,
+        org.jwcarman.substrate.rabbitmq.journal.RabbitMqJournalSpiTest]
+    - line: 112
+      method: isComplete
+      methodDesc: (Ljava/lang/String;)Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanTrueReturnValsMutator
+      indexes: [16]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.rabbitmq.journal.RabbitMqJournalSpiTest.[engine:junit-jupiter]/[class:org.jwcarman.substrate.rabbitmq.journal.RabbitMqJournalSpiTest]/[method:isCompleteReturnsFalseForNonExistentStream()]
+      killingTestClass: org.jwcarman.substrate.rabbitmq.journal.RabbitMqJournalSpiTest
+      coveringTestClasses: [org.jwcarman.substrate.rabbitmq.journal.RabbitMqJournalSpiTest]
+    - line: 122
+      method: lambda$isComplete$0
+      methodDesc: (Ljava/util/concurrent/BlockingQueue;Lcom/rabbitmq/stream/MessageHandler$Context;Lcom/rabbitmq/stream/Message;)V
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [9]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.rabbitmq.journal.RabbitMqJournalSpiTest.[engine:junit-jupiter]/[class:org.jwcarman.substrate.rabbitmq.journal.RabbitMqJournalSpiTest]/[method:isCompleteReturnsTrueWhenCompletedMarkerExists()]
+      killingTestClass: org.jwcarman.substrate.rabbitmq.journal.RabbitMqJournalSpiTest
+      coveringTestClasses: [org.jwcarman.substrate.rabbitmq.journal.RabbitMqJournalSpiIT,
+        org.jwcarman.substrate.rabbitmq.journal.RabbitMqJournalSpiTest]
+    - line: 122
+      method: lambda$isComplete$0
+      methodDesc: (Ljava/util/concurrent/BlockingQueue;Lcom/rabbitmq/stream/MessageHandler$Context;Lcom/rabbitmq/stream/Message;)V
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [15]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.rabbitmq.journal.RabbitMqJournalSpiTest.[engine:junit-jupiter]/[class:org.jwcarman.substrate.rabbitmq.journal.RabbitMqJournalSpiTest]/[method:isCompleteReturnsTrueWhenCompletedMarkerExists()]
+      killingTestClass: org.jwcarman.substrate.rabbitmq.journal.RabbitMqJournalSpiTest
+      coveringTestClasses: [org.jwcarman.substrate.rabbitmq.journal.RabbitMqJournalSpiIT,
+        org.jwcarman.substrate.rabbitmq.journal.RabbitMqJournalSpiTest]
+    - line: 128
+      method: isComplete
+      methodDesc: (Ljava/lang/String;)Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanTrueReturnValsMutator
+      indexes: [56]
+      status: NO_COVERAGE
+      coveringTestClasses: []
+    - line: 132
+      method: isComplete
+      methodDesc: (Ljava/lang/String;)Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [69]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.rabbitmq.journal.RabbitMqJournalSpiTest.[engine:junit-jupiter]/[class:org.jwcarman.substrate.rabbitmq.journal.RabbitMqJournalSpiTest]/[method:isCompleteReturnsTrueWhenCompletedMarkerExists()]
+      killingTestClass: org.jwcarman.substrate.rabbitmq.journal.RabbitMqJournalSpiTest
+      coveringTestClasses: [org.jwcarman.substrate.rabbitmq.journal.RabbitMqJournalSpiIT,
+        org.jwcarman.substrate.rabbitmq.journal.RabbitMqJournalSpiTest]
+    - line: 132
+      method: isComplete
+      methodDesc: (Ljava/lang/String;)Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
+      indexes: [69]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.rabbitmq.journal.RabbitMqJournalSpiTest.[engine:junit-jupiter]/[class:org.jwcarman.substrate.rabbitmq.journal.RabbitMqJournalSpiTest]/[method:isCompleteReturnsFalseWhenNoCompletedMarker()]
+      killingTestClass: org.jwcarman.substrate.rabbitmq.journal.RabbitMqJournalSpiTest
+      coveringTestClasses: [org.jwcarman.substrate.rabbitmq.journal.RabbitMqJournalSpiIT,
+        org.jwcarman.substrate.rabbitmq.journal.RabbitMqJournalSpiTest]
+    - line: 132
+      method: isComplete
+      methodDesc: (Ljava/lang/String;)Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [72]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.rabbitmq.journal.RabbitMqJournalSpiTest.[engine:junit-jupiter]/[class:org.jwcarman.substrate.rabbitmq.journal.RabbitMqJournalSpiTest]/[method:isCompleteReturnsTrueWhenCompletedMarkerExists()]
+      killingTestClass: org.jwcarman.substrate.rabbitmq.journal.RabbitMqJournalSpiTest
+      coveringTestClasses: [org.jwcarman.substrate.rabbitmq.journal.RabbitMqJournalSpiIT,
+        org.jwcarman.substrate.rabbitmq.journal.RabbitMqJournalSpiTest]
+    - line: 132
+      method: isComplete
+      methodDesc: (Ljava/lang/String;)Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
+      indexes: [72]
+      status: SURVIVED
+      coveringTestClasses: [org.jwcarman.substrate.rabbitmq.journal.RabbitMqJournalSpiIT,
+        org.jwcarman.substrate.rabbitmq.journal.RabbitMqJournalSpiTest]
+    - line: 132
+      method: isComplete
+      methodDesc: (Ljava/lang/String;)Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanFalseReturnValsMutator
+      indexes: [88]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.rabbitmq.journal.RabbitMqJournalSpiTest.[engine:junit-jupiter]/[class:org.jwcarman.substrate.rabbitmq.journal.RabbitMqJournalSpiTest]/[method:isCompleteReturnsTrueWhenCompletedMarkerExists()]
+      killingTestClass: org.jwcarman.substrate.rabbitmq.journal.RabbitMqJournalSpiTest
+      coveringTestClasses: [org.jwcarman.substrate.rabbitmq.journal.RabbitMqJournalSpiIT,
+        org.jwcarman.substrate.rabbitmq.journal.RabbitMqJournalSpiTest]
+    - line: 132
+      method: isComplete
+      methodDesc: (Ljava/lang/String;)Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanTrueReturnValsMutator
+      indexes: [88]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.rabbitmq.journal.RabbitMqJournalSpiTest.[engine:junit-jupiter]/[class:org.jwcarman.substrate.rabbitmq.journal.RabbitMqJournalSpiTest]/[method:isCompleteReturnsFalseWhenNoCompletedMarker()]
+      killingTestClass: org.jwcarman.substrate.rabbitmq.journal.RabbitMqJournalSpiTest
+      coveringTestClasses: [org.jwcarman.substrate.rabbitmq.journal.RabbitMqJournalSpiIT,
+        org.jwcarman.substrate.rabbitmq.journal.RabbitMqJournalSpiTest]
+    - line: 134
+      method: isComplete
+      methodDesc: (Ljava/lang/String;)Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
+      indexes: [96]
+      status: NO_COVERAGE
+      coveringTestClasses: []
+    - line: 135
+      method: isComplete
+      methodDesc: (Ljava/lang/String;)Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanFalseReturnValsMutator
+      indexes: [108]
+      status: NO_COVERAGE
+      coveringTestClasses: []
+    - line: 135
+      method: isComplete
+      methodDesc: (Ljava/lang/String;)Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanTrueReturnValsMutator
+      indexes: [108]
+      status: NO_COVERAGE
+      coveringTestClasses: []
+    - line: 137
+      method: isComplete
+      methodDesc: (Ljava/lang/String;)Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
+      indexes: [115, 84, 104]
+      status: SURVIVED
+      coveringTestClasses: [org.jwcarman.substrate.rabbitmq.journal.RabbitMqJournalSpiIT,
+        org.jwcarman.substrate.rabbitmq.journal.RabbitMqJournalSpiTest]
+    - line: 143
+      method: exists
+      methodDesc: (Ljava/lang/String;)Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanFalseReturnValsMutator
+      indexes: [8]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.rabbitmq.journal.RabbitMqJournalSpiIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.rabbitmq.journal.RabbitMqJournalSpiIT]/[method:existsReturnsTrueAfterAppend()]
+      killingTestClass: org.jwcarman.substrate.rabbitmq.journal.RabbitMqJournalSpiIT
+      coveringTestClasses: [org.jwcarman.substrate.rabbitmq.journal.RabbitMqJournalSpiIT]
+    - line: 143
+      method: exists
+      methodDesc: (Ljava/lang/String;)Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanTrueReturnValsMutator
+      indexes: [8]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.rabbitmq.journal.RabbitMqJournalSpiIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.rabbitmq.journal.RabbitMqJournalSpiIT]/[method:existsReturnsFalseForNeverCreatedKey()]
+      killingTestClass: org.jwcarman.substrate.rabbitmq.journal.RabbitMqJournalSpiIT
+      coveringTestClasses: [org.jwcarman.substrate.rabbitmq.journal.RabbitMqJournalSpiIT]
+    - line: 150
+      method: delete
+      methodDesc: (Ljava/lang/String;)V
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [18]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.rabbitmq.journal.RabbitMqJournalSpiTest.[engine:junit-jupiter]/[class:org.jwcarman.substrate.rabbitmq.journal.RabbitMqJournalSpiTest]/[method:deleteClosesProducerAndDeletesStream()]
+      killingTestClass: org.jwcarman.substrate.rabbitmq.journal.RabbitMqJournalSpiTest
+      coveringTestClasses: [org.jwcarman.substrate.rabbitmq.journal.RabbitMqJournalSpiIT,
+        org.jwcarman.substrate.rabbitmq.journal.RabbitMqJournalSpiTest]
+    - line: 150
+      method: delete
+      methodDesc: (Ljava/lang/String;)V
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
+      indexes: [18]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.rabbitmq.journal.RabbitMqJournalSpiTest.[engine:junit-jupiter]/[class:org.jwcarman.substrate.rabbitmq.journal.RabbitMqJournalSpiTest]/[method:deleteIgnoresNonExistentStream()]
+      killingTestClass: org.jwcarman.substrate.rabbitmq.journal.RabbitMqJournalSpiTest
+      coveringTestClasses: [org.jwcarman.substrate.rabbitmq.journal.RabbitMqJournalSpiIT,
+        org.jwcarman.substrate.rabbitmq.journal.RabbitMqJournalSpiTest]
+    - line: 151
+      method: delete
+      methodDesc: (Ljava/lang/String;)V
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
+      indexes: [22]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.rabbitmq.journal.RabbitMqJournalSpiTest.[engine:junit-jupiter]/[class:org.jwcarman.substrate.rabbitmq.journal.RabbitMqJournalSpiTest]/[method:deleteClosesProducerAndDeletesStream()]
+      killingTestClass: org.jwcarman.substrate.rabbitmq.journal.RabbitMqJournalSpiTest
+      coveringTestClasses: [org.jwcarman.substrate.rabbitmq.journal.RabbitMqJournalSpiIT,
+        org.jwcarman.substrate.rabbitmq.journal.RabbitMqJournalSpiTest]
+    - line: 154
+      method: delete
+      methodDesc: (Ljava/lang/String;)V
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
+      indexes: [29]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.rabbitmq.journal.RabbitMqJournalSpiTest.[engine:junit-jupiter]/[class:org.jwcarman.substrate.rabbitmq.journal.RabbitMqJournalSpiTest]/[method:deleteIgnoresNonExistentStream()]
+      killingTestClass: org.jwcarman.substrate.rabbitmq.journal.RabbitMqJournalSpiTest
+      coveringTestClasses: [org.jwcarman.substrate.rabbitmq.journal.RabbitMqJournalSpiIT,
+        org.jwcarman.substrate.rabbitmq.journal.RabbitMqJournalSpiTest]
+    - line: 162
+      method: close
+      methodDesc: ()V
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
+      indexes: [7]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.rabbitmq.journal.RabbitMqJournalSpiTest.[engine:junit-jupiter]/[class:org.jwcarman.substrate.rabbitmq.journal.RabbitMqJournalSpiTest]/[method:closeClosesAllProducers()]
+      killingTestClass: org.jwcarman.substrate.rabbitmq.journal.RabbitMqJournalSpiTest
+      coveringTestClasses: [org.jwcarman.substrate.rabbitmq.journal.RabbitMqJournalAutoConfigurationTest,
+        org.jwcarman.substrate.rabbitmq.journal.RabbitMqJournalSpiIT, org.jwcarman.substrate.rabbitmq.journal.RabbitMqJournalSpiTest]
+    - line: 163
+      method: close
+      methodDesc: ()V
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
+      indexes: [12]
+      status: SURVIVED
+      coveringTestClasses: [org.jwcarman.substrate.rabbitmq.journal.RabbitMqJournalAutoConfigurationTest,
+        org.jwcarman.substrate.rabbitmq.journal.RabbitMqJournalSpiIT, org.jwcarman.substrate.rabbitmq.journal.RabbitMqJournalSpiTest]
+    - line: 171
+      method: ensureStreamExists
+      methodDesc: (Ljava/lang/String;)V
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
+      indexes: [21]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.rabbitmq.journal.RabbitMqJournalSpiIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.rabbitmq.journal.RabbitMqJournalSpiIT]/[method:appendReturnsUuidV7Id()]
+      killingTestClass: org.jwcarman.substrate.rabbitmq.journal.RabbitMqJournalSpiIT
+      coveringTestClasses: [org.jwcarman.substrate.rabbitmq.journal.RabbitMqJournalSpiIT,
+        org.jwcarman.substrate.rabbitmq.journal.RabbitMqJournalSpiTest]
+    - line: 178
+      method: getOrCreateProducer
+      methodDesc: (Ljava/lang/String;)Lcom/rabbitmq/stream/Producer;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
+      indexes: [10]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.rabbitmq.journal.RabbitMqJournalSpiTest.[engine:junit-jupiter]/[class:org.jwcarman.substrate.rabbitmq.journal.RabbitMqJournalSpiTest]/[method:completePublishesCompletedMarker()]
+      killingTestClass: org.jwcarman.substrate.rabbitmq.journal.RabbitMqJournalSpiTest
+      coveringTestClasses: [org.jwcarman.substrate.rabbitmq.journal.RabbitMqJournalSpiIT,
+        org.jwcarman.substrate.rabbitmq.journal.RabbitMqJournalSpiTest]
+    - line: 179
+      method: lambda$getOrCreateProducer$0
+      methodDesc: (Ljava/lang/String;)Lcom/rabbitmq/stream/Producer;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
+      indexes: [9]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.rabbitmq.journal.RabbitMqJournalSpiTest.[engine:junit-jupiter]/[class:org.jwcarman.substrate.rabbitmq.journal.RabbitMqJournalSpiTest]/[method:completePublishesCompletedMarker()]
+      killingTestClass: org.jwcarman.substrate.rabbitmq.journal.RabbitMqJournalSpiTest
+      coveringTestClasses: [org.jwcarman.substrate.rabbitmq.journal.RabbitMqJournalSpiIT,
+        org.jwcarman.substrate.rabbitmq.journal.RabbitMqJournalSpiTest]
+    - line: 183
+      method: buildMessage
+      methodDesc: (Lcom/rabbitmq/stream/Producer;Ljava/lang/String;Ljava/lang/String;[B)Lcom/rabbitmq/stream/Message;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
+      indexes: [38]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.rabbitmq.journal.RabbitMqJournalSpiTest.[engine:junit-jupiter]/[class:org.jwcarman.substrate.rabbitmq.journal.RabbitMqJournalSpiTest]/[method:deleteClosesProducerAndDeletesStream()]
+      killingTestClass: org.jwcarman.substrate.rabbitmq.journal.RabbitMqJournalSpiTest
+      coveringTestClasses: [org.jwcarman.substrate.rabbitmq.journal.RabbitMqJournalSpiIT,
+        org.jwcarman.substrate.rabbitmq.journal.RabbitMqJournalSpiTest]
+    - line: 197
+      method: publishWithConfirmation
+      methodDesc: (Lcom/rabbitmq/stream/Producer;Lcom/rabbitmq/stream/Message;)V
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
+      indexes: [21]
+      status: TIMED_OUT
+      coveringTestClasses: [org.jwcarman.substrate.rabbitmq.journal.RabbitMqJournalSpiIT,
+        org.jwcarman.substrate.rabbitmq.journal.RabbitMqJournalSpiTest]
+    - line: 200
+      method: lambda$publishWithConfirmation$0
+      methodDesc: (Ljava/util/concurrent/atomic/AtomicReference;Ljava/util/concurrent/CountDownLatch;Lcom/rabbitmq/stream/ConfirmationStatus;)V
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [5]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.rabbitmq.journal.RabbitMqJournalSpiTest.[engine:junit-jupiter]/[class:org.jwcarman.substrate.rabbitmq.journal.RabbitMqJournalSpiTest]/[method:appendThrowsOnPublishTimeout()]
+      killingTestClass: org.jwcarman.substrate.rabbitmq.journal.RabbitMqJournalSpiTest
+      coveringTestClasses: [org.jwcarman.substrate.rabbitmq.journal.RabbitMqJournalSpiIT,
+        org.jwcarman.substrate.rabbitmq.journal.RabbitMqJournalSpiTest]
+    - line: 200
+      method: lambda$publishWithConfirmation$0
+      methodDesc: (Ljava/util/concurrent/atomic/AtomicReference;Ljava/util/concurrent/CountDownLatch;Lcom/rabbitmq/stream/ConfirmationStatus;)V
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
+      indexes: [5]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.rabbitmq.journal.RabbitMqJournalSpiTest.[engine:junit-jupiter]/[class:org.jwcarman.substrate.rabbitmq.journal.RabbitMqJournalSpiTest]/[method:completePublishesCompletedMarker()]
+      killingTestClass: org.jwcarman.substrate.rabbitmq.journal.RabbitMqJournalSpiTest
+      coveringTestClasses: [org.jwcarman.substrate.rabbitmq.journal.RabbitMqJournalSpiIT,
+        org.jwcarman.substrate.rabbitmq.journal.RabbitMqJournalSpiTest]
+    - line: 201
+      method: lambda$publishWithConfirmation$0
+      methodDesc: (Ljava/util/concurrent/atomic/AtomicReference;Ljava/util/concurrent/CountDownLatch;Lcom/rabbitmq/stream/ConfirmationStatus;)V
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
+      indexes: [17]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.rabbitmq.journal.RabbitMqJournalSpiTest.[engine:junit-jupiter]/[class:org.jwcarman.substrate.rabbitmq.journal.RabbitMqJournalSpiTest]/[method:appendThrowsOnPublishTimeout()]
+      killingTestClass: org.jwcarman.substrate.rabbitmq.journal.RabbitMqJournalSpiTest
+      coveringTestClasses: [org.jwcarman.substrate.rabbitmq.journal.RabbitMqJournalSpiTest]
+    - line: 203
+      method: lambda$publishWithConfirmation$0
+      methodDesc: (Ljava/util/concurrent/atomic/AtomicReference;Ljava/util/concurrent/CountDownLatch;Lcom/rabbitmq/stream/ConfirmationStatus;)V
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
+      indexes: [22]
+      status: TIMED_OUT
+      coveringTestClasses: [org.jwcarman.substrate.rabbitmq.journal.RabbitMqJournalSpiIT,
+        org.jwcarman.substrate.rabbitmq.journal.RabbitMqJournalSpiTest]
+    - line: 207
+      method: publishWithConfirmation
+      methodDesc: (Lcom/rabbitmq/stream/Producer;Lcom/rabbitmq/stream/Message;)V
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [28]
+      status: SURVIVED
+      coveringTestClasses: [org.jwcarman.substrate.rabbitmq.journal.RabbitMqJournalSpiIT,
+        org.jwcarman.substrate.rabbitmq.journal.RabbitMqJournalSpiTest]
+    - line: 207
+      method: publishWithConfirmation
+      methodDesc: (Lcom/rabbitmq/stream/Producer;Lcom/rabbitmq/stream/Message;)V
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
+      indexes: [28]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.rabbitmq.journal.RabbitMqJournalSpiTest.[engine:junit-jupiter]/[class:org.jwcarman.substrate.rabbitmq.journal.RabbitMqJournalSpiTest]/[method:completePublishesCompletedMarker()]
+      killingTestClass: org.jwcarman.substrate.rabbitmq.journal.RabbitMqJournalSpiTest
+      coveringTestClasses: [org.jwcarman.substrate.rabbitmq.journal.RabbitMqJournalSpiIT,
+        org.jwcarman.substrate.rabbitmq.journal.RabbitMqJournalSpiTest]
+    - line: 211
+      method: publishWithConfirmation
+      methodDesc: (Lcom/rabbitmq/stream/Producer;Lcom/rabbitmq/stream/Message;)V
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
+      indexes: [49]
+      status: NO_COVERAGE
+      coveringTestClasses: []
+    - line: 215
+      method: publishWithConfirmation
+      methodDesc: (Lcom/rabbitmq/stream/Producer;Lcom/rabbitmq/stream/Message;)V
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [64]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.rabbitmq.journal.RabbitMqJournalSpiTest.[engine:junit-jupiter]/[class:org.jwcarman.substrate.rabbitmq.journal.RabbitMqJournalSpiTest]/[method:appendThrowsOnPublishTimeout()]
+      killingTestClass: org.jwcarman.substrate.rabbitmq.journal.RabbitMqJournalSpiTest
+      coveringTestClasses: [org.jwcarman.substrate.rabbitmq.journal.RabbitMqJournalSpiIT,
+        org.jwcarman.substrate.rabbitmq.journal.RabbitMqJournalSpiTest]
+    - line: 215
+      method: publishWithConfirmation
+      methodDesc: (Lcom/rabbitmq/stream/Producer;Lcom/rabbitmq/stream/Message;)V
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
+      indexes: [64]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.rabbitmq.journal.RabbitMqJournalSpiTest.[engine:junit-jupiter]/[class:org.jwcarman.substrate.rabbitmq.journal.RabbitMqJournalSpiTest]/[method:completePublishesCompletedMarker()]
+      killingTestClass: org.jwcarman.substrate.rabbitmq.journal.RabbitMqJournalSpiTest
+      coveringTestClasses: [org.jwcarman.substrate.rabbitmq.journal.RabbitMqJournalSpiIT,
+        org.jwcarman.substrate.rabbitmq.journal.RabbitMqJournalSpiTest]
+    - line: 222
+      method: consumeAll
+      methodDesc: (Ljava/lang/String;)Ljava/util/List;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [12]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.rabbitmq.journal.RabbitMqJournalSpiTest.[engine:junit-jupiter]/[class:org.jwcarman.substrate.rabbitmq.journal.RabbitMqJournalSpiTest]/[method:readAfterReturnsEmptyForNonExistentStream()]
+      killingTestClass: org.jwcarman.substrate.rabbitmq.journal.RabbitMqJournalSpiTest
+      coveringTestClasses: [org.jwcarman.substrate.rabbitmq.journal.RabbitMqJournalSpiIT,
+        org.jwcarman.substrate.rabbitmq.journal.RabbitMqJournalSpiTest]
+    - line: 222
+      method: consumeAll
+      methodDesc: (Ljava/lang/String;)Ljava/util/List;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
+      indexes: [12]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.rabbitmq.journal.RabbitMqJournalSpiTest.[engine:junit-jupiter]/[class:org.jwcarman.substrate.rabbitmq.journal.RabbitMqJournalSpiTest]/[method:deserializeEntryWithNullApplicationPropertiesSkipsEntry()]
+      killingTestClass: org.jwcarman.substrate.rabbitmq.journal.RabbitMqJournalSpiTest
+      coveringTestClasses: [org.jwcarman.substrate.rabbitmq.journal.RabbitMqJournalSpiIT,
+        org.jwcarman.substrate.rabbitmq.journal.RabbitMqJournalSpiTest]
+    - line: 232
+      method: lambda$consumeAll$0
+      methodDesc: (Ljava/lang/String;Ljava/util/concurrent/BlockingQueue;Lcom/rabbitmq/stream/MessageHandler$Context;Lcom/rabbitmq/stream/Message;)V
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
+      indexes: [7]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.rabbitmq.journal.RabbitMqJournalSpiTest.[engine:junit-jupiter]/[class:org.jwcarman.substrate.rabbitmq.journal.RabbitMqJournalSpiTest]/[method:deserializeEntryWithNullApplicationPropertiesSkipsEntry()]
+      killingTestClass: org.jwcarman.substrate.rabbitmq.journal.RabbitMqJournalSpiTest
+      coveringTestClasses: [org.jwcarman.substrate.rabbitmq.journal.RabbitMqJournalSpiIT,
+        org.jwcarman.substrate.rabbitmq.journal.RabbitMqJournalSpiTest]
+    - line: 241
+      method: consumeAll
+      methodDesc: (Ljava/lang/String;)Ljava/util/List;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [77]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.rabbitmq.journal.RabbitMqJournalSpiTest.[engine:junit-jupiter]/[class:org.jwcarman.substrate.rabbitmq.journal.RabbitMqJournalSpiTest]/[method:deserializeEntryWithMissingTimestampUsesCurrentTime()]
+      killingTestClass: org.jwcarman.substrate.rabbitmq.journal.RabbitMqJournalSpiTest
+      coveringTestClasses: [org.jwcarman.substrate.rabbitmq.journal.RabbitMqJournalSpiIT,
+        org.jwcarman.substrate.rabbitmq.journal.RabbitMqJournalSpiTest]
+    - line: 241
+      method: consumeAll
+      methodDesc: (Ljava/lang/String;)Ljava/util/List;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
+      indexes: [77]
+      status: TIMED_OUT
+      coveringTestClasses: [org.jwcarman.substrate.rabbitmq.journal.RabbitMqJournalSpiIT,
+        org.jwcarman.substrate.rabbitmq.journal.RabbitMqJournalSpiTest]
+    - line: 245
+      method: consumeAll
+      methodDesc: (Ljava/lang/String;)Ljava/util/List;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
+      indexes: [100]
+      status: NO_COVERAGE
+      coveringTestClasses: []
+    - line: 247
+      method: consumeAll
+      methodDesc: (Ljava/lang/String;)Ljava/util/List;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
+      indexes: [114, 104, 89]
+      status: SURVIVED
+      coveringTestClasses: [org.jwcarman.substrate.rabbitmq.journal.RabbitMqJournalSpiIT,
+        org.jwcarman.substrate.rabbitmq.journal.RabbitMqJournalSpiTest]
+    - line: 250
+      method: consumeAll
+      methodDesc: (Ljava/lang/String;)Ljava/util/List;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator
+      indexes: [124]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.rabbitmq.journal.RabbitMqJournalSpiTest.[engine:junit-jupiter]/[class:org.jwcarman.substrate.rabbitmq.journal.RabbitMqJournalSpiTest]/[method:deserializeEntryWithMissingTimestampUsesCurrentTime()]
+      killingTestClass: org.jwcarman.substrate.rabbitmq.journal.RabbitMqJournalSpiTest
+      coveringTestClasses: [org.jwcarman.substrate.rabbitmq.journal.RabbitMqJournalSpiIT,
+        org.jwcarman.substrate.rabbitmq.journal.RabbitMqJournalSpiTest]
+    - line: 255
+      method: deserializeEntry
+      methodDesc: (Lcom/rabbitmq/stream/Message;Ljava/lang/String;Ljava/util/concurrent/BlockingQueue;)V
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [9]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.rabbitmq.journal.RabbitMqJournalSpiTest.[engine:junit-jupiter]/[class:org.jwcarman.substrate.rabbitmq.journal.RabbitMqJournalSpiTest]/[method:deserializeEntryWithNullApplicationPropertiesSkipsEntry()]
+      killingTestClass: org.jwcarman.substrate.rabbitmq.journal.RabbitMqJournalSpiTest
+      coveringTestClasses: [org.jwcarman.substrate.rabbitmq.journal.RabbitMqJournalSpiIT,
+        org.jwcarman.substrate.rabbitmq.journal.RabbitMqJournalSpiTest]
+    - line: 255
+      method: deserializeEntry
+      methodDesc: (Lcom/rabbitmq/stream/Message;Ljava/lang/String;Ljava/util/concurrent/BlockingQueue;)V
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
+      indexes: [9]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.rabbitmq.journal.RabbitMqJournalSpiTest.[engine:junit-jupiter]/[class:org.jwcarman.substrate.rabbitmq.journal.RabbitMqJournalSpiTest]/[method:deserializeEntryWithMissingTimestampUsesCurrentTime()]
+      killingTestClass: org.jwcarman.substrate.rabbitmq.journal.RabbitMqJournalSpiTest
+      coveringTestClasses: [org.jwcarman.substrate.rabbitmq.journal.RabbitMqJournalSpiIT,
+        org.jwcarman.substrate.rabbitmq.journal.RabbitMqJournalSpiTest]
+    - line: 260
+      method: deserializeEntry
+      methodDesc: (Lcom/rabbitmq/stream/Message;Ljava/lang/String;Ljava/util/concurrent/BlockingQueue;)V
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [26]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.rabbitmq.journal.RabbitMqJournalSpiIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.rabbitmq.journal.RabbitMqJournalSpiIT]/[method:completeDoesNotAppearInReadResults()]
+      killingTestClass: org.jwcarman.substrate.rabbitmq.journal.RabbitMqJournalSpiIT
+      coveringTestClasses: [org.jwcarman.substrate.rabbitmq.journal.RabbitMqJournalSpiIT,
+        org.jwcarman.substrate.rabbitmq.journal.RabbitMqJournalSpiTest]
+    - line: 260
+      method: deserializeEntry
+      methodDesc: (Lcom/rabbitmq/stream/Message;Ljava/lang/String;Ljava/util/concurrent/BlockingQueue;)V
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
+      indexes: [26]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.rabbitmq.journal.RabbitMqJournalSpiTest.[engine:junit-jupiter]/[class:org.jwcarman.substrate.rabbitmq.journal.RabbitMqJournalSpiTest]/[method:deserializeEntryWithMissingTimestampUsesCurrentTime()]
+      killingTestClass: org.jwcarman.substrate.rabbitmq.journal.RabbitMqJournalSpiTest
+      coveringTestClasses: [org.jwcarman.substrate.rabbitmq.journal.RabbitMqJournalSpiIT,
+        org.jwcarman.substrate.rabbitmq.journal.RabbitMqJournalSpiTest]
+    - line: 265
+      method: deserializeEntry
+      methodDesc: (Lcom/rabbitmq/stream/Message;Ljava/lang/String;Ljava/util/concurrent/BlockingQueue;)V
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [41]
+      status: SURVIVED
+      coveringTestClasses: [org.jwcarman.substrate.rabbitmq.journal.RabbitMqJournalSpiIT,
+        org.jwcarman.substrate.rabbitmq.journal.RabbitMqJournalSpiTest]
+    - line: 265
+      method: deserializeEntry
+      methodDesc: (Lcom/rabbitmq/stream/Message;Ljava/lang/String;Ljava/util/concurrent/BlockingQueue;)V
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
+      indexes: [41]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.rabbitmq.journal.RabbitMqJournalSpiTest.[engine:junit-jupiter]/[class:org.jwcarman.substrate.rabbitmq.journal.RabbitMqJournalSpiTest]/[method:deserializeEntryWithMissingTimestampUsesCurrentTime()]
+      killingTestClass: org.jwcarman.substrate.rabbitmq.journal.RabbitMqJournalSpiTest
+      coveringTestClasses: [org.jwcarman.substrate.rabbitmq.journal.RabbitMqJournalSpiIT,
+        org.jwcarman.substrate.rabbitmq.journal.RabbitMqJournalSpiTest]
+    - line: 267
+      method: deserializeEntry
+      methodDesc: (Lcom/rabbitmq/stream/Message;Ljava/lang/String;Ljava/util/concurrent/BlockingQueue;)V
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [55]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.rabbitmq.journal.RabbitMqJournalSpiIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.rabbitmq.journal.RabbitMqJournalSpiIT]/[method:readLastReturnsLastNInChronologicalOrder()]
+      killingTestClass: org.jwcarman.substrate.rabbitmq.journal.RabbitMqJournalSpiIT
+      coveringTestClasses: [org.jwcarman.substrate.rabbitmq.journal.RabbitMqJournalSpiIT,
+        org.jwcarman.substrate.rabbitmq.journal.RabbitMqJournalSpiTest]
+    - line: 267
+      method: deserializeEntry
+      methodDesc: (Lcom/rabbitmq/stream/Message;Ljava/lang/String;Ljava/util/concurrent/BlockingQueue;)V
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
+      indexes: [55]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.rabbitmq.journal.RabbitMqJournalSpiTest.[engine:junit-jupiter]/[class:org.jwcarman.substrate.rabbitmq.journal.RabbitMqJournalSpiTest]/[method:deserializeEntryWithNullBodyUsesEmptyByteArray()]
+      killingTestClass: org.jwcarman.substrate.rabbitmq.journal.RabbitMqJournalSpiTest
+      coveringTestClasses: [org.jwcarman.substrate.rabbitmq.journal.RabbitMqJournalSpiIT,
+        org.jwcarman.substrate.rabbitmq.journal.RabbitMqJournalSpiTest]
+    - line: 275
+      method: streamExists
+      methodDesc: (Ljava/lang/String;)Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanFalseReturnValsMutator
+      indexes: [12]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.rabbitmq.journal.RabbitMqJournalSpiTest.[engine:junit-jupiter]/[class:org.jwcarman.substrate.rabbitmq.journal.RabbitMqJournalSpiTest]/[method:isCompleteReturnsTrueWhenCompletedMarkerExists()]
+      killingTestClass: org.jwcarman.substrate.rabbitmq.journal.RabbitMqJournalSpiTest
+      coveringTestClasses: [org.jwcarman.substrate.rabbitmq.journal.RabbitMqJournalSpiIT,
+        org.jwcarman.substrate.rabbitmq.journal.RabbitMqJournalSpiTest]
+    - line: 277
+      method: streamExists
+      methodDesc: (Ljava/lang/String;)Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanTrueReturnValsMutator
+      indexes: [20]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.rabbitmq.journal.RabbitMqJournalSpiTest.[engine:junit-jupiter]/[class:org.jwcarman.substrate.rabbitmq.journal.RabbitMqJournalSpiTest]/[method:isCompleteReturnsFalseForNonExistentStream()]
+      killingTestClass: org.jwcarman.substrate.rabbitmq.journal.RabbitMqJournalSpiTest
+      coveringTestClasses: [org.jwcarman.substrate.rabbitmq.journal.RabbitMqJournalSpiIT,
+        org.jwcarman.substrate.rabbitmq.journal.RabbitMqJournalSpiTest]
+    - line: 282
+      method: toStreamName
+      methodDesc: (Ljava/lang/String;)Ljava/lang/String;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator
+      indexes: [7]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.rabbitmq.journal.RabbitMqJournalSpiTest.[engine:junit-jupiter]/[class:org.jwcarman.substrate.rabbitmq.journal.RabbitMqJournalSpiTest]/[method:isCompleteReturnsFalseForNonExistentStream()]
+      killingTestClass: org.jwcarman.substrate.rabbitmq.journal.RabbitMqJournalSpiTest
+      coveringTestClasses: [org.jwcarman.substrate.rabbitmq.journal.RabbitMqJournalSpiIT,
+        org.jwcarman.substrate.rabbitmq.journal.RabbitMqJournalSpiTest]
+- name: RabbitMqNotifierAutoConfiguration.java
+  classes:
+  - name: org.jwcarman.substrate.rabbitmq.notifier.RabbitMqNotifierAutoConfiguration
+    mutants:
+    - line: 47
+      method: rabbitMqNotifier
+      methodDesc: (Lorg/springframework/amqp/rabbit/core/RabbitTemplate;Lorg/springframework/amqp/rabbit/connection/ConnectionFactory;Lorg/jwcarman/substrate/rabbitmq/RabbitMqProperties;)Lorg/jwcarman/substrate/rabbitmq/notifier/RabbitMqNotifierSpi;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
+      indexes: [15]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.rabbitmq.notifier.RabbitMqNotifierAutoConfigurationTest.[engine:junit-jupiter]/[class:org.jwcarman.substrate.rabbitmq.notifier.RabbitMqNotifierAutoConfigurationTest]/[method:rabbitMqNotifierSuppressesInMemoryFallback()]
+      killingTestClass: org.jwcarman.substrate.rabbitmq.notifier.RabbitMqNotifierAutoConfigurationTest
+      coveringTestClasses: [org.jwcarman.substrate.rabbitmq.notifier.RabbitMqNotifierAutoConfigurationTest]
+- name: RabbitMqNotifierSpi.java
+  classes:
+  - name: org.jwcarman.substrate.rabbitmq.notifier.RabbitMqNotifierSpi
+    mutants:
+    - line: 56
+      method: notify
+      methodDesc: ([B)V
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
+      indexes: [12]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.rabbitmq.notifier.RabbitMqNotifierSpiTest.[engine:junit-jupiter]/[class:org.jwcarman.substrate.rabbitmq.notifier.RabbitMqNotifierSpiTest]/[method:notifySendsMessageToFanoutExchange()]
+      killingTestClass: org.jwcarman.substrate.rabbitmq.notifier.RabbitMqNotifierSpiTest
+      coveringTestClasses: [org.jwcarman.substrate.rabbitmq.notifier.RabbitMqNotifierSpiIT,
+        org.jwcarman.substrate.rabbitmq.notifier.RabbitMqNotifierSpiTest]
+    - line: 62
+      method: subscribe
+      methodDesc: (Ljava/util/function/Consumer;)Lorg/jwcarman/substrate/core/notifier/NotifierSubscription;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
+      indexes: [13]
+      status: SURVIVED
+      coveringTestClasses: [org.jwcarman.substrate.rabbitmq.notifier.RabbitMqNotifierSpiIT,
+        org.jwcarman.substrate.rabbitmq.notifier.RabbitMqNotifierSpiTest]
+    - line: 70
+      method: start
+      methodDesc: ()V
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
+      indexes: [23]
+      status: SURVIVED
+      coveringTestClasses: [org.jwcarman.substrate.rabbitmq.notifier.RabbitMqNotifierAutoConfigurationTest,
+        org.jwcarman.substrate.rabbitmq.notifier.RabbitMqNotifierSpiIT]
+    - line: 75
+      method: start
+      methodDesc: ()V
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
+      indexes: [47]
+      status: TIMED_OUT
+      coveringTestClasses: [org.jwcarman.substrate.rabbitmq.notifier.RabbitMqNotifierAutoConfigurationTest,
+        org.jwcarman.substrate.rabbitmq.notifier.RabbitMqNotifierSpiIT]
+    - line: 79
+      method: start
+      methodDesc: ()V
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
+      indexes: [65]
+      status: TIMED_OUT
+      coveringTestClasses: [org.jwcarman.substrate.rabbitmq.notifier.RabbitMqNotifierAutoConfigurationTest,
+        org.jwcarman.substrate.rabbitmq.notifier.RabbitMqNotifierSpiIT]
+    - line: 80
+      method: start
+      methodDesc: ()V
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
+      indexes: [71]
+      status: TIMED_OUT
+      coveringTestClasses: [org.jwcarman.substrate.rabbitmq.notifier.RabbitMqNotifierAutoConfigurationTest,
+        org.jwcarman.substrate.rabbitmq.notifier.RabbitMqNotifierSpiIT]
+    - line: 81
+      method: start
+      methodDesc: ()V
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
+      indexes: [75]
+      status: TIMED_OUT
+      coveringTestClasses: [org.jwcarman.substrate.rabbitmq.notifier.RabbitMqNotifierAutoConfigurationTest,
+        org.jwcarman.substrate.rabbitmq.notifier.RabbitMqNotifierSpiIT]
+    - line: 82
+      method: start
+      methodDesc: ()V
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
+      indexes: [81]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.rabbitmq.notifier.RabbitMqNotifierSpiIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.rabbitmq.notifier.RabbitMqNotifierSpiIT]/[method:stopPreventsNewNotifications()]
+      killingTestClass: org.jwcarman.substrate.rabbitmq.notifier.RabbitMqNotifierSpiIT
+      coveringTestClasses: [org.jwcarman.substrate.rabbitmq.notifier.RabbitMqNotifierAutoConfigurationTest,
+        org.jwcarman.substrate.rabbitmq.notifier.RabbitMqNotifierSpiIT]
+    - line: 84
+      method: start
+      methodDesc: ()V
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
+      indexes: [87]
+      status: SURVIVED
+      coveringTestClasses: [org.jwcarman.substrate.rabbitmq.notifier.RabbitMqNotifierAutoConfigurationTest,
+        org.jwcarman.substrate.rabbitmq.notifier.RabbitMqNotifierSpiIT]
+    - line: 89
+      method: stop
+      methodDesc: ()V
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
+      indexes: [6]
+      status: SURVIVED
+      coveringTestClasses: [org.jwcarman.substrate.rabbitmq.notifier.RabbitMqNotifierAutoConfigurationTest,
+        org.jwcarman.substrate.rabbitmq.notifier.RabbitMqNotifierSpiIT, org.jwcarman.substrate.rabbitmq.notifier.RabbitMqNotifierSpiTest]
+    - line: 91
+      method: stop
+      methodDesc: ()V
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [18]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.rabbitmq.notifier.RabbitMqNotifierSpiIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.rabbitmq.notifier.RabbitMqNotifierSpiIT]/[method:stopPreventsNewNotifications()]
+      killingTestClass: org.jwcarman.substrate.rabbitmq.notifier.RabbitMqNotifierSpiIT
+      coveringTestClasses: [org.jwcarman.substrate.rabbitmq.notifier.RabbitMqNotifierAutoConfigurationTest,
+        org.jwcarman.substrate.rabbitmq.notifier.RabbitMqNotifierSpiIT, org.jwcarman.substrate.rabbitmq.notifier.RabbitMqNotifierSpiTest]
+    - line: 91
+      method: stop
+      methodDesc: ()V
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
+      indexes: [18]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.rabbitmq.notifier.RabbitMqNotifierSpiTest.[engine:junit-jupiter]/[class:org.jwcarman.substrate.rabbitmq.notifier.RabbitMqNotifierSpiTest]/[method:stopWhenNotRunningIsNoOp()]
+      killingTestClass: org.jwcarman.substrate.rabbitmq.notifier.RabbitMqNotifierSpiTest
+      coveringTestClasses: [org.jwcarman.substrate.rabbitmq.notifier.RabbitMqNotifierAutoConfigurationTest,
+        org.jwcarman.substrate.rabbitmq.notifier.RabbitMqNotifierSpiIT, org.jwcarman.substrate.rabbitmq.notifier.RabbitMqNotifierSpiTest]
+    - line: 92
+      method: stop
+      methodDesc: ()V
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
+      indexes: [22]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.rabbitmq.notifier.RabbitMqNotifierSpiIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.rabbitmq.notifier.RabbitMqNotifierSpiIT]/[method:stopPreventsNewNotifications()]
+      killingTestClass: org.jwcarman.substrate.rabbitmq.notifier.RabbitMqNotifierSpiIT
+      coveringTestClasses: [org.jwcarman.substrate.rabbitmq.notifier.RabbitMqNotifierAutoConfigurationTest,
+        org.jwcarman.substrate.rabbitmq.notifier.RabbitMqNotifierSpiIT]
+    - line: 98
+      method: isRunning
+      methodDesc: ()Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanFalseReturnValsMutator
+      indexes: [6]
+      status: SURVIVED
+      coveringTestClasses: [org.jwcarman.substrate.rabbitmq.notifier.RabbitMqNotifierAutoConfigurationTest,
+        org.jwcarman.substrate.rabbitmq.notifier.RabbitMqNotifierSpiIT, org.jwcarman.substrate.rabbitmq.notifier.RabbitMqNotifierSpiTest]
+    - line: 98
+      method: isRunning
+      methodDesc: ()Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanTrueReturnValsMutator
+      indexes: [6]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.rabbitmq.notifier.RabbitMqNotifierSpiTest.[engine:junit-jupiter]/[class:org.jwcarman.substrate.rabbitmq.notifier.RabbitMqNotifierSpiTest]/[method:stopWhenNotRunningIsNoOp()]
+      killingTestClass: org.jwcarman.substrate.rabbitmq.notifier.RabbitMqNotifierSpiTest
+      coveringTestClasses: [org.jwcarman.substrate.rabbitmq.notifier.RabbitMqNotifierAutoConfigurationTest,
+        org.jwcarman.substrate.rabbitmq.notifier.RabbitMqNotifierSpiIT, org.jwcarman.substrate.rabbitmq.notifier.RabbitMqNotifierSpiTest]
+    - line: 104
+      method: handleMessage
+      methodDesc: (Lorg/springframework/amqp/core/Message;)V
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
+      indexes: [25]
+      status: TIMED_OUT
+      coveringTestClasses: [org.jwcarman.substrate.rabbitmq.notifier.RabbitMqNotifierSpiIT]
