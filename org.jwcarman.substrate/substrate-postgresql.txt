@@ -18,6 +18,29 @@ classPath:
 - {name: org.jwcarman.substrate.atom.AtomNotFoundException, hash: 662309781, hierarchicalHash: 277a0b95}
 - {name: org.jwcarman.substrate.atom.Snapshot, hash: 3757809175, hierarchicalHash: dffb9e17}
 - {name: org.jwcarman.substrate.atom.package-info, hash: 692134921, hierarchicalHash: '29412409'}
+- {name: org.jwcarman.substrate.contract.JournalSpiContract, hash: 1714973822, hierarchicalHash: 66386c7e}
+- {name: org.jwcarman.substrate.contract.JournalSpiContract$Contents, hash: 2053784376,
+  hierarchicalHash: e0a2afb6}
+- {name: org.jwcarman.substrate.contract.JournalSpiContract$Rule_1_create, hash: 3991854301,
+  hierarchicalHash: 15427495b}
+- {name: org.jwcarman.substrate.contract.JournalSpiContract$Rule_2_inactivity, hash: 230003719,
+  hierarchicalHash: 73ee0085}
+- {name: org.jwcarman.substrate.contract.JournalSpiContract$Rule_3_entry_ttl, hash: 3464927601,
+  hierarchicalHash: 134bf05ef}
+- {name: org.jwcarman.substrate.contract.JournalSpiContract$Rule_4_complete, hash: 3084849434,
+  hierarchicalHash: 11e177d98}
+- {name: org.jwcarman.substrate.contract.JournalSpiContract$Rule_5_append_or_complete,
+  hash: 1337873706, hierarchicalHash: b5f6c1a8}
+- {name: org.jwcarman.substrate.contract.JournalSpiContract$Rule_6_expired_or_gone,
+  hash: 1874664036, hierarchicalHash: d5f586e2}
+- {name: org.jwcarman.substrate.contract.JournalSpiContract$Rule_7_order, hash: 1523082288,
+  hierarchicalHash: c100d0ae}
+- {name: org.jwcarman.substrate.contract.JournalSpiContract$Rule_8_ids, hash: 2251288298,
+  hierarchicalHash: ec685b68}
+- {name: org.jwcarman.substrate.contract.JournalSpiContract$Work, hash: 2757914764,
+  hierarchicalHash: 10a9add0a}
+- {name: org.jwcarman.substrate.contract.JournalSubscriberContract, hash: 1595314860,
+  hierarchicalHash: 5f1692ac}
 - {name: org.jwcarman.substrate.core.atom.AbstractAtomSpi, hash: 1004090731, hierarchicalHash: 3bd9356b}
 - {name: org.jwcarman.substrate.core.atom.AtomContext, hash: 2220021899, hierarchicalHash: 8452d88b}
 - {name: org.jwcarman.substrate.core.atom.AtomSpi, hash: 3232176789, hierarchicalHash: c0a71a95}
@@ -44,16 +67,16 @@ classPath:
   hash: 1200868465, hierarchicalHash: 90010bf4}
 - {name: org.jwcarman.substrate.core.autoconfigure.SubstrateProperties$SweepProperties,
   hash: 3166453626, hierarchicalHash: 105297efd}
-- {name: org.jwcarman.substrate.core.journal.AbstractJournalSpi, hash: 58843262, hierarchicalHash: 381e07e}
-- {name: org.jwcarman.substrate.core.journal.DefaultJournal, hash: 3141962882, hierarchicalHash: bb468c82}
-- {name: org.jwcarman.substrate.core.journal.DefaultJournalFactory, hash: 947488727,
-  hierarchicalHash: 387987d7}
+- {name: org.jwcarman.substrate.core.journal.AbstractJournalSpi, hash: 1458093064, hierarchicalHash: 56e8bc08}
+- {name: org.jwcarman.substrate.core.journal.DefaultJournal, hash: 1039573873, hierarchicalHash: 3df6a371}
+- {name: org.jwcarman.substrate.core.journal.DefaultJournalFactory, hash: 2605573955,
+  hierarchicalHash: 9b4de743}
 - {name: org.jwcarman.substrate.core.journal.JournalContext, hash: 2866286852, hierarchicalHash: aad81104}
-- {name: org.jwcarman.substrate.core.journal.JournalFollower, hash: 3152757611, hierarchicalHash: bbeb436b}
+- {name: org.jwcarman.substrate.core.journal.JournalFollower, hash: 3870802083, hierarchicalHash: e6b7c0a3}
 - {name: org.jwcarman.substrate.core.journal.JournalIdOrder, hash: 3417670380, hierarchicalHash: cbb582ec}
 - {name: org.jwcarman.substrate.core.journal.JournalLimits, hash: 3480697966, hierarchicalHash: cf773c6e}
-- {name: org.jwcarman.substrate.core.journal.JournalReader, hash: 1857264722, hierarchicalHash: 16bf2687f}
-- {name: org.jwcarman.substrate.core.journal.JournalReader$Look, hash: 3260800121, hierarchicalHash: 1310f78cb}
+- {name: org.jwcarman.substrate.core.journal.JournalReader, hash: 2632707509, hierarchicalHash: 19a2ab9e2}
+- {name: org.jwcarman.substrate.core.journal.JournalReader$Look, hash: 3260800121, hierarchicalHash: 15f47ca2e}
 - {name: org.jwcarman.substrate.core.journal.JournalReader$Look$CaughtUp, hash: 3005651178,
   hierarchicalHash: '175827563'}
 - {name: org.jwcarman.substrate.core.journal.JournalReader$Look$Completed, hash: 2755831779,
@@ -64,13 +87,14 @@ classPath:
   hierarchicalHash: d58cf1b3}
 - {name: org.jwcarman.substrate.core.journal.JournalReader$Look$GivenUp, hash: 1483904710,
   hierarchicalHash: 11ace733f}
-- {name: org.jwcarman.substrate.core.journal.JournalReader$Member, hash: 1343792689,
-  hierarchicalHash: 1051d070c}
-- {name: org.jwcarman.substrate.core.journal.JournalReaders, hash: 1151054759, hierarchicalHash: 449bb3a7}
-- {name: org.jwcarman.substrate.core.journal.JournalReads, hash: 1748187082, hierarchicalHash: 683337ca}
-- {name: org.jwcarman.substrate.core.journal.JournalRun, hash: 194858029, hierarchicalHash: b9d4c2d}
-- {name: org.jwcarman.substrate.core.journal.JournalRun$Held, hash: 2037695081, hierarchicalHash: '85120e96'}
-- {name: org.jwcarman.substrate.core.journal.JournalSpi, hash: 3808131958, hierarchicalHash: e2fb7b76}
+- {name: org.jwcarman.substrate.core.journal.JournalReader$Member, hash: 4156400590,
+  hierarchicalHash: 1dafa560c}
+- {name: org.jwcarman.substrate.core.journal.JournalReaders, hash: 429174891, hierarchicalHash: 1994b06b}
+- {name: org.jwcarman.substrate.core.journal.JournalReads, hash: 3172039929, hierarchicalHash: bd117cf9}
+- {name: org.jwcarman.substrate.core.journal.JournalRef, hash: 2985575173, hierarchicalHash: b1f44305}
+- {name: org.jwcarman.substrate.core.journal.JournalRun, hash: 4216931476, hierarchicalHash: fb594494}
+- {name: org.jwcarman.substrate.core.journal.JournalRun$Held, hash: 2037695081, hierarchicalHash: 174ce06fd}
+- {name: org.jwcarman.substrate.core.journal.JournalSpi, hash: 1719526518, hierarchicalHash: 667de476}
 - {name: org.jwcarman.substrate.core.journal.RawJournalEntry, hash: 815621011, hierarchicalHash: 309d6393}
 - {name: org.jwcarman.substrate.core.lifecycle.ShutdownCoordinator, hash: 277454245,
   hierarchicalHash: 10899da5}
@@ -82,24 +106,20 @@ classPath:
 - {name: org.jwcarman.substrate.core.mailbox.MailboxSpi, hash: 4195134276, hierarchicalHash: fa0cab44}
 - {name: org.jwcarman.substrate.core.memory.ExpiringEntry, hash: 1454121817, hierarchicalHash: 56ac2359}
 - {name: org.jwcarman.substrate.core.memory.atom.InMemoryAtomSpi, hash: 149232604, hierarchicalHash: 44be5147}
-- {name: org.jwcarman.substrate.core.memory.journal.InMemoryJournalSpi, hash: 2391869828,
-  hierarchicalHash: 9212ea02}
-- {name: org.jwcarman.substrate.core.memory.journal.InMemoryJournalSpi$Active, hash: 3017329671,
-  hierarchicalHash: 14269d58b}
+- {name: org.jwcarman.substrate.core.memory.journal.InMemoryJournalSpi, hash: 4141477212,
+  hierarchicalHash: 14dc2a964}
 - {name: org.jwcarman.substrate.core.memory.journal.InMemoryJournalSpi$BoundedEntryList,
-  hash: 767397297, hierarchicalHash: bc4e9735}
-- {name: org.jwcarman.substrate.core.memory.journal.InMemoryJournalSpi$Completed, hash: 2130176494,
-  hierarchicalHash: 10d88f372}
-- {name: org.jwcarman.substrate.core.memory.journal.InMemoryJournalSpi$State, hash: 3148674361,
-  hierarchicalHash: 14a3dfebd}
-- {name: org.jwcarman.substrate.core.memory.journal.InMemoryJournalSpi$TimedEntry, hash: 3380349724,
-  hierarchicalHash: 1580d14a0}
+  hash: 3994588289, hierarchicalHash: 1e4f281dd}
+- {name: org.jwcarman.substrate.core.memory.journal.InMemoryJournalSpi$Stored, hash: 822509668,
+  hierarchicalHash: 127e06dc0}
+- {name: org.jwcarman.substrate.core.memory.journal.InMemoryJournalSpi$TimedEntry, hash: 2128482408,
+  hierarchicalHash: 175b7fdc4}
 - {name: org.jwcarman.substrate.core.memory.mailbox.InMemoryMailboxSpi, hash: 2400925360,
   hierarchicalHash: bb957605}
 - {name: org.jwcarman.substrate.core.memory.notifier.InMemoryNotifier, hash: 449802241,
   hierarchicalHash: 1acf7001}
-- {name: org.jwcarman.substrate.core.notifier.DefaultNotifier, hash: 1948075818, hierarchicalHash: 741d472a}
-- {name: org.jwcarman.substrate.core.notifier.DefaultNotifier$1, hash: 2122179040, hierarchicalHash: f29b290a}
+- {name: org.jwcarman.substrate.core.notifier.DefaultNotifier, hash: 3665123141, hierarchicalHash: da755745}
+- {name: org.jwcarman.substrate.core.notifier.DefaultNotifier$1, hash: 2147082725, hierarchicalHash: 15a6f392a}
 - {name: org.jwcarman.substrate.core.notifier.EventType, hash: 381034034, hierarchicalHash: 16b61e32}
 - {name: org.jwcarman.substrate.core.notifier.Notification, hash: 1700499552, hierarchicalHash: 655b9060}
 - {name: org.jwcarman.substrate.core.notifier.Notification$Changed, hash: 2963377049,
@@ -109,7 +129,7 @@ classPath:
 - {name: org.jwcarman.substrate.core.notifier.Notification$Deleted, hash: 1374850093,
   hierarchicalHash: b74e1c8d}
 - {name: org.jwcarman.substrate.core.notifier.Notifier, hash: 2100949554, hierarchicalHash: 7d39f232}
-- {name: org.jwcarman.substrate.core.notifier.NotifierSpi, hash: 3573974693, hierarchicalHash: d50686a5}
+- {name: org.jwcarman.substrate.core.notifier.NotifierSpi, hash: 2194977699, hierarchicalHash: 82d4b3a3}
 - {name: org.jwcarman.substrate.core.notifier.NotifierSubscription, hash: 1858226285,
   hierarchicalHash: 6ec2486d}
 - {name: org.jwcarman.substrate.core.notifier.PrimitiveType, hash: 684402980, hierarchicalHash: 28cb2924}
@@ -143,15 +163,15 @@ classPath:
 - {name: org.jwcarman.substrate.core.subscription.SharedReader, hash: 4248751149, hierarchicalHash: fd3ecc2d}
 - {name: org.jwcarman.substrate.core.subscription.SharedReader$Member, hash: 1179698313,
   hierarchicalHash: 1438f90b6}
-- {name: org.jwcarman.substrate.core.subscription.SharedReaders, hash: 3879916528, hierarchicalHash: e742d3f0}
+- {name: org.jwcarman.substrate.core.subscription.SharedReaders, hash: 4260531959, hierarchicalHash: fdf28ef7}
 - {name: org.jwcarman.substrate.core.subscription.SingleSlotHandoff, hash: 3596312641,
   hierarchicalHash: f28e89e8}
 - {name: org.jwcarman.substrate.core.subscription.StateReader, hash: 2932792263, hierarchicalHash: 1ac0da7f4}
 - {name: org.jwcarman.substrate.core.subscription.StateReader$Member, hash: 4163377519,
   hierarchicalHash: 1ed47b9bf}
-- {name: org.jwcarman.substrate.core.subscription.StateReaders, hash: 1700565516, hierarchicalHash: 655c920c}
-- {name: org.jwcarman.substrate.core.subscription.StateSubscription, hash: 2312112220,
-  hierarchicalHash: 89d0085c}
+- {name: org.jwcarman.substrate.core.subscription.StateReaders, hash: 4204107145, hierarchicalHash: fa959589}
+- {name: org.jwcarman.substrate.core.subscription.StateSubscription, hash: 3187003637,
+  hierarchicalHash: bdf5d0f5}
 - {name: org.jwcarman.substrate.core.sweep.Sweepable, hash: 2100834830, hierarchicalHash: 7d38320e}
 - {name: org.jwcarman.substrate.core.sweep.Sweeper, hash: 2430362637, hierarchicalHash: 90dc640d}
 - {name: org.jwcarman.substrate.core.transform.PayloadTransformer, hash: 3096022893,
@@ -177,6 +197,13 @@ classPath:
   hierarchicalHash: 48d21309}
 - {name: org.jwcarman.substrate.mailbox.package-info, hash: 3399755079, hierarchicalHash: caa42547}
 - {name: org.jwcarman.substrate.package-info, hash: 884744740, hierarchicalHash: 34bc2224}
+- {name: org.jwcarman.substrate.postgresql.OwnTransactions, hash: 4280319889, hierarchicalHash: ff207f91}
+- {name: org.jwcarman.substrate.postgresql.OwnTransactions$OnConnection, hash: 1633522470,
+  hierarchicalHash: 1607e12b7}
+- {name: org.jwcarman.substrate.postgresql.OwnTransactions$Statements, hash: 3588041325,
+  hierarchicalHash: 1d4fda9fe}
+- {name: org.jwcarman.substrate.postgresql.OwnTransactions$Work, hash: 3930442594, hierarchicalHash: 1e9664af3}
+- {name: org.jwcarman.substrate.postgresql.OwnTransactionsIT, hash: 2176664761, hierarchicalHash: 81bd44b9}
 - {name: org.jwcarman.substrate.postgresql.PostgresAutoConfiguration, hash: 2893752739,
   hierarchicalHash: ac7b29a3}
 - {name: org.jwcarman.substrate.postgresql.PostgresDisablePropertyTest, hash: 1663407573,
@@ -192,23 +219,22 @@ classPath:
   hierarchicalHash: ccc37379}
 - {name: org.jwcarman.substrate.postgresql.PostgresProperties$NotifierProperties, hash: 705939383,
   hierarchicalHash: 7c8c76db}
-- {name: org.jwcarman.substrate.postgresql.PostgresSchemaMigrationIT, hash: 463963345,
-  hierarchicalHash: 1ba784d1}
+- {name: org.jwcarman.substrate.postgresql.PostgresSchemaMigrationIT, hash: 1458465943,
+  hierarchicalHash: 56ee6c97}
 - {name: org.jwcarman.substrate.postgresql.PostgresSchemaMigrationIT$Bean_ordering,
-  hash: 1124933250, hierarchicalHash: 5eb4a353}
+  hash: 3077185514, hierarchicalHash: 10e588c81}
 - {name: org.jwcarman.substrate.postgresql.PostgresSchemaMigrationIT$Compared_with_the_v1_scripts,
-  hash: 1384598628, hierarchicalHash: 6e2ed135}
+  hash: 2877784527, hierarchicalHash: 10275ee66}
 - {name: org.jwcarman.substrate.postgresql.PostgresSchemaMigrationIT$On_a_database_from_the_v1_scripts,
-  hash: 3822433045, hierarchicalHash: ff7d37e6}
+  hash: 3899082873, hierarchicalHash: 13f55b510}
 - {name: org.jwcarman.substrate.postgresql.PostgresSchemaMigrationIT$On_an_empty_database,
-  hash: 1195614403, hierarchicalHash: 62eb2594}
+  hash: 3119095869, hierarchicalHash: 110d80cd4}
 - {name: org.jwcarman.substrate.postgresql.PostgresSchemaMigrationIT$With_migratory_disabled,
-  hash: 2503461678, hierarchicalHash: b0df4fff}
+  hash: 1429916702, hierarchicalHash: ac2938b5}
 - {name: org.jwcarman.substrate.postgresql.PostgresSchemaMigrationIT$Without_liquibase,
-  hash: 1651709604, hierarchicalHash: 7e1a9b75}
+  hash: 3588167872, hierarchicalHash: 12ccd8557}
 - {name: org.jwcarman.substrate.postgresql.PostgresSweepLimitIT, hash: 414377557, hierarchicalHash: 18b2e655}
-- {name: org.jwcarman.substrate.postgresql.PostgresTestContainer, hash: 3782189318,
-  hierarchicalHash: e16fa106}
+- {name: org.jwcarman.substrate.postgresql.PostgresTestContainer, hash: 397411343, hierarchicalHash: 17b0040f}
 - {name: org.jwcarman.substrate.postgresql.PostgresTestSchema, hash: 1955037025, hierarchicalHash: 74877f61}
 - {name: org.jwcarman.substrate.postgresql.atom.PostgresAtomAutoConfiguration, hash: 56276830,
   hierarchicalHash: 35ab75e}
@@ -224,12 +250,26 @@ classPath:
   hash: 1958569464, hierarchicalHash: 74bd65f8}
 - {name: org.jwcarman.substrate.postgresql.journal.PostgresJournalAutoConfigurationTest$MockDataSourceConfiguration,
   hash: 2995267345, hierarchicalHash: 127458d09}
-- {name: org.jwcarman.substrate.postgresql.journal.PostgresJournalSpi, hash: 2200162205,
-  hierarchicalHash: 86a5b01b}
-- {name: org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiIT, hash: 3492314962,
-  hierarchicalHash: d0287f52}
-- {name: org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiIT$Id_order, hash: 1561838380,
-  hierarchicalHash: 12d40427e}
+- {name: org.jwcarman.substrate.postgresql.journal.PostgresJournalSpi, hash: 1282100849,
+  hierarchicalHash: a3540a79}
+- {name: org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiContractIT, hash: 2216859300,
+  hierarchicalHash: ea5b0322}
+- {name: org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiIT, hash: 3759666496,
+  hierarchicalHash: e017f540}
+- {name: org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiIT$Id_order, hash: 4253219899,
+  hierarchicalHash: 1dd9af17b}
+- {name: org.jwcarman.substrate.postgresql.journal.PostgresJournalSubscriberContractIT,
+  hash: 975921569, hierarchicalHash: 9941f44d}
+- {name: org.jwcarman.substrate.postgresql.journal.PostgresJournalTransactionIT, hash: 479238243,
+  hierarchicalHash: 1c909863}
+- {name: org.jwcarman.substrate.postgresql.journal.PostgresJournalTransactionIT$In_a_transaction_of_the_caller,
+  hash: 704382976, hierarchicalHash: 468ca063}
+- {name: org.jwcarman.substrate.postgresql.journal.PostgresJournalTransactionIT$When_trimming_fails,
+  hash: 2601444311, hierarchicalHash: b79f7c3a}
+- {name: org.jwcarman.substrate.postgresql.journal.PostgresJournalTransactionIT$While_a_sweep_is_at_work,
+  hash: 1866750557, hierarchicalHash: 8bd4f2c0}
+- {name: org.jwcarman.substrate.postgresql.journal.PostgresJournalTransactionIT$With_a_pool_of_one_connection,
+  hash: 2150579006, hierarchicalHash: 9cbfd3a1}
 - {name: org.jwcarman.substrate.postgresql.mailbox.PostgresMailboxAutoConfiguration,
   hash: 2120797308, hierarchicalHash: 7e68cc7c}
 - {name: org.jwcarman.substrate.postgresql.mailbox.PostgresMailboxAutoConfigurationTest,
@@ -246,10 +286,14 @@ classPath:
   hash: 473553501, hierarchicalHash: 1c39da5d}
 - {name: org.jwcarman.substrate.postgresql.notifier.PostgresNotifierAutoConfigurationTest$MockDataSourceConfiguration,
   hash: 3096233974, hierarchicalHash: d4c6a253}
-- {name: org.jwcarman.substrate.postgresql.notifier.PostgresNotifierSpi, hash: 820293621,
-  hierarchicalHash: 30e4aff5}
-- {name: org.jwcarman.substrate.postgresql.notifier.PostgresNotifierSpiIT, hash: 140165557,
-  hierarchicalHash: 85ac1b5}
+- {name: org.jwcarman.substrate.postgresql.notifier.PostgresNotifierSpi, hash: 1388769043,
+  hierarchicalHash: 52c6ef13}
+- {name: org.jwcarman.substrate.postgresql.notifier.PostgresNotifierSpiIT, hash: 2187799718,
+  hierarchicalHash: 82672ca6}
+- {name: org.jwcarman.substrate.postgresql.notifier.PostgresNotifierSpiIT$In_a_transaction_that_rolls_back,
+  hash: 1052616689, hierarchicalHash: c124d497}
+- {name: org.jwcarman.substrate.postgresql.notifier.PostgresNotifierSpiIT$Without_a_connection,
+  hash: 2561616504, hierarchicalHash: 11b16571e}
 - {name: org.jwcarman.substrate.postgresql.notifier.PostgresNotifierSpiPooledConnectionIT,
   hash: 4120900628, hierarchicalHash: f59ff414}
 - {name: org.jwcarman.substrate.postgresql.notifier.PostgresNotifierSpiPooledConnectionIT$After_stop,
@@ -261,6 +305,376 @@ classPath:
 - {name: org.jwcarman.substrate.postgresql.notifier.PostgresNotifierSpiTest, hash: 303526076,
   hierarchicalHash: 121770bc}
 files:
+- name: OwnTransactions.java
+  classes:
+  - name: org.jwcarman.substrate.postgresql.OwnTransactions
+    mutants:
+    - line: 82
+      method: query
+      methodDesc: (Ljava/lang/String;Lorg/springframework/jdbc/core/RowMapper;[Ljava/lang/Object;)Ljava/util/List;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator
+      indexes: [10]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiContractIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiContractIT]/[nested-class:Rule_1_create]/[method:a_new_journal_is_found_by_its_key()]
+      killingTestClass: org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiContractIT
+      coveringTestClasses: [org.jwcarman.substrate.postgresql.OwnTransactionsIT, org.jwcarman.substrate.postgresql.PostgresSchemaMigrationIT,
+        org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiContractIT, org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiIT,
+        org.jwcarman.substrate.postgresql.journal.PostgresJournalSubscriberContractIT,
+        org.jwcarman.substrate.postgresql.journal.PostgresJournalTransactionIT, org.jwcarman.substrate.postgresql.notifier.PostgresNotifierSpiIT]
+    - line: 84
+      method: lambda$query$0
+      methodDesc: (Ljava/lang/String;Lorg/springframework/jdbc/core/RowMapper;[Ljava/lang/Object;Ljava/sql/Connection;)Ljava/util/List;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
+      indexes: [15]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.postgresql.OwnTransactionsIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.postgresql.OwnTransactionsIT]/[test-template:a_statement_that_returns_rows_is_committed(boolean)]/[test-template-invocation:#2]
+      killingTestClass: org.jwcarman.substrate.postgresql.OwnTransactionsIT
+      coveringTestClasses: [org.jwcarman.substrate.postgresql.OwnTransactionsIT, org.jwcarman.substrate.postgresql.PostgresSchemaMigrationIT,
+        org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiContractIT, org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiIT,
+        org.jwcarman.substrate.postgresql.journal.PostgresJournalSubscriberContractIT,
+        org.jwcarman.substrate.postgresql.journal.PostgresJournalTransactionIT, org.jwcarman.substrate.postgresql.notifier.PostgresNotifierSpiIT]
+    - line: 85
+      method: lambda$query$0
+      methodDesc: (Ljava/lang/String;Lorg/springframework/jdbc/core/RowMapper;[Ljava/lang/Object;Ljava/sql/Connection;)Ljava/util/List;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator
+      indexes: [19]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiContractIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiContractIT]/[nested-class:Rule_1_create]/[method:a_new_journal_is_found_by_its_key()]
+      killingTestClass: org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiContractIT
+      coveringTestClasses: [org.jwcarman.substrate.postgresql.OwnTransactionsIT, org.jwcarman.substrate.postgresql.PostgresSchemaMigrationIT,
+        org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiContractIT, org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiIT,
+        org.jwcarman.substrate.postgresql.journal.PostgresJournalSubscriberContractIT,
+        org.jwcarman.substrate.postgresql.journal.PostgresJournalTransactionIT, org.jwcarman.substrate.postgresql.notifier.PostgresNotifierSpiIT]
+    - line: 97
+      method: update
+      methodDesc: (Ljava/lang/String;[Ljava/lang/Object;)I
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.PrimitiveReturnsMutator
+      indexes: [10]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiContractIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiContractIT]/[nested-class:Rule_1_create]/[method:a_completed_journal_keeps_its_name()]
+      killingTestClass: org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiContractIT
+      coveringTestClasses: [org.jwcarman.substrate.postgresql.OwnTransactionsIT, org.jwcarman.substrate.postgresql.PostgresSweepLimitIT,
+        org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiContractIT, org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiIT,
+        org.jwcarman.substrate.postgresql.journal.PostgresJournalSubscriberContractIT,
+        org.jwcarman.substrate.postgresql.journal.PostgresJournalTransactionIT]
+    - line: 99
+      method: lambda$update$0
+      methodDesc: (Ljava/lang/String;[Ljava/lang/Object;Ljava/sql/Connection;)Ljava/lang/Integer;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
+      indexes: [14]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.postgresql.OwnTransactionsIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.postgresql.OwnTransactionsIT]/[test-template:a_statement_that_changes_rows_is_committed(boolean)]/[test-template-invocation:#2]
+      killingTestClass: org.jwcarman.substrate.postgresql.OwnTransactionsIT
+      coveringTestClasses: [org.jwcarman.substrate.postgresql.OwnTransactionsIT, org.jwcarman.substrate.postgresql.PostgresSweepLimitIT,
+        org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiContractIT, org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiIT,
+        org.jwcarman.substrate.postgresql.journal.PostgresJournalSubscriberContractIT,
+        org.jwcarman.substrate.postgresql.journal.PostgresJournalTransactionIT]
+    - line: 100
+      method: lambda$update$0
+      methodDesc: (Ljava/lang/String;[Ljava/lang/Object;Ljava/sql/Connection;)Ljava/lang/Integer;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator
+      indexes: [19]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiContractIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiContractIT]/[nested-class:Rule_1_create]/[method:a_completed_journal_keeps_its_name()]
+      killingTestClass: org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiContractIT
+      coveringTestClasses: [org.jwcarman.substrate.postgresql.OwnTransactionsIT, org.jwcarman.substrate.postgresql.PostgresSweepLimitIT,
+        org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiContractIT, org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiIT,
+        org.jwcarman.substrate.postgresql.journal.PostgresJournalSubscriberContractIT,
+        org.jwcarman.substrate.postgresql.journal.PostgresJournalTransactionIT]
+    - line: 112
+      method: inTransaction
+      methodDesc: (Lorg/jwcarman/substrate/postgresql/OwnTransactions$Work;)Ljava/lang/Object;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
+      indexes: [7]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiContractIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiContractIT]/[nested-class:Rule_1_create]/[method:a_new_journal_is_found_by_its_key()]
+      killingTestClass: org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiContractIT
+      coveringTestClasses: [org.jwcarman.substrate.postgresql.OwnTransactionsIT, org.jwcarman.substrate.postgresql.PostgresSweepLimitIT,
+        org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiContractIT, org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiIT,
+        org.jwcarman.substrate.postgresql.journal.PostgresJournalSubscriberContractIT,
+        org.jwcarman.substrate.postgresql.journal.PostgresJournalTransactionIT]
+    - line: 114
+      method: lambda$inTransaction$0
+      methodDesc: (Lorg/jwcarman/substrate/postgresql/OwnTransactions$Work;Ljava/sql/Connection;)Ljava/lang/Object;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
+      indexes: [10]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiContractIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiContractIT]/[nested-class:Rule_1_create]/[method:a_new_journal_is_found_by_its_key()]
+      killingTestClass: org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiContractIT
+      coveringTestClasses: [org.jwcarman.substrate.postgresql.OwnTransactionsIT, org.jwcarman.substrate.postgresql.PostgresSweepLimitIT,
+        org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiContractIT, org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiIT,
+        org.jwcarman.substrate.postgresql.journal.PostgresJournalSubscriberContractIT,
+        org.jwcarman.substrate.postgresql.journal.PostgresJournalTransactionIT]
+    - line: 116
+      method: lambda$inTransaction$0
+      methodDesc: (Lorg/jwcarman/substrate/postgresql/OwnTransactions$Work;Ljava/sql/Connection;)Ljava/lang/Object;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
+      indexes: [23]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.postgresql.OwnTransactionsIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.postgresql.OwnTransactionsIT]/[test-template:several_statements_are_committed_and_the_connection_is_left_as_it_was(boolean)]/[test-template-invocation:#2]
+      killingTestClass: org.jwcarman.substrate.postgresql.OwnTransactionsIT
+      coveringTestClasses: [org.jwcarman.substrate.postgresql.OwnTransactionsIT, org.jwcarman.substrate.postgresql.PostgresSweepLimitIT,
+        org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiContractIT, org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiIT,
+        org.jwcarman.substrate.postgresql.journal.PostgresJournalSubscriberContractIT,
+        org.jwcarman.substrate.postgresql.journal.PostgresJournalTransactionIT]
+    - line: 117
+      method: lambda$inTransaction$0
+      methodDesc: (Lorg/jwcarman/substrate/postgresql/OwnTransactions$Work;Ljava/sql/Connection;)Ljava/lang/Object;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
+      indexes: [28]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.postgresql.OwnTransactionsIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.postgresql.OwnTransactionsIT]/[test-template:several_statements_are_committed_and_the_connection_is_left_as_it_was(boolean)]/[test-template-invocation:#1]
+      killingTestClass: org.jwcarman.substrate.postgresql.OwnTransactionsIT
+      coveringTestClasses: [org.jwcarman.substrate.postgresql.OwnTransactionsIT, org.jwcarman.substrate.postgresql.PostgresSweepLimitIT,
+        org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiContractIT, org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiIT,
+        org.jwcarman.substrate.postgresql.journal.PostgresJournalSubscriberContractIT,
+        org.jwcarman.substrate.postgresql.journal.PostgresJournalTransactionIT]
+    - line: 118
+      method: lambda$inTransaction$0
+      methodDesc: (Lorg/jwcarman/substrate/postgresql/OwnTransactions$Work;Ljava/sql/Connection;)Ljava/lang/Object;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
+      indexes: [32]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiContractIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiContractIT]/[nested-class:Rule_1_create]/[method:a_new_journal_is_found_by_its_key()]
+      killingTestClass: org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiContractIT
+      coveringTestClasses: [org.jwcarman.substrate.postgresql.OwnTransactionsIT, org.jwcarman.substrate.postgresql.PostgresSweepLimitIT,
+        org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiContractIT, org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiIT,
+        org.jwcarman.substrate.postgresql.journal.PostgresJournalSubscriberContractIT,
+        org.jwcarman.substrate.postgresql.journal.PostgresJournalTransactionIT]
+    - line: 123
+      method: commitUnlessAutomatic
+      methodDesc: (Ljava/sql/Connection;)V
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [5]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.postgresql.OwnTransactionsIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.postgresql.OwnTransactionsIT]/[test-template:a_statement_that_changes_rows_is_committed(boolean)]/[test-template-invocation:#2]
+      killingTestClass: org.jwcarman.substrate.postgresql.OwnTransactionsIT
+      coveringTestClasses: [org.jwcarman.substrate.postgresql.OwnTransactionsIT, org.jwcarman.substrate.postgresql.PostgresSchemaMigrationIT,
+        org.jwcarman.substrate.postgresql.PostgresSweepLimitIT, org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiContractIT,
+        org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiIT, org.jwcarman.substrate.postgresql.journal.PostgresJournalSubscriberContractIT,
+        org.jwcarman.substrate.postgresql.journal.PostgresJournalTransactionIT, org.jwcarman.substrate.postgresql.notifier.PostgresNotifierSpiIT]
+    - line: 123
+      method: commitUnlessAutomatic
+      methodDesc: (Ljava/sql/Connection;)V
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
+      indexes: [5]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiContractIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiContractIT]/[nested-class:Rule_1_create]/[method:a_new_journal_is_found_by_its_key()]
+      killingTestClass: org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiContractIT
+      coveringTestClasses: [org.jwcarman.substrate.postgresql.OwnTransactionsIT, org.jwcarman.substrate.postgresql.PostgresSchemaMigrationIT,
+        org.jwcarman.substrate.postgresql.PostgresSweepLimitIT, org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiContractIT,
+        org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiIT, org.jwcarman.substrate.postgresql.journal.PostgresJournalSubscriberContractIT,
+        org.jwcarman.substrate.postgresql.journal.PostgresJournalTransactionIT, org.jwcarman.substrate.postgresql.notifier.PostgresNotifierSpiIT]
+    - line: 124
+      method: commitUnlessAutomatic
+      methodDesc: (Ljava/sql/Connection;)V
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
+      indexes: [9]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.postgresql.OwnTransactionsIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.postgresql.OwnTransactionsIT]/[test-template:a_statement_that_changes_rows_is_committed(boolean)]/[test-template-invocation:#2]
+      killingTestClass: org.jwcarman.substrate.postgresql.OwnTransactionsIT
+      coveringTestClasses: [org.jwcarman.substrate.postgresql.OwnTransactionsIT]
+    - line: 134
+      method: onConnection
+      methodDesc: (Lorg/jwcarman/substrate/postgresql/OwnTransactions$OnConnection;)Ljava/lang/Object;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
+      indexes: [23]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiContractIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiContractIT]/[nested-class:Rule_1_create]/[method:a_new_journal_is_found_by_its_key()]
+      killingTestClass: org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiContractIT
+      coveringTestClasses: [org.jwcarman.substrate.postgresql.OwnTransactionsIT, org.jwcarman.substrate.postgresql.PostgresSchemaMigrationIT,
+        org.jwcarman.substrate.postgresql.PostgresSweepLimitIT, org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiContractIT,
+        org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiIT, org.jwcarman.substrate.postgresql.journal.PostgresJournalSubscriberContractIT,
+        org.jwcarman.substrate.postgresql.journal.PostgresJournalTransactionIT, org.jwcarman.substrate.postgresql.notifier.PostgresNotifierSpiIT]
+    - line: 143
+      method: runOrUndo
+      methodDesc: (Ljava/sql/Connection;Lorg/jwcarman/substrate/postgresql/OwnTransactions$OnConnection;)Ljava/lang/Object;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
+      indexes: [12]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiContractIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiContractIT]/[nested-class:Rule_1_create]/[method:a_new_journal_is_found_by_its_key()]
+      killingTestClass: org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiContractIT
+      coveringTestClasses: [org.jwcarman.substrate.postgresql.OwnTransactionsIT, org.jwcarman.substrate.postgresql.PostgresSchemaMigrationIT,
+        org.jwcarman.substrate.postgresql.PostgresSweepLimitIT, org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiContractIT,
+        org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiIT, org.jwcarman.substrate.postgresql.journal.PostgresJournalSubscriberContractIT,
+        org.jwcarman.substrate.postgresql.journal.PostgresJournalTransactionIT, org.jwcarman.substrate.postgresql.notifier.PostgresNotifierSpiIT]
+    - line: 145
+      method: runOrUndo
+      methodDesc: (Ljava/sql/Connection;Lorg/jwcarman/substrate/postgresql/OwnTransactions$OnConnection;)Ljava/lang/Object;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
+      indexes: [22]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.postgresql.OwnTransactionsIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.postgresql.OwnTransactionsIT]/[method:a_failed_rollback_does_not_hide_what_went_wrong()]
+      killingTestClass: org.jwcarman.substrate.postgresql.OwnTransactionsIT
+      coveringTestClasses: [org.jwcarman.substrate.postgresql.OwnTransactionsIT, org.jwcarman.substrate.postgresql.journal.PostgresJournalTransactionIT]
+    - line: 152
+      method: undo
+      methodDesc: (Ljava/sql/Connection;ZLjava/lang/Exception;)V
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [5]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.postgresql.OwnTransactionsIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.postgresql.OwnTransactionsIT]/[test-template:a_statement_that_fails_leaves_the_connection_usable(boolean)]/[test-template-invocation:#2]
+      killingTestClass: org.jwcarman.substrate.postgresql.OwnTransactionsIT
+      coveringTestClasses: [org.jwcarman.substrate.postgresql.OwnTransactionsIT, org.jwcarman.substrate.postgresql.journal.PostgresJournalTransactionIT]
+    - line: 152
+      method: undo
+      methodDesc: (Ljava/sql/Connection;ZLjava/lang/Exception;)V
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
+      indexes: [5]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.postgresql.OwnTransactionsIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.postgresql.OwnTransactionsIT]/[test-template:a_statement_that_fails_leaves_the_connection_usable(boolean)]/[test-template-invocation:#1]
+      killingTestClass: org.jwcarman.substrate.postgresql.OwnTransactionsIT
+      coveringTestClasses: [org.jwcarman.substrate.postgresql.OwnTransactionsIT, org.jwcarman.substrate.postgresql.journal.PostgresJournalTransactionIT]
+    - line: 153
+      method: undo
+      methodDesc: (Ljava/sql/Connection;ZLjava/lang/Exception;)V
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
+      indexes: [9]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.postgresql.OwnTransactionsIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.postgresql.OwnTransactionsIT]/[test-template:a_statement_that_fails_leaves_the_connection_usable(boolean)]/[test-template-invocation:#2]
+      killingTestClass: org.jwcarman.substrate.postgresql.OwnTransactionsIT
+      coveringTestClasses: [org.jwcarman.substrate.postgresql.OwnTransactionsIT, org.jwcarman.substrate.postgresql.journal.PostgresJournalTransactionIT]
+    - line: 154
+      method: undo
+      methodDesc: (Ljava/sql/Connection;ZLjava/lang/Exception;)V
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
+      indexes: [14]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.postgresql.OwnTransactionsIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.postgresql.OwnTransactionsIT]/[test-template:work_that_fails_is_undone_and_the_connection_is_left_as_it_was(boolean)]/[test-template-invocation:#1]
+      killingTestClass: org.jwcarman.substrate.postgresql.OwnTransactionsIT
+      coveringTestClasses: [org.jwcarman.substrate.postgresql.OwnTransactionsIT, org.jwcarman.substrate.postgresql.journal.PostgresJournalTransactionIT]
+    - line: 157
+      method: undo
+      methodDesc: (Ljava/sql/Connection;ZLjava/lang/Exception;)V
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
+      indexes: [27]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.postgresql.OwnTransactionsIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.postgresql.OwnTransactionsIT]/[method:a_failed_rollback_does_not_hide_what_went_wrong()]
+      killingTestClass: org.jwcarman.substrate.postgresql.OwnTransactionsIT
+      coveringTestClasses: [org.jwcarman.substrate.postgresql.OwnTransactionsIT]
+    - line: 163
+      method: translated
+      methodDesc: (Ljava/sql/SQLException;)Ljava/lang/RuntimeException;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [14]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.postgresql.OwnTransactionsIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.postgresql.OwnTransactionsIT]/[method:a_failure_that_the_translator_does_not_know_is_still_a_data_access_exception()]
+      killingTestClass: org.jwcarman.substrate.postgresql.OwnTransactionsIT
+      coveringTestClasses: [org.jwcarman.substrate.postgresql.OwnTransactionsIT, org.jwcarman.substrate.postgresql.journal.PostgresJournalTransactionIT,
+        org.jwcarman.substrate.postgresql.notifier.PostgresNotifierSpiIT]
+    - line: 163
+      method: translated
+      methodDesc: (Ljava/sql/SQLException;)Ljava/lang/RuntimeException;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
+      indexes: [14]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.postgresql.OwnTransactionsIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.postgresql.OwnTransactionsIT]/[test-template:a_statement_that_fails_leaves_the_connection_usable(boolean)]/[test-template-invocation:#2]
+      killingTestClass: org.jwcarman.substrate.postgresql.OwnTransactionsIT
+      coveringTestClasses: [org.jwcarman.substrate.postgresql.OwnTransactionsIT, org.jwcarman.substrate.postgresql.journal.PostgresJournalTransactionIT,
+        org.jwcarman.substrate.postgresql.notifier.PostgresNotifierSpiIT]
+    - line: 163
+      method: translated
+      methodDesc: (Ljava/sql/SQLException;)Ljava/lang/RuntimeException;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
+      indexes: [27]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.postgresql.OwnTransactionsIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.postgresql.OwnTransactionsIT]/[test-template:a_statement_that_fails_leaves_the_connection_usable(boolean)]/[test-template-invocation:#2]
+      killingTestClass: org.jwcarman.substrate.postgresql.OwnTransactionsIT
+      coveringTestClasses: [org.jwcarman.substrate.postgresql.OwnTransactionsIT, org.jwcarman.substrate.postgresql.journal.PostgresJournalTransactionIT,
+        org.jwcarman.substrate.postgresql.notifier.PostgresNotifierSpiIT]
+    - line: 169
+      method: dataSource
+      methodDesc: ()Ljavax/sql/DataSource;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [14]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.postgresql.OwnTransactionsIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.postgresql.OwnTransactionsIT]/[method:a_transaction_aware_proxy_does_not_lead_to_the_callers_transaction()]
+      killingTestClass: org.jwcarman.substrate.postgresql.OwnTransactionsIT
+      coveringTestClasses: [org.jwcarman.substrate.postgresql.OwnTransactionsIT, org.jwcarman.substrate.postgresql.PostgresSchemaMigrationIT,
+        org.jwcarman.substrate.postgresql.PostgresSweepLimitIT, org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiContractIT,
+        org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiIT, org.jwcarman.substrate.postgresql.journal.PostgresJournalSubscriberContractIT,
+        org.jwcarman.substrate.postgresql.journal.PostgresJournalTransactionIT, org.jwcarman.substrate.postgresql.notifier.PostgresNotifierSpiIT]
+    - line: 169
+      method: dataSource
+      methodDesc: ()Ljavax/sql/DataSource;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
+      indexes: [14]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiContractIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiContractIT]/[nested-class:Rule_1_create]/[method:a_new_journal_is_found_by_its_key()]
+      killingTestClass: org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiContractIT
+      coveringTestClasses: [org.jwcarman.substrate.postgresql.OwnTransactionsIT, org.jwcarman.substrate.postgresql.PostgresSchemaMigrationIT,
+        org.jwcarman.substrate.postgresql.PostgresSweepLimitIT, org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiContractIT,
+        org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiIT, org.jwcarman.substrate.postgresql.journal.PostgresJournalSubscriberContractIT,
+        org.jwcarman.substrate.postgresql.journal.PostgresJournalTransactionIT, org.jwcarman.substrate.postgresql.notifier.PostgresNotifierSpiIT]
+    - line: 169
+      method: dataSource
+      methodDesc: ()Ljavax/sql/DataSource;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
+      indexes: [33]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiContractIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiContractIT]/[nested-class:Rule_1_create]/[method:a_new_journal_is_found_by_its_key()]
+      killingTestClass: org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiContractIT
+      coveringTestClasses: [org.jwcarman.substrate.postgresql.OwnTransactionsIT, org.jwcarman.substrate.postgresql.PostgresSchemaMigrationIT,
+        org.jwcarman.substrate.postgresql.PostgresSweepLimitIT, org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiContractIT,
+        org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiIT, org.jwcarman.substrate.postgresql.journal.PostgresJournalSubscriberContractIT,
+        org.jwcarman.substrate.postgresql.journal.PostgresJournalTransactionIT, org.jwcarman.substrate.postgresql.notifier.PostgresNotifierSpiIT]
+  - name: org.jwcarman.substrate.postgresql.OwnTransactions$Statements
+    mutants:
+    - line: 197
+      method: query
+      methodDesc: (Ljava/lang/String;Lorg/springframework/jdbc/core/RowMapper;[Ljava/lang/Object;)Ljava/util/List;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator
+      indexes: [38]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiContractIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiContractIT]/[nested-class:Rule_1_create]/[method:a_new_journal_is_found_by_its_key()]
+      killingTestClass: org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiContractIT
+      coveringTestClasses: [org.jwcarman.substrate.postgresql.OwnTransactionsIT, org.jwcarman.substrate.postgresql.PostgresSchemaMigrationIT,
+        org.jwcarman.substrate.postgresql.PostgresSweepLimitIT, org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiContractIT,
+        org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiIT, org.jwcarman.substrate.postgresql.journal.PostgresJournalSubscriberContractIT,
+        org.jwcarman.substrate.postgresql.journal.PostgresJournalTransactionIT, org.jwcarman.substrate.postgresql.notifier.PostgresNotifierSpiIT]
+    - line: 211
+      method: update
+      methodDesc: (Ljava/lang/String;[Ljava/lang/Object;)I
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.PrimitiveReturnsMutator
+      indexes: [23]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiContractIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiContractIT]/[nested-class:Rule_1_create]/[method:a_new_journal_is_found_by_its_key()]
+      killingTestClass: org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiContractIT
+      coveringTestClasses: [org.jwcarman.substrate.postgresql.OwnTransactionsIT, org.jwcarman.substrate.postgresql.PostgresSweepLimitIT,
+        org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiContractIT, org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiIT,
+        org.jwcarman.substrate.postgresql.journal.PostgresJournalSubscriberContractIT,
+        org.jwcarman.substrate.postgresql.journal.PostgresJournalTransactionIT]
+    - line: 218
+      method: prepare
+      methodDesc: (Ljava/lang/String;[Ljava/lang/Object;)Ljava/sql/PreparedStatement;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
+      indexes: [15]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiContractIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiContractIT]/[nested-class:Rule_1_create]/[method:a_new_journal_is_found_by_its_key()]
+      killingTestClass: org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiContractIT
+      coveringTestClasses: [org.jwcarman.substrate.postgresql.OwnTransactionsIT, org.jwcarman.substrate.postgresql.PostgresSchemaMigrationIT,
+        org.jwcarman.substrate.postgresql.PostgresSweepLimitIT, org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiContractIT,
+        org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiIT, org.jwcarman.substrate.postgresql.journal.PostgresJournalSubscriberContractIT,
+        org.jwcarman.substrate.postgresql.journal.PostgresJournalTransactionIT, org.jwcarman.substrate.postgresql.notifier.PostgresNotifierSpiIT]
+    - line: 219
+      method: prepare
+      methodDesc: (Ljava/lang/String;[Ljava/lang/Object;)Ljava/sql/PreparedStatement;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
+      indexes: [20]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiContractIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiContractIT]/[nested-class:Rule_1_create]/[method:a_new_journal_is_found_by_its_key()]
+      killingTestClass: org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiContractIT
+      coveringTestClasses: [org.jwcarman.substrate.postgresql.OwnTransactionsIT, org.jwcarman.substrate.postgresql.PostgresSchemaMigrationIT,
+        org.jwcarman.substrate.postgresql.PostgresSweepLimitIT, org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiContractIT,
+        org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiIT, org.jwcarman.substrate.postgresql.journal.PostgresJournalSubscriberContractIT,
+        org.jwcarman.substrate.postgresql.journal.PostgresJournalTransactionIT, org.jwcarman.substrate.postgresql.notifier.PostgresNotifierSpiIT]
+    - line: 221
+      method: prepare
+      methodDesc: (Ljava/lang/String;[Ljava/lang/Object;)Ljava/sql/PreparedStatement;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
+      indexes: [28]
+      status: NO_COVERAGE
+      coveringTestClasses: []
 - name: PostgresAtomAutoConfiguration.java
   classes:
   - name: org.jwcarman.substrate.postgresql.atom.PostgresAtomAutoConfiguration
@@ -478,204 +892,427 @@ files:
   classes:
   - name: org.jwcarman.substrate.postgresql.journal.PostgresJournalSpi
     mutants:
-    - line: 98
-      method: create
-      methodDesc: (Ljava/lang/String;Ljava/time/Duration;)V
+    - line: 175
+      method: lambda$create$0
+      methodDesc: (Ljava/lang/String;Lorg/jwcarman/substrate/core/journal/JournalRef;JLorg/jwcarman/substrate/postgresql/OwnTransactions$Statements;)Ljava/lang/Boolean;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
-      indexes: [34]
+      indexes: [27]
       status: KILLED
-      killingTest: org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiIT]/[method:createThrowsWhenALiveJournalAlreadyExists()]
-      killingTestClass: org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiIT
-      coveringTestClasses: [org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiIT]
-    - line: 98
+      killingTest: org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiContractIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiContractIT]/[nested-class:Rule_1_create]/[method:a_completed_journal_keeps_its_name()]
+      killingTestClass: org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiContractIT
+      coveringTestClasses: [org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiContractIT,
+        org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiIT, org.jwcarman.substrate.postgresql.journal.PostgresJournalSubscriberContractIT,
+        org.jwcarman.substrate.postgresql.journal.PostgresJournalTransactionIT]
+    - line: 175
+      method: lambda$create$0
+      methodDesc: (Ljava/lang/String;Lorg/jwcarman/substrate/core/journal/JournalRef;JLorg/jwcarman/substrate/postgresql/OwnTransactions$Statements;)Ljava/lang/Boolean;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
+      indexes: [27]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiContractIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiContractIT]/[nested-class:Rule_1_create]/[method:a_new_journal_is_found_by_its_key()]
+      killingTestClass: org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiContractIT
+      coveringTestClasses: [org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiContractIT,
+        org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiIT, org.jwcarman.substrate.postgresql.journal.PostgresJournalSubscriberContractIT,
+        org.jwcarman.substrate.postgresql.journal.PostgresJournalTransactionIT]
+    - line: 176
+      method: lambda$create$0
+      methodDesc: (Ljava/lang/String;Lorg/jwcarman/substrate/core/journal/JournalRef;JLorg/jwcarman/substrate/postgresql/OwnTransactions$Statements;)Ljava/lang/Boolean;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanTrueReturnValsMutator
+      indexes: [32]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiContractIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiContractIT]/[nested-class:Rule_1_create]/[method:a_completed_journal_keeps_its_name()]
+      killingTestClass: org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiContractIT
+      coveringTestClasses: [org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiContractIT,
+        org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiIT]
+    - line: 180
+      method: lambda$create$0
+      methodDesc: (Ljava/lang/String;Lorg/jwcarman/substrate/core/journal/JournalRef;JLorg/jwcarman/substrate/postgresql/OwnTransactions$Statements;)Ljava/lang/Boolean;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanFalseReturnValsMutator
+      indexes: [50]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiContractIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiContractIT]/[nested-class:Rule_1_create]/[method:a_new_journal_is_found_by_its_key()]
+      killingTestClass: org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiContractIT
+      coveringTestClasses: [org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiContractIT,
+        org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiIT, org.jwcarman.substrate.postgresql.journal.PostgresJournalSubscriberContractIT,
+        org.jwcarman.substrate.postgresql.journal.PostgresJournalTransactionIT]
+    - line: 182
       method: create
-      methodDesc: (Ljava/lang/String;Ljava/time/Duration;)V
-      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
-      indexes: [34]
-      status: KILLED
-      killingTest: org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiIT]/[method:appendReturnsMonotonicId()]
-      killingTestClass: org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiIT
-      coveringTestClasses: [org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiIT]
-    - line: 117
-      method: append
-      methodDesc: (Ljava/lang/String;[BLjava/time/Duration;)Ljava/lang/String;
+      methodDesc: (Ljava/lang/String;Ljava/time/Duration;)Lorg/jwcarman/substrate/core/journal/JournalRef;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
-      indexes: [19]
+      indexes: [32]
       status: KILLED
-      killingTest: org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiIT]/[method:appendThrowsForAJournalThatWasNeverCreated()]
-      killingTestClass: org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiIT
-      coveringTestClasses: [org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiIT]
-    - line: 117
-      method: append
-      methodDesc: (Ljava/lang/String;[BLjava/time/Duration;)Ljava/lang/String;
+      killingTest: org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiContractIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiContractIT]/[nested-class:Rule_1_create]/[method:a_completed_journal_keeps_its_name()]
+      killingTestClass: org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiContractIT
+      coveringTestClasses: [org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiContractIT,
+        org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiIT, org.jwcarman.substrate.postgresql.journal.PostgresJournalSubscriberContractIT,
+        org.jwcarman.substrate.postgresql.journal.PostgresJournalTransactionIT]
+    - line: 182
+      method: create
+      methodDesc: (Ljava/lang/String;Ljava/time/Duration;)Lorg/jwcarman/substrate/core/journal/JournalRef;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
-      indexes: [19]
+      indexes: [32]
       status: KILLED
-      killingTest: org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiIT]/[method:appendReturnsMonotonicId()]
-      killingTestClass: org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiIT
-      coveringTestClasses: [org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiIT]
-    - line: 130
+      killingTest: org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiContractIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiContractIT]/[nested-class:Rule_1_create]/[method:a_new_journal_is_found_by_its_key()]
+      killingTestClass: org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiContractIT
+      coveringTestClasses: [org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiContractIT,
+        org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiIT, org.jwcarman.substrate.postgresql.journal.PostgresJournalSubscriberContractIT,
+        org.jwcarman.substrate.postgresql.journal.PostgresJournalTransactionIT]
+    - line: 185
+      method: create
+      methodDesc: (Ljava/lang/String;Ljava/time/Duration;)Lorg/jwcarman/substrate/core/journal/JournalRef;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
+      indexes: [44]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiContractIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiContractIT]/[nested-class:Rule_1_create]/[method:a_new_journal_is_found_by_its_key()]
+      killingTestClass: org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiContractIT
+      coveringTestClasses: [org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiContractIT,
+        org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiIT, org.jwcarman.substrate.postgresql.journal.PostgresJournalSubscriberContractIT,
+        org.jwcarman.substrate.postgresql.journal.PostgresJournalTransactionIT]
+    - line: 190
+      method: find
+      methodDesc: (Ljava/lang/String;)Ljava/util/Optional;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator
+      indexes: [25]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiContractIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiContractIT]/[nested-class:Rule_1_create]/[method:a_new_journal_is_found_by_its_key()]
+      killingTestClass: org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiContractIT
+      coveringTestClasses: [org.jwcarman.substrate.postgresql.PostgresSchemaMigrationIT,
+        org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiContractIT, org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiIT,
+        org.jwcarman.substrate.postgresql.journal.PostgresJournalSubscriberContractIT,
+        org.jwcarman.substrate.postgresql.journal.PostgresJournalTransactionIT]
+    - line: 194
+      method: lambda$find$0
+      methodDesc: (Ljava/lang/String;Ljava/sql/ResultSet;I)Lorg/jwcarman/substrate/core/journal/JournalRef;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
+      indexes: [10]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiContractIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiContractIT]/[nested-class:Rule_1_create]/[method:a_new_journal_is_found_by_its_key()]
+      killingTestClass: org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiContractIT
+      coveringTestClasses: [org.jwcarman.substrate.postgresql.PostgresSchemaMigrationIT,
+        org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiContractIT, org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiIT,
+        org.jwcarman.substrate.postgresql.journal.PostgresJournalSubscriberContractIT,
+        org.jwcarman.substrate.postgresql.journal.PostgresJournalTransactionIT]
+    - line: 205
+      method: lambda$append$0
+      methodDesc: (Ljava/sql/ResultSet;I)Ljava/lang/String;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator
+      indexes: [6]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiContractIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiContractIT]/[nested-class:Rule_1_create]/[method:a_live_journal_keeps_its_name()]
+      killingTestClass: org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiContractIT
+      coveringTestClasses: [org.jwcarman.substrate.postgresql.PostgresSchemaMigrationIT,
+        org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiContractIT, org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiIT,
+        org.jwcarman.substrate.postgresql.journal.PostgresJournalSubscriberContractIT,
+        org.jwcarman.substrate.postgresql.journal.PostgresJournalTransactionIT]
+    - line: 210
       method: append
-      methodDesc: (Ljava/lang/String;[BLjava/time/Duration;)Ljava/lang/String;
+      methodDesc: (Lorg/jwcarman/substrate/core/journal/JournalRef;[BLjava/time/Duration;)Ljava/lang/String;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [42]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiContractIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiContractIT]/[nested-class:Rule_4_complete]/[method:a_completed_journal_can_be_read_but_not_appended_to()]
+      killingTestClass: org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiContractIT
+      coveringTestClasses: [org.jwcarman.substrate.postgresql.PostgresSchemaMigrationIT,
+        org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiContractIT, org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiIT,
+        org.jwcarman.substrate.postgresql.journal.PostgresJournalSubscriberContractIT,
+        org.jwcarman.substrate.postgresql.journal.PostgresJournalTransactionIT]
+    - line: 210
+      method: append
+      methodDesc: (Lorg/jwcarman/substrate/core/journal/JournalRef;[BLjava/time/Duration;)Ljava/lang/String;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
+      indexes: [42]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiContractIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiContractIT]/[nested-class:Rule_1_create]/[method:a_live_journal_keeps_its_name()]
+      killingTestClass: org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiContractIT
+      coveringTestClasses: [org.jwcarman.substrate.postgresql.PostgresSchemaMigrationIT,
+        org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiContractIT, org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiIT,
+        org.jwcarman.substrate.postgresql.journal.PostgresJournalSubscriberContractIT,
+        org.jwcarman.substrate.postgresql.journal.PostgresJournalTransactionIT]
+    - line: 211
+      method: append
+      methodDesc: (Lorg/jwcarman/substrate/core/journal/JournalRef;[BLjava/time/Duration;)Ljava/lang/String;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [48]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiContractIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiContractIT]/[nested-class:Rule_4_complete]/[method:a_completed_journal_can_be_read_but_not_appended_to()]
+      killingTestClass: org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiContractIT
+      coveringTestClasses: [org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiContractIT,
+        org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiIT]
+    - line: 211
+      method: append
+      methodDesc: (Lorg/jwcarman/substrate/core/journal/JournalRef;[BLjava/time/Duration;)Ljava/lang/String;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
+      indexes: [48]
+      status: SURVIVED
+      coveringTestClasses: [org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiContractIT,
+        org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiIT]
+    - line: 215
+      method: append
+      methodDesc: (Lorg/jwcarman/substrate/core/journal/JournalRef;[BLjava/time/Duration;)Ljava/lang/String;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.MathMutator
-      indexes: [61]
+      indexes: [75]
       status: KILLED
       killingTest: org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiIT]/[method:trimRemovesOldEntriesAfter100Appends()]
       killingTestClass: org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiIT
-      coveringTestClasses: [org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiIT]
-    - line: 130
+      coveringTestClasses: [org.jwcarman.substrate.postgresql.PostgresSchemaMigrationIT,
+        org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiContractIT, org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiIT,
+        org.jwcarman.substrate.postgresql.journal.PostgresJournalSubscriberContractIT,
+        org.jwcarman.substrate.postgresql.journal.PostgresJournalTransactionIT]
+    - line: 215
       method: append
-      methodDesc: (Ljava/lang/String;[BLjava/time/Duration;)Ljava/lang/String;
+      methodDesc: (Lorg/jwcarman/substrate/core/journal/JournalRef;[BLjava/time/Duration;)Ljava/lang/String;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
-      indexes: [64]
+      indexes: [78]
       status: KILLED
       killingTest: org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiIT]/[method:trimRemovesOldEntriesAfter100Appends()]
       killingTestClass: org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiIT
-      coveringTestClasses: [org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiIT]
-    - line: 130
+      coveringTestClasses: [org.jwcarman.substrate.postgresql.PostgresSchemaMigrationIT,
+        org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiContractIT, org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiIT,
+        org.jwcarman.substrate.postgresql.journal.PostgresJournalSubscriberContractIT,
+        org.jwcarman.substrate.postgresql.journal.PostgresJournalTransactionIT]
+    - line: 215
       method: append
-      methodDesc: (Ljava/lang/String;[BLjava/time/Duration;)Ljava/lang/String;
+      methodDesc: (Lorg/jwcarman/substrate/core/journal/JournalRef;[BLjava/time/Duration;)Ljava/lang/String;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
-      indexes: [64]
+      indexes: [78]
       status: KILLED
       killingTest: org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiIT]/[method:trimRemovesOldEntriesWhenExceedingMaxLen()]
       killingTestClass: org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiIT
-      coveringTestClasses: [org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiIT]
-    - line: 131
+      coveringTestClasses: [org.jwcarman.substrate.postgresql.PostgresSchemaMigrationIT,
+        org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiContractIT, org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiIT,
+        org.jwcarman.substrate.postgresql.journal.PostgresJournalSubscriberContractIT,
+        org.jwcarman.substrate.postgresql.journal.PostgresJournalTransactionIT]
+    - line: 216
       method: append
-      methodDesc: (Ljava/lang/String;[BLjava/time/Duration;)Ljava/lang/String;
+      methodDesc: (Lorg/jwcarman/substrate/core/journal/JournalRef;[BLjava/time/Duration;)Ljava/lang/String;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
-      indexes: [69]
+      indexes: [84]
       status: KILLED
       killingTest: org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiIT]/[method:trimRemovesOldEntriesAfter100Appends()]
       killingTestClass: org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiIT
-      coveringTestClasses: [org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiIT]
-    - line: 134
+      coveringTestClasses: [org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiContractIT,
+        org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiIT, org.jwcarman.substrate.postgresql.journal.PostgresJournalTransactionIT]
+    - line: 218
       method: append
-      methodDesc: (Ljava/lang/String;[BLjava/time/Duration;)Ljava/lang/String;
+      methodDesc: (Lorg/jwcarman/substrate/core/journal/JournalRef;[BLjava/time/Duration;)Ljava/lang/String;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator
-      indexes: [75]
+      indexes: [91]
       status: KILLED
-      killingTest: org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiIT]/[method:appendReturnsMonotonicId()]
-      killingTestClass: org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiIT
-      coveringTestClasses: [org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiIT]
-    - line: 139
+      killingTest: org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiContractIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiContractIT]/[nested-class:Rule_1_create]/[method:a_live_journal_keeps_its_name()]
+      killingTestClass: org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiContractIT
+      coveringTestClasses: [org.jwcarman.substrate.postgresql.PostgresSchemaMigrationIT,
+        org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiContractIT, org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiIT,
+        org.jwcarman.substrate.postgresql.journal.PostgresJournalSubscriberContractIT,
+        org.jwcarman.substrate.postgresql.journal.PostgresJournalTransactionIT]
+    - line: 223
       method: idOrder
-      methodDesc: ()Ljava/util/Optional;
-      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator
-      indexes: [5]
+      methodDesc: ()Ljava/util/Comparator;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
+      indexes: [4]
       status: KILLED
-      killingTest: org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiIT]/[nested-class:Id_order]/[method:an_id_in_another_format_is_rejected()]
-      killingTestClass: org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiIT
-      coveringTestClasses: [org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiIT]
-    - line: 144
+      killingTest: org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiContractIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiContractIT]/[nested-class:Rule_8_ids]/[method:malformed_ids_are_refused()]
+      killingTestClass: org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiContractIT
+      coveringTestClasses: [org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiContractIT,
+        org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiIT, org.jwcarman.substrate.postgresql.journal.PostgresJournalSubscriberContractIT]
+    - line: 228
       method: readAfter
-      methodDesc: (Ljava/lang/String;Ljava/lang/String;)Ljava/util/List;
-      mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
-      indexes: [5]
-      status: KILLED
-      killingTest: org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiIT]/[method:readAfterThrowsOnceTheJournalIsDead()]
-      killingTestClass: org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiIT
-      coveringTestClasses: [org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiIT]
-    - line: 146
-      method: readAfter
-      methodDesc: (Ljava/lang/String;Ljava/lang/String;)Ljava/util/List;
+      methodDesc: (Lorg/jwcarman/substrate/core/journal/JournalRef;Ljava/lang/String;)Ljava/util/List;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator
+      indexes: [34]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiContractIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiContractIT]/[nested-class:Contents]/[method:more_than_a_megabyte()]
+      killingTestClass: org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiContractIT
+      coveringTestClasses: [org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiContractIT,
+        org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiIT, org.jwcarman.substrate.postgresql.journal.PostgresJournalSubscriberContractIT]
+    - line: 234
+      method: readLast
+      methodDesc: (Lorg/jwcarman/substrate/core/journal/JournalRef;I)Ljava/util/List;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator
+      indexes: [24]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiContractIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiContractIT]/[nested-class:Rule_1_create]/[method:a_live_journal_keeps_its_name()]
+      killingTestClass: org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiContractIT
+      coveringTestClasses: [org.jwcarman.substrate.postgresql.PostgresSchemaMigrationIT,
+        org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiContractIT, org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiIT,
+        org.jwcarman.substrate.postgresql.journal.PostgresJournalSubscriberContractIT,
+        org.jwcarman.substrate.postgresql.journal.PostgresJournalTransactionIT]
+    - line: 240
+      method: read
+      methodDesc: (Ljava/lang/String;Lorg/jwcarman/substrate/core/journal/JournalRef;[Ljava/lang/Object;)Ljava/util/List;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [17]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiContractIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiContractIT]/[nested-class:Rule_6_expired_or_gone]/[method:after_a_completed_journal_is_deleted()]
+      killingTestClass: org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiContractIT
+      coveringTestClasses: [org.jwcarman.substrate.postgresql.PostgresSchemaMigrationIT,
+        org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiContractIT, org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiIT,
+        org.jwcarman.substrate.postgresql.journal.PostgresJournalSubscriberContractIT,
+        org.jwcarman.substrate.postgresql.journal.PostgresJournalTransactionIT]
+    - line: 240
+      method: read
+      methodDesc: (Ljava/lang/String;Lorg/jwcarman/substrate/core/journal/JournalRef;[Ljava/lang/Object;)Ljava/util/List;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
+      indexes: [17]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiContractIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiContractIT]/[nested-class:Rule_1_create]/[method:a_new_journal_is_found_by_its_key()]
+      killingTestClass: org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiContractIT
+      coveringTestClasses: [org.jwcarman.substrate.postgresql.PostgresSchemaMigrationIT,
+        org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiContractIT, org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiIT,
+        org.jwcarman.substrate.postgresql.journal.PostgresJournalSubscriberContractIT,
+        org.jwcarman.substrate.postgresql.journal.PostgresJournalTransactionIT]
+    - line: 243
+      method: read
+      methodDesc: (Ljava/lang/String;Lorg/jwcarman/substrate/core/journal/JournalRef;[Ljava/lang/Object;)Ljava/util/List;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator
+      indexes: [34]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiContractIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiContractIT]/[nested-class:Rule_1_create]/[method:a_live_journal_keeps_its_name()]
+      killingTestClass: org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiContractIT
+      coveringTestClasses: [org.jwcarman.substrate.postgresql.PostgresSchemaMigrationIT,
+        org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiContractIT, org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiIT,
+        org.jwcarman.substrate.postgresql.journal.PostgresJournalSubscriberContractIT,
+        org.jwcarman.substrate.postgresql.journal.PostgresJournalTransactionIT]
+    - line: 248
+      method: complete
+      methodDesc: (Lorg/jwcarman/substrate/core/journal/JournalRef;Ljava/time/Duration;)V
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [24]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiContractIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiContractIT]/[nested-class:Rule_6_expired_or_gone]/[method:after_a_completed_journal_is_deleted()]
+      killingTestClass: org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiContractIT
+      coveringTestClasses: [org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiContractIT,
+        org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiIT, org.jwcarman.substrate.postgresql.journal.PostgresJournalSubscriberContractIT]
+    - line: 248
+      method: complete
+      methodDesc: (Lorg/jwcarman/substrate/core/journal/JournalRef;Ljava/time/Duration;)V
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
+      indexes: [24]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiContractIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiContractIT]/[nested-class:Rule_1_create]/[method:a_completed_journal_keeps_its_name()]
+      killingTestClass: org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiContractIT
+      coveringTestClasses: [org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiContractIT,
+        org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiIT, org.jwcarman.substrate.postgresql.journal.PostgresJournalSubscriberContractIT]
+    - line: 256
+      method: isComplete
+      methodDesc: (Lorg/jwcarman/substrate/core/journal/JournalRef;)Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanFalseReturnValsMutator
       indexes: [41]
       status: KILLED
-      killingTest: org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiIT]/[method:appendAndReadAfterFullLifecycle()]
-      killingTestClass: org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiIT
-      coveringTestClasses: [org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiIT]
-    - line: 159
-      method: readLast
-      methodDesc: (Ljava/lang/String;I)Ljava/util/List;
-      mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
-      indexes: [5]
+      killingTest: org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiContractIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiContractIT]/[nested-class:Rule_1_create]/[method:a_completed_journal_keeps_its_name()]
+      killingTestClass: org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiContractIT
+      coveringTestClasses: [org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiContractIT,
+        org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiIT, org.jwcarman.substrate.postgresql.journal.PostgresJournalSubscriberContractIT]
+    - line: 256
+      method: isComplete
+      methodDesc: (Lorg/jwcarman/substrate/core/journal/JournalRef;)Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanTrueReturnValsMutator
+      indexes: [41]
       status: KILLED
-      killingTest: org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiIT]/[method:readLastThrowsOnceTheJournalIsDead()]
-      killingTestClass: org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiIT
-      coveringTestClasses: [org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiIT]
-    - line: 169
-      method: readLast
-      methodDesc: (Ljava/lang/String;I)Ljava/util/List;
-      mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
+      killingTest: org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiContractIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiContractIT]/[nested-class:Rule_1_create]/[method:a_new_journal_is_found_by_its_key()]
+      killingTestClass: org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiContractIT
+      coveringTestClasses: [org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiContractIT,
+        org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiIT, org.jwcarman.substrate.postgresql.journal.PostgresJournalSubscriberContractIT]
+    - line: 259
+      method: lambda$isComplete$0
+      methodDesc: (Ljava/sql/ResultSet;I)Ljava/lang/Boolean;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanFalseReturnValsMutator
+      indexes: [7]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiContractIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiContractIT]/[nested-class:Rule_1_create]/[method:a_completed_journal_keeps_its_name()]
+      killingTestClass: org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiContractIT
+      coveringTestClasses: [org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiContractIT,
+        org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiIT, org.jwcarman.substrate.postgresql.journal.PostgresJournalSubscriberContractIT]
+    - line: 259
+      method: lambda$isComplete$0
+      methodDesc: (Ljava/sql/ResultSet;I)Ljava/lang/Boolean;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanTrueReturnValsMutator
+      indexes: [7]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiContractIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiContractIT]/[nested-class:Rule_1_create]/[method:a_new_journal_is_found_by_its_key()]
+      killingTestClass: org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiContractIT
+      coveringTestClasses: [org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiContractIT,
+        org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiIT, org.jwcarman.substrate.postgresql.journal.PostgresJournalSubscriberContractIT]
+    - line: 264
+      method: lambda$isComplete$1
+      methodDesc: (Lorg/jwcarman/substrate/core/journal/JournalRef;)Lorg/jwcarman/substrate/journal/JournalExpiredException;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
+      indexes: [8]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiContractIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiContractIT]/[nested-class:Rule_6_expired_or_gone]/[method:after_a_completed_journal_is_deleted()]
+      killingTestClass: org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiContractIT
+      coveringTestClasses: [org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiContractIT,
+        org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiIT]
+    - line: 269
+      method: delete
+      methodDesc: (Lorg/jwcarman/substrate/core/journal/JournalRef;)Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanFalseReturnValsMutator
+      indexes: [10]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiContractIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiContractIT]/[nested-class:Rule_6_expired_or_gone]/[method:after_a_completed_journal_is_deleted()]
+      killingTestClass: org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiContractIT
+      coveringTestClasses: [org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiContractIT,
+        org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiIT, org.jwcarman.substrate.postgresql.journal.PostgresJournalSubscriberContractIT]
+    - line: 269
+      method: delete
+      methodDesc: (Lorg/jwcarman/substrate/core/journal/JournalRef;)Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanTrueReturnValsMutator
+      indexes: [10]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiContractIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiContractIT]/[nested-class:Rule_6_expired_or_gone]/[method:after_a_delete()]
+      killingTestClass: org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiContractIT
+      coveringTestClasses: [org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiContractIT,
+        org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiIT, org.jwcarman.substrate.postgresql.journal.PostgresJournalSubscriberContractIT]
+    - line: 276
+      method: lambda$delete$0
+      methodDesc: (Lorg/jwcarman/substrate/core/journal/JournalRef;Lorg/jwcarman/substrate/postgresql/OwnTransactions$Statements;)Ljava/lang/Boolean;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [28]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiContractIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiContractIT]/[nested-class:Rule_6_expired_or_gone]/[method:after_a_delete()]
+      killingTestClass: org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiContractIT
+      coveringTestClasses: [org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiContractIT,
+        org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiIT, org.jwcarman.substrate.postgresql.journal.PostgresJournalSubscriberContractIT,
+        org.jwcarman.substrate.postgresql.journal.PostgresJournalTransactionIT]
+    - line: 276
+      method: lambda$delete$0
+      methodDesc: (Lorg/jwcarman/substrate/core/journal/JournalRef;Lorg/jwcarman/substrate/postgresql/OwnTransactions$Statements;)Ljava/lang/Boolean;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
+      indexes: [28]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiContractIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiContractIT]/[nested-class:Rule_6_expired_or_gone]/[method:after_a_completed_journal_is_deleted()]
+      killingTestClass: org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiContractIT
+      coveringTestClasses: [org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiContractIT,
+        org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiIT, org.jwcarman.substrate.postgresql.journal.PostgresJournalSubscriberContractIT,
+        org.jwcarman.substrate.postgresql.journal.PostgresJournalTransactionIT]
+    - line: 277
+      method: lambda$delete$0
+      methodDesc: (Lorg/jwcarman/substrate/core/journal/JournalRef;Lorg/jwcarman/substrate/postgresql/OwnTransactions$Statements;)Ljava/lang/Boolean;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanTrueReturnValsMutator
       indexes: [33]
       status: KILLED
-      killingTest: org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiIT]/[method:readLastReturnsEntriesInChronologicalOrder()]
-      killingTestClass: org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiIT
-      coveringTestClasses: [org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiIT]
-    - line: 170
-      method: readLast
-      methodDesc: (Ljava/lang/String;I)Ljava/util/List;
-      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator
-      indexes: [37]
-      status: KILLED
-      killingTest: org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiIT]/[method:completedJournalStaysReadableWithinItsRetentionTtl()]
-      killingTestClass: org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiIT
-      coveringTestClasses: [org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiIT]
-    - line: 183
-      method: complete
-      methodDesc: (Ljava/lang/String;Ljava/time/Duration;)V
-      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
-      indexes: [26]
-      status: KILLED
-      killingTest: org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiIT]/[method:completeThrowsOnceTheJournalIsDead()]
-      killingTestClass: org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiIT
-      coveringTestClasses: [org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiIT]
-    - line: 183
-      method: complete
-      methodDesc: (Ljava/lang/String;Ljava/time/Duration;)V
-      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
-      indexes: [26]
-      status: KILLED
-      killingTest: org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiIT]/[method:completeMarksTheJournalComplete()]
-      killingTestClass: org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiIT
-      coveringTestClasses: [org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiIT]
-    - line: 197
-      method: isComplete
-      methodDesc: (Ljava/lang/String;)Z
+      killingTest: org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiContractIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiContractIT]/[nested-class:Rule_6_expired_or_gone]/[method:after_a_delete()]
+      killingTestClass: org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiContractIT
+      coveringTestClasses: [org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiContractIT]
+    - line: 280
+      method: lambda$delete$0
+      methodDesc: (Lorg/jwcarman/substrate/core/journal/JournalRef;Lorg/jwcarman/substrate/postgresql/OwnTransactions$Statements;)Ljava/lang/Boolean;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanFalseReturnValsMutator
-      indexes: [23]
+      indexes: [52]
       status: KILLED
-      killingTest: org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiIT]/[method:completeMarksTheJournalComplete()]
-      killingTestClass: org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiIT
-      coveringTestClasses: [org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiIT]
-    - line: 197
-      method: isComplete
-      methodDesc: (Ljava/lang/String;)Z
-      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanTrueReturnValsMutator
-      indexes: [23]
-      status: KILLED
-      killingTest: org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiIT]/[method:appendThrowsForAJournalThatWasNeverCreated()]
-      killingTestClass: org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiIT
-      coveringTestClasses: [org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiIT]
-    - line: 207
-      method: exists
-      methodDesc: (Ljava/lang/String;)Z
-      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanFalseReturnValsMutator
-      indexes: [23]
-      status: KILLED
-      killingTest: org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiIT]/[method:completeIsIdempotentAndTheLatestRetentionTtlWins()]
-      killingTestClass: org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiIT
-      coveringTestClasses: [org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiIT]
-    - line: 207
-      method: exists
-      methodDesc: (Ljava/lang/String;)Z
-      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanTrueReturnValsMutator
-      indexes: [23]
-      status: KILLED
-      killingTest: org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiIT]/[method:existsReturnsFalseForNeverCreatedKey()]
-      killingTestClass: org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiIT
-      coveringTestClasses: [org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiIT]
-    - line: 219
+      killingTest: org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiContractIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiContractIT]/[nested-class:Rule_6_expired_or_gone]/[method:after_a_completed_journal_is_deleted()]
+      killingTestClass: org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiContractIT
+      coveringTestClasses: [org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiContractIT,
+        org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiIT, org.jwcarman.substrate.postgresql.journal.PostgresJournalSubscriberContractIT]
+    - line: 287
       method: sweep
       methodDesc: (I)I
       mutator: org.pitest.mutationtest.engine.gregor.mutators.ConditionalsBoundaryMutator
       indexes: [11]
       status: SURVIVED
       coveringTestClasses: [org.jwcarman.substrate.postgresql.PostgresSweepLimitIT,
-        org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiIT]
-    - line: 219
+        org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiContractIT, org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiIT,
+        org.jwcarman.substrate.postgresql.journal.PostgresJournalTransactionIT]
+    - line: 287
       method: sweep
       methodDesc: (I)I
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_ORDER_ELSE
@@ -684,170 +1321,154 @@ files:
       killingTest: org.jwcarman.substrate.postgresql.PostgresSweepLimitIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.postgresql.PostgresSweepLimitIT]/[method:of_journal_entries_stops_at_the_limit()]
       killingTestClass: org.jwcarman.substrate.postgresql.PostgresSweepLimitIT
       coveringTestClasses: [org.jwcarman.substrate.postgresql.PostgresSweepLimitIT,
-        org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiIT]
-    - line: 220
+        org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiContractIT, org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiIT,
+        org.jwcarman.substrate.postgresql.journal.PostgresJournalTransactionIT]
+    - line: 288
       method: sweep
       methodDesc: (I)I
       mutator: org.pitest.mutationtest.engine.gregor.mutators.MathMutator
-      indexes: [18]
+      indexes: [24]
       status: SURVIVED
       coveringTestClasses: [org.jwcarman.substrate.postgresql.PostgresSweepLimitIT,
-        org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiIT]
-    - line: 220
+        org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiContractIT, org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiIT,
+        org.jwcarman.substrate.postgresql.journal.PostgresJournalTransactionIT]
+    - line: 288
       method: sweep
       methodDesc: (I)I
       mutator: org.pitest.mutationtest.engine.gregor.mutators.MathMutator
-      indexes: [20]
+      indexes: [28]
       status: KILLED
       killingTest: org.jwcarman.substrate.postgresql.PostgresSweepLimitIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.postgresql.PostgresSweepLimitIT]/[method:of_journal_entries_stops_at_the_limit()]
       killingTestClass: org.jwcarman.substrate.postgresql.PostgresSweepLimitIT
       coveringTestClasses: [org.jwcarman.substrate.postgresql.PostgresSweepLimitIT,
-        org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiIT]
-    - line: 222
+        org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiContractIT, org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiIT,
+        org.jwcarman.substrate.postgresql.journal.PostgresJournalTransactionIT]
+    - line: 290
       method: sweep
       methodDesc: (I)I
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.PrimitiveReturnsMutator
-      indexes: [26]
-      status: KILLED
-      killingTest: org.jwcarman.substrate.postgresql.PostgresSweepLimitIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.postgresql.PostgresSweepLimitIT]/[method:of_journal_entries_stops_at_the_limit()]
-      killingTestClass: org.jwcarman.substrate.postgresql.PostgresSweepLimitIT
-      coveringTestClasses: [org.jwcarman.substrate.postgresql.PostgresSweepLimitIT,
-        org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiIT]
-    - line: 248
-      method: sweepDeadJournals
-      methodDesc: (I)I
-      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.PrimitiveReturnsMutator
-      indexes: [55]
+      indexes: [34]
       status: KILLED
       killingTest: org.jwcarman.substrate.postgresql.PostgresSweepLimitIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.postgresql.PostgresSweepLimitIT]/[method:of_journals_stops_at_the_limit()]
       killingTestClass: org.jwcarman.substrate.postgresql.PostgresSweepLimitIT
       coveringTestClasses: [org.jwcarman.substrate.postgresql.PostgresSweepLimitIT,
-        org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiIT]
-    - line: 253
-      method: sweepExpiredEntries
+        org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiContractIT, org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiIT,
+        org.jwcarman.substrate.postgresql.journal.PostgresJournalTransactionIT]
+    - line: 299
+      method: sweepDeadJournals
       methodDesc: (I)I
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.PrimitiveReturnsMutator
-      indexes: [18]
+      indexes: [10]
       status: KILLED
-      killingTest: org.jwcarman.substrate.postgresql.PostgresSweepLimitIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.postgresql.PostgresSweepLimitIT]/[method:of_journal_entries_stops_at_the_limit()]
+      killingTest: org.jwcarman.substrate.postgresql.PostgresSweepLimitIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.postgresql.PostgresSweepLimitIT]/[method:of_journals_stops_at_the_limit()]
       killingTestClass: org.jwcarman.substrate.postgresql.PostgresSweepLimitIT
       coveringTestClasses: [org.jwcarman.substrate.postgresql.PostgresSweepLimitIT,
-        org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiIT]
-    - line: 273
-      method: requireLive
-      methodDesc: (Ljava/lang/String;)V
-      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
-      indexes: [20]
-      status: KILLED
-      killingTest: org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiIT]/[method:readAfterThrowsOnceTheJournalIsDead()]
-      killingTestClass: org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiIT
-      coveringTestClasses: [org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiIT]
-    - line: 273
-      method: requireLive
-      methodDesc: (Ljava/lang/String;)V
-      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
-      indexes: [28]
-      status: KILLED
-      killingTest: org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiIT]/[method:readAfterThrowsOnceTheJournalIsDead()]
-      killingTestClass: org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiIT
-      coveringTestClasses: [org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiIT]
-    - line: 283
-      method: notAppendable
-      methodDesc: (Ljava/lang/String;)Ljava/lang/RuntimeException;
-      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+        org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiContractIT, org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiIT,
+        org.jwcarman.substrate.postgresql.journal.PostgresJournalTransactionIT]
+    - line: 301
+      method: lambda$sweepDeadJournals$1
+      methodDesc: (Ljava/sql/ResultSet;I)Ljava/lang/String;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator
       indexes: [6]
       status: KILLED
-      killingTest: org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiIT]/[method:appendThrowsOnceTheJournalIsCompleted()]
+      killingTest: org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiIT]/[method:sweepDeletesDeadJournalsAndTheirEntries()]
       killingTestClass: org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiIT
-      coveringTestClasses: [org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiIT]
-    - line: 283
-      method: notAppendable
-      methodDesc: (Ljava/lang/String;)Ljava/lang/RuntimeException;
-      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
-      indexes: [6]
+      coveringTestClasses: [org.jwcarman.substrate.postgresql.PostgresSweepLimitIT,
+        org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiContractIT, org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiIT,
+        org.jwcarman.substrate.postgresql.journal.PostgresJournalTransactionIT]
+    - line: 305
+      method: lambda$sweepDeadJournals$0
+      methodDesc: (ILorg/jwcarman/substrate/postgresql/OwnTransactions$Statements;)Ljava/lang/Integer;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator
+      indexes: [52]
       status: KILLED
-      killingTest: org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiIT]/[method:appendThrowsForAJournalThatWasNeverCreated()]
-      killingTestClass: org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiIT
-      coveringTestClasses: [org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiIT]
-    - line: 284
-      method: notAppendable
-      methodDesc: (Ljava/lang/String;)Ljava/lang/RuntimeException;
-      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
-      indexes: [13]
+      killingTest: org.jwcarman.substrate.postgresql.PostgresSweepLimitIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.postgresql.PostgresSweepLimitIT]/[method:of_journals_stops_at_the_limit()]
+      killingTestClass: org.jwcarman.substrate.postgresql.PostgresSweepLimitIT
+      coveringTestClasses: [org.jwcarman.substrate.postgresql.PostgresSweepLimitIT,
+        org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiContractIT, org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiIT,
+        org.jwcarman.substrate.postgresql.journal.PostgresJournalTransactionIT]
+    - line: 312
+      method: trimOldEntries
+      methodDesc: (Ljava/lang/String;)V
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
+      indexes: [5]
       status: KILLED
-      killingTest: org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiIT]/[method:appendThrowsOnceTheJournalIsCompleted()]
+      killingTest: org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiIT]/[method:trimRemovesOldEntriesAfter100Appends()]
       killingTestClass: org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiIT
-      coveringTestClasses: [org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiIT]
-    - line: 286
-      method: notAppendable
-      methodDesc: (Ljava/lang/String;)Ljava/lang/RuntimeException;
-      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
-      indexes: [21]
-      status: KILLED
-      killingTest: org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiIT]/[method:appendThrowsForAJournalThatWasNeverCreated()]
-      killingTestClass: org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiIT
-      coveringTestClasses: [org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiIT]
-    - line: 304
-      method: deadlineOf
-      methodDesc: (Ljava/time/Duration;)Ljava/sql/Timestamp;
+      coveringTestClasses: [org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiContractIT,
+        org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiIT, org.jwcarman.substrate.postgresql.journal.PostgresJournalTransactionIT]
+    - line: 329
+      method: millisOf
+      methodDesc: (Ljava/time/Duration;)Ljava/lang/Long;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
-      indexes: [4]
-      status: KILLED
-      killingTest: org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiIT]/[method:completeThrowsOnceTheJournalIsDead()]
-      killingTestClass: org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiIT
-      coveringTestClasses: [org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiIT]
-    - line: 304
-      method: deadlineOf
-      methodDesc: (Ljava/time/Duration;)Ljava/sql/Timestamp;
-      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
-      indexes: [7]
+      indexes: [5]
       status: KILLED
       killingTest: org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiIT]/[method:completeWithZeroRetentionRetainsTheJournalIndefinitely()]
       killingTestClass: org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiIT
-      coveringTestClasses: [org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiIT]
-    - line: 307
-      method: deadlineOf
-      methodDesc: (Ljava/time/Duration;)Ljava/sql/Timestamp;
-      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
-      indexes: [20]
-      status: KILLED
-      killingTest: org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiIT]/[method:completeThrowsOnceTheJournalIsDead()]
-      killingTestClass: org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiIT
-      coveringTestClasses: [org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiIT]
-    - line: 311
+      coveringTestClasses: [org.jwcarman.substrate.postgresql.PostgresSchemaMigrationIT,
+        org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiContractIT, org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiIT,
+        org.jwcarman.substrate.postgresql.journal.PostgresJournalSubscriberContractIT,
+        org.jwcarman.substrate.postgresql.journal.PostgresJournalTransactionIT]
+    - line: 329
       method: millisOf
-      methodDesc: (Ljava/time/Duration;)J
-      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
-      indexes: [4]
-      status: SURVIVED
-      coveringTestClasses: [org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiIT]
-    - line: 311
-      method: millisOf
-      methodDesc: (Ljava/time/Duration;)J
+      methodDesc: (Ljava/time/Duration;)Ljava/lang/Long;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
-      indexes: [4]
+      indexes: [5]
       status: KILLED
-      killingTest: org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiIT]/[method:readAfterThrowsOnceTheJournalIsDead()]
+      killingTest: org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiIT]/[method:readLastOmitsEntriesPastTheirEntryTtl()]
       killingTestClass: org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiIT
-      coveringTestClasses: [org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiIT]
-    - line: 311
+      coveringTestClasses: [org.jwcarman.substrate.postgresql.PostgresSchemaMigrationIT,
+        org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiContractIT, org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiIT,
+        org.jwcarman.substrate.postgresql.journal.PostgresJournalSubscriberContractIT,
+        org.jwcarman.substrate.postgresql.journal.PostgresJournalTransactionIT]
+    - line: 329
       method: millisOf
-      methodDesc: (Ljava/time/Duration;)J
-      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.PrimitiveReturnsMutator
-      indexes: [13]
+      methodDesc: (Ljava/time/Duration;)Ljava/lang/Long;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator
+      indexes: [15]
       status: KILLED
-      killingTest: org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiIT]/[method:readAfterThrowsOnceTheJournalIsDead()]
-      killingTestClass: org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiIT
-      coveringTestClasses: [org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiIT]
-    - line: 315
-      method: mapRow
-      methodDesc: (Ljava/sql/ResultSet;I)Lorg/jwcarman/substrate/core/journal/RawJournalEntry;
-      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
-      indexes: [30]
+      killingTest: org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiContractIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiContractIT]/[nested-class:Rule_1_create]/[method:a_completed_journal_keeps_its_name()]
+      killingTestClass: org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiContractIT
+      coveringTestClasses: [org.jwcarman.substrate.postgresql.PostgresSchemaMigrationIT,
+        org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiContractIT, org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiIT,
+        org.jwcarman.substrate.postgresql.journal.PostgresJournalSubscriberContractIT,
+        org.jwcarman.substrate.postgresql.journal.PostgresJournalTransactionIT]
+    - line: 335
+      method: entryOf
+      methodDesc: (Lorg/jwcarman/substrate/core/journal/JournalRef;Ljava/sql/ResultSet;)Ljava/util/Optional;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [10]
       status: KILLED
-      killingTest: org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiIT]/[method:readLastReturnsEntriesInChronologicalOrder()]
-      killingTestClass: org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiIT
-      coveringTestClasses: [org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiIT]
+      killingTest: org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiContractIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiContractIT]/[nested-class:Rule_1_create]/[method:a_new_journal_is_found_by_its_key()]
+      killingTestClass: org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiContractIT
+      coveringTestClasses: [org.jwcarman.substrate.postgresql.PostgresSchemaMigrationIT,
+        org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiContractIT, org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiIT,
+        org.jwcarman.substrate.postgresql.journal.PostgresJournalSubscriberContractIT,
+        org.jwcarman.substrate.postgresql.journal.PostgresJournalTransactionIT]
+    - line: 335
+      method: entryOf
+      methodDesc: (Lorg/jwcarman/substrate/core/journal/JournalRef;Ljava/sql/ResultSet;)Ljava/util/Optional;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
+      indexes: [10]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiContractIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiContractIT]/[nested-class:Rule_1_create]/[method:a_live_journal_keeps_its_name()]
+      killingTestClass: org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiContractIT
+      coveringTestClasses: [org.jwcarman.substrate.postgresql.PostgresSchemaMigrationIT,
+        org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiContractIT, org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiIT,
+        org.jwcarman.substrate.postgresql.journal.PostgresJournalSubscriberContractIT,
+        org.jwcarman.substrate.postgresql.journal.PostgresJournalTransactionIT]
+    - line: 338
+      method: entryOf
+      methodDesc: (Lorg/jwcarman/substrate/core/journal/JournalRef;Ljava/sql/ResultSet;)Ljava/util/Optional;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator
+      indexes: [36]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiContractIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiContractIT]/[nested-class:Rule_1_create]/[method:a_live_journal_keeps_its_name()]
+      killingTestClass: org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiContractIT
+      coveringTestClasses: [org.jwcarman.substrate.postgresql.PostgresSchemaMigrationIT,
+        org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiContractIT, org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiIT,
+        org.jwcarman.substrate.postgresql.journal.PostgresJournalSubscriberContractIT,
+        org.jwcarman.substrate.postgresql.journal.PostgresJournalTransactionIT]
 - name: PostgresMailboxAutoConfiguration.java
   classes:
   - name: org.jwcarman.substrate.postgresql.mailbox.PostgresMailboxAutoConfiguration
@@ -972,7 +1593,7 @@ files:
   classes:
   - name: org.jwcarman.substrate.postgresql.notifier.PostgresNotifierSpi
     mutants:
-    - line: 67
+    - line: 70
       method: <init>
       methodDesc: (Lorg/springframework/jdbc/core/JdbcTemplate;Ljavax/sql/DataSource;Ljava/lang/String;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
@@ -980,10 +1601,11 @@ files:
       status: KILLED
       killingTest: org.jwcarman.substrate.postgresql.notifier.PostgresNotifierSpiTest.[engine:junit-jupiter]/[class:org.jwcarman.substrate.postgresql.notifier.PostgresNotifierSpiTest]/[method:constructorRejectsInvalidChannelName()]
       killingTestClass: org.jwcarman.substrate.postgresql.notifier.PostgresNotifierSpiTest
-      coveringTestClasses: [org.jwcarman.substrate.postgresql.notifier.PostgresNotifierAutoConfigurationTest,
+      coveringTestClasses: [org.jwcarman.substrate.postgresql.journal.PostgresJournalSubscriberContractIT,
+        org.jwcarman.substrate.postgresql.notifier.PostgresNotifierAutoConfigurationTest,
         org.jwcarman.substrate.postgresql.notifier.PostgresNotifierSpiIT, org.jwcarman.substrate.postgresql.notifier.PostgresNotifierSpiPooledConnectionIT,
         org.jwcarman.substrate.postgresql.notifier.PostgresNotifierSpiTest]
-    - line: 67
+    - line: 70
       method: <init>
       methodDesc: (Lorg/springframework/jdbc/core/JdbcTemplate;Ljavax/sql/DataSource;Ljava/lang/String;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
@@ -991,10 +1613,11 @@ files:
       status: KILLED
       killingTest: org.jwcarman.substrate.postgresql.notifier.PostgresNotifierSpiTest.[engine:junit-jupiter]/[class:org.jwcarman.substrate.postgresql.notifier.PostgresNotifierSpiTest]/[method:constructorAcceptsValidChannelName()]
       killingTestClass: org.jwcarman.substrate.postgresql.notifier.PostgresNotifierSpiTest
-      coveringTestClasses: [org.jwcarman.substrate.postgresql.notifier.PostgresNotifierAutoConfigurationTest,
+      coveringTestClasses: [org.jwcarman.substrate.postgresql.journal.PostgresJournalSubscriberContractIT,
+        org.jwcarman.substrate.postgresql.notifier.PostgresNotifierAutoConfigurationTest,
         org.jwcarman.substrate.postgresql.notifier.PostgresNotifierSpiIT, org.jwcarman.substrate.postgresql.notifier.PostgresNotifierSpiPooledConnectionIT,
         org.jwcarman.substrate.postgresql.notifier.PostgresNotifierSpiTest]
-    - line: 81
+    - line: 85
       method: lambda$notify$0
       methodDesc: (Ljava/lang/String;Ljava/sql/Connection;)Ljava/lang/Object;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
@@ -1003,7 +1626,7 @@ files:
       killingTest: org.jwcarman.substrate.postgresql.notifier.PostgresNotifierSpiIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.postgresql.notifier.PostgresNotifierSpiIT]/[method:multipleHandlersReceiveNotifications()]
       killingTestClass: org.jwcarman.substrate.postgresql.notifier.PostgresNotifierSpiIT
       coveringTestClasses: [org.jwcarman.substrate.postgresql.notifier.PostgresNotifierSpiIT]
-    - line: 82
+    - line: 86
       method: lambda$notify$0
       methodDesc: (Ljava/lang/String;Ljava/sql/Connection;)Ljava/lang/Object;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
@@ -1012,7 +1635,15 @@ files:
       killingTest: org.jwcarman.substrate.postgresql.notifier.PostgresNotifierSpiIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.postgresql.notifier.PostgresNotifierSpiIT]/[method:multipleHandlersReceiveNotifications()]
       killingTestClass: org.jwcarman.substrate.postgresql.notifier.PostgresNotifierSpiIT
       coveringTestClasses: [org.jwcarman.substrate.postgresql.notifier.PostgresNotifierSpiIT]
-    - line: 92
+    - line: 97
+      method: lambda$notifyAtOnce$0
+      methodDesc: (Ljava/lang/String;Ljava/sql/ResultSet;I)Ljava/lang/String;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator
+      indexes: [4]
+      status: SURVIVED
+      coveringTestClasses: [org.jwcarman.substrate.postgresql.journal.PostgresJournalSubscriberContractIT,
+        org.jwcarman.substrate.postgresql.notifier.PostgresNotifierSpiIT]
+    - line: 106
       method: subscribe
       methodDesc: (Ljava/util/function/Consumer;)Lorg/jwcarman/substrate/core/notifier/NotifierSubscription;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
@@ -1020,26 +1651,28 @@ files:
       status: KILLED
       killingTest: org.jwcarman.substrate.postgresql.notifier.PostgresNotifierSpiTest.[engine:junit-jupiter]/[class:org.jwcarman.substrate.postgresql.notifier.PostgresNotifierSpiTest]/[method:subscribeReturnsCancellerThatRemovesHandler()]
       killingTestClass: org.jwcarman.substrate.postgresql.notifier.PostgresNotifierSpiTest
-      coveringTestClasses: [org.jwcarman.substrate.postgresql.notifier.PostgresNotifierSpiIT,
-        org.jwcarman.substrate.postgresql.notifier.PostgresNotifierSpiPooledConnectionIT,
+      coveringTestClasses: [org.jwcarman.substrate.postgresql.journal.PostgresJournalSubscriberContractIT,
+        org.jwcarman.substrate.postgresql.notifier.PostgresNotifierSpiIT, org.jwcarman.substrate.postgresql.notifier.PostgresNotifierSpiPooledConnectionIT,
         org.jwcarman.substrate.postgresql.notifier.PostgresNotifierSpiTest]
-    - line: 97
+    - line: 111
       method: start
       methodDesc: ()V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
       indexes: [6]
       status: TIMED_OUT
-      coveringTestClasses: [org.jwcarman.substrate.postgresql.notifier.PostgresNotifierAutoConfigurationTest,
+      coveringTestClasses: [org.jwcarman.substrate.postgresql.journal.PostgresJournalSubscriberContractIT,
+        org.jwcarman.substrate.postgresql.notifier.PostgresNotifierAutoConfigurationTest,
         org.jwcarman.substrate.postgresql.notifier.PostgresNotifierSpiIT, org.jwcarman.substrate.postgresql.notifier.PostgresNotifierSpiPooledConnectionIT]
-    - line: 98
+    - line: 112
       method: start
       methodDesc: ()V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
       indexes: [17]
       status: SURVIVED
-      coveringTestClasses: [org.jwcarman.substrate.postgresql.notifier.PostgresNotifierAutoConfigurationTest,
+      coveringTestClasses: [org.jwcarman.substrate.postgresql.journal.PostgresJournalSubscriberContractIT,
+        org.jwcarman.substrate.postgresql.notifier.PostgresNotifierAutoConfigurationTest,
         org.jwcarman.substrate.postgresql.notifier.PostgresNotifierSpiIT, org.jwcarman.substrate.postgresql.notifier.PostgresNotifierSpiPooledConnectionIT]
-    - line: 109
+    - line: 123
       method: stop
       methodDesc: ()V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
@@ -1047,19 +1680,21 @@ files:
       status: KILLED
       killingTest: org.jwcarman.substrate.postgresql.notifier.PostgresNotifierSpiIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.postgresql.notifier.PostgresNotifierSpiIT]/[method:startAndStopAreIdempotent()]
       killingTestClass: org.jwcarman.substrate.postgresql.notifier.PostgresNotifierSpiIT
-      coveringTestClasses: [org.jwcarman.substrate.postgresql.notifier.PostgresNotifierAutoConfigurationTest,
+      coveringTestClasses: [org.jwcarman.substrate.postgresql.journal.PostgresJournalTransactionIT,
+        org.jwcarman.substrate.postgresql.notifier.PostgresNotifierAutoConfigurationTest,
         org.jwcarman.substrate.postgresql.notifier.PostgresNotifierSpiIT, org.jwcarman.substrate.postgresql.notifier.PostgresNotifierSpiPooledConnectionIT,
         org.jwcarman.substrate.postgresql.notifier.PostgresNotifierSpiTest]
-    - line: 111
+    - line: 125
       method: stop
       methodDesc: ()V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
       indexes: [18]
       status: SURVIVED
-      coveringTestClasses: [org.jwcarman.substrate.postgresql.notifier.PostgresNotifierAutoConfigurationTest,
+      coveringTestClasses: [org.jwcarman.substrate.postgresql.journal.PostgresJournalTransactionIT,
+        org.jwcarman.substrate.postgresql.notifier.PostgresNotifierAutoConfigurationTest,
         org.jwcarman.substrate.postgresql.notifier.PostgresNotifierSpiIT, org.jwcarman.substrate.postgresql.notifier.PostgresNotifierSpiPooledConnectionIT,
         org.jwcarman.substrate.postgresql.notifier.PostgresNotifierSpiTest]
-    - line: 111
+    - line: 125
       method: stop
       methodDesc: ()V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
@@ -1067,55 +1702,59 @@ files:
       status: KILLED
       killingTest: org.jwcarman.substrate.postgresql.notifier.PostgresNotifierSpiTest.[engine:junit-jupiter]/[class:org.jwcarman.substrate.postgresql.notifier.PostgresNotifierSpiTest]/[method:stopWhenNotStartedDoesNotThrow()]
       killingTestClass: org.jwcarman.substrate.postgresql.notifier.PostgresNotifierSpiTest
-      coveringTestClasses: [org.jwcarman.substrate.postgresql.notifier.PostgresNotifierAutoConfigurationTest,
+      coveringTestClasses: [org.jwcarman.substrate.postgresql.journal.PostgresJournalTransactionIT,
+        org.jwcarman.substrate.postgresql.notifier.PostgresNotifierAutoConfigurationTest,
         org.jwcarman.substrate.postgresql.notifier.PostgresNotifierSpiIT, org.jwcarman.substrate.postgresql.notifier.PostgresNotifierSpiPooledConnectionIT,
         org.jwcarman.substrate.postgresql.notifier.PostgresNotifierSpiTest]
-    - line: 112
+    - line: 126
       method: stop
       methodDesc: ()V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
       indexes: [23]
       status: SURVIVED
-      coveringTestClasses: [org.jwcarman.substrate.postgresql.notifier.PostgresNotifierAutoConfigurationTest,
+      coveringTestClasses: [org.jwcarman.substrate.postgresql.journal.PostgresJournalTransactionIT,
+        org.jwcarman.substrate.postgresql.notifier.PostgresNotifierAutoConfigurationTest,
         org.jwcarman.substrate.postgresql.notifier.PostgresNotifierSpiIT, org.jwcarman.substrate.postgresql.notifier.PostgresNotifierSpiPooledConnectionIT]
-    - line: 118
+    - line: 132
       method: awaitListenerExit
       methodDesc: (Ljava/lang/Thread;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
       indexes: [9]
       status: SURVIVED
-      coveringTestClasses: [org.jwcarman.substrate.postgresql.notifier.PostgresNotifierAutoConfigurationTest,
+      coveringTestClasses: [org.jwcarman.substrate.postgresql.journal.PostgresJournalTransactionIT,
+        org.jwcarman.substrate.postgresql.notifier.PostgresNotifierAutoConfigurationTest,
         org.jwcarman.substrate.postgresql.notifier.PostgresNotifierSpiIT, org.jwcarman.substrate.postgresql.notifier.PostgresNotifierSpiPooledConnectionIT]
-    - line: 118
+    - line: 132
       method: awaitListenerExit
       methodDesc: (Ljava/lang/Thread;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
       indexes: [9]
       status: SURVIVED
-      coveringTestClasses: [org.jwcarman.substrate.postgresql.notifier.PostgresNotifierAutoConfigurationTest,
+      coveringTestClasses: [org.jwcarman.substrate.postgresql.journal.PostgresJournalTransactionIT,
+        org.jwcarman.substrate.postgresql.notifier.PostgresNotifierAutoConfigurationTest,
         org.jwcarman.substrate.postgresql.notifier.PostgresNotifierSpiIT, org.jwcarman.substrate.postgresql.notifier.PostgresNotifierSpiPooledConnectionIT]
-    - line: 120
+    - line: 134
       method: awaitListenerExit
       methodDesc: (Ljava/lang/Thread;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
       indexes: [18]
       status: NO_COVERAGE
       coveringTestClasses: []
-    - line: 123
+    - line: 137
       method: awaitListenerExit
       methodDesc: (Ljava/lang/Thread;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
       indexes: [30]
       status: NO_COVERAGE
       coveringTestClasses: []
-    - line: 124
+    - line: 138
       method: awaitListenerExit
       methodDesc: (Ljava/lang/Thread;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
       indexes: [34]
       status: NO_COVERAGE
       coveringTestClasses: []
-    - line: 130
+    - line: 144
       method: isRunning
       methodDesc: ()Z
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanFalseReturnValsMutator
@@ -1126,7 +1765,7 @@ files:
       coveringTestClasses: [org.jwcarman.substrate.postgresql.notifier.PostgresNotifierAutoConfigurationTest,
         org.jwcarman.substrate.postgresql.notifier.PostgresNotifierSpiIT, org.jwcarman.substrate.postgresql.notifier.PostgresNotifierSpiPooledConnectionIT,
         org.jwcarman.substrate.postgresql.notifier.PostgresNotifierSpiTest]
-    - line: 130
+    - line: 144
       method: isRunning
       methodDesc: ()Z
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanTrueReturnValsMutator
@@ -1137,16 +1776,16 @@ files:
       coveringTestClasses: [org.jwcarman.substrate.postgresql.notifier.PostgresNotifierAutoConfigurationTest,
         org.jwcarman.substrate.postgresql.notifier.PostgresNotifierSpiIT, org.jwcarman.substrate.postgresql.notifier.PostgresNotifierSpiPooledConnectionIT,
         org.jwcarman.substrate.postgresql.notifier.PostgresNotifierSpiTest]
-    - line: 134
+    - line: 148
       method: isListening
       methodDesc: ()Z
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanFalseReturnValsMutator
       indexes: [6]
       status: TIMED_OUT
-      coveringTestClasses: [org.jwcarman.substrate.postgresql.notifier.PostgresNotifierSpiIT,
-        org.jwcarman.substrate.postgresql.notifier.PostgresNotifierSpiPooledConnectionIT,
+      coveringTestClasses: [org.jwcarman.substrate.postgresql.journal.PostgresJournalSubscriberContractIT,
+        org.jwcarman.substrate.postgresql.notifier.PostgresNotifierSpiIT, org.jwcarman.substrate.postgresql.notifier.PostgresNotifierSpiPooledConnectionIT,
         org.jwcarman.substrate.postgresql.notifier.PostgresNotifierSpiTest]
-    - line: 134
+    - line: 148
       method: isListening
       methodDesc: ()Z
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanTrueReturnValsMutator
@@ -1154,26 +1793,28 @@ files:
       status: KILLED
       killingTest: org.jwcarman.substrate.postgresql.notifier.PostgresNotifierSpiTest.[engine:junit-jupiter]/[class:org.jwcarman.substrate.postgresql.notifier.PostgresNotifierSpiTest]/[method:isListeningReturnsFalseBeforeStart()]
       killingTestClass: org.jwcarman.substrate.postgresql.notifier.PostgresNotifierSpiTest
-      coveringTestClasses: [org.jwcarman.substrate.postgresql.notifier.PostgresNotifierSpiIT,
-        org.jwcarman.substrate.postgresql.notifier.PostgresNotifierSpiPooledConnectionIT,
+      coveringTestClasses: [org.jwcarman.substrate.postgresql.journal.PostgresJournalSubscriberContractIT,
+        org.jwcarman.substrate.postgresql.notifier.PostgresNotifierSpiIT, org.jwcarman.substrate.postgresql.notifier.PostgresNotifierSpiPooledConnectionIT,
         org.jwcarman.substrate.postgresql.notifier.PostgresNotifierSpiTest]
-    - line: 138
+    - line: 152
       method: listenLoop
       methodDesc: ()V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
       indexes: [7]
       status: TIMED_OUT
-      coveringTestClasses: [org.jwcarman.substrate.postgresql.notifier.PostgresNotifierAutoConfigurationTest,
+      coveringTestClasses: [org.jwcarman.substrate.postgresql.journal.PostgresJournalSubscriberContractIT,
+        org.jwcarman.substrate.postgresql.journal.PostgresJournalTransactionIT, org.jwcarman.substrate.postgresql.notifier.PostgresNotifierAutoConfigurationTest,
         org.jwcarman.substrate.postgresql.notifier.PostgresNotifierSpiIT, org.jwcarman.substrate.postgresql.notifier.PostgresNotifierSpiPooledConnectionIT]
-    - line: 138
+    - line: 152
       method: listenLoop
       methodDesc: ()V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
       indexes: [7]
       status: TIMED_OUT
-      coveringTestClasses: [org.jwcarman.substrate.postgresql.notifier.PostgresNotifierAutoConfigurationTest,
+      coveringTestClasses: [org.jwcarman.substrate.postgresql.journal.PostgresJournalSubscriberContractIT,
+        org.jwcarman.substrate.postgresql.journal.PostgresJournalTransactionIT, org.jwcarman.substrate.postgresql.notifier.PostgresNotifierAutoConfigurationTest,
         org.jwcarman.substrate.postgresql.notifier.PostgresNotifierSpiIT, org.jwcarman.substrate.postgresql.notifier.PostgresNotifierSpiPooledConnectionIT]
-    - line: 142
+    - line: 156
       method: listenLoop
       methodDesc: ()V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
@@ -1181,33 +1822,33 @@ files:
       status: KILLED
       killingTest: org.jwcarman.substrate.postgresql.notifier.PostgresNotifierSpiIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.postgresql.notifier.PostgresNotifierSpiIT]/[method:reconnectsAfterConnectionLoss()]
       killingTestClass: org.jwcarman.substrate.postgresql.notifier.PostgresNotifierSpiIT
-      coveringTestClasses: [org.jwcarman.substrate.postgresql.notifier.PostgresNotifierSpiIT,
-        org.jwcarman.substrate.postgresql.notifier.PostgresNotifierSpiPooledConnectionIT]
-    - line: 143
+      coveringTestClasses: [org.jwcarman.substrate.postgresql.journal.PostgresJournalSubscriberContractIT,
+        org.jwcarman.substrate.postgresql.notifier.PostgresNotifierSpiIT, org.jwcarman.substrate.postgresql.notifier.PostgresNotifierSpiPooledConnectionIT]
+    - line: 157
       method: listenLoop
       methodDesc: ()V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
       indexes: [28]
       status: SURVIVED
-      coveringTestClasses: [org.jwcarman.substrate.postgresql.notifier.PostgresNotifierSpiIT,
-        org.jwcarman.substrate.postgresql.notifier.PostgresNotifierSpiPooledConnectionIT]
-    - line: 153
+      coveringTestClasses: [org.jwcarman.substrate.postgresql.journal.PostgresJournalSubscriberContractIT,
+        org.jwcarman.substrate.postgresql.notifier.PostgresNotifierSpiIT, org.jwcarman.substrate.postgresql.notifier.PostgresNotifierSpiPooledConnectionIT]
+    - line: 167
       method: listenLoop
       methodDesc: ()V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
       indexes: [90]
       status: TIMED_OUT
-      coveringTestClasses: [org.jwcarman.substrate.postgresql.notifier.PostgresNotifierSpiIT,
-        org.jwcarman.substrate.postgresql.notifier.PostgresNotifierSpiPooledConnectionIT]
-    - line: 155
+      coveringTestClasses: [org.jwcarman.substrate.postgresql.journal.PostgresJournalSubscriberContractIT,
+        org.jwcarman.substrate.postgresql.notifier.PostgresNotifierSpiIT, org.jwcarman.substrate.postgresql.notifier.PostgresNotifierSpiPooledConnectionIT]
+    - line: 169
       method: listenLoop
       methodDesc: ()V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
       indexes: [95]
       status: TIMED_OUT
-      coveringTestClasses: [org.jwcarman.substrate.postgresql.notifier.PostgresNotifierSpiIT,
-        org.jwcarman.substrate.postgresql.notifier.PostgresNotifierSpiPooledConnectionIT]
-    - line: 157
+      coveringTestClasses: [org.jwcarman.substrate.postgresql.journal.PostgresJournalSubscriberContractIT,
+        org.jwcarman.substrate.postgresql.notifier.PostgresNotifierSpiIT, org.jwcarman.substrate.postgresql.notifier.PostgresNotifierSpiPooledConnectionIT]
+    - line: 171
       method: listenLoop
       methodDesc: ()V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
@@ -1215,7 +1856,7 @@ files:
       status: SURVIVED
       coveringTestClasses: [org.jwcarman.substrate.postgresql.notifier.PostgresNotifierAutoConfigurationTest,
         org.jwcarman.substrate.postgresql.notifier.PostgresNotifierSpiIT, org.jwcarman.substrate.postgresql.notifier.PostgresNotifierSpiPooledConnectionIT]
-    - line: 157
+    - line: 171
       method: listenLoop
       methodDesc: ()V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
@@ -1223,39 +1864,43 @@ files:
       status: SURVIVED
       coveringTestClasses: [org.jwcarman.substrate.postgresql.notifier.PostgresNotifierAutoConfigurationTest,
         org.jwcarman.substrate.postgresql.notifier.PostgresNotifierSpiIT, org.jwcarman.substrate.postgresql.notifier.PostgresNotifierSpiPooledConnectionIT]
-    - line: 161
+    - line: 175
       method: listenLoop
       methodDesc: ()V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
       indexes: [161, 101, 138]
       status: TIMED_OUT
-      coveringTestClasses: [org.jwcarman.substrate.postgresql.notifier.PostgresNotifierAutoConfigurationTest,
+      coveringTestClasses: [org.jwcarman.substrate.postgresql.journal.PostgresJournalTransactionIT,
+        org.jwcarman.substrate.postgresql.notifier.PostgresNotifierAutoConfigurationTest,
         org.jwcarman.substrate.postgresql.notifier.PostgresNotifierSpiIT, org.jwcarman.substrate.postgresql.notifier.PostgresNotifierSpiPooledConnectionIT]
-    - line: 162
+    - line: 176
       method: listenLoop
       methodDesc: ()V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
       indexes: [144, 167, 107]
       status: SURVIVED
-      coveringTestClasses: [org.jwcarman.substrate.postgresql.notifier.PostgresNotifierAutoConfigurationTest,
+      coveringTestClasses: [org.jwcarman.substrate.postgresql.journal.PostgresJournalTransactionIT,
+        org.jwcarman.substrate.postgresql.notifier.PostgresNotifierAutoConfigurationTest,
         org.jwcarman.substrate.postgresql.notifier.PostgresNotifierSpiIT, org.jwcarman.substrate.postgresql.notifier.PostgresNotifierSpiPooledConnectionIT]
-    - line: 163
+    - line: 177
       method: listenLoop
       methodDesc: ()V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
       indexes: [112, 149, 172]
       status: TIMED_OUT
-      coveringTestClasses: [org.jwcarman.substrate.postgresql.notifier.PostgresNotifierAutoConfigurationTest,
+      coveringTestClasses: [org.jwcarman.substrate.postgresql.journal.PostgresJournalTransactionIT,
+        org.jwcarman.substrate.postgresql.notifier.PostgresNotifierAutoConfigurationTest,
         org.jwcarman.substrate.postgresql.notifier.PostgresNotifierSpiIT, org.jwcarman.substrate.postgresql.notifier.PostgresNotifierSpiPooledConnectionIT]
-    - line: 165
+    - line: 179
       method: listenLoop
       methodDesc: ()V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
       indexes: [183]
       status: TIMED_OUT
-      coveringTestClasses: [org.jwcarman.substrate.postgresql.notifier.PostgresNotifierAutoConfigurationTest,
+      coveringTestClasses: [org.jwcarman.substrate.postgresql.journal.PostgresJournalTransactionIT,
+        org.jwcarman.substrate.postgresql.notifier.PostgresNotifierAutoConfigurationTest,
         org.jwcarman.substrate.postgresql.notifier.PostgresNotifierSpiIT, org.jwcarman.substrate.postgresql.notifier.PostgresNotifierSpiPooledConnectionIT]
-    - line: 165
+    - line: 179
       method: listenLoop
       methodDesc: ()V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
@@ -1263,9 +1908,10 @@ files:
       status: KILLED
       killingTest: org.jwcarman.substrate.postgresql.notifier.PostgresNotifierSpiPooledConnectionIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.postgresql.notifier.PostgresNotifierSpiPooledConnectionIT]/[nested-class:Stop]/[method:returns_within_one_short_poll_even_when_a_poll_has_just_begun()]
       killingTestClass: org.jwcarman.substrate.postgresql.notifier.PostgresNotifierSpiPooledConnectionIT
-      coveringTestClasses: [org.jwcarman.substrate.postgresql.notifier.PostgresNotifierAutoConfigurationTest,
+      coveringTestClasses: [org.jwcarman.substrate.postgresql.journal.PostgresJournalTransactionIT,
+        org.jwcarman.substrate.postgresql.notifier.PostgresNotifierAutoConfigurationTest,
         org.jwcarman.substrate.postgresql.notifier.PostgresNotifierSpiIT, org.jwcarman.substrate.postgresql.notifier.PostgresNotifierSpiPooledConnectionIT]
-    - line: 166
+    - line: 180
       method: listenLoop
       methodDesc: ()V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
@@ -1273,15 +1919,16 @@ files:
       status: TIMED_OUT
       coveringTestClasses: [org.jwcarman.substrate.postgresql.notifier.PostgresNotifierSpiIT,
         org.jwcarman.substrate.postgresql.notifier.PostgresNotifierSpiPooledConnectionIT]
-    - line: 172
+    - line: 186
       method: pollNotifications
       methodDesc: (Lorg/postgresql/PGConnection;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
       indexes: [7]
       status: TIMED_OUT
-      coveringTestClasses: [org.jwcarman.substrate.postgresql.notifier.PostgresNotifierSpiIT,
+      coveringTestClasses: [org.jwcarman.substrate.postgresql.journal.PostgresJournalSubscriberContractIT,
+        org.jwcarman.substrate.postgresql.journal.PostgresJournalTransactionIT, org.jwcarman.substrate.postgresql.notifier.PostgresNotifierSpiIT,
         org.jwcarman.substrate.postgresql.notifier.PostgresNotifierSpiPooledConnectionIT]
-    - line: 172
+    - line: 186
       method: pollNotifications
       methodDesc: (Lorg/postgresql/PGConnection;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
@@ -1289,33 +1936,34 @@ files:
       status: KILLED
       killingTest: org.jwcarman.substrate.postgresql.notifier.PostgresNotifierSpiPooledConnectionIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.postgresql.notifier.PostgresNotifierSpiPooledConnectionIT]/[nested-class:Stop]/[method:returns_within_one_short_poll_even_when_a_poll_has_just_begun()]
       killingTestClass: org.jwcarman.substrate.postgresql.notifier.PostgresNotifierSpiPooledConnectionIT
-      coveringTestClasses: [org.jwcarman.substrate.postgresql.notifier.PostgresNotifierSpiIT,
+      coveringTestClasses: [org.jwcarman.substrate.postgresql.journal.PostgresJournalSubscriberContractIT,
+        org.jwcarman.substrate.postgresql.journal.PostgresJournalTransactionIT, org.jwcarman.substrate.postgresql.notifier.PostgresNotifierSpiIT,
         org.jwcarman.substrate.postgresql.notifier.PostgresNotifierSpiPooledConnectionIT]
-    - line: 174
+    - line: 188
       method: pollNotifications
       methodDesc: (Lorg/postgresql/PGConnection;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
       indexes: [17]
       status: TIMED_OUT
-      coveringTestClasses: [org.jwcarman.substrate.postgresql.notifier.PostgresNotifierSpiIT,
-        org.jwcarman.substrate.postgresql.notifier.PostgresNotifierSpiPooledConnectionIT]
-    - line: 174
+      coveringTestClasses: [org.jwcarman.substrate.postgresql.journal.PostgresJournalSubscriberContractIT,
+        org.jwcarman.substrate.postgresql.notifier.PostgresNotifierSpiIT, org.jwcarman.substrate.postgresql.notifier.PostgresNotifierSpiPooledConnectionIT]
+    - line: 188
       method: pollNotifications
       methodDesc: (Lorg/postgresql/PGConnection;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
       indexes: [17]
       status: SURVIVED
-      coveringTestClasses: [org.jwcarman.substrate.postgresql.notifier.PostgresNotifierSpiIT,
-        org.jwcarman.substrate.postgresql.notifier.PostgresNotifierSpiPooledConnectionIT]
-    - line: 176
+      coveringTestClasses: [org.jwcarman.substrate.postgresql.journal.PostgresJournalSubscriberContractIT,
+        org.jwcarman.substrate.postgresql.notifier.PostgresNotifierSpiIT, org.jwcarman.substrate.postgresql.notifier.PostgresNotifierSpiPooledConnectionIT]
+    - line: 190
       method: pollNotifications
       methodDesc: (Lorg/postgresql/PGConnection;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
       indexes: [41]
       status: TIMED_OUT
-      coveringTestClasses: [org.jwcarman.substrate.postgresql.notifier.PostgresNotifierSpiIT,
-        org.jwcarman.substrate.postgresql.notifier.PostgresNotifierSpiPooledConnectionIT]
-    - line: 191
+      coveringTestClasses: [org.jwcarman.substrate.postgresql.journal.PostgresJournalSubscriberContractIT,
+        org.jwcarman.substrate.postgresql.notifier.PostgresNotifierSpiIT, org.jwcarman.substrate.postgresql.notifier.PostgresNotifierSpiPooledConnectionIT]
+    - line: 205
       method: dispatchNotification
       methodDesc: (Ljava/lang/String;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
@@ -1323,26 +1971,29 @@ files:
       status: KILLED
       killingTest: org.jwcarman.substrate.postgresql.notifier.PostgresNotifierSpiTest.[engine:junit-jupiter]/[class:org.jwcarman.substrate.postgresql.notifier.PostgresNotifierSpiTest]/[method:subscribeReturnsCancellerThatRemovesHandler()]
       killingTestClass: org.jwcarman.substrate.postgresql.notifier.PostgresNotifierSpiTest
-      coveringTestClasses: [org.jwcarman.substrate.postgresql.notifier.PostgresNotifierSpiIT,
+      coveringTestClasses: [org.jwcarman.substrate.postgresql.journal.PostgresJournalSubscriberContractIT,
+        org.jwcarman.substrate.postgresql.journal.PostgresJournalTransactionIT, org.jwcarman.substrate.postgresql.notifier.PostgresNotifierSpiIT,
         org.jwcarman.substrate.postgresql.notifier.PostgresNotifierSpiPooledConnectionIT,
         org.jwcarman.substrate.postgresql.notifier.PostgresNotifierSpiTest]
-    - line: 203
+    - line: 217
       method: releaseListenConnection
       methodDesc: (Ljava/sql/Connection;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
       indexes: [4]
       status: SURVIVED
-      coveringTestClasses: [org.jwcarman.substrate.postgresql.notifier.PostgresNotifierAutoConfigurationTest,
+      coveringTestClasses: [org.jwcarman.substrate.postgresql.journal.PostgresJournalTransactionIT,
+        org.jwcarman.substrate.postgresql.notifier.PostgresNotifierAutoConfigurationTest,
         org.jwcarman.substrate.postgresql.notifier.PostgresNotifierSpiIT, org.jwcarman.substrate.postgresql.notifier.PostgresNotifierSpiPooledConnectionIT]
-    - line: 203
+    - line: 217
       method: releaseListenConnection
       methodDesc: (Ljava/sql/Connection;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
       indexes: [4]
       status: TIMED_OUT
-      coveringTestClasses: [org.jwcarman.substrate.postgresql.notifier.PostgresNotifierAutoConfigurationTest,
+      coveringTestClasses: [org.jwcarman.substrate.postgresql.journal.PostgresJournalTransactionIT,
+        org.jwcarman.substrate.postgresql.notifier.PostgresNotifierAutoConfigurationTest,
         org.jwcarman.substrate.postgresql.notifier.PostgresNotifierSpiIT, org.jwcarman.substrate.postgresql.notifier.PostgresNotifierSpiPooledConnectionIT]
-    - line: 210
+    - line: 224
       method: releaseListenConnection
       methodDesc: (Ljava/sql/Connection;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
@@ -1350,15 +2001,15 @@ files:
       status: SURVIVED
       coveringTestClasses: [org.jwcarman.substrate.postgresql.notifier.PostgresNotifierSpiIT,
         org.jwcarman.substrate.postgresql.notifier.PostgresNotifierSpiPooledConnectionIT]
-    - line: 212
+    - line: 226
       method: releaseListenConnection
       methodDesc: (Ljava/sql/Connection;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
       indexes: [83, 52, 73]
       status: TIMED_OUT
-      coveringTestClasses: [org.jwcarman.substrate.postgresql.notifier.PostgresNotifierSpiIT,
-        org.jwcarman.substrate.postgresql.notifier.PostgresNotifierSpiPooledConnectionIT]
-    - line: 218
+      coveringTestClasses: [org.jwcarman.substrate.postgresql.journal.PostgresJournalTransactionIT,
+        org.jwcarman.substrate.postgresql.notifier.PostgresNotifierSpiIT, org.jwcarman.substrate.postgresql.notifier.PostgresNotifierSpiPooledConnectionIT]
+    - line: 232
       method: abortQuietly
       methodDesc: (Ljava/sql/Connection;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
@@ -1366,15 +2017,15 @@ files:
       status: SURVIVED
       coveringTestClasses: [org.jwcarman.substrate.postgresql.notifier.PostgresNotifierSpiIT,
         org.jwcarman.substrate.postgresql.notifier.PostgresNotifierSpiPooledConnectionIT]
-    - line: 226
+    - line: 240
       method: closeQuietly
       methodDesc: (Ljava/sql/Connection;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
       indexes: [4]
       status: TIMED_OUT
-      coveringTestClasses: [org.jwcarman.substrate.postgresql.notifier.PostgresNotifierSpiIT,
-        org.jwcarman.substrate.postgresql.notifier.PostgresNotifierSpiPooledConnectionIT]
-    - line: 234
+      coveringTestClasses: [org.jwcarman.substrate.postgresql.journal.PostgresJournalTransactionIT,
+        org.jwcarman.substrate.postgresql.notifier.PostgresNotifierSpiIT, org.jwcarman.substrate.postgresql.notifier.PostgresNotifierSpiPooledConnectionIT]
+    - line: 248
       method: sleepBeforeReconnect
       methodDesc: ()V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
@@ -1382,7 +2033,7 @@ files:
       status: TIMED_OUT
       coveringTestClasses: [org.jwcarman.substrate.postgresql.notifier.PostgresNotifierSpiIT,
         org.jwcarman.substrate.postgresql.notifier.PostgresNotifierSpiPooledConnectionIT]
-    - line: 236
+    - line: 250
       method: sleepBeforeReconnect
       methodDesc: ()V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
