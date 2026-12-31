@@ -15,70 +15,87 @@
  */
 package org.jwcarman.substrate.redis.journal;
 
-import io.lettuce.core.Limit;
-import io.lettuce.core.Range;
-import io.lettuce.core.StreamMessage;
-import io.lettuce.core.XAddArgs;
+import static java.util.stream.Collectors.collectingAndThen;
+import static java.util.stream.Collectors.toList;
+
 import io.lettuce.core.api.sync.RedisCommands;
-import io.lettuce.core.codec.StringCodec;
-import io.lettuce.core.output.StreamReadOutput;
-import io.lettuce.core.protocol.CommandArgs;
-import io.lettuce.core.protocol.CommandKeyword;
-import io.lettuce.core.protocol.CommandType;
 import java.time.Duration;
 import java.time.Instant;
+import java.util.ArrayList;
 import java.util.Base64;
 import java.util.Comparator;
-import java.util.LinkedHashMap;
 import java.util.List;
-import java.util.Map;
 import java.util.Optional;
+import java.util.UUID;
 import org.jwcarman.substrate.core.journal.AbstractJournalSpi;
 import org.jwcarman.substrate.core.journal.JournalIdOrder;
 import org.jwcarman.substrate.core.journal.JournalRef;
 import org.jwcarman.substrate.core.journal.RawJournalEntry;
+import org.jwcarman.substrate.journal.JournalAlreadyExistsException;
+import org.jwcarman.substrate.journal.JournalCompletedException;
+import org.jwcarman.substrate.journal.JournalExpiredException;
 
+/**
+ * Journals in Redis. Each has two keys, a hash that is its record and a stream of its entries, and
+ * both expire with the journal. Every operation is one script, so that nothing can come between
+ * looking at the record and what is done then. Entries carry their own expiry, which reads go by.
+ */
 public class RedisJournalSpi extends AbstractJournalSpi {
 
-  private static final int READ_BATCH_SIZE = 100;
-  private static final String FIELD_DATA = "data";
-  private static final String FIELD_TIMESTAMP = "timestamp";
-  private static final String COMPLETED_SUFFIX = ":completed";
+  /** How many entries one script reads at most, since nothing else runs in the meantime. */
+  private static final int PAGE = 100;
 
   private final RedisCommands<String, String> commands;
   private final long maxLen;
-  private final Duration defaultTtl;
 
-  public RedisJournalSpi(
-      RedisCommands<String, String> commands, String prefix, long maxLen, Duration defaultTtl) {
+  /**
+   * Creates the backend.
+   *
+   * @param commands runs commands on one Redis server
+   * @param prefix what the keys of journals begin with
+   * @param maxLen about how many entries a journal keeps; the oldest go first
+   */
+  public RedisJournalSpi(RedisCommands<String, String> commands, String prefix, long maxLen) {
     super(prefix);
     this.commands = commands;
     this.maxLen = maxLen;
-    this.defaultTtl = defaultTtl;
   }
 
-  /** Does nothing: a journal exists from its first entry. */
   @Override
   public JournalRef create(String key, Duration inactivityTtl) {
-    return JournalRef.untold(key);
+    JournalRef journal = new JournalRef(key, UUID.randomUUID().toString());
+    create(journal, inactivityTtl);
+    return journal;
+  }
+
+  void create(JournalRef journal, Duration inactivityTtl) {
+    Object status = run(RedisJournalScripts.CREATE, journal, millisOf(inactivityTtl)).getFirst();
+    if (RedisJournalScripts.TAKEN.equals(status)) {
+      throw new JournalAlreadyExistsException(journal.key());
+    }
   }
 
   @Override
-  public String append(JournalRef journal, byte[] data, Duration ttl) {
-    String key = journal.key();
-    Map<String, String> body = new LinkedHashMap<>();
-    body.put(FIELD_DATA, Base64.getEncoder().encodeToString(data));
-    body.put(FIELD_TIMESTAMP, Instant.now().toString());
+  public Optional<JournalRef> find(String key) {
+    List<Object> result = run(RedisJournalScripts.FIND, JournalRef.untold(key));
+    return RedisJournalScripts.GONE.equals(result.getFirst())
+        ? Optional.empty()
+        : Optional.of(new JournalRef(key, (String) result.get(1)));
+  }
 
-    XAddArgs args = new XAddArgs().maxlen(maxLen).approximateTrimming();
-    String entryId = commands.xadd(key, args, body);
-
-    Duration effectiveTtl = ttl != null ? ttl : defaultTtl;
-    if (effectiveTtl != null && !effectiveTtl.isZero()) {
-      commands.expire(key, effectiveTtl.toSeconds());
+  @Override
+  public String append(JournalRef journal, byte[] data, Duration entryTtl) {
+    List<Object> result =
+        runOnLive(
+            RedisJournalScripts.APPEND,
+            journal,
+            Base64.getEncoder().encodeToString(data),
+            millisOf(entryTtl),
+            Long.toString(maxLen));
+    if (RedisJournalScripts.COMPLETED.equals(result.getFirst())) {
+      throw new JournalCompletedException(journal.key());
     }
-
-    return entryId;
+    return (String) result.get(1);
   }
 
   @Override
@@ -88,76 +105,107 @@ public class RedisJournalSpi extends AbstractJournalSpi {
 
   @Override
   public List<RawJournalEntry> readAfter(JournalRef journal, String afterId) {
-    String key = journal.key();
-    List<StreamMessage<String, String>> messages = xread(key, afterId);
-    if (messages == null || messages.isEmpty()) {
-      return List.of();
+    String position = afterId;
+    while (true) {
+      Page page = read(RedisJournalScripts.READ_AFTER, journal, position, PAGE);
+      List<RawJournalEntry> living = page.living(journal.key());
+      if (!living.isEmpty() || page.entries().isEmpty()) {
+        return living;
+      }
+      position = page.lastId();
     }
-    return messages.stream().map(msg -> toJournalEntry(key, msg)).toList();
   }
 
   @Override
   public List<RawJournalEntry> readLast(JournalRef journal, int count) {
-    String key = journal.key();
-    List<StreamMessage<String, String>> messages =
-        commands.xrevrange(key, Range.unbounded(), Limit.create(0, count));
-    return messages.reversed().stream().map(msg -> toJournalEntry(key, msg)).toList();
-  }
-
-  @Override
-  public void complete(JournalRef journal, Duration retentionTtl) {
-    String key = journal.key();
-    commands.set(key + COMPLETED_SUFFIX, "true");
-    if (retentionTtl != null && !retentionTtl.isZero()) {
-      commands.expire(key + COMPLETED_SUFFIX, retentionTtl.toSeconds());
-      commands.expire(key, retentionTtl.toSeconds());
+    List<RawJournalEntry> backwards = new ArrayList<>();
+    String end = "+";
+    int size = Math.clamp(count, 1, PAGE);
+    while (true) {
+      Page page = read(RedisJournalScripts.READ_BACKWARDS, journal, end, size);
+      backwards.addAll(page.living(journal.key()));
+      if (backwards.size() >= count || page.entries().isEmpty()) {
+        return backwards.stream().limit(count).collect(collectingAndThen(toList(), List::reversed));
+      }
+      end = "(" + page.lastId();
+      size = PAGE;
     }
   }
 
   @Override
+  public void complete(JournalRef journal, Duration retentionTtl) {
+    runOnLive(RedisJournalScripts.COMPLETE, journal, millisOf(retentionTtl));
+  }
+
+  @Override
   public boolean isComplete(JournalRef journal) {
-    String key = journal.key();
-    return commands.get(key + COMPLETED_SUFFIX) != null;
+    return RedisJournalScripts.COMPLETED.equals(
+        runOnLive(RedisJournalScripts.IS_COMPLETE, journal).getFirst());
   }
 
   @Override
   public boolean delete(JournalRef journal) {
-    String key = journal.key();
-    commands.del(key, key + COMPLETED_SUFFIX);
-    return true;
+    return RedisJournalScripts.OK.equals(run(RedisJournalScripts.DELETE, journal).getFirst());
   }
 
-  @Override
-  public Optional<JournalRef> find(String key) {
-    return exists(key) ? Optional.of(JournalRef.untold(key)) : Optional.empty();
+  private Page read(RedisScript script, JournalRef journal, String position, int count) {
+    List<Object> result = runOnLive(script, journal, position, Integer.toString(count));
+    return new Page(
+        Long.parseLong((String) result.get(1)),
+        ((List<?>) result.get(2)).stream().map(StoredEntry::of).toList());
   }
 
-  private boolean exists(String key) {
-    return commands.exists(key) > 0;
+  private List<Object> runOnLive(RedisScript script, JournalRef journal, String... arguments) {
+    List<Object> result = run(script, journal, arguments);
+    if (RedisJournalScripts.GONE.equals(result.getFirst())) {
+      throw new JournalExpiredException(journal.key());
+    }
+    return result;
   }
 
-  /**
-   * Reads up to {@value #READ_BATCH_SIZE} entries of one stream after {@code afterId}. Lettuce's
-   * own {@code xread} takes its streams as generic varargs, which cannot be called without an
-   * unchecked array creation, so this sends the same command through {@code dispatch}.
-   */
-  private List<StreamMessage<String, String>> xread(String key, String afterId) {
-    CommandArgs<String, String> args =
-        new CommandArgs<>(StringCodec.UTF8)
-            .add(CommandKeyword.COUNT)
-            .add(READ_BATCH_SIZE)
-            .add("STREAMS")
-            .addKey(key)
-            .add(afterId);
-    return commands.dispatch(CommandType.XREAD, new StreamReadOutput<>(StringCodec.UTF8), args);
+  private List<Object> run(RedisScript script, JournalRef journal, String... arguments) {
+    String[] all = new String[arguments.length + 1];
+    all[0] = journal.token();
+    System.arraycopy(arguments, 0, all, 1, arguments.length);
+    // Redis Cluster puts keys with the same text in braces on one node, as a script needs them.
+    String tag = "{" + journal.key() + "}";
+    return script.run(commands, List.of(tag + ":record", tag + ":entries"), all);
   }
 
-  private RawJournalEntry toJournalEntry(String key, StreamMessage<String, String> message) {
-    Map<String, String> body = message.getBody();
-    String encodedData = body.get(FIELD_DATA);
-    byte[] data = encodedData != null ? Base64.getDecoder().decode(encodedData) : new byte[0];
-    String timestampStr = body.get(FIELD_TIMESTAMP);
-    Instant timestamp = timestampStr != null ? Instant.parse(timestampStr) : Instant.now();
-    return new RawJournalEntry(message.getId(), key, data, timestamp);
+  /** A TTL in milliseconds, of which a very short one is still one. Zero means none. */
+  private static String millisOf(Duration ttl) {
+    return Long.toString(ttl.isZero() ? 0 : Math.max(1, ttl.toMillis()));
+  }
+
+  /** What one script read, and when by the clock of Redis. */
+  private record Page(long now, List<StoredEntry> entries) {
+
+    String lastId() {
+      return entries.getLast().id();
+    }
+
+    List<RawJournalEntry> living(String key) {
+      return entries.stream()
+          .filter(entry -> entry.expires().isEmpty() || Long.parseLong(entry.expires()) > now)
+          .map(entry -> entry.toRaw(key))
+          .toList();
+    }
+  }
+
+  private record StoredEntry(String id, String data, String expires) {
+
+    /** From an ID, and a list of names and values as {@code append} wrote them. */
+    static StoredEntry of(Object reply) {
+      List<?> entry = (List<?>) reply;
+      List<?> fields = (List<?>) entry.get(1);
+      return new StoredEntry(
+          (String) entry.getFirst(), (String) fields.get(1), (String) fields.get(3));
+    }
+
+    /** The ID begins with the time of the append. */
+    RawJournalEntry toRaw(String key) {
+      Instant appended = Instant.ofEpochMilli(Long.parseLong(id.substring(0, id.indexOf('-'))));
+      return new RawJournalEntry(id, key, Base64.getDecoder().decode(data), appended);
+    }
   }
 }
