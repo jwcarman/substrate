@@ -79,6 +79,11 @@ occur between minor versions. The 1.0.0 release will mark API stability.
 
 ### Fixed
 
+- `substrate-rabbitmq`: after its connection to RabbitMQ dropped, a node never
+  received another notification until it restarted. It now declares its queue
+  again when it reconnects. The queue is named after the exchange with a random
+  suffix instead of by the broker, so a RabbitMQ user limited to `amq.gen-*`
+  queue names needs permission for `substrate-notify.*`.
 - Cancelling a callback subscription interrupted the callback that was running,
   and `onCancelled` was then never called. The callback now finishes
   uninterrupted and `onCancelled` follows. Code that relied on the interrupt to

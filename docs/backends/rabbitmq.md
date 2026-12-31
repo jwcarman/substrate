@@ -24,8 +24,10 @@ RabbitMQ 4 is what Substrate's tests run against.
 ## The notifier
 
 The notifier declares a durable fanout exchange, `substrate-notify`. Each node declares its own
-server-named, exclusive, auto-delete queue bound to it, so every node receives every notification,
-and a node's queue disappears when it disconnects.
+exclusive queue bound to it, named after the exchange with a random suffix, so every node receives
+every notification. A node's queue disappears when it disconnects and is declared again when it
+reconnects; notifications sent in between are missed, and subscriptions catch up on their next
+re-read.
 
 The Journal needs the `Environment` bean described above, and the stream client is always on the
 classpath, so without that bean the application fails to start. To use only the notifier, switch
