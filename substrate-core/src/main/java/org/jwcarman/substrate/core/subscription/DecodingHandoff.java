@@ -76,7 +76,9 @@ public final class DecodingHandoff<S, T> implements Handoff<T> {
     try {
       return new NextResult.Value<>(decode.apply(state));
     } catch (RuntimeException e) {
-      log.warn("A value could not be decoded; its subscription ends", e);
+      // Without the exception: codecs quote what they can't read. The subscriber gets all of it.
+      log.warn(
+          "A value could not be decoded (" + e.getClass().getName() + "); its subscription ends");
       failure = new NextResult.Errored<>(e);
       leave.run();
       raw.error(e);

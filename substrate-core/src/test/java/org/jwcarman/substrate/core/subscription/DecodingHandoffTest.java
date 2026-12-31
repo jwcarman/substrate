@@ -30,12 +30,16 @@ import java.util.stream.Stream;
 import org.junit.jupiter.api.DisplayNameGeneration;
 import org.junit.jupiter.api.DisplayNameGenerator.ReplaceUnderscores;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.Arguments;
 import org.junit.jupiter.params.provider.MethodSource;
 import org.jwcarman.substrate.NextResult;
+import org.springframework.boot.test.system.CapturedOutput;
+import org.springframework.boot.test.system.OutputCaptureExtension;
 
 @DisplayNameGeneration(ReplaceUnderscores.class)
+@ExtendWith(OutputCaptureExtension.class)
 class DecodingHandoffTest {
 
   private static final Duration SOON = Duration.ofSeconds(10);
@@ -78,6 +82,16 @@ class DecodingHandoffTest {
     raw.deliver(8);
     assertThat(handoff.poll(SOON)).isEqualTo(new NextResult.Errored<>(cause));
     assertThat(left).hasValue(1);
+  }
+
+  @Test
+  void a_failed_decoding_is_logged_without_what_the_value_was(CapturedOutput output) {
+    var handoff = failing(new IllegalStateException("unexpected token 'secret'"));
+    raw.deliver(7);
+
+    handoff.poll(SOON);
+
+    assertThat(output).contains("IllegalStateException").doesNotContain("secret");
   }
 
   @Test

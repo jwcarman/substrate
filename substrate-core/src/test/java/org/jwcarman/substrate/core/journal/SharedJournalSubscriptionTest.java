@@ -21,6 +21,7 @@ import static org.assertj.core.api.Assertions.assertThatIllegalArgumentException
 import static org.awaitility.Awaitility.await;
 
 import java.time.Duration;
+import java.time.temporal.ChronoUnit;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
@@ -67,6 +68,21 @@ class SharedJournalSubscriptionTest {
   @BeforeEach
   void create_the_journal() {
     spi.create(KEY, TTL);
+  }
+
+  @Test
+  void accepts_times_too_long_to_count_in_nanoseconds() {
+    var forever = ChronoUnit.FOREVER.getDuration();
+    var journal = journal(new JournalReaders(spi, notifier, forever, forever));
+    var subscription = journal.subscribe();
+    pause(POLL);
+    int before = spi.reads.get();
+    pause(POLL.multipliedBy(5));
+    assertThat(spi.reads).hasValue(before);
+
+    journal.append("one", TTL);
+
+    assertThat(subscription.next(SOON)).isInstanceOf(NextResult.Value.class);
   }
 
   @Test

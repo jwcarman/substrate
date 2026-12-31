@@ -62,7 +62,8 @@ public class DefaultMailboxFactory implements MailboxFactory {
   }
 
   /**
-   * Creates a factory that hands out mailbox handles over the given backend.
+   * Creates a factory that hands out mailbox handles over the given backend, whose subscriptions
+   * end with an error once reads have failed for {@link ReaderTimings#DEFAULT_ERROR_AFTER}.
    *
    * @param mailboxSpi the backend implementation
    * @param codecFactory supplies per-type codecs
@@ -81,10 +82,49 @@ public class DefaultMailboxFactory implements MailboxFactory {
       Duration maxTtl,
       Duration pollInterval,
       ShutdownCoordinator shutdownCoordinator) {
+    this(
+        mailboxSpi,
+        codecFactory,
+        transformer,
+        notifier,
+        maxTtl,
+        pollInterval,
+        ReaderTimings.DEFAULT_ERROR_AFTER,
+        shutdownCoordinator);
+  }
+
+  /**
+   * Creates a factory that hands out mailbox handles over the given backend.
+   *
+   * @param mailboxSpi the backend implementation
+   * @param codecFactory supplies per-type codecs
+   * @param transformer applied to payload bytes on the way to and from the backend
+   * @param notifier announces changes to subscribers
+   * @param maxTtl the TTL ceiling callers may request
+   * @param pollInterval how long an idle subscription waits before it reads the backend again
+   *     without having been notified
+   * @param errorAfter how long the backend's reads may keep failing before subscriptions end with
+   *     an error; zero ends them at the first failure
+   * @param shutdownCoordinator cancels this factory's subscriptions at context shutdown
+   */
+  public DefaultMailboxFactory(
+      MailboxSpi mailboxSpi,
+      CodecFactory codecFactory,
+      PayloadTransformer transformer,
+      Notifier notifier,
+      Duration maxTtl,
+      Duration pollInterval,
+      Duration errorAfter,
+      ShutdownCoordinator shutdownCoordinator) {
     this.codecFactory = codecFactory;
     this.maxTtl = maxTtl;
     this.context =
-        new MailboxContext(mailboxSpi, transformer, notifier, pollInterval, shutdownCoordinator);
+        new MailboxContext(
+            mailboxSpi,
+            transformer,
+            notifier,
+            MailboxContext.readers(mailboxSpi, notifier, pollInterval, errorAfter),
+            shutdownCoordinator);
   }
 
   @Override

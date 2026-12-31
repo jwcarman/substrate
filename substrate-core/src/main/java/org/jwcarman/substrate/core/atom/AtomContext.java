@@ -18,7 +18,9 @@ package org.jwcarman.substrate.core.atom;
 import java.time.Duration;
 import org.jwcarman.substrate.core.lifecycle.ShutdownCoordinator;
 import org.jwcarman.substrate.core.notifier.Notifier;
+import org.jwcarman.substrate.core.subscription.Observed;
 import org.jwcarman.substrate.core.subscription.ReaderTimings;
+import org.jwcarman.substrate.core.subscription.StateReaders;
 import org.jwcarman.substrate.core.transform.PayloadTransformer;
 import org.jwcarman.substrate.core.ttl.TtlBounds;
 
@@ -31,8 +33,7 @@ import org.jwcarman.substrate.core.ttl.TtlBounds;
  * @param transformer the payload transformer applied to value bytes on write and read
  * @param notifier the notifier used to publish and subscribe to atom events
  * @param maxTtl the maximum TTL a caller may request when setting or touching an atom
- * @param pollInterval how long an idle subscription waits before it reads the backend again without
- *     having been notified
+ * @param readers the shared readers of the atoms that have subscribers on this node
  * @param shutdownCoordinator the coordinator used to register subscription cancellers for clean
  *     shutdown
  */
@@ -41,15 +42,12 @@ public record AtomContext(
     PayloadTransformer transformer,
     Notifier notifier,
     Duration maxTtl,
-    Duration pollInterval,
+    StateReaders<RawAtom> readers,
     ShutdownCoordinator shutdownCoordinator) {
-  /** Rejects a poll interval that is not positive. */
-  public AtomContext {
-    ReaderTimings.requirePositive(pollInterval);
-  }
 
   /**
-   * Creates a context whose subscriptions poll at {@link ReaderTimings#DEFAULT_POLL_INTERVAL}.
+   * Creates a context whose readers poll at {@link ReaderTimings#DEFAULT_POLL_INTERVAL} and report
+   * a failing backend after {@link ReaderTimings#DEFAULT_ERROR_AFTER}.
    *
    * @param spi the atom SPI used for backend operations
    * @param transformer the payload transformer applied to bytes on write and read
@@ -69,8 +67,36 @@ public record AtomContext(
         transformer,
         notifier,
         maxTtl,
-        ReaderTimings.DEFAULT_POLL_INTERVAL,
+        readers(
+            spi, notifier, ReaderTimings.DEFAULT_POLL_INTERVAL, ReaderTimings.DEFAULT_ERROR_AFTER),
         shutdownCoordinator);
+  }
+
+  /**
+   * Creates the registry of shared readers for a backend.
+   *
+   * @param spi the atom SPI to read
+   * @param notifier announces changes to the readers
+   * @param pollInterval how long an idle reader waits before it reads without having been notified
+   * @param errorAfter how long reads may keep failing before subscriptions end with an error; zero
+   *     ends them at the first failure
+   * @return a registry without any readers
+   */
+  public static StateReaders<RawAtom> readers(
+      AtomSpi spi, Notifier notifier, Duration pollInterval, Duration errorAfter) {
+    return new StateReaders<>(
+        "atom",
+        key -> observe(spi, key),
+        notifier::subscribeToAtom,
+        RawAtom::token,
+        pollInterval,
+        errorAfter);
+  }
+
+  private static Observed<RawAtom> observe(AtomSpi spi, String key) {
+    return spi.read(key)
+        .<Observed<RawAtom>>map(Observed.Current::new)
+        .orElseGet(Observed.Gone::new);
   }
 
   /**
