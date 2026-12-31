@@ -20,6 +20,7 @@ import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.LinkedHashSet;
 import java.util.List;
+import java.util.Objects;
 import java.util.Optional;
 import java.util.Set;
 import java.util.concurrent.TimeUnit;
@@ -106,6 +107,12 @@ final class JournalReader {
   private long passes;
   private long publications;
 
+  /** What {@link #publications} was before a pass that a notice led to, or -1 for other passes. */
+  private long publicationsBeforeNotice = -1;
+
+  /** Where the last read began. Used by the reader's thread only. */
+  private String lastReadFrom;
+
   JournalReader(
       String key,
       JournalSpi spi,
@@ -169,17 +176,20 @@ final class JournalReader {
 
     /**
      * Offers the position of a member that has read everything there is, for the reader to start
-     * at.
+     * at. If it started further on, with nothing read since, it moves back to this position: a
+     * member ahead of the journal must not keep the others from sharing the reader.
      *
-     * @return whether the reader now starts there; if not, it had started already
+     * @return whether the reader now starts there
      */
     boolean seed(String position) {
       Comparator<String> order = spi.idOrder().orElse(null);
       return locked(() -> {
-        if (closed || run != null) {
+        if (closed || (run != null && !run.startEarlier(position))) {
           return false;
         }
-        run = new JournalRun(position, order, timings.keepFor(), MAX_BYTES);
+        if (run == null) {
+          run = new JournalRun(position, order, timings.keepFor(), MAX_BYTES);
+        }
         noticed = true;
         work.signal();
         // Those who looked before must look again, rather than wait out their interval.
@@ -260,6 +270,11 @@ final class JournalReader {
     } finally {
       lock.unlock();
     }
+  }
+
+  /** The ID of the newest entry this reader holds, if there is one. */
+  Optional<String> newest() {
+    return locked(() -> run == null ? Optional.empty() : run.newest());
   }
 
   /** Adds a member, unless this reader has given up its key. */
@@ -360,6 +375,7 @@ final class JournalReader {
         if (run == null) {
           work.await();
         } else if (isReadDueLocked(now)) {
+          publicationsBeforeNotice = noticed ? publications : -1;
           noticed = false;
           retryNow = false;
           return true;
@@ -384,11 +400,15 @@ final class JournalReader {
   private boolean read(long pass) throws InterruptedException {
     try {
       if (readToTheEnd()) {
-        complete(pass);
-        return false;
+        return !complete(pass);
       }
       locked(() -> {
         outage.succeeded();
+        if (publications == publicationsBeforeNotice) {
+          // Something changed that isn't after the run's position. Members that read for
+          // themselves are behind it, so they have to look.
+          publishedLocked();
+        }
         readAgainIn(timings.pollInterval());
         return null;
       });
@@ -419,26 +439,48 @@ final class JournalReader {
   }
 
   private int readAndPublish() {
-    String position = locked(run::position);
-    List<RawJournalEntry> batch = JournalReads.after(spi, key, position);
-    if (!batch.isEmpty()) {
-      locked(() -> {
-        run.add(batch, System.nanoTime());
-        publishedLocked();
-        return null;
-      });
+    while (true) {
+      String position = locked(run::position);
+      List<RawJournalEntry> batch = JournalReads.after(spi, key, position);
+      boolean fits =
+          locked(() -> {
+            if (!Objects.equals(run.position(), position)) {
+              return false; // The start moved back during the read, so this may not come next.
+            }
+            if (!batch.isEmpty()) {
+              run.add(batch, System.nanoTime());
+              publishedLocked();
+            }
+            return true;
+          });
+      if (fits) {
+        lastReadFrom = position;
+        return batch.size();
+      }
     }
-    return batch.size();
   }
 
-  private void complete(long pass) {
-    close();
+  /** Ends the reader of a completed journal, unless its start has moved back since it last read. */
+  private boolean complete(long pass) {
+    boolean ends =
+        locked(() -> {
+          if (!closed && !Objects.equals(run.position(), lastReadFrom)) {
+            return false;
+          }
+          closed = true;
+          return true;
+        });
+    if (!ends) {
+      return false;
+    }
+    registry.remove(key, this);
     locked(() -> {
       completed = true;
       giveUpOnLateMembersLocked(pass);
       publishedLocked();
       return null;
     });
+    return true;
   }
 
   private void expire(long pass) throws InterruptedException {

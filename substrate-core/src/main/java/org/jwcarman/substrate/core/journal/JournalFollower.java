@@ -116,8 +116,14 @@ final class JournalFollower<T> {
         // Taken before looking, so that what is published in between ends the wait.
         long seen = member.publications();
         switch (member.look(position)) {
-          case Look.Entries(List<RawJournalEntry> entries) -> deliver(entries);
-          case Look.CaughtUp _ -> member.await(seen, UNTIL_THERE_IS_NEWS);
+          case Look.Entries(List<RawJournalEntry> entries) -> {
+            outage.succeeded();
+            deliver(entries);
+          }
+          case Look.CaughtUp _ -> {
+            outage.succeeded();
+            member.await(seen, UNTIL_THERE_IS_NEWS);
+          }
           case Look.Completed(boolean caughtUp) -> finish(caughtUp);
           case Look.Elsewhere _ -> readOn(seen);
           case Look.GivenUp _ -> joinAgain();

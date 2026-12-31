@@ -16,6 +16,7 @@
 package org.jwcarman.substrate.core.journal;
 
 import java.time.Duration;
+import java.util.Optional;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.ConcurrentMap;
 import java.util.concurrent.atomic.AtomicReference;
@@ -78,6 +79,11 @@ public final class JournalReaders {
     // Outside compute: starting subscribes to the notifier, which may take a while.
     member.reader().start();
     return member;
+  }
+
+  /** The ID of the newest entry held for the key, if there is one. */
+  Optional<String> newest(String key) {
+    return Optional.ofNullable(readers.get(key)).flatMap(JournalReader::newest);
   }
 
   void remove(String key, JournalReader reader) {

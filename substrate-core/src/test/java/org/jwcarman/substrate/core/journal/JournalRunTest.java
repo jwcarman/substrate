@@ -128,6 +128,35 @@ class JournalRunTest {
     assertThat(after(run, "7")).isEmpty();
   }
 
+  @Test
+  void only_an_empty_ordered_run_starts_earlier() {
+    var run = ordered("9");
+
+    assertThat(run.startEarlier("9")).isFalse();
+    assertThat(run.startEarlier("10")).isFalse();
+    assertThat(run.startEarlier("5")).isTrue();
+    assertThat(run.position()).isEqualTo("5");
+    assertThat(run.startEarlier(null)).isTrue();
+    assertThat(run.position()).isNull();
+    assertThat(run.startEarlier("5")).isFalse();
+
+    run.add(entries(6), 0);
+    assertThat(run.startEarlier(null)).isFalse();
+    assertThat(unordered("9").startEarlier("5")).isFalse();
+  }
+
+  @Test
+  void the_newest_entry_is_one_it_holds() {
+    var run = ordered("5");
+    assertThat(run.newest()).isEmpty();
+
+    run.add(entries(6, 7), 0);
+    assertThat(run.newest()).contains("7");
+
+    run.trim(LATER);
+    assertThat(run.newest()).isEmpty();
+  }
+
   private static JournalRun ordered(String start) {
     return new JournalRun(start, Comparator.comparingInt(Integer::parseInt), KEEP_FOR, MAX_BYTES);
   }

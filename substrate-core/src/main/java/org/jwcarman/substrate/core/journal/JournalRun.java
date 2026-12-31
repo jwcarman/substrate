@@ -58,6 +58,29 @@ final class JournalRun {
     return entries.isEmpty() ? start : entries.getLast().entry().id();
   }
 
+  /** The ID of the newest entry held, if there is one. */
+  Optional<String> newest() {
+    return entries.isEmpty() ? Optional.empty() : Optional.of(position());
+  }
+
+  /**
+   * Moves the start back to an earlier position, so that whoever is there can follow the run too.
+   * Only an empty run can do that, and only if the backend told the order of its IDs.
+   *
+   * @return whether the start moved
+   */
+  boolean startEarlier(String id) {
+    boolean earlier =
+        entries.isEmpty()
+            && order != null
+            && start != null
+            && (id == null || order.compare(id, start) < 0);
+    if (earlier) {
+      start = id;
+    }
+    return earlier;
+  }
+
   void add(List<RawJournalEntry> added, long nowNanos) {
     for (RawJournalEntry entry : added) {
       entries.addLast(new Held(entry, nowNanos));

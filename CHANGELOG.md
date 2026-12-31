@@ -61,7 +61,8 @@ occur between minor versions. The 1.0.0 release will mark API stability.
 
 - A journal subscription no longer ends with `Errored` at the first read that
   fails. Reads are tried again, and it ends once they have failed for 30
-  seconds. Set `substrate.subscription.error-after=0s` for the old behaviour.
+  seconds. With
+  `substrate.subscription.error-after=0s`, the first failure ends it, as before.
 - `subscribeAfter` throws `IllegalArgumentException` at once for an ID that
   isn't in the backend's format. The subscription used to end with `Errored`,
   or with whatever the backend made of the ID.
