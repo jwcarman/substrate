@@ -52,14 +52,16 @@ public final class DefaultBlockingSubscription<T> implements BlockingSubscriptio
   @Override
   public NextResult<T> next(Duration timeout) {
     if (Thread.currentThread().isInterrupted()) {
-      markDone();
+      cancel();
       return new NextResult.Timeout<>();
     }
 
     NextResult<T> result = handoff.poll(timeout);
 
-    if (result.isTerminal() || Thread.currentThread().isInterrupted()) {
+    if (result.isTerminal()) {
       markDone();
+    } else if (Thread.currentThread().isInterrupted()) {
+      cancel();
     }
 
     return result;
@@ -82,15 +84,11 @@ public final class DefaultBlockingSubscription<T> implements BlockingSubscriptio
     }
   }
 
-  /**
-   * Transitions the subscription to the done state and unregisters from the shutdown coordinator.
-   * Returns {@code true} on the first call that wins the transition; subsequent calls are no-ops.
-   */
   private boolean markDone() {
-    if (done.compareAndSet(false, true)) {
+    boolean first = done.compareAndSet(false, true);
+    if (first) {
       shutdownCoordinator.unregister(this);
-      return true;
     }
-    return false;
+    return first;
   }
 }

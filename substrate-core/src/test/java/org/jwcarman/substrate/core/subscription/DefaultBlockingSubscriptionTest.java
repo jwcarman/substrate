@@ -24,6 +24,9 @@ import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.concurrent.atomic.AtomicReference;
+import org.junit.jupiter.api.DisplayNameGeneration;
+import org.junit.jupiter.api.DisplayNameGenerator.ReplaceUnderscores;
+import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
 import org.jwcarman.substrate.BlockingSubscription;
 import org.jwcarman.substrate.NextResult;
@@ -284,5 +287,39 @@ class DefaultBlockingSubscriptionTest {
 
     sub.next(SHORT_TIMEOUT);
     assertThat(sub.isActive()).isTrue();
+  }
+
+  @Nested
+  @DisplayNameGeneration(ReplaceUnderscores.class)
+  class Leaving {
+
+    private final AtomicInteger cancellations = new AtomicInteger();
+    private final BoundedQueueHandoff<String> handoff = new BoundedQueueHandoff<>(10);
+    private final BlockingSubscription<String> subscription =
+        new DefaultBlockingSubscription<>(handoff, cancellations::incrementAndGet, coordinator);
+
+    @Test
+    void an_interrupted_next_stops_the_feeder() {
+      Thread.currentThread().interrupt();
+
+      subscription.next(SHORT_TIMEOUT);
+
+      assertThat(Thread.interrupted()).isTrue();
+      assertThat(cancellations).hasValue(1);
+      subscription.cancel();
+      assertThat(cancellations).hasValue(1);
+    }
+
+    @Test
+    void an_interrupt_while_next_waits_stops_the_feeder() {
+      Thread caller = Thread.ofVirtual().start(() -> subscription.next(Duration.ofMinutes(1)));
+      await().until(() -> caller.getState() == Thread.State.TIMED_WAITING);
+
+      caller.interrupt();
+
+      await()
+          .atMost(Duration.ofSeconds(5))
+          .untilAsserted(() -> assertThat(cancellations).hasValue(1));
+    }
   }
 }
