@@ -183,11 +183,6 @@ class InMemoryJournalSpiTest {
   }
 
   @Test
-  void readAfterOnNonExistentKeyReturnsEmpty() {
-    assertThat(journal.readAfter(ref(journal, "nonexistent"), "0-0")).isEmpty();
-  }
-
-  @Test
   void readLastReturnsLastNEntriesInOrder() {
     journal.create(KEY, Duration.ofHours(1));
     journal.append(ref(journal, KEY), "data1".getBytes(UTF_8), Duration.ofHours(1));
@@ -211,11 +206,6 @@ class InMemoryJournalSpiTest {
     List<RawJournalEntry> entries = journal.readLast(ref(journal, KEY), 10);
 
     assertEquals(2, entries.size());
-  }
-
-  @Test
-  void readLastOnNonExistentKeyReturnsEmpty() {
-    assertThat(journal.readLast(ref(journal, "nonexistent"), 5)).isEmpty();
   }
 
   @Test
@@ -396,17 +386,6 @@ class InMemoryJournalSpiTest {
     journal.append(ref(journal, KEY), "data1".getBytes(UTF_8), Duration.ofHours(1));
 
     assertFalse(journal.isComplete(ref(journal, KEY)));
-  }
-
-  @Test
-  void isCompleteReturnsFalseForExpiredJournal() {
-    journal.create(KEY, Duration.ofMillis(50));
-    journal.append(ref(journal, KEY), "data1".getBytes(UTF_8), Duration.ofHours(1));
-    journal.complete(ref(journal, KEY), Duration.ofMillis(50));
-
-    await()
-        .atMost(Duration.ofSeconds(2))
-        .untilAsserted(() -> assertFalse(journal.isComplete(ref(journal, KEY))));
   }
 
   @Test

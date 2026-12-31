@@ -107,6 +107,7 @@
         <module>substrate-bom</module>
         <module>substrate-api</module>
         <module>substrate-core</module>
+        <module>substrate-contract-tests</module>
         <module>substrate-redis</module>
         <module>substrate-hazelcast</module>
         <module>substrate-postgresql</module>
