@@ -196,10 +196,12 @@ classPath:
   hierarchicalHash: 1acf7001}
 - {name: org.jwcarman.substrate.core.memory.notifier.InMemoryNotifierTest, hash: 3916715982,
   hierarchicalHash: e97457ce}
-- {name: org.jwcarman.substrate.core.notifier.DefaultNotifier, hash: 3310636178, hierarchicalHash: c5544c92}
-- {name: org.jwcarman.substrate.core.notifier.DefaultNotifier$1, hash: 2057429459, hierarchicalHash: 13ff62e65}
-- {name: org.jwcarman.substrate.core.notifier.DefaultNotifierTest, hash: 2271891622,
-  hierarchicalHash: 876a50a6}
+- {name: org.jwcarman.substrate.core.notifier.DefaultNotifier, hash: 1948075818, hierarchicalHash: 741d472a}
+- {name: org.jwcarman.substrate.core.notifier.DefaultNotifier$1, hash: 2122179040, hierarchicalHash: f29b290a}
+- {name: org.jwcarman.substrate.core.notifier.DefaultNotifierTest, hash: 3548415837,
+  hierarchicalHash: d380875d}
+- {name: org.jwcarman.substrate.core.notifier.DefaultNotifierTest$When_subscriptions_end,
+  hash: 2397950987, hierarchicalHash: 1626e5b68}
 - {name: org.jwcarman.substrate.core.notifier.EventType, hash: 381034034, hierarchicalHash: 16b61e32}
 - {name: org.jwcarman.substrate.core.notifier.Notification, hash: 1700499552, hierarchicalHash: 655b9060}
 - {name: org.jwcarman.substrate.core.notifier.Notification$Changed, hash: 2963377049,
@@ -3277,7 +3279,7 @@ files:
   classes:
   - name: org.jwcarman.substrate.core.notifier.DefaultNotifier
     mutants:
-    - line: 55
+    - line: 56
       method: notifyAtomChanged
       methodDesc: (Ljava/lang/String;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
@@ -3289,7 +3291,7 @@ files:
         org.jwcarman.substrate.core.atom.DefaultAtomFactoryTest, org.jwcarman.substrate.core.atom.DefaultAtomTest,
         org.jwcarman.substrate.core.notifier.DefaultNotifierTest, org.jwcarman.substrate.core.subscription.FeederSupportTest,
         org.jwcarman.substrate.core.transform.PayloadTransformerRoundTripTest]
-    - line: 60
+    - line: 61
       method: notifyAtomDeleted
       methodDesc: (Ljava/lang/String;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
@@ -3300,7 +3302,7 @@ files:
       coveringTestClasses: [org.jwcarman.substrate.core.atom.AtomStrictConnectEndToEndTest,
         org.jwcarman.substrate.core.atom.DefaultAtomTest, org.jwcarman.substrate.core.notifier.DefaultNotifierTest,
         org.jwcarman.substrate.core.subscription.FeederSupportTest]
-    - line: 65
+    - line: 66
       method: notifyJournalChanged
       methodDesc: (Ljava/lang/String;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
@@ -3312,7 +3314,7 @@ files:
         org.jwcarman.substrate.core.journal.DefaultJournalFactoryTest, org.jwcarman.substrate.core.journal.JournalFactoryTest,
         org.jwcarman.substrate.core.journal.JournalSubscriptionTest, org.jwcarman.substrate.core.notifier.DefaultNotifierTest,
         org.jwcarman.substrate.core.transform.PayloadTransformerRoundTripTest]
-    - line: 70
+    - line: 71
       method: notifyJournalCompleted
       methodDesc: (Ljava/lang/String;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
@@ -3322,7 +3324,7 @@ files:
       killingTestClass: org.jwcarman.substrate.core.notifier.DefaultNotifierTest
       coveringTestClasses: [org.jwcarman.substrate.core.journal.JournalSubscriptionTest,
         org.jwcarman.substrate.core.notifier.DefaultNotifierTest]
-    - line: 75
+    - line: 76
       method: notifyJournalDeleted
       methodDesc: (Ljava/lang/String;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
@@ -3332,7 +3334,7 @@ files:
       killingTestClass: org.jwcarman.substrate.core.notifier.DefaultNotifierTest
       coveringTestClasses: [org.jwcarman.substrate.core.journal.JournalStrictConnectEndToEndTest,
         org.jwcarman.substrate.core.journal.JournalSubscriptionTest, org.jwcarman.substrate.core.notifier.DefaultNotifierTest]
-    - line: 80
+    - line: 81
       method: notifyMailboxChanged
       methodDesc: (Ljava/lang/String;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
@@ -3343,7 +3345,7 @@ files:
       coveringTestClasses: [org.jwcarman.substrate.core.mailbox.DefaultMailboxFactoryTest,
         org.jwcarman.substrate.core.mailbox.DefaultMailboxTest, org.jwcarman.substrate.core.mailbox.MailboxFactoryTest,
         org.jwcarman.substrate.core.notifier.DefaultNotifierTest, org.jwcarman.substrate.core.transform.PayloadTransformerRoundTripTest]
-    - line: 85
+    - line: 86
       method: notifyMailboxDeleted
       methodDesc: (Ljava/lang/String;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
@@ -3353,7 +3355,7 @@ files:
       killingTestClass: org.jwcarman.substrate.core.notifier.DefaultNotifierTest
       coveringTestClasses: [org.jwcarman.substrate.core.mailbox.DefaultMailboxTest,
         org.jwcarman.substrate.core.mailbox.MailboxStrictConnectEndToEndTest, org.jwcarman.substrate.core.notifier.DefaultNotifierTest]
-    - line: 90
+    - line: 91
       method: subscribeToAtom
       methodDesc: (Ljava/lang/String;Ljava/util/function/Consumer;)Lorg/jwcarman/substrate/core/notifier/NotifierSubscription;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
@@ -3363,7 +3365,7 @@ files:
       killingTestClass: org.jwcarman.substrate.core.notifier.DefaultNotifierTest
       coveringTestClasses: [org.jwcarman.substrate.core.atom.DefaultAtomTest, org.jwcarman.substrate.core.notifier.DefaultNotifierTest,
         org.jwcarman.substrate.core.subscription.FeederSupportTest]
-    - line: 95
+    - line: 96
       method: subscribeToJournal
       methodDesc: (Ljava/lang/String;Ljava/util/function/Consumer;)Lorg/jwcarman/substrate/core/notifier/NotifierSubscription;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
@@ -3375,7 +3377,7 @@ files:
         org.jwcarman.substrate.core.journal.JournalFactoryTest, org.jwcarman.substrate.core.journal.JournalStrictConnectEndToEndTest,
         org.jwcarman.substrate.core.journal.JournalSubscriptionTest, org.jwcarman.substrate.core.notifier.DefaultNotifierTest,
         org.jwcarman.substrate.core.transform.PayloadTransformerRoundTripTest]
-    - line: 100
+    - line: 101
       method: subscribeToMailbox
       methodDesc: (Ljava/lang/String;Ljava/util/function/Consumer;)Lorg/jwcarman/substrate/core/notifier/NotifierSubscription;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
@@ -3387,7 +3389,7 @@ files:
         org.jwcarman.substrate.core.mailbox.DefaultMailboxTest, org.jwcarman.substrate.core.mailbox.MailboxFactoryTest,
         org.jwcarman.substrate.core.mailbox.MailboxStrictConnectEndToEndTest, org.jwcarman.substrate.core.notifier.DefaultNotifierTest,
         org.jwcarman.substrate.core.transform.PayloadTransformerRoundTripTest]
-    - line: 104
+    - line: 105
       method: publish
       methodDesc: (Lorg/jwcarman/substrate/core/notifier/PrimitiveType;Ljava/lang/String;Lorg/jwcarman/substrate/core/notifier/EventType;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
@@ -3403,23 +3405,9 @@ files:
         org.jwcarman.substrate.core.mailbox.DefaultMailboxTest, org.jwcarman.substrate.core.mailbox.MailboxFactoryTest,
         org.jwcarman.substrate.core.mailbox.MailboxStrictConnectEndToEndTest, org.jwcarman.substrate.core.notifier.DefaultNotifierTest,
         org.jwcarman.substrate.core.subscription.FeederSupportTest, org.jwcarman.substrate.core.transform.PayloadTransformerRoundTripTest]
-    - line: 111
+    - line: 110
       method: lambda$register$0
-      methodDesc: (Lorg/jwcarman/substrate/core/notifier/PrimitiveType;)Ljava/util/Map;
-      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator
-      indexes: [6]
-      status: KILLED
-      killingTest: org.jwcarman.substrate.core.notifier.DefaultNotifierTest.[engine:junit-jupiter]/[class:org.jwcarman.substrate.core.notifier.DefaultNotifierTest]/[method:notificationForDifferentTypeNotDelivered()]
-      killingTestClass: org.jwcarman.substrate.core.notifier.DefaultNotifierTest
-      coveringTestClasses: [org.jwcarman.substrate.core.atom.DefaultAtomTest, org.jwcarman.substrate.core.journal.ConsumerEscapeHatchTest,
-        org.jwcarman.substrate.core.journal.JournalFactoryTest, org.jwcarman.substrate.core.journal.JournalStrictConnectEndToEndTest,
-        org.jwcarman.substrate.core.journal.JournalSubscriptionTest, org.jwcarman.substrate.core.mailbox.DefaultMailboxFactoryTest,
-        org.jwcarman.substrate.core.mailbox.DefaultMailboxTest, org.jwcarman.substrate.core.mailbox.MailboxFactoryTest,
-        org.jwcarman.substrate.core.mailbox.MailboxStrictConnectEndToEndTest, org.jwcarman.substrate.core.notifier.DefaultNotifierTest,
-        org.jwcarman.substrate.core.subscription.FeederSupportTest, org.jwcarman.substrate.core.transform.PayloadTransformerRoundTripTest]
-    - line: 112
-      method: lambda$register$1
-      methodDesc: (Ljava/lang/String;)Ljava/util/concurrent/CopyOnWriteArrayList;
+      methodDesc: (Lorg/jwcarman/substrate/core/notifier/PrimitiveType;)Ljava/util/concurrent/ConcurrentMap;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
       indexes: [6]
       status: KILLED
@@ -3431,13 +3419,55 @@ files:
         org.jwcarman.substrate.core.mailbox.DefaultMailboxTest, org.jwcarman.substrate.core.mailbox.MailboxFactoryTest,
         org.jwcarman.substrate.core.mailbox.MailboxStrictConnectEndToEndTest, org.jwcarman.substrate.core.notifier.DefaultNotifierTest,
         org.jwcarman.substrate.core.subscription.FeederSupportTest, org.jwcarman.substrate.core.transform.PayloadTransformerRoundTripTest]
-    - line: 114
+    - line: 117
+      method: lambda$register$1
+      methodDesc: (Ljava/util/function/Consumer;Ljava/lang/String;Ljava/util/concurrent/CopyOnWriteArrayList;)Ljava/util/concurrent/CopyOnWriteArrayList;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [4]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.core.notifier.DefaultNotifierTest.[engine:junit-jupiter]/[class:org.jwcarman.substrate.core.notifier.DefaultNotifierTest]/[method:notificationForDifferentTypeNotDelivered()]
+      killingTestClass: org.jwcarman.substrate.core.notifier.DefaultNotifierTest
+      coveringTestClasses: [org.jwcarman.substrate.core.atom.DefaultAtomTest, org.jwcarman.substrate.core.journal.ConsumerEscapeHatchTest,
+        org.jwcarman.substrate.core.journal.JournalFactoryTest, org.jwcarman.substrate.core.journal.JournalStrictConnectEndToEndTest,
+        org.jwcarman.substrate.core.journal.JournalSubscriptionTest, org.jwcarman.substrate.core.mailbox.DefaultMailboxFactoryTest,
+        org.jwcarman.substrate.core.mailbox.DefaultMailboxTest, org.jwcarman.substrate.core.mailbox.MailboxFactoryTest,
+        org.jwcarman.substrate.core.mailbox.MailboxStrictConnectEndToEndTest, org.jwcarman.substrate.core.notifier.DefaultNotifierTest,
+        org.jwcarman.substrate.core.subscription.FeederSupportTest, org.jwcarman.substrate.core.transform.PayloadTransformerRoundTripTest]
+    - line: 117
+      method: lambda$register$1
+      methodDesc: (Ljava/util/function/Consumer;Ljava/lang/String;Ljava/util/concurrent/CopyOnWriteArrayList;)Ljava/util/concurrent/CopyOnWriteArrayList;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
+      indexes: [4]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.core.notifier.DefaultNotifierTest.[engine:junit-jupiter]/[class:org.jwcarman.substrate.core.notifier.DefaultNotifierTest]/[method:multipleHandlersForSameKeyAllReceive()]
+      killingTestClass: org.jwcarman.substrate.core.notifier.DefaultNotifierTest
+      coveringTestClasses: [org.jwcarman.substrate.core.atom.DefaultAtomTest, org.jwcarman.substrate.core.journal.ConsumerEscapeHatchTest,
+        org.jwcarman.substrate.core.journal.JournalFactoryTest, org.jwcarman.substrate.core.journal.JournalStrictConnectEndToEndTest,
+        org.jwcarman.substrate.core.journal.JournalSubscriptionTest, org.jwcarman.substrate.core.mailbox.DefaultMailboxFactoryTest,
+        org.jwcarman.substrate.core.mailbox.DefaultMailboxTest, org.jwcarman.substrate.core.mailbox.MailboxFactoryTest,
+        org.jwcarman.substrate.core.mailbox.MailboxStrictConnectEndToEndTest, org.jwcarman.substrate.core.notifier.DefaultNotifierTest,
+        org.jwcarman.substrate.core.subscription.FeederSupportTest, org.jwcarman.substrate.core.transform.PayloadTransformerRoundTripTest]
+    - line: 119
+      method: lambda$register$1
+      methodDesc: (Ljava/util/function/Consumer;Ljava/lang/String;Ljava/util/concurrent/CopyOnWriteArrayList;)Ljava/util/concurrent/CopyOnWriteArrayList;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
+      indexes: [24]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.core.notifier.DefaultNotifierTest.[engine:junit-jupiter]/[class:org.jwcarman.substrate.core.notifier.DefaultNotifierTest]/[method:journalCompletedRoutesToJournalSubscriber()]
+      killingTestClass: org.jwcarman.substrate.core.notifier.DefaultNotifierTest
+      coveringTestClasses: [org.jwcarman.substrate.core.atom.DefaultAtomTest, org.jwcarman.substrate.core.journal.ConsumerEscapeHatchTest,
+        org.jwcarman.substrate.core.journal.JournalFactoryTest, org.jwcarman.substrate.core.journal.JournalStrictConnectEndToEndTest,
+        org.jwcarman.substrate.core.journal.JournalSubscriptionTest, org.jwcarman.substrate.core.mailbox.DefaultMailboxFactoryTest,
+        org.jwcarman.substrate.core.mailbox.DefaultMailboxTest, org.jwcarman.substrate.core.mailbox.MailboxFactoryTest,
+        org.jwcarman.substrate.core.mailbox.MailboxStrictConnectEndToEndTest, org.jwcarman.substrate.core.notifier.DefaultNotifierTest,
+        org.jwcarman.substrate.core.subscription.FeederSupportTest, org.jwcarman.substrate.core.transform.PayloadTransformerRoundTripTest]
+    - line: 121
       method: register
       methodDesc: (Lorg/jwcarman/substrate/core/notifier/PrimitiveType;Ljava/lang/String;Ljava/util/function/Consumer;)Lorg/jwcarman/substrate/core/notifier/NotifierSubscription;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
-      indexes: [29]
+      indexes: [24]
       status: KILLED
-      killingTest: org.jwcarman.substrate.core.notifier.DefaultNotifierTest.[engine:junit-jupiter]/[class:org.jwcarman.substrate.core.notifier.DefaultNotifierTest]/[method:unsubscribeStopsDelivery()]
+      killingTest: org.jwcarman.substrate.core.notifier.DefaultNotifierTest.[engine:junit-jupiter]/[class:org.jwcarman.substrate.core.notifier.DefaultNotifierTest]/[nested-class:When_subscriptions_end]/[method:still_delivers_to_the_subscriptions_that_remain()]
       killingTestClass: org.jwcarman.substrate.core.notifier.DefaultNotifierTest
       coveringTestClasses: [org.jwcarman.substrate.core.atom.DefaultAtomTest, org.jwcarman.substrate.core.journal.ConsumerEscapeHatchTest,
         org.jwcarman.substrate.core.journal.JournalFactoryTest, org.jwcarman.substrate.core.journal.JournalStrictConnectEndToEndTest,
@@ -3446,6 +3476,46 @@ files:
         org.jwcarman.substrate.core.mailbox.MailboxStrictConnectEndToEndTest, org.jwcarman.substrate.core.notifier.DefaultNotifierTest,
         org.jwcarman.substrate.core.subscription.FeederSupportTest, org.jwcarman.substrate.core.transform.PayloadTransformerRoundTripTest]
     - line: 126
+      method: lambda$register$3
+      methodDesc: (Ljava/util/function/Consumer;Ljava/lang/String;Ljava/util/concurrent/CopyOnWriteArrayList;)Ljava/util/concurrent/CopyOnWriteArrayList;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [11]
+      status: TIMED_OUT
+      coveringTestClasses: [org.jwcarman.substrate.core.atom.DefaultAtomTest, org.jwcarman.substrate.core.journal.ConsumerEscapeHatchTest,
+        org.jwcarman.substrate.core.journal.JournalFactoryTest, org.jwcarman.substrate.core.journal.JournalStrictConnectEndToEndTest,
+        org.jwcarman.substrate.core.journal.JournalSubscriptionTest, org.jwcarman.substrate.core.mailbox.DefaultMailboxFactoryTest,
+        org.jwcarman.substrate.core.mailbox.DefaultMailboxTest, org.jwcarman.substrate.core.mailbox.MailboxFactoryTest,
+        org.jwcarman.substrate.core.mailbox.MailboxStrictConnectEndToEndTest, org.jwcarman.substrate.core.notifier.DefaultNotifierTest,
+        org.jwcarman.substrate.core.subscription.FeederSupportTest, org.jwcarman.substrate.core.transform.PayloadTransformerRoundTripTest]
+    - line: 126
+      method: lambda$register$3
+      methodDesc: (Ljava/util/function/Consumer;Ljava/lang/String;Ljava/util/concurrent/CopyOnWriteArrayList;)Ljava/util/concurrent/CopyOnWriteArrayList;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
+      indexes: [11]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.core.notifier.DefaultNotifierTest.[engine:junit-jupiter]/[class:org.jwcarman.substrate.core.notifier.DefaultNotifierTest]/[nested-class:When_subscriptions_end]/[method:still_delivers_to_the_subscriptions_that_remain()]
+      killingTestClass: org.jwcarman.substrate.core.notifier.DefaultNotifierTest
+      coveringTestClasses: [org.jwcarman.substrate.core.atom.DefaultAtomTest, org.jwcarman.substrate.core.journal.ConsumerEscapeHatchTest,
+        org.jwcarman.substrate.core.journal.JournalFactoryTest, org.jwcarman.substrate.core.journal.JournalStrictConnectEndToEndTest,
+        org.jwcarman.substrate.core.journal.JournalSubscriptionTest, org.jwcarman.substrate.core.mailbox.DefaultMailboxFactoryTest,
+        org.jwcarman.substrate.core.mailbox.DefaultMailboxTest, org.jwcarman.substrate.core.mailbox.MailboxFactoryTest,
+        org.jwcarman.substrate.core.mailbox.MailboxStrictConnectEndToEndTest, org.jwcarman.substrate.core.notifier.DefaultNotifierTest,
+        org.jwcarman.substrate.core.subscription.FeederSupportTest, org.jwcarman.substrate.core.transform.PayloadTransformerRoundTripTest]
+    - line: 126
+      method: lambda$register$3
+      methodDesc: (Ljava/util/function/Consumer;Ljava/lang/String;Ljava/util/concurrent/CopyOnWriteArrayList;)Ljava/util/concurrent/CopyOnWriteArrayList;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
+      indexes: [19]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.core.notifier.DefaultNotifierTest.[engine:junit-jupiter]/[class:org.jwcarman.substrate.core.notifier.DefaultNotifierTest]/[nested-class:When_subscriptions_end]/[method:still_delivers_to_the_subscriptions_that_remain()]
+      killingTestClass: org.jwcarman.substrate.core.notifier.DefaultNotifierTest
+      coveringTestClasses: [org.jwcarman.substrate.core.atom.DefaultAtomTest, org.jwcarman.substrate.core.journal.ConsumerEscapeHatchTest,
+        org.jwcarman.substrate.core.journal.JournalFactoryTest, org.jwcarman.substrate.core.journal.JournalStrictConnectEndToEndTest,
+        org.jwcarman.substrate.core.journal.JournalSubscriptionTest, org.jwcarman.substrate.core.mailbox.DefaultMailboxFactoryTest,
+        org.jwcarman.substrate.core.mailbox.DefaultMailboxTest, org.jwcarman.substrate.core.mailbox.MailboxFactoryTest,
+        org.jwcarman.substrate.core.mailbox.MailboxStrictConnectEndToEndTest, org.jwcarman.substrate.core.notifier.DefaultNotifierTest,
+        org.jwcarman.substrate.core.subscription.FeederSupportTest, org.jwcarman.substrate.core.transform.PayloadTransformerRoundTripTest]
+    - line: 139
       method: onWire
       methodDesc: ([B)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
@@ -3461,7 +3531,7 @@ files:
         org.jwcarman.substrate.core.mailbox.DefaultMailboxTest, org.jwcarman.substrate.core.mailbox.MailboxFactoryTest,
         org.jwcarman.substrate.core.mailbox.MailboxStrictConnectEndToEndTest, org.jwcarman.substrate.core.notifier.DefaultNotifierTest,
         org.jwcarman.substrate.core.subscription.FeederSupportTest, org.jwcarman.substrate.core.transform.PayloadTransformerRoundTripTest]
-    - line: 126
+    - line: 139
       method: onWire
       methodDesc: ([B)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
@@ -3477,7 +3547,7 @@ files:
         org.jwcarman.substrate.core.mailbox.DefaultMailboxTest, org.jwcarman.substrate.core.mailbox.MailboxFactoryTest,
         org.jwcarman.substrate.core.mailbox.MailboxStrictConnectEndToEndTest, org.jwcarman.substrate.core.notifier.DefaultNotifierTest,
         org.jwcarman.substrate.core.subscription.FeederSupportTest, org.jwcarman.substrate.core.transform.PayloadTransformerRoundTripTest]
-    - line: 130
+    - line: 143
       method: onWire
       methodDesc: ([B)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
@@ -3488,7 +3558,7 @@ files:
       coveringTestClasses: [org.jwcarman.substrate.core.atom.DefaultAtomTest, org.jwcarman.substrate.core.journal.JournalSubscriptionTest,
         org.jwcarman.substrate.core.mailbox.DefaultMailboxTest, org.jwcarman.substrate.core.notifier.DefaultNotifierTest,
         org.jwcarman.substrate.core.subscription.FeederSupportTest]
-    - line: 130
+    - line: 143
       method: onWire
       methodDesc: ([B)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
@@ -3499,7 +3569,7 @@ files:
       coveringTestClasses: [org.jwcarman.substrate.core.atom.DefaultAtomTest, org.jwcarman.substrate.core.journal.JournalSubscriptionTest,
         org.jwcarman.substrate.core.mailbox.DefaultMailboxTest, org.jwcarman.substrate.core.notifier.DefaultNotifierTest,
         org.jwcarman.substrate.core.subscription.FeederSupportTest]
-    - line: 136
+    - line: 149
       method: onWire
       methodDesc: ([B)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
@@ -3510,7 +3580,7 @@ files:
       coveringTestClasses: [org.jwcarman.substrate.core.atom.DefaultAtomTest, org.jwcarman.substrate.core.journal.JournalSubscriptionTest,
         org.jwcarman.substrate.core.mailbox.DefaultMailboxTest, org.jwcarman.substrate.core.notifier.DefaultNotifierTest,
         org.jwcarman.substrate.core.subscription.FeederSupportTest]
-    - line: 144
+    - line: 157
       method: toTyped
       methodDesc: (Lorg/jwcarman/substrate/core/notifier/RawNotification;)Lorg/jwcarman/substrate/core/notifier/Notification;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.experimental.SwitchMutator
@@ -3521,7 +3591,7 @@ files:
       coveringTestClasses: [org.jwcarman.substrate.core.atom.DefaultAtomTest, org.jwcarman.substrate.core.journal.JournalSubscriptionTest,
         org.jwcarman.substrate.core.mailbox.DefaultMailboxTest, org.jwcarman.substrate.core.notifier.DefaultNotifierTest,
         org.jwcarman.substrate.core.subscription.FeederSupportTest]
-    - line: 144
+    - line: 157
       method: toTyped
       methodDesc: (Lorg/jwcarman/substrate/core/notifier/RawNotification;)Lorg/jwcarman/substrate/core/notifier/Notification;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator

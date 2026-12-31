@@ -114,8 +114,8 @@ classPath:
   hierarchicalHash: bb957605}
 - {name: org.jwcarman.substrate.core.memory.notifier.InMemoryNotifier, hash: 449802241,
   hierarchicalHash: 1acf7001}
-- {name: org.jwcarman.substrate.core.notifier.DefaultNotifier, hash: 3310636178, hierarchicalHash: c5544c92}
-- {name: org.jwcarman.substrate.core.notifier.DefaultNotifier$1, hash: 2057429459, hierarchicalHash: 13ff62e65}
+- {name: org.jwcarman.substrate.core.notifier.DefaultNotifier, hash: 1948075818, hierarchicalHash: 741d472a}
+- {name: org.jwcarman.substrate.core.notifier.DefaultNotifier$1, hash: 2122179040, hierarchicalHash: f29b290a}
 - {name: org.jwcarman.substrate.core.notifier.EventType, hash: 381034034, hierarchicalHash: 16b61e32}
 - {name: org.jwcarman.substrate.core.notifier.Notification, hash: 1700499552, hierarchicalHash: 655b9060}
 - {name: org.jwcarman.substrate.core.notifier.Notification$Changed, hash: 2963377049,
