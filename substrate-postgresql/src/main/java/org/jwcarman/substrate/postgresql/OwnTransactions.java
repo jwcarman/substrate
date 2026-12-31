@@ -131,15 +131,19 @@ public final class OwnTransactions {
 
   private <T> T onConnection(OnConnection<T> work) {
     try (Connection connection = dataSource().getConnection()) {
-      boolean automatic = connection.getAutoCommit();
-      try {
-        return work.run(connection);
-      } catch (SQLException | RuntimeException e) {
-        undo(connection, automatic, e);
-        throw e;
-      }
+      return runOrUndo(connection, work);
     } catch (SQLException e) {
       throw translated(e);
+    }
+  }
+
+  private static <T> T runOrUndo(Connection connection, OnConnection<T> work) throws SQLException {
+    boolean automatic = connection.getAutoCommit();
+    try {
+      return work.run(connection);
+    } catch (SQLException | RuntimeException e) {
+      undo(connection, automatic, e);
+      throw e;
     }
   }
 

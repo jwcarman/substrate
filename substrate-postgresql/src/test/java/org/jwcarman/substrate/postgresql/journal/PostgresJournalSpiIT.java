@@ -345,7 +345,9 @@ class PostgresJournalSpiIT {
     String key = journal.journalKey("never-created");
     byte[] data = "data".getBytes(StandardCharsets.UTF_8);
 
-    assertThatThrownBy(() -> journal.append(JournalRef.untold(key), data, ONE_HOUR))
+    JournalRef unknown = JournalRef.untold(key);
+
+    assertThatThrownBy(() -> journal.append(unknown, data, ONE_HOUR))
         .isInstanceOf(JournalExpiredException.class);
   }
 

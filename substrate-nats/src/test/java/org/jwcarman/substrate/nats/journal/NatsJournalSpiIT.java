@@ -224,14 +224,14 @@ class NatsJournalSpiIT extends AbstractNatsIT {
   @DisplayNameGeneration(ReplaceUnderscores.class)
   class Once_the_connection_is_closed {
 
-    private String key;
+    private JournalRef ref;
     private String id;
     private NatsJournalSpi disconnected;
 
     @BeforeEach
     void close_the_connection() throws Exception {
-      key = journal.journalKey("closed-" + System.nanoTime());
-      id = journal.append(JournalRef.untold(key), new byte[] {1}, Duration.ofHours(1));
+      ref = JournalRef.untold(journal.journalKey("closed-" + System.nanoTime()));
+      id = journal.append(ref, new byte[] {1}, Duration.ofHours(1));
       Connection closing = Nats.connect(connection.getConnectedUrl());
       disconnected =
           new NatsJournalSpi(
@@ -247,25 +247,23 @@ class NatsJournalSpiIT extends AbstractNatsIT {
 
     @Test
     void read_after_throws() {
-      assertThatThrownBy(() -> disconnected.readAfter(JournalRef.untold(key), id))
+      assertThatThrownBy(() -> disconnected.readAfter(ref, id))
           .isInstanceOf(RuntimeException.class);
     }
 
     @Test
     void read_last_throws() {
-      assertThatThrownBy(() -> disconnected.readLast(JournalRef.untold(key), 1))
-          .isInstanceOf(RuntimeException.class);
+      assertThatThrownBy(() -> disconnected.readLast(ref, 1)).isInstanceOf(RuntimeException.class);
     }
 
     @Test
     void is_complete_throws() {
-      assertThatThrownBy(() -> disconnected.isComplete(JournalRef.untold(key)))
-          .isInstanceOf(RuntimeException.class);
+      assertThatThrownBy(() -> disconnected.isComplete(ref)).isInstanceOf(RuntimeException.class);
     }
 
     @Test
     void find_throws() {
-      assertThatThrownBy(() -> disconnected.find(key)).isInstanceOf(RuntimeException.class);
+      assertThatThrownBy(() -> disconnected.find(ref.key())).isInstanceOf(RuntimeException.class);
     }
   }
 

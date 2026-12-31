@@ -257,17 +257,21 @@ final class JournalReader extends SharedReader<JournalReader.Member> {
   private boolean readToTheEnd() {
     // A backend may return only part of what there is. More than one entry means there may be more,
     // so read on at once; a single entry is the usual case, and is not worth a second read.
-    while (readAndPublish() > 1 && !locked(this::isClosedLocked)) {
+    while (readAndPublish() > 1 && !isClosed()) {
       // keep reading
     }
     if (!spi.isComplete(journal)) {
       return false;
     }
     // Nothing can be appended any more, so the first empty read is the end of the journal.
-    while (readAndPublish() > 0 && !locked(this::isClosedLocked)) {
+    while (readAndPublish() > 0 && !isClosed()) {
       // keep reading
     }
     return true;
+  }
+
+  private boolean isClosed() {
+    return locked(this::isClosedLocked);
   }
 
   private int readAndPublish() {

@@ -130,10 +130,11 @@ class InMemoryJournalSpiTest {
 
     byte[] data = "data".getBytes(UTF_8);
     Duration oneHour = Duration.ofHours(1);
+    JournalRef created = ref(journal, KEY);
     await()
         .atMost(Duration.ofSeconds(2))
         .untilAsserted(() ->
-            assertThatThrownBy(() -> journal.append(ref(journal, KEY), data, oneHour))
+            assertThatThrownBy(() -> journal.append(created, data, oneHour))
                 .isInstanceOf(JournalExpiredException.class));
   }
 
@@ -141,7 +142,8 @@ class InMemoryJournalSpiTest {
   void appendOnNonExistentJournalThrowsJournalExpiredException() {
     byte[] data = "data".getBytes(UTF_8);
     Duration oneHour = Duration.ofHours(1);
-    assertThatThrownBy(() -> journal.append(ref(journal, KEY), data, oneHour))
+    JournalRef created = ref(journal, KEY);
+    assertThatThrownBy(() -> journal.append(created, data, oneHour))
         .isInstanceOf(JournalExpiredException.class);
   }
 
@@ -153,7 +155,8 @@ class InMemoryJournalSpiTest {
 
     byte[] data2 = "data2".getBytes(UTF_8);
     Duration oneHour = Duration.ofHours(1);
-    assertThatThrownBy(() -> journal.append(ref(journal, KEY), data2, oneHour))
+    JournalRef created = ref(journal, KEY);
+    assertThatThrownBy(() -> journal.append(created, data2, oneHour))
         .isInstanceOf(JournalCompletedException.class);
   }
 
@@ -232,9 +235,10 @@ class InMemoryJournalSpiTest {
     journal.create(KEY, Duration.ofHours(1));
     journal.append(ref(journal, KEY), "data1".getBytes(UTF_8), Duration.ofHours(1));
 
+    JournalRef created = ref(journal, KEY);
     journal.delete(ref(journal, KEY));
 
-    assertThatThrownBy(() -> journal.readAfter(ref(journal, KEY), "0-0"))
+    assertThatThrownBy(() -> journal.readAfter(created, "0-0"))
         .isInstanceOf(JournalExpiredException.class);
   }
 
@@ -277,9 +281,10 @@ class InMemoryJournalSpiTest {
     assertEquals(1, journal.readAfter(ref(journal, key1), "0-0").size());
     assertEquals(1, journal.readAfter(ref(journal, key2), "0-0").size());
 
+    JournalRef created = ref(journal, key1);
     journal.delete(ref(journal, key1));
 
-    assertThatThrownBy(() -> journal.readAfter(ref(journal, key1), "0-0"))
+    assertThatThrownBy(() -> journal.readAfter(created, "0-0"))
         .isInstanceOf(JournalExpiredException.class);
     assertEquals(1, journal.readAfter(ref(journal, key2), "0-0").size());
   }
@@ -325,10 +330,11 @@ class InMemoryJournalSpiTest {
     journal.append(ref(journal, KEY), "data1".getBytes(UTF_8), Duration.ofHours(1));
     journal.complete(ref(journal, KEY), Duration.ofMillis(50));
 
+    JournalRef created = ref(journal, KEY);
     await()
         .atMost(Duration.ofSeconds(2))
         .untilAsserted(() ->
-            assertThatThrownBy(() -> journal.readAfter(ref(journal, KEY), "0-0"))
+            assertThatThrownBy(() -> journal.readAfter(created, "0-0"))
                 .isInstanceOf(JournalExpiredException.class));
   }
 
@@ -339,10 +345,11 @@ class InMemoryJournalSpiTest {
 
     byte[] data2 = "data2".getBytes(UTF_8);
     Duration oneHour = Duration.ofHours(1);
+    JournalRef created = ref(journal, KEY);
     await()
         .atMost(Duration.ofSeconds(2))
         .untilAsserted(() ->
-            assertThatThrownBy(() -> journal.append(ref(journal, KEY), data2, oneHour))
+            assertThatThrownBy(() -> journal.append(created, data2, oneHour))
                 .isInstanceOf(JournalExpiredException.class));
   }
 
@@ -351,10 +358,11 @@ class InMemoryJournalSpiTest {
     journal.create(KEY, Duration.ofMillis(50));
 
     Duration oneHour = Duration.ofHours(1);
+    JournalRef created = ref(journal, KEY);
     await()
         .atMost(Duration.ofSeconds(2))
         .untilAsserted(() ->
-            assertThatThrownBy(() -> journal.complete(ref(journal, KEY), oneHour))
+            assertThatThrownBy(() -> journal.complete(created, oneHour))
                 .isInstanceOf(JournalExpiredException.class));
   }
 
@@ -476,10 +484,11 @@ class InMemoryJournalSpiTest {
     journal.create(KEY, Duration.ofMillis(50));
     journal.append(ref(journal, KEY), "data1".getBytes(UTF_8), Duration.ofHours(1));
 
+    JournalRef created = ref(journal, KEY);
     await()
         .atMost(Duration.ofSeconds(2))
         .untilAsserted(() ->
-            assertThatThrownBy(() -> journal.readLast(ref(journal, KEY), 5))
+            assertThatThrownBy(() -> journal.readLast(created, 5))
                 .isInstanceOf(JournalExpiredException.class));
   }
 
@@ -488,10 +497,11 @@ class InMemoryJournalSpiTest {
     journal.create(KEY, Duration.ofMillis(50));
     journal.append(ref(journal, KEY), "data1".getBytes(UTF_8), Duration.ofHours(1));
 
+    JournalRef created = ref(journal, KEY);
     await()
         .atMost(Duration.ofSeconds(2))
         .untilAsserted(() ->
-            assertThatThrownBy(() -> journal.readAfter(ref(journal, KEY), "0-0"))
+            assertThatThrownBy(() -> journal.readAfter(created, "0-0"))
                 .isInstanceOf(JournalExpiredException.class));
   }
 

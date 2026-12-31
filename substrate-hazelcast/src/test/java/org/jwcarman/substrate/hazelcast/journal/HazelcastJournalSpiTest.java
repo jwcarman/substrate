@@ -45,6 +45,8 @@ import tools.jackson.databind.ObjectMapper;
 @ExtendWith(MockitoExtension.class)
 class HazelcastJournalSpiTest {
 
+  private static final JournalRef JOURNAL = JournalRef.untold("test-key");
+
   @Mock private HazelcastInstance hazelcastInstance;
   @Mock private Ringbuffer<String> ringbuffer;
   @Mock private IMap<String, Boolean> completedMap;
@@ -63,10 +65,7 @@ class HazelcastJournalSpiTest {
     when(ringbuffer.add(anyString())).thenReturn(42L);
 
     String id =
-        journal.append(
-            JournalRef.untold("test-key"),
-            "hello".getBytes(StandardCharsets.UTF_8),
-            Duration.ofHours(1));
+        journal.append(JOURNAL, "hello".getBytes(StandardCharsets.UTF_8), Duration.ofHours(1));
 
     assertThat(id).isEqualTo("42");
     verify(ringbuffer).add(anyString());
@@ -77,7 +76,7 @@ class HazelcastJournalSpiTest {
     when(hazelcastInstance.<String, Boolean>getMap("substrate-journal-completed"))
         .thenReturn(completedMap);
 
-    journal.complete(JournalRef.untold("test-key"), Duration.ofHours(1));
+    journal.complete(JOURNAL, Duration.ofHours(1));
 
     verify(completedMap)
         .put(
@@ -93,7 +92,7 @@ class HazelcastJournalSpiTest {
     when(hazelcastInstance.<String, Boolean>getMap("substrate-journal-completed"))
         .thenReturn(completedMap);
 
-    journal.delete(JournalRef.untold("test-key"));
+    journal.delete(JOURNAL);
 
     verify(ringbuffer).destroy();
     verify(completedMap).remove("test-key");
@@ -105,7 +104,7 @@ class HazelcastJournalSpiTest {
         .thenReturn(completedMap);
     when(completedMap.get("test-key")).thenReturn(null);
 
-    assertThat(journal.isComplete(JournalRef.untold("test-key"))).isFalse();
+    assertThat(journal.isComplete(JOURNAL)).isFalse();
   }
 
   @Test
@@ -114,7 +113,7 @@ class HazelcastJournalSpiTest {
         .thenReturn(completedMap);
     when(completedMap.get("test-key")).thenReturn(Boolean.TRUE);
 
-    assertThat(journal.isComplete(JournalRef.untold("test-key"))).isTrue();
+    assertThat(journal.isComplete(JOURNAL)).isTrue();
   }
 
   @Test
@@ -131,8 +130,7 @@ class HazelcastJournalSpiTest {
     failedFuture.completeExceptionally(new RuntimeException("read failed"));
     when(ringbuffer.readManyAsync(anyLong(), anyInt(), anyInt(), any())).thenReturn(failedFuture);
 
-    assertThatThrownBy(() -> journal.readAfter(JournalRef.untold("test-key"), "0"))
-        .hasRootCauseMessage("read failed");
+    assertThatThrownBy(() -> journal.readAfter(JOURNAL, "0")).hasRootCauseMessage("read failed");
   }
 
   @Test
@@ -150,7 +148,7 @@ class HazelcastJournalSpiTest {
         .thenReturn(CompletableFuture.completedFuture(firstBatch))
         .thenReturn(CompletableFuture.failedFuture(new IllegalStateException("read failed")));
 
-    assertThat(twoBatches.readAfter(JournalRef.untold("test-key"), "0")).hasSize(1000);
+    assertThat(twoBatches.readAfter(JOURNAL, "0")).hasSize(1000);
   }
 
   @Test
@@ -162,8 +160,7 @@ class HazelcastJournalSpiTest {
     failedFuture.completeExceptionally(new RuntimeException("read failed"));
     when(ringbuffer.readManyAsync(anyLong(), anyInt(), anyInt(), any())).thenReturn(failedFuture);
 
-    assertThatThrownBy(() -> journal.readLast(JournalRef.untold("test-key"), 5))
-        .hasRootCauseMessage("read failed");
+    assertThatThrownBy(() -> journal.readLast(JOURNAL, 5)).hasRootCauseMessage("read failed");
   }
 
   @Test
@@ -208,7 +205,7 @@ class HazelcastJournalSpiTest {
     CompletableFuture<ReadResultSet<String>> future = CompletableFuture.completedFuture(resultSet);
     when(ringbuffer.readManyAsync(anyLong(), anyInt(), anyInt(), any())).thenReturn(future);
 
-    assertThatThrownBy(() -> journal.readAfter(JournalRef.untold("test-key"), "-1"))
+    assertThatThrownBy(() -> journal.readAfter(JOURNAL, "-1"))
         .hasMessageContaining("Failed to deserialize journal entry");
   }
 
@@ -217,7 +214,7 @@ class HazelcastJournalSpiTest {
     when(hazelcastInstance.<String, Boolean>getMap("substrate-journal-completed"))
         .thenReturn(completedMap);
 
-    journal.complete(JournalRef.untold("test-key"), null);
+    journal.complete(JOURNAL, null);
 
     verify(completedMap).put("test-key", Boolean.TRUE);
   }
@@ -227,7 +224,7 @@ class HazelcastJournalSpiTest {
     when(hazelcastInstance.<String, Boolean>getMap("substrate-journal-completed"))
         .thenReturn(completedMap);
 
-    journal.complete(JournalRef.untold("test-key"), Duration.ZERO);
+    journal.complete(JOURNAL, Duration.ZERO);
 
     verify(completedMap).put("test-key", Boolean.TRUE);
   }
@@ -237,7 +234,7 @@ class HazelcastJournalSpiTest {
     when(hazelcastInstance.<String>getRingbuffer("test-key")).thenReturn(ringbuffer);
     when(ringbuffer.tailSequence()).thenReturn(-1L);
 
-    List<RawJournalEntry> entries = journal.readAfter(JournalRef.untold("test-key"), "0");
+    List<RawJournalEntry> entries = journal.readAfter(JOURNAL, "0");
 
     assertThat(entries).isEmpty();
   }
@@ -247,7 +244,7 @@ class HazelcastJournalSpiTest {
     when(hazelcastInstance.<String>getRingbuffer("test-key")).thenReturn(ringbuffer);
     when(ringbuffer.tailSequence()).thenReturn(5L);
 
-    List<RawJournalEntry> entries = journal.readAfter(JournalRef.untold("test-key"), "10");
+    List<RawJournalEntry> entries = journal.readAfter(JOURNAL, "10");
 
     assertThat(entries).isEmpty();
   }
@@ -257,7 +254,7 @@ class HazelcastJournalSpiTest {
     when(hazelcastInstance.<String>getRingbuffer("test-key")).thenReturn(ringbuffer);
     when(ringbuffer.tailSequence()).thenReturn(-1L);
 
-    List<RawJournalEntry> entries = journal.readLast(JournalRef.untold("test-key"), 5);
+    List<RawJournalEntry> entries = journal.readLast(JOURNAL, 5);
 
     assertThat(entries).isEmpty();
   }
@@ -269,7 +266,7 @@ class HazelcastJournalSpiTest {
     when(ringbuffer.headSequence()).thenReturn(0L);
 
     // count=0 -> startSequence = max(0, 5-0+1) = 6 -> readCount = 5-6+1 = 0
-    List<RawJournalEntry> entries = journal.readLast(JournalRef.untold("test-key"), 0);
+    List<RawJournalEntry> entries = journal.readLast(JOURNAL, 0);
 
     assertThat(entries).isEmpty();
   }
