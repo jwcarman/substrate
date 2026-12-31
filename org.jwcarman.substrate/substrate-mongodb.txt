@@ -164,10 +164,10 @@ classPath:
   hierarchicalHash: 397a9d9b}
 - {name: org.jwcarman.substrate.mongodb.journal.MongoDbJournalPropertiesTest$Config,
   hash: 3722116078, hierarchicalHash: '117559989'}
-- {name: org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpi, hash: 2333295036,
-  hierarchicalHash: 8e95223a}
-- {name: org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiIT, hash: 4135786288,
-  hierarchicalHash: 101c43752}
+- {name: org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpi, hash: 2952615812,
+  hierarchicalHash: b37f3802}
+- {name: org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiIT, hash: 2606508578,
+  hierarchicalHash: a69d4a44}
 - {name: org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiTest, hash: 2600608879,
   hierarchicalHash: 9b02246f}
 - {name: org.jwcarman.substrate.mongodb.mailbox.MongoDbMailboxAutoConfiguration, hash: 2328991611,
@@ -476,30 +476,20 @@ files:
       killingTestClass: org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiIT
       coveringTestClasses: [org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiIT,
         org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiTest]
-    - line: 102
-      method: readLast
-      methodDesc: (Ljava/lang/String;I)Ljava/util/List;
-      mutator: org.pitest.mutationtest.engine.gregor.mutators.MathMutator
-      indexes: [25]
-      status: KILLED
-      killingTest: org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiIT]/[method:readLastReturnsLastNInChronologicalOrder()]
-      killingTestClass: org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiIT
-      coveringTestClasses: [org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiIT,
-        org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiTest]
     - line: 108
       method: readLast
       methodDesc: (Ljava/lang/String;I)Ljava/util/List;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
-      indexes: [67]
+      indexes: [66]
       status: KILLED
-      killingTest: org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiIT]/[method:timestampIsPreserved()]
+      killingTest: org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiIT]/[method:appendWithCustomTtl()]
       killingTestClass: org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiIT
       coveringTestClasses: [org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiIT]
     - line: 108
       method: readLast
       methodDesc: (Ljava/lang/String;I)Ljava/util/List;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
-      indexes: [67]
+      indexes: [66]
       status: KILLED
       killingTest: org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiIT]/[method:completeMarksJournalAsDone()]
       killingTestClass: org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiIT
@@ -508,7 +498,7 @@ files:
       method: readLast
       methodDesc: (Ljava/lang/String;I)Ljava/util/List;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.ConditionalsBoundaryMutator
-      indexes: [86]
+      indexes: [85]
       status: SURVIVED
       coveringTestClasses: [org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiIT,
         org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiTest]
@@ -516,7 +506,7 @@ files:
       method: readLast
       methodDesc: (Ljava/lang/String;I)Ljava/util/List;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_ORDER_ELSE
-      indexes: [86]
+      indexes: [85]
       status: KILLED
       killingTest: org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiIT]/[method:readLastReturnsLastNInChronologicalOrder()]
       killingTestClass: org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiIT
@@ -526,9 +516,9 @@ files:
       method: readLast
       methodDesc: (Ljava/lang/String;I)Ljava/util/List;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator
-      indexes: [99]
+      indexes: [98]
       status: KILLED
-      killingTest: org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiIT]/[method:timestampIsPreserved()]
+      killingTest: org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiIT]/[method:appendWithCustomTtl()]
       killingTestClass: org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiIT
       coveringTestClasses: [org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiIT,
         org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiTest]
@@ -585,6 +575,40 @@ files:
       killingTestClass: org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiIT
       coveringTestClasses: [org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiIT]
     - line: 159
+      method: withRoomForMarker
+      methodDesc: (I)I
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [5]
+      status: SURVIVED
+      coveringTestClasses: [org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiTest]
+    - line: 159
+      method: withRoomForMarker
+      methodDesc: (I)I
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
+      indexes: [5]
+      status: SURVIVED
+      coveringTestClasses: [org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiTest]
+    - line: 159
+      method: withRoomForMarker
+      methodDesc: (I)I
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.MathMutator
+      indexes: [12]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiIT]/[method:readLastReturnsLastNInChronologicalOrder()]
+      killingTestClass: org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiIT
+      coveringTestClasses: [org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiTest]
+    - line: 159
+      method: withRoomForMarker
+      methodDesc: (I)I
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.PrimitiveReturnsMutator
+      indexes: [15]
+      status: SURVIVED
+      coveringTestClasses: [org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiTest]
+    - line: 164
       method: mapDocument
       methodDesc: (Lorg/bson/Document;)Lorg/jwcarman/substrate/core/journal/RawJournalEntry;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
@@ -594,7 +618,7 @@ files:
       killingTestClass: org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiIT
       coveringTestClasses: [org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiIT,
         org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiTest]
-    - line: 159
+    - line: 164
       method: mapDocument
       methodDesc: (Lorg/bson/Document;)Lorg/jwcarman/substrate/core/journal/RawJournalEntry;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
@@ -604,7 +628,7 @@ files:
       killingTestClass: org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiTest
       coveringTestClasses: [org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiIT,
         org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiTest]
-    - line: 161
+    - line: 166
       method: mapDocument
       methodDesc: (Lorg/bson/Document;)Lorg/jwcarman/substrate/core/journal/RawJournalEntry;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
@@ -614,7 +638,7 @@ files:
       killingTestClass: org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiIT
       coveringTestClasses: [org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiIT,
         org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiTest]
-    - line: 161
+    - line: 166
       method: mapDocument
       methodDesc: (Lorg/bson/Document;)Lorg/jwcarman/substrate/core/journal/RawJournalEntry;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
@@ -624,7 +648,7 @@ files:
       killingTestClass: org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiTest
       coveringTestClasses: [org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiIT,
         org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiTest]
-    - line: 162
+    - line: 167
       method: mapDocument
       methodDesc: (Lorg/bson/Document;)Lorg/jwcarman/substrate/core/journal/RawJournalEntry;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator

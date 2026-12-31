@@ -52,10 +52,10 @@ classPath:
   hierarchicalHash: 10d298a8}
 - {name: org.jwcarman.substrate.cassandra.journal.CassandraJournalPropertiesTest$Config,
   hash: 3549365396, hierarchicalHash: e4619d3c}
-- {name: org.jwcarman.substrate.cassandra.journal.CassandraJournalSpi, hash: 3709236408,
-  hierarchicalHash: e0985536}
-- {name: org.jwcarman.substrate.cassandra.journal.CassandraJournalSpiIT, hash: 4063274748,
-  hierarchicalHash: f230a6fc}
+- {name: org.jwcarman.substrate.cassandra.journal.CassandraJournalSpi, hash: 943162542,
+  hierarchicalHash: 3bb9652c}
+- {name: org.jwcarman.substrate.cassandra.journal.CassandraJournalSpiIT, hash: 301781703,
+  hierarchicalHash: 11fcd2c7}
 - {name: org.jwcarman.substrate.cassandra.journal.CassandraJournalSpiTest, hash: 108511165,
   hierarchicalHash: 677bfbd}
 - {name: org.jwcarman.substrate.core.atom.AbstractAtomSpi, hash: 1004090731, hierarchicalHash: 3bd9356b}
@@ -710,23 +710,13 @@ files:
       killingTestClass: org.jwcarman.substrate.cassandra.journal.CassandraJournalSpiTest
       coveringTestClasses: [org.jwcarman.substrate.cassandra.journal.CassandraJournalSpiIT,
         org.jwcarman.substrate.cassandra.journal.CassandraJournalSpiTest]
-    - line: 188
-      method: readLast
-      methodDesc: (Ljava/lang/String;I)Ljava/util/List;
-      mutator: org.pitest.mutationtest.engine.gregor.mutators.MathMutator
-      indexes: [17]
-      status: KILLED
-      killingTest: org.jwcarman.substrate.cassandra.journal.CassandraJournalSpiIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.cassandra.journal.CassandraJournalSpiIT]/[method:appendWithTtlDoesNotError()]
-      killingTestClass: org.jwcarman.substrate.cassandra.journal.CassandraJournalSpiIT
-      coveringTestClasses: [org.jwcarman.substrate.cassandra.journal.CassandraJournalSpiIT,
-        org.jwcarman.substrate.cassandra.journal.CassandraJournalSpiTest]
     - line: 192
       method: readLast
       methodDesc: (Ljava/lang/String;I)Ljava/util/List;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
-      indexes: [50]
+      indexes: [49]
       status: KILLED
-      killingTest: org.jwcarman.substrate.cassandra.journal.CassandraJournalSpiTest.[engine:junit-jupiter]/[class:org.jwcarman.substrate.cassandra.journal.CassandraJournalSpiTest]/[method:readLastFiltersOutCompletedDataAndReversesOrder()]
+      killingTest: org.jwcarman.substrate.cassandra.journal.CassandraJournalSpiTest.[engine:junit-jupiter]/[class:org.jwcarman.substrate.cassandra.journal.CassandraJournalSpiTest]/[method:readLastTruncatesWhenMoreThanCount()]
       killingTestClass: org.jwcarman.substrate.cassandra.journal.CassandraJournalSpiTest
       coveringTestClasses: [org.jwcarman.substrate.cassandra.journal.CassandraJournalSpiIT,
         org.jwcarman.substrate.cassandra.journal.CassandraJournalSpiTest]
@@ -734,7 +724,7 @@ files:
       method: readLast
       methodDesc: (Ljava/lang/String;I)Ljava/util/List;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
-      indexes: [50]
+      indexes: [49]
       status: KILLED
       killingTest: org.jwcarman.substrate.cassandra.journal.CassandraJournalSpiIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.cassandra.journal.CassandraJournalSpiIT]/[method:completeMarksJournalAsDone()]
       killingTestClass: org.jwcarman.substrate.cassandra.journal.CassandraJournalSpiIT
@@ -744,7 +734,7 @@ files:
       method: readLast
       methodDesc: (Ljava/lang/String;I)Ljava/util/List;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.ConditionalsBoundaryMutator
-      indexes: [70]
+      indexes: [69]
       status: SURVIVED
       coveringTestClasses: [org.jwcarman.substrate.cassandra.journal.CassandraJournalSpiIT,
         org.jwcarman.substrate.cassandra.journal.CassandraJournalSpiTest]
@@ -752,7 +742,7 @@ files:
       method: readLast
       methodDesc: (Ljava/lang/String;I)Ljava/util/List;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_ORDER_ELSE
-      indexes: [70]
+      indexes: [69]
       status: KILLED
       killingTest: org.jwcarman.substrate.cassandra.journal.CassandraJournalSpiTest.[engine:junit-jupiter]/[class:org.jwcarman.substrate.cassandra.journal.CassandraJournalSpiTest]/[method:readLastTruncatesWhenMoreThanCount()]
       killingTestClass: org.jwcarman.substrate.cassandra.journal.CassandraJournalSpiTest
@@ -762,7 +752,7 @@ files:
       method: readLast
       methodDesc: (Ljava/lang/String;I)Ljava/util/List;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
-      indexes: [82]
+      indexes: [81]
       status: KILLED
       killingTest: org.jwcarman.substrate.cassandra.journal.CassandraJournalSpiTest.[engine:junit-jupiter]/[class:org.jwcarman.substrate.cassandra.journal.CassandraJournalSpiTest]/[method:readLastFiltersOutCompletedDataAndReversesOrder()]
       killingTestClass: org.jwcarman.substrate.cassandra.journal.CassandraJournalSpiTest
@@ -772,9 +762,9 @@ files:
       method: readLast
       methodDesc: (Ljava/lang/String;I)Ljava/util/List;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator
-      indexes: [86]
+      indexes: [85]
       status: KILLED
-      killingTest: org.jwcarman.substrate.cassandra.journal.CassandraJournalSpiTest.[engine:junit-jupiter]/[class:org.jwcarman.substrate.cassandra.journal.CassandraJournalSpiTest]/[method:readLastFiltersOutCompletedDataAndReversesOrder()]
+      killingTest: org.jwcarman.substrate.cassandra.journal.CassandraJournalSpiTest.[engine:junit-jupiter]/[class:org.jwcarman.substrate.cassandra.journal.CassandraJournalSpiTest]/[method:readLastTruncatesWhenMoreThanCount()]
       killingTestClass: org.jwcarman.substrate.cassandra.journal.CassandraJournalSpiTest
       coveringTestClasses: [org.jwcarman.substrate.cassandra.journal.CassandraJournalSpiIT,
         org.jwcarman.substrate.cassandra.journal.CassandraJournalSpiTest]
@@ -864,7 +854,45 @@ files:
       killingTest: org.jwcarman.substrate.cassandra.journal.CassandraJournalSpiIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.cassandra.journal.CassandraJournalSpiIT]/[method:existsReturnsFalseForNeverCreatedKey()]
       killingTestClass: org.jwcarman.substrate.cassandra.journal.CassandraJournalSpiIT
       coveringTestClasses: [org.jwcarman.substrate.cassandra.journal.CassandraJournalSpiIT]
-    - line: 245
+    - line: 244
+      method: withRoomForMarker
+      methodDesc: (I)I
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [5]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.cassandra.journal.CassandraJournalSpiIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.cassandra.journal.CassandraJournalSpiIT]/[method:readLastOfAnEmptyJournalReturnsNothingWhenAskedForEverything()]
+      killingTestClass: org.jwcarman.substrate.cassandra.journal.CassandraJournalSpiIT
+      coveringTestClasses: [org.jwcarman.substrate.cassandra.journal.CassandraJournalSpiIT,
+        org.jwcarman.substrate.cassandra.journal.CassandraJournalSpiTest]
+    - line: 244
+      method: withRoomForMarker
+      methodDesc: (I)I
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
+      indexes: [5]
+      status: SURVIVED
+      coveringTestClasses: [org.jwcarman.substrate.cassandra.journal.CassandraJournalSpiIT,
+        org.jwcarman.substrate.cassandra.journal.CassandraJournalSpiTest]
+    - line: 244
+      method: withRoomForMarker
+      methodDesc: (I)I
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.MathMutator
+      indexes: [12]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.cassandra.journal.CassandraJournalSpiIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.cassandra.journal.CassandraJournalSpiIT]/[method:appendWithTtlDoesNotError()]
+      killingTestClass: org.jwcarman.substrate.cassandra.journal.CassandraJournalSpiIT
+      coveringTestClasses: [org.jwcarman.substrate.cassandra.journal.CassandraJournalSpiIT,
+        org.jwcarman.substrate.cassandra.journal.CassandraJournalSpiTest]
+    - line: 244
+      method: withRoomForMarker
+      methodDesc: (I)I
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.PrimitiveReturnsMutator
+      indexes: [15]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.cassandra.journal.CassandraJournalSpiIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.cassandra.journal.CassandraJournalSpiIT]/[method:appendWithTtlDoesNotError()]
+      killingTestClass: org.jwcarman.substrate.cassandra.journal.CassandraJournalSpiIT
+      coveringTestClasses: [org.jwcarman.substrate.cassandra.journal.CassandraJournalSpiIT,
+        org.jwcarman.substrate.cassandra.journal.CassandraJournalSpiTest]
+    - line: 250
       method: mapRow
       methodDesc: (Ljava/lang/String;Lcom/datastax/oss/driver/api/core/cql/Row;)Lorg/jwcarman/substrate/core/journal/RawJournalEntry;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
@@ -874,7 +902,7 @@ files:
       killingTestClass: org.jwcarman.substrate.cassandra.journal.CassandraJournalSpiIT
       coveringTestClasses: [org.jwcarman.substrate.cassandra.journal.CassandraJournalSpiIT,
         org.jwcarman.substrate.cassandra.journal.CassandraJournalSpiTest]
-    - line: 245
+    - line: 250
       method: mapRow
       methodDesc: (Ljava/lang/String;Lcom/datastax/oss/driver/api/core/cql/Row;)Lorg/jwcarman/substrate/core/journal/RawJournalEntry;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
@@ -884,7 +912,7 @@ files:
       killingTestClass: org.jwcarman.substrate.cassandra.journal.CassandraJournalSpiTest
       coveringTestClasses: [org.jwcarman.substrate.cassandra.journal.CassandraJournalSpiIT,
         org.jwcarman.substrate.cassandra.journal.CassandraJournalSpiTest]
-    - line: 247
+    - line: 252
       method: mapRow
       methodDesc: (Ljava/lang/String;Lcom/datastax/oss/driver/api/core/cql/Row;)Lorg/jwcarman/substrate/core/journal/RawJournalEntry;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
@@ -894,7 +922,7 @@ files:
       killingTestClass: org.jwcarman.substrate.cassandra.journal.CassandraJournalSpiTest
       coveringTestClasses: [org.jwcarman.substrate.cassandra.journal.CassandraJournalSpiIT,
         org.jwcarman.substrate.cassandra.journal.CassandraJournalSpiTest]
-    - line: 253
+    - line: 258
       method: toByteArray
       methodDesc: (Ljava/nio/ByteBuffer;)[B
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator

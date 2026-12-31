@@ -157,12 +157,12 @@ classPath:
   hierarchicalHash: 284f764c}
 - {name: org.jwcarman.substrate.hazelcast.journal.HazelcastJournalPropertiesTest$Config,
   hash: 3914335529, hierarchicalHash: 1119f7b75}
-- {name: org.jwcarman.substrate.hazelcast.journal.HazelcastJournalSpi, hash: 2290364159,
-  hierarchicalHash: 8c060f7d}
-- {name: org.jwcarman.substrate.hazelcast.journal.HazelcastJournalSpi$StoredEntry, hash: 1778110074,
-  hierarchicalHash: f27ffd79}
-- {name: org.jwcarman.substrate.hazelcast.journal.HazelcastJournalSpiIT, hash: 1938637062,
-  hierarchicalHash: bbaa8189}
+- {name: org.jwcarman.substrate.hazelcast.journal.HazelcastJournalSpi, hash: 2179628896,
+  hierarchicalHash: 856c5fde}
+- {name: org.jwcarman.substrate.hazelcast.journal.HazelcastJournalSpi$StoredEntry, hash: 1344261730,
+  hierarchicalHash: d20a4dc2}
+- {name: org.jwcarman.substrate.hazelcast.journal.HazelcastJournalSpiIT, hash: 2123084633,
+  hierarchicalHash: c6a8f3dc}
 - {name: org.jwcarman.substrate.hazelcast.journal.HazelcastJournalSpiTest, hash: 3101829933,
   hierarchicalHash: b8e22b2d}
 - {name: org.jwcarman.substrate.hazelcast.journal.HazelcastJournalSpiTest$1, hash: 95790102,
@@ -549,7 +549,7 @@ files:
   classes:
   - name: org.jwcarman.substrate.hazelcast.journal.HazelcastJournalSpi
     mutants:
-    - line: 51
+    - line: 54
       method: append
       methodDesc: (Ljava/lang/String;[BLjava/time/Duration;)Ljava/lang/String;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator
@@ -559,7 +559,7 @@ files:
       killingTestClass: org.jwcarman.substrate.hazelcast.journal.HazelcastJournalSpiTest
       coveringTestClasses: [org.jwcarman.substrate.hazelcast.journal.HazelcastJournalSpiIT,
         org.jwcarman.substrate.hazelcast.journal.HazelcastJournalSpiTest]
-    - line: 57
+    - line: 60
       method: readAfter
       methodDesc: (Ljava/lang/String;Ljava/lang/String;)Ljava/util/List;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.MathMutator
@@ -569,7 +569,7 @@ files:
       killingTestClass: org.jwcarman.substrate.hazelcast.journal.HazelcastJournalSpiIT
       coveringTestClasses: [org.jwcarman.substrate.hazelcast.journal.HazelcastJournalSpiIT,
         org.jwcarman.substrate.hazelcast.journal.HazelcastJournalSpiTest]
-    - line: 60
+    - line: 63
       method: readAfter
       methodDesc: (Ljava/lang/String;Ljava/lang/String;)Ljava/util/List;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.ConditionalsBoundaryMutator
@@ -579,7 +579,7 @@ files:
       killingTestClass: org.jwcarman.substrate.hazelcast.journal.HazelcastJournalSpiTest
       coveringTestClasses: [org.jwcarman.substrate.hazelcast.journal.HazelcastJournalSpiIT,
         org.jwcarman.substrate.hazelcast.journal.HazelcastJournalSpiTest]
-    - line: 60
+    - line: 63
       method: readAfter
       methodDesc: (Ljava/lang/String;Ljava/lang/String;)Ljava/util/List;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_ORDER_IF
@@ -587,7 +587,7 @@ files:
       status: SURVIVED
       coveringTestClasses: [org.jwcarman.substrate.hazelcast.journal.HazelcastJournalSpiIT,
         org.jwcarman.substrate.hazelcast.journal.HazelcastJournalSpiTest]
-    - line: 60
+    - line: 63
       method: readAfter
       methodDesc: (Ljava/lang/String;Ljava/lang/String;)Ljava/util/List;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
@@ -595,7 +595,7 @@ files:
       status: SURVIVED
       coveringTestClasses: [org.jwcarman.substrate.hazelcast.journal.HazelcastJournalSpiIT,
         org.jwcarman.substrate.hazelcast.journal.HazelcastJournalSpiTest]
-    - line: 60
+    - line: 63
       method: readAfter
       methodDesc: (Ljava/lang/String;Ljava/lang/String;)Ljava/util/List;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
@@ -605,7 +605,7 @@ files:
       killingTestClass: org.jwcarman.substrate.hazelcast.journal.HazelcastJournalSpiTest
       coveringTestClasses: [org.jwcarman.substrate.hazelcast.journal.HazelcastJournalSpiIT,
         org.jwcarman.substrate.hazelcast.journal.HazelcastJournalSpiTest]
-    - line: 66
+    - line: 69
       method: readAfter
       methodDesc: (Ljava/lang/String;Ljava/lang/String;)Ljava/util/List;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.MathMutator
@@ -613,7 +613,7 @@ files:
       status: SURVIVED
       coveringTestClasses: [org.jwcarman.substrate.hazelcast.journal.HazelcastJournalSpiIT,
         org.jwcarman.substrate.hazelcast.journal.HazelcastJournalSpiTest]
-    - line: 66
+    - line: 69
       method: readAfter
       methodDesc: (Ljava/lang/String;Ljava/lang/String;)Ljava/util/List;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.MathMutator
@@ -623,64 +623,17 @@ files:
       killingTestClass: org.jwcarman.substrate.hazelcast.journal.HazelcastJournalSpiTest
       coveringTestClasses: [org.jwcarman.substrate.hazelcast.journal.HazelcastJournalSpiIT,
         org.jwcarman.substrate.hazelcast.journal.HazelcastJournalSpiTest]
-    - line: 68
+    - line: 70
       method: readAfter
       methodDesc: (Ljava/lang/String;Ljava/lang/String;)Ljava/util/List;
-      mutator: org.pitest.mutationtest.engine.gregor.mutators.ConditionalsBoundaryMutator
-      indexes: [63]
-      status: SURVIVED
-      coveringTestClasses: [org.jwcarman.substrate.hazelcast.journal.HazelcastJournalSpiIT,
-        org.jwcarman.substrate.hazelcast.journal.HazelcastJournalSpiTest]
-    - line: 68
-      method: readAfter
-      methodDesc: (Ljava/lang/String;Ljava/lang/String;)Ljava/util/List;
-      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_ORDER_IF
-      indexes: [63]
-      status: KILLED
-      killingTest: org.jwcarman.substrate.hazelcast.journal.HazelcastJournalSpiTest.[engine:junit-jupiter]/[class:org.jwcarman.substrate.hazelcast.journal.HazelcastJournalSpiTest]/[method:readAfterReturnsEmptyListWhenReadManyAsyncThrowsException()]
-      killingTestClass: org.jwcarman.substrate.hazelcast.journal.HazelcastJournalSpiTest
-      coveringTestClasses: [org.jwcarman.substrate.hazelcast.journal.HazelcastJournalSpiIT,
-        org.jwcarman.substrate.hazelcast.journal.HazelcastJournalSpiTest]
-    - line: 76
-      method: readAfter
-      methodDesc: (Ljava/lang/String;Ljava/lang/String;)Ljava/util/List;
-      mutator: org.pitest.mutationtest.engine.gregor.mutators.ConditionalsBoundaryMutator
-      indexes: [98]
-      status: KILLED
-      killingTest: org.jwcarman.substrate.hazelcast.journal.HazelcastJournalSpiIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.hazelcast.journal.HazelcastJournalSpiIT]/[method:readAfterReturnsEntriesInOrder()]
-      killingTestClass: org.jwcarman.substrate.hazelcast.journal.HazelcastJournalSpiIT
-      coveringTestClasses: [org.jwcarman.substrate.hazelcast.journal.HazelcastJournalSpiIT,
-        org.jwcarman.substrate.hazelcast.journal.HazelcastJournalSpiTest]
-    - line: 76
-      method: readAfter
-      methodDesc: (Ljava/lang/String;Ljava/lang/String;)Ljava/util/List;
-      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_ORDER_ELSE
-      indexes: [98]
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator
+      indexes: [68]
       status: KILLED
       killingTest: org.jwcarman.substrate.hazelcast.journal.HazelcastJournalSpiIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.hazelcast.journal.HazelcastJournalSpiIT]/[method:readAfterReturnsEntriesInOrder()]
       killingTestClass: org.jwcarman.substrate.hazelcast.journal.HazelcastJournalSpiIT
       coveringTestClasses: [org.jwcarman.substrate.hazelcast.journal.HazelcastJournalSpiIT,
         org.jwcarman.substrate.hazelcast.journal.HazelcastJournalSpiTest]
     - line: 78
-      method: readAfter
-      methodDesc: (Ljava/lang/String;Ljava/lang/String;)Ljava/util/List;
-      mutator: org.pitest.mutationtest.engine.gregor.mutators.MathMutator
-      indexes: [115]
-      status: KILLED
-      killingTest: org.jwcarman.substrate.hazelcast.journal.HazelcastJournalSpiIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.hazelcast.journal.HazelcastJournalSpiIT]/[method:readAfterReturnsEntriesInOrder()]
-      killingTestClass: org.jwcarman.substrate.hazelcast.journal.HazelcastJournalSpiIT
-      coveringTestClasses: [org.jwcarman.substrate.hazelcast.journal.HazelcastJournalSpiIT,
-        org.jwcarman.substrate.hazelcast.journal.HazelcastJournalSpiTest]
-    - line: 80
-      method: readAfter
-      methodDesc: (Ljava/lang/String;Ljava/lang/String;)Ljava/util/List;
-      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator
-      indexes: [129]
-      status: KILLED
-      killingTest: org.jwcarman.substrate.hazelcast.journal.HazelcastJournalSpiIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.hazelcast.journal.HazelcastJournalSpiIT]/[method:readAfterReturnsEntriesInOrder()]
-      killingTestClass: org.jwcarman.substrate.hazelcast.journal.HazelcastJournalSpiIT
-      coveringTestClasses: [org.jwcarman.substrate.hazelcast.journal.HazelcastJournalSpiIT]
-    - line: 91
       method: readLast
       methodDesc: (Ljava/lang/String;I)Ljava/util/List;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
@@ -688,7 +641,7 @@ files:
       status: SURVIVED
       coveringTestClasses: [org.jwcarman.substrate.hazelcast.journal.HazelcastJournalSpiIT,
         org.jwcarman.substrate.hazelcast.journal.HazelcastJournalSpiTest]
-    - line: 91
+    - line: 78
       method: readLast
       methodDesc: (Ljava/lang/String;I)Ljava/util/List;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
@@ -698,7 +651,7 @@ files:
       killingTestClass: org.jwcarman.substrate.hazelcast.journal.HazelcastJournalSpiTest
       coveringTestClasses: [org.jwcarman.substrate.hazelcast.journal.HazelcastJournalSpiIT,
         org.jwcarman.substrate.hazelcast.journal.HazelcastJournalSpiTest]
-    - line: 96
+    - line: 83
       method: readLast
       methodDesc: (Ljava/lang/String;I)Ljava/util/List;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.MathMutator
@@ -708,7 +661,7 @@ files:
       killingTestClass: org.jwcarman.substrate.hazelcast.journal.HazelcastJournalSpiTest
       coveringTestClasses: [org.jwcarman.substrate.hazelcast.journal.HazelcastJournalSpiIT,
         org.jwcarman.substrate.hazelcast.journal.HazelcastJournalSpiTest]
-    - line: 96
+    - line: 83
       method: readLast
       methodDesc: (Ljava/lang/String;I)Ljava/util/List;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.MathMutator
@@ -718,7 +671,7 @@ files:
       killingTestClass: org.jwcarman.substrate.hazelcast.journal.HazelcastJournalSpiIT
       coveringTestClasses: [org.jwcarman.substrate.hazelcast.journal.HazelcastJournalSpiIT,
         org.jwcarman.substrate.hazelcast.journal.HazelcastJournalSpiTest]
-    - line: 97
+    - line: 84
       method: readLast
       methodDesc: (Ljava/lang/String;I)Ljava/util/List;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.MathMutator
@@ -726,7 +679,7 @@ files:
       status: SURVIVED
       coveringTestClasses: [org.jwcarman.substrate.hazelcast.journal.HazelcastJournalSpiIT,
         org.jwcarman.substrate.hazelcast.journal.HazelcastJournalSpiTest]
-    - line: 97
+    - line: 84
       method: readLast
       methodDesc: (Ljava/lang/String;I)Ljava/util/List;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.MathMutator
@@ -736,59 +689,109 @@ files:
       killingTestClass: org.jwcarman.substrate.hazelcast.journal.HazelcastJournalSpiIT
       coveringTestClasses: [org.jwcarman.substrate.hazelcast.journal.HazelcastJournalSpiIT,
         org.jwcarman.substrate.hazelcast.journal.HazelcastJournalSpiTest]
-    - line: 99
+    - line: 85
       method: readLast
       methodDesc: (Ljava/lang/String;I)Ljava/util/List;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator
+      indexes: [57]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.hazelcast.journal.HazelcastJournalSpiIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.hazelcast.journal.HazelcastJournalSpiIT]/[method:timestampIsPreserved()]
+      killingTestClass: org.jwcarman.substrate.hazelcast.journal.HazelcastJournalSpiIT
+      coveringTestClasses: [org.jwcarman.substrate.hazelcast.journal.HazelcastJournalSpiIT,
+        org.jwcarman.substrate.hazelcast.journal.HazelcastJournalSpiTest]
+    - line: 96
+      method: readRange
+      methodDesc: (Lcom/hazelcast/ringbuffer/Ringbuffer;Ljava/lang/String;JI)Ljava/util/List;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.ConditionalsBoundaryMutator
-      indexes: [52]
+      indexes: [13]
       status: SURVIVED
       coveringTestClasses: [org.jwcarman.substrate.hazelcast.journal.HazelcastJournalSpiIT,
         org.jwcarman.substrate.hazelcast.journal.HazelcastJournalSpiTest]
-    - line: 99
-      method: readLast
-      methodDesc: (Ljava/lang/String;I)Ljava/util/List;
-      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_ORDER_IF
-      indexes: [52]
+    - line: 96
+      method: readRange
+      methodDesc: (Lcom/hazelcast/ringbuffer/Ringbuffer;Ljava/lang/String;JI)Ljava/util/List;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_ORDER_ELSE
+      indexes: [13]
       status: KILLED
       killingTest: org.jwcarman.substrate.hazelcast.journal.HazelcastJournalSpiTest.[engine:junit-jupiter]/[class:org.jwcarman.substrate.hazelcast.journal.HazelcastJournalSpiTest]/[method:readLastReturnsEmptyListWhenExceptionOccurs()]
       killingTestClass: org.jwcarman.substrate.hazelcast.journal.HazelcastJournalSpiTest
       coveringTestClasses: [org.jwcarman.substrate.hazelcast.journal.HazelcastJournalSpiIT,
         org.jwcarman.substrate.hazelcast.journal.HazelcastJournalSpiTest]
-    - line: 107
-      method: readLast
-      methodDesc: (Ljava/lang/String;I)Ljava/util/List;
-      mutator: org.pitest.mutationtest.engine.gregor.mutators.ConditionalsBoundaryMutator
-      indexes: [87]
-      status: KILLED
-      killingTest: org.jwcarman.substrate.hazelcast.journal.HazelcastJournalSpiIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.hazelcast.journal.HazelcastJournalSpiIT]/[method:readLastReturnsLastNInChronologicalOrder()]
-      killingTestClass: org.jwcarman.substrate.hazelcast.journal.HazelcastJournalSpiIT
-      coveringTestClasses: [org.jwcarman.substrate.hazelcast.journal.HazelcastJournalSpiIT]
-    - line: 107
-      method: readLast
-      methodDesc: (Ljava/lang/String;I)Ljava/util/List;
-      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_ORDER_ELSE
-      indexes: [87]
-      status: KILLED
-      killingTest: org.jwcarman.substrate.hazelcast.journal.HazelcastJournalSpiIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.hazelcast.journal.HazelcastJournalSpiIT]/[method:readLastReturnsLastNInChronologicalOrder()]
-      killingTestClass: org.jwcarman.substrate.hazelcast.journal.HazelcastJournalSpiIT
-      coveringTestClasses: [org.jwcarman.substrate.hazelcast.journal.HazelcastJournalSpiIT]
-    - line: 109
-      method: readLast
-      methodDesc: (Ljava/lang/String;I)Ljava/util/List;
+    - line: 97
+      method: readRange
+      methodDesc: (Lcom/hazelcast/ringbuffer/Ringbuffer;Ljava/lang/String;JI)Ljava/util/List;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.MathMutator
-      indexes: [104]
-      status: SURVIVED
-      coveringTestClasses: [org.jwcarman.substrate.hazelcast.journal.HazelcastJournalSpiIT]
-    - line: 111
-      method: readLast
-      methodDesc: (Ljava/lang/String;I)Ljava/util/List;
-      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator
-      indexes: [118]
+      indexes: [20]
       status: KILLED
-      killingTest: org.jwcarman.substrate.hazelcast.journal.HazelcastJournalSpiIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.hazelcast.journal.HazelcastJournalSpiIT]/[method:readLastReturnsLastNInChronologicalOrder()]
+      killingTest: org.jwcarman.substrate.hazelcast.journal.HazelcastJournalSpiIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.hazelcast.journal.HazelcastJournalSpiIT]/[method:readLastReturnsMoreEntriesThanOneRingbufferReadAllows()]
       killingTestClass: org.jwcarman.substrate.hazelcast.journal.HazelcastJournalSpiIT
-      coveringTestClasses: [org.jwcarman.substrate.hazelcast.journal.HazelcastJournalSpiIT]
-    - line: 120
+      coveringTestClasses: [org.jwcarman.substrate.hazelcast.journal.HazelcastJournalSpiIT,
+        org.jwcarman.substrate.hazelcast.journal.HazelcastJournalSpiTest]
+    - line: 98
+      method: readRange
+      methodDesc: (Lcom/hazelcast/ringbuffer/Ringbuffer;Ljava/lang/String;JI)Ljava/util/List;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.MathMutator
+      indexes: [27]
+      status: SURVIVED
+      coveringTestClasses: [org.jwcarman.substrate.hazelcast.journal.HazelcastJournalSpiIT,
+        org.jwcarman.substrate.hazelcast.journal.HazelcastJournalSpiTest]
+    - line: 100
+      method: readRange
+      methodDesc: (Lcom/hazelcast/ringbuffer/Ringbuffer;Ljava/lang/String;JI)Ljava/util/List;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [47]
+      status: SURVIVED
+      coveringTestClasses: [org.jwcarman.substrate.hazelcast.journal.HazelcastJournalSpiIT,
+        org.jwcarman.substrate.hazelcast.journal.HazelcastJournalSpiTest]
+    - line: 100
+      method: readRange
+      methodDesc: (Lcom/hazelcast/ringbuffer/Ringbuffer;Ljava/lang/String;JI)Ljava/util/List;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
+      indexes: [47]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.hazelcast.journal.HazelcastJournalSpiIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.hazelcast.journal.HazelcastJournalSpiIT]/[method:timestampIsPreserved()]
+      killingTestClass: org.jwcarman.substrate.hazelcast.journal.HazelcastJournalSpiIT
+      coveringTestClasses: [org.jwcarman.substrate.hazelcast.journal.HazelcastJournalSpiIT,
+        org.jwcarman.substrate.hazelcast.journal.HazelcastJournalSpiTest]
+    - line: 103
+      method: readRange
+      methodDesc: (Lcom/hazelcast/ringbuffer/Ringbuffer;Ljava/lang/String;JI)Ljava/util/List;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.ConditionalsBoundaryMutator
+      indexes: [61]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.hazelcast.journal.HazelcastJournalSpiIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.hazelcast.journal.HazelcastJournalSpiIT]/[method:readLastReturnsMoreEntriesThanOneRingbufferReadAllows()]
+      killingTestClass: org.jwcarman.substrate.hazelcast.journal.HazelcastJournalSpiIT
+      coveringTestClasses: [org.jwcarman.substrate.hazelcast.journal.HazelcastJournalSpiIT,
+        org.jwcarman.substrate.hazelcast.journal.HazelcastJournalSpiTest]
+    - line: 103
+      method: readRange
+      methodDesc: (Lcom/hazelcast/ringbuffer/Ringbuffer;Ljava/lang/String;JI)Ljava/util/List;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_ORDER_ELSE
+      indexes: [61]
+      status: TIMED_OUT
+      coveringTestClasses: [org.jwcarman.substrate.hazelcast.journal.HazelcastJournalSpiIT,
+        org.jwcarman.substrate.hazelcast.journal.HazelcastJournalSpiTest]
+    - line: 104
+      method: readRange
+      methodDesc: (Lcom/hazelcast/ringbuffer/Ringbuffer;Ljava/lang/String;JI)Ljava/util/List;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.MathMutator
+      indexes: [74]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.hazelcast.journal.HazelcastJournalSpiIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.hazelcast.journal.HazelcastJournalSpiIT]/[method:readAfterReturnsEntriesInOrder()]
+      killingTestClass: org.jwcarman.substrate.hazelcast.journal.HazelcastJournalSpiIT
+      coveringTestClasses: [org.jwcarman.substrate.hazelcast.journal.HazelcastJournalSpiIT,
+        org.jwcarman.substrate.hazelcast.journal.HazelcastJournalSpiTest]
+    - line: 110
+      method: readRange
+      methodDesc: (Lcom/hazelcast/ringbuffer/Ringbuffer;Ljava/lang/String;JI)Ljava/util/List;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator
+      indexes: [99]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.hazelcast.journal.HazelcastJournalSpiIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.hazelcast.journal.HazelcastJournalSpiIT]/[method:timestampIsPreserved()]
+      killingTestClass: org.jwcarman.substrate.hazelcast.journal.HazelcastJournalSpiIT
+      coveringTestClasses: [org.jwcarman.substrate.hazelcast.journal.HazelcastJournalSpiIT,
+        org.jwcarman.substrate.hazelcast.journal.HazelcastJournalSpiTest]
+    - line: 116
       method: complete
       methodDesc: (Ljava/lang/String;Ljava/time/Duration;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
@@ -798,7 +801,7 @@ files:
       killingTestClass: org.jwcarman.substrate.hazelcast.journal.HazelcastJournalSpiTest
       coveringTestClasses: [org.jwcarman.substrate.hazelcast.journal.HazelcastJournalSpiIT,
         org.jwcarman.substrate.hazelcast.journal.HazelcastJournalSpiTest]
-    - line: 120
+    - line: 116
       method: complete
       methodDesc: (Ljava/lang/String;Ljava/time/Duration;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
@@ -808,7 +811,7 @@ files:
       killingTestClass: org.jwcarman.substrate.hazelcast.journal.HazelcastJournalSpiTest
       coveringTestClasses: [org.jwcarman.substrate.hazelcast.journal.HazelcastJournalSpiIT,
         org.jwcarman.substrate.hazelcast.journal.HazelcastJournalSpiTest]
-    - line: 131
+    - line: 127
       method: isComplete
       methodDesc: (Ljava/lang/String;)Z
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanFalseReturnValsMutator
@@ -818,7 +821,7 @@ files:
       killingTestClass: org.jwcarman.substrate.hazelcast.journal.HazelcastJournalSpiTest
       coveringTestClasses: [org.jwcarman.substrate.hazelcast.journal.HazelcastJournalSpiIT,
         org.jwcarman.substrate.hazelcast.journal.HazelcastJournalSpiTest]
-    - line: 131
+    - line: 127
       method: isComplete
       methodDesc: (Ljava/lang/String;)Z
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanTrueReturnValsMutator
@@ -828,14 +831,14 @@ files:
       killingTestClass: org.jwcarman.substrate.hazelcast.journal.HazelcastJournalSpiTest
       coveringTestClasses: [org.jwcarman.substrate.hazelcast.journal.HazelcastJournalSpiIT,
         org.jwcarman.substrate.hazelcast.journal.HazelcastJournalSpiTest]
-    - line: 137
+    - line: 133
       method: exists
       methodDesc: (Ljava/lang/String;)Z
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
       indexes: [13]
       status: SURVIVED
       coveringTestClasses: [org.jwcarman.substrate.hazelcast.journal.HazelcastJournalSpiIT]
-    - line: 137
+    - line: 133
       method: exists
       methodDesc: (Ljava/lang/String;)Z
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
@@ -844,14 +847,14 @@ files:
       killingTest: org.jwcarman.substrate.hazelcast.journal.HazelcastJournalSpiIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.hazelcast.journal.HazelcastJournalSpiIT]/[method:existsReturnsFalseForNeverCreatedKey()]
       killingTestClass: org.jwcarman.substrate.hazelcast.journal.HazelcastJournalSpiIT
       coveringTestClasses: [org.jwcarman.substrate.hazelcast.journal.HazelcastJournalSpiIT]
-    - line: 138
+    - line: 134
       method: exists
       methodDesc: (Ljava/lang/String;)Z
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanFalseReturnValsMutator
       indexes: [17]
       status: NO_COVERAGE
       coveringTestClasses: []
-    - line: 141
+    - line: 137
       method: exists
       methodDesc: (Ljava/lang/String;)Z
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
@@ -860,7 +863,7 @@ files:
       killingTest: org.jwcarman.substrate.hazelcast.journal.HazelcastJournalSpiIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.hazelcast.journal.HazelcastJournalSpiIT]/[method:existsReturnsTrueAfterAppend()]
       killingTestClass: org.jwcarman.substrate.hazelcast.journal.HazelcastJournalSpiIT
       coveringTestClasses: [org.jwcarman.substrate.hazelcast.journal.HazelcastJournalSpiIT]
-    - line: 141
+    - line: 137
       method: exists
       methodDesc: (Ljava/lang/String;)Z
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
@@ -869,7 +872,7 @@ files:
       killingTest: org.jwcarman.substrate.hazelcast.journal.HazelcastJournalSpiIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.hazelcast.journal.HazelcastJournalSpiIT]/[method:existsReturnsTrueAfterAppend()]
       killingTestClass: org.jwcarman.substrate.hazelcast.journal.HazelcastJournalSpiIT
       coveringTestClasses: [org.jwcarman.substrate.hazelcast.journal.HazelcastJournalSpiIT]
-    - line: 142
+    - line: 138
       method: exists
       methodDesc: (Ljava/lang/String;)Z
       mutator: org.pitest.mutationtest.engine.gregor.mutators.ConditionalsBoundaryMutator
@@ -878,21 +881,21 @@ files:
       killingTest: org.jwcarman.substrate.hazelcast.journal.HazelcastJournalSpiIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.hazelcast.journal.HazelcastJournalSpiIT]/[method:existsReturnsTrueAfterAppend()]
       killingTestClass: org.jwcarman.substrate.hazelcast.journal.HazelcastJournalSpiIT
       coveringTestClasses: [org.jwcarman.substrate.hazelcast.journal.HazelcastJournalSpiIT]
-    - line: 142
+    - line: 138
       method: exists
       methodDesc: (Ljava/lang/String;)Z
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_ORDER_IF
       indexes: [55]
       status: SURVIVED
       coveringTestClasses: [org.jwcarman.substrate.hazelcast.journal.HazelcastJournalSpiIT]
-    - line: 142
+    - line: 138
       method: exists
       methodDesc: (Ljava/lang/String;)Z
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanTrueReturnValsMutator
       indexes: [63]
       status: SURVIVED
       coveringTestClasses: [org.jwcarman.substrate.hazelcast.journal.HazelcastJournalSpiIT]
-    - line: 145
+    - line: 141
       method: exists
       methodDesc: (Ljava/lang/String;)Z
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanTrueReturnValsMutator
@@ -901,7 +904,7 @@ files:
       killingTest: org.jwcarman.substrate.hazelcast.journal.HazelcastJournalSpiIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.hazelcast.journal.HazelcastJournalSpiIT]/[method:existsReturnsFalseForNeverCreatedKey()]
       killingTestClass: org.jwcarman.substrate.hazelcast.journal.HazelcastJournalSpiIT
       coveringTestClasses: [org.jwcarman.substrate.hazelcast.journal.HazelcastJournalSpiIT]
-    - line: 151
+    - line: 147
       method: delete
       methodDesc: (Ljava/lang/String;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
@@ -911,7 +914,7 @@ files:
       killingTestClass: org.jwcarman.substrate.hazelcast.journal.HazelcastJournalSpiTest
       coveringTestClasses: [org.jwcarman.substrate.hazelcast.journal.HazelcastJournalSpiIT,
         org.jwcarman.substrate.hazelcast.journal.HazelcastJournalSpiTest]
-    - line: 160
+    - line: 156
       method: serialize
       methodDesc: ([B)Ljava/lang/String;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator
@@ -921,7 +924,7 @@ files:
       killingTestClass: org.jwcarman.substrate.hazelcast.journal.HazelcastJournalSpiIT
       coveringTestClasses: [org.jwcarman.substrate.hazelcast.journal.HazelcastJournalSpiIT,
         org.jwcarman.substrate.hazelcast.journal.HazelcastJournalSpiTest]
-    - line: 170
+    - line: 166
       method: deserialize
       methodDesc: (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Lorg/jwcarman/substrate/core/journal/RawJournalEntry;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator

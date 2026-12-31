@@ -2713,7 +2713,7 @@ files:
       killingTestClass: org.jwcarman.substrate.core.journal.DefaultJournalTest
       coveringTestClasses: [org.jwcarman.substrate.core.journal.ConsumerEscapeHatchTest,
         org.jwcarman.substrate.core.journal.DefaultJournalTest, org.jwcarman.substrate.core.journal.JournalFactoryTest,
-        org.jwcarman.substrate.core.journal.JournalSubscriptionTest]
+        org.jwcarman.substrate.core.journal.JournalStrictConnectEndToEndTest, org.jwcarman.substrate.core.journal.JournalSubscriptionTest]
     - line: 241
       method: readBatchAndPush
       methodDesc: (Lorg/jwcarman/substrate/core/subscription/BoundedQueueHandoff;Ljava/util/concurrent/atomic/AtomicReference;)Z

@@ -152,10 +152,10 @@ classPath:
   hierarchicalHash: 86f08dbf}
 - {name: org.jwcarman.substrate.dynamodb.journal.DynamoDbJournalPropertiesTest$Config,
   hash: 1642070038, hierarchicalHash: e8d08dd5}
-- {name: org.jwcarman.substrate.dynamodb.journal.DynamoDbJournalSpi, hash: 4169680695,
-  hierarchicalHash: fc0a27b5}
-- {name: org.jwcarman.substrate.dynamodb.journal.DynamoDbJournalSpiIT, hash: 1684140396,
-  hierarchicalHash: 12eca6dcd}
+- {name: org.jwcarman.substrate.dynamodb.journal.DynamoDbJournalSpi, hash: 781024028,
+  hierarchicalHash: 320f5b9a}
+- {name: org.jwcarman.substrate.dynamodb.journal.DynamoDbJournalSpiIT, hash: 833733435,
+  hierarchicalHash: fc1a3f9c}
 - {name: org.jwcarman.substrate.dynamodb.journal.DynamoDbJournalSpiTest, hash: 1384947816,
   hierarchicalHash: 528ca068}
 - {name: org.jwcarman.substrate.dynamodb.mailbox.DynamoDbMailboxAutoConfiguration, hash: 1803864923,
@@ -641,73 +641,133 @@ files:
       killingTestClass: org.jwcarman.substrate.dynamodb.journal.DynamoDbJournalSpiIT
       coveringTestClasses: [org.jwcarman.substrate.dynamodb.journal.DynamoDbJournalSpiIT,
         org.jwcarman.substrate.dynamodb.journal.DynamoDbJournalSpiTest]
-    - line: 154
+    - line: 160
       method: readLast
       methodDesc: (Ljava/lang/String;I)Ljava/util/List;
-      mutator: org.pitest.mutationtest.engine.gregor.mutators.MathMutator
-      indexes: [42]
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [57]
       status: KILLED
-      killingTest: org.jwcarman.substrate.dynamodb.journal.DynamoDbJournalSpiTest.[engine:junit-jupiter]/[class:org.jwcarman.substrate.dynamodb.journal.DynamoDbJournalSpiTest]/[method:readLastQueriesInReverseOrder()]
-      killingTestClass: org.jwcarman.substrate.dynamodb.journal.DynamoDbJournalSpiTest
+      killingTest: org.jwcarman.substrate.dynamodb.journal.DynamoDbJournalSpiIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.dynamodb.journal.DynamoDbJournalSpiIT]/[method:readLastReadsPastTheOneMegabyteQueryPage()]
+      killingTestClass: org.jwcarman.substrate.dynamodb.journal.DynamoDbJournalSpiIT
       coveringTestClasses: [org.jwcarman.substrate.dynamodb.journal.DynamoDbJournalSpiIT,
         org.jwcarman.substrate.dynamodb.journal.DynamoDbJournalSpiTest]
     - line: 160
       method: readLast
       methodDesc: (Ljava/lang/String;I)Ljava/util/List;
-      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
-      indexes: [85]
-      status: KILLED
-      killingTest: org.jwcarman.substrate.dynamodb.journal.DynamoDbJournalSpiIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.dynamodb.journal.DynamoDbJournalSpiIT]/[method:ttlFieldIsPopulatedAsEpochSeconds()]
-      killingTestClass: org.jwcarman.substrate.dynamodb.journal.DynamoDbJournalSpiIT
-      coveringTestClasses: [org.jwcarman.substrate.dynamodb.journal.DynamoDbJournalSpiIT]
-    - line: 160
-      method: readLast
-      methodDesc: (Ljava/lang/String;I)Ljava/util/List;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
-      indexes: [85]
-      status: KILLED
-      killingTest: org.jwcarman.substrate.dynamodb.journal.DynamoDbJournalSpiIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.dynamodb.journal.DynamoDbJournalSpiIT]/[method:completeMarksJournalAsDone()]
-      killingTestClass: org.jwcarman.substrate.dynamodb.journal.DynamoDbJournalSpiIT
-      coveringTestClasses: [org.jwcarman.substrate.dynamodb.journal.DynamoDbJournalSpiIT]
-    - line: 166
-      method: readLast
-      methodDesc: (Ljava/lang/String;I)Ljava/util/List;
-      mutator: org.pitest.mutationtest.engine.gregor.mutators.ConditionalsBoundaryMutator
-      indexes: [105]
+      indexes: [57]
       status: SURVIVED
       coveringTestClasses: [org.jwcarman.substrate.dynamodb.journal.DynamoDbJournalSpiIT,
         org.jwcarman.substrate.dynamodb.journal.DynamoDbJournalSpiTest]
     - line: 166
       method: readLast
       methodDesc: (Ljava/lang/String;I)Ljava/util/List;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [98]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.dynamodb.journal.DynamoDbJournalSpiIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.dynamodb.journal.DynamoDbJournalSpiIT]/[method:appendWithCustomTtl()]
+      killingTestClass: org.jwcarman.substrate.dynamodb.journal.DynamoDbJournalSpiIT
+      coveringTestClasses: [org.jwcarman.substrate.dynamodb.journal.DynamoDbJournalSpiIT]
+    - line: 166
+      method: readLast
+      methodDesc: (Ljava/lang/String;I)Ljava/util/List;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
+      indexes: [98]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.dynamodb.journal.DynamoDbJournalSpiIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.dynamodb.journal.DynamoDbJournalSpiIT]/[method:completeMarksJournalAsDone()]
+      killingTestClass: org.jwcarman.substrate.dynamodb.journal.DynamoDbJournalSpiIT
+      coveringTestClasses: [org.jwcarman.substrate.dynamodb.journal.DynamoDbJournalSpiIT]
+    - line: 171
+      method: readLast
+      methodDesc: (Ljava/lang/String;I)Ljava/util/List;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [118]
+      status: TIMED_OUT
+      coveringTestClasses: [org.jwcarman.substrate.dynamodb.journal.DynamoDbJournalSpiIT,
+        org.jwcarman.substrate.dynamodb.journal.DynamoDbJournalSpiTest]
+    - line: 171
+      method: readLast
+      methodDesc: (Ljava/lang/String;I)Ljava/util/List;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
+      indexes: [118]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.dynamodb.journal.DynamoDbJournalSpiIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.dynamodb.journal.DynamoDbJournalSpiIT]/[method:readLastReadsPastTheOneMegabyteQueryPage()]
+      killingTestClass: org.jwcarman.substrate.dynamodb.journal.DynamoDbJournalSpiIT
+      coveringTestClasses: [org.jwcarman.substrate.dynamodb.journal.DynamoDbJournalSpiIT,
+        org.jwcarman.substrate.dynamodb.journal.DynamoDbJournalSpiTest]
+    - line: 172
+      method: readLast
+      methodDesc: (Ljava/lang/String;I)Ljava/util/List;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [131]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.dynamodb.journal.DynamoDbJournalSpiIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.dynamodb.journal.DynamoDbJournalSpiIT]/[method:readLastReadsPastTheOneMegabyteQueryPage()]
+      killingTestClass: org.jwcarman.substrate.dynamodb.journal.DynamoDbJournalSpiIT
+      coveringTestClasses: [org.jwcarman.substrate.dynamodb.journal.DynamoDbJournalSpiIT,
+        org.jwcarman.substrate.dynamodb.journal.DynamoDbJournalSpiTest]
+    - line: 172
+      method: readLast
+      methodDesc: (Ljava/lang/String;I)Ljava/util/List;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
+      indexes: [131]
+      status: TIMED_OUT
+      coveringTestClasses: [org.jwcarman.substrate.dynamodb.journal.DynamoDbJournalSpiIT,
+        org.jwcarman.substrate.dynamodb.journal.DynamoDbJournalSpiTest]
+    - line: 172
+      method: readLast
+      methodDesc: (Ljava/lang/String;I)Ljava/util/List;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.ConditionalsBoundaryMutator
+      indexes: [135]
+      status: SURVIVED
+      coveringTestClasses: [org.jwcarman.substrate.dynamodb.journal.DynamoDbJournalSpiIT]
+    - line: 172
+      method: readLast
+      methodDesc: (Ljava/lang/String;I)Ljava/util/List;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_ORDER_IF
+      indexes: [135]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.dynamodb.journal.DynamoDbJournalSpiIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.dynamodb.journal.DynamoDbJournalSpiIT]/[method:readLastReadsPastTheOneMegabyteQueryPage()]
+      killingTestClass: org.jwcarman.substrate.dynamodb.journal.DynamoDbJournalSpiIT
+      coveringTestClasses: [org.jwcarman.substrate.dynamodb.journal.DynamoDbJournalSpiIT]
+    - line: 174
+      method: readLast
+      methodDesc: (Ljava/lang/String;I)Ljava/util/List;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.ConditionalsBoundaryMutator
+      indexes: [142]
+      status: SURVIVED
+      coveringTestClasses: [org.jwcarman.substrate.dynamodb.journal.DynamoDbJournalSpiIT,
+        org.jwcarman.substrate.dynamodb.journal.DynamoDbJournalSpiTest]
+    - line: 174
+      method: readLast
+      methodDesc: (Ljava/lang/String;I)Ljava/util/List;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_ORDER_ELSE
-      indexes: [105]
+      indexes: [142]
       status: KILLED
       killingTest: org.jwcarman.substrate.dynamodb.journal.DynamoDbJournalSpiIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.dynamodb.journal.DynamoDbJournalSpiIT]/[method:readLastReturnsLastNInChronologicalOrder()]
       killingTestClass: org.jwcarman.substrate.dynamodb.journal.DynamoDbJournalSpiIT
       coveringTestClasses: [org.jwcarman.substrate.dynamodb.journal.DynamoDbJournalSpiIT,
         org.jwcarman.substrate.dynamodb.journal.DynamoDbJournalSpiTest]
-    - line: 169
+    - line: 177
       method: readLast
       methodDesc: (Ljava/lang/String;I)Ljava/util/List;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
-      indexes: [117]
+      indexes: [154]
       status: KILLED
       killingTest: org.jwcarman.substrate.dynamodb.journal.DynamoDbJournalSpiIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.dynamodb.journal.DynamoDbJournalSpiIT]/[method:readLastReturnsAllWhenCountExceedsSize()]
       killingTestClass: org.jwcarman.substrate.dynamodb.journal.DynamoDbJournalSpiIT
       coveringTestClasses: [org.jwcarman.substrate.dynamodb.journal.DynamoDbJournalSpiIT,
         org.jwcarman.substrate.dynamodb.journal.DynamoDbJournalSpiTest]
-    - line: 170
+    - line: 178
       method: readLast
       methodDesc: (Ljava/lang/String;I)Ljava/util/List;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator
-      indexes: [121]
+      indexes: [158]
       status: KILLED
-      killingTest: org.jwcarman.substrate.dynamodb.journal.DynamoDbJournalSpiIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.dynamodb.journal.DynamoDbJournalSpiIT]/[method:ttlFieldIsPopulatedAsEpochSeconds()]
+      killingTest: org.jwcarman.substrate.dynamodb.journal.DynamoDbJournalSpiIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.dynamodb.journal.DynamoDbJournalSpiIT]/[method:appendWithCustomTtl()]
       killingTestClass: org.jwcarman.substrate.dynamodb.journal.DynamoDbJournalSpiIT
       coveringTestClasses: [org.jwcarman.substrate.dynamodb.journal.DynamoDbJournalSpiIT,
         org.jwcarman.substrate.dynamodb.journal.DynamoDbJournalSpiTest]
-    - line: 180
+    - line: 188
       method: complete
       methodDesc: (Ljava/lang/String;Ljava/time/Duration;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
@@ -715,7 +775,7 @@ files:
       status: SURVIVED
       coveringTestClasses: [org.jwcarman.substrate.dynamodb.journal.DynamoDbJournalSpiIT,
         org.jwcarman.substrate.dynamodb.journal.DynamoDbJournalSpiTest]
-    - line: 180
+    - line: 188
       method: complete
       methodDesc: (Ljava/lang/String;Ljava/time/Duration;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
@@ -723,7 +783,7 @@ files:
       status: SURVIVED
       coveringTestClasses: [org.jwcarman.substrate.dynamodb.journal.DynamoDbJournalSpiIT,
         org.jwcarman.substrate.dynamodb.journal.DynamoDbJournalSpiTest]
-    - line: 204
+    - line: 212
       method: isComplete
       methodDesc: (Ljava/lang/String;)Z
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
@@ -732,7 +792,7 @@ files:
       killingTest: org.jwcarman.substrate.dynamodb.journal.DynamoDbJournalSpiIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.dynamodb.journal.DynamoDbJournalSpiIT]/[method:isCompleteReturnsTrueAfterComplete()]
       killingTestClass: org.jwcarman.substrate.dynamodb.journal.DynamoDbJournalSpiIT
       coveringTestClasses: [org.jwcarman.substrate.dynamodb.journal.DynamoDbJournalSpiIT]
-    - line: 204
+    - line: 212
       method: isComplete
       methodDesc: (Ljava/lang/String;)Z
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanTrueReturnValsMutator
@@ -741,28 +801,28 @@ files:
       killingTest: org.jwcarman.substrate.dynamodb.journal.DynamoDbJournalSpiIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.dynamodb.journal.DynamoDbJournalSpiIT]/[method:isCompleteReturnsFalseForNonCompletedJournal()]
       killingTestClass: org.jwcarman.substrate.dynamodb.journal.DynamoDbJournalSpiIT
       coveringTestClasses: [org.jwcarman.substrate.dynamodb.journal.DynamoDbJournalSpiIT]
-    - line: 221
+    - line: 229
       method: delete
       methodDesc: (Ljava/lang/String;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
       indexes: [44]
       status: SURVIVED
       coveringTestClasses: [org.jwcarman.substrate.dynamodb.journal.DynamoDbJournalSpiIT]
-    - line: 221
+    - line: 229
       method: delete
       methodDesc: (Ljava/lang/String;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
       indexes: [44]
       status: SURVIVED
       coveringTestClasses: [org.jwcarman.substrate.dynamodb.journal.DynamoDbJournalSpiIT]
-    - line: 228
+    - line: 236
       method: delete
       methodDesc: (Ljava/lang/String;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.ConditionalsBoundaryMutator
       indexes: [75]
       status: SURVIVED
       coveringTestClasses: [org.jwcarman.substrate.dynamodb.journal.DynamoDbJournalSpiIT]
-    - line: 228
+    - line: 236
       method: delete
       methodDesc: (Ljava/lang/String;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_ORDER_ELSE
@@ -771,7 +831,7 @@ files:
       killingTest: org.jwcarman.substrate.dynamodb.journal.DynamoDbJournalSpiIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.dynamodb.journal.DynamoDbJournalSpiIT]/[method:deleteDoesNotAffectOtherJournals()]
       killingTestClass: org.jwcarman.substrate.dynamodb.journal.DynamoDbJournalSpiIT
       coveringTestClasses: [org.jwcarman.substrate.dynamodb.journal.DynamoDbJournalSpiIT]
-    - line: 229
+    - line: 237
       method: delete
       methodDesc: (Ljava/lang/String;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.MathMutator
@@ -780,42 +840,42 @@ files:
       killingTest: org.jwcarman.substrate.dynamodb.journal.DynamoDbJournalSpiIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.dynamodb.journal.DynamoDbJournalSpiIT]/[method:deleteDoesNotAffectOtherJournals()]
       killingTestClass: org.jwcarman.substrate.dynamodb.journal.DynamoDbJournalSpiIT
       coveringTestClasses: [org.jwcarman.substrate.dynamodb.journal.DynamoDbJournalSpiIT]
-    - line: 238
+    - line: 246
       method: lambda$delete$0
       methodDesc: (Ljava/util/Map;)Lsoftware/amazon/awssdk/services/dynamodb/model/WriteRequest;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
       indexes: [13]
       status: TIMED_OUT
       coveringTestClasses: [org.jwcarman.substrate.dynamodb.journal.DynamoDbJournalSpiIT]
-    - line: 246
+    - line: 254
       method: delete
       methodDesc: (Ljava/lang/String;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
       indexes: [126]
       status: TIMED_OUT
       coveringTestClasses: [org.jwcarman.substrate.dynamodb.journal.DynamoDbJournalSpiIT]
-    - line: 246
+    - line: 254
       method: delete
       methodDesc: (Ljava/lang/String;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
       indexes: [126]
       status: SURVIVED
       coveringTestClasses: [org.jwcarman.substrate.dynamodb.journal.DynamoDbJournalSpiIT]
-    - line: 247
+    - line: 255
       method: delete
       methodDesc: (Ljava/lang/String;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
       indexes: [139]
       status: TIMED_OUT
       coveringTestClasses: [org.jwcarman.substrate.dynamodb.journal.DynamoDbJournalSpiIT]
-    - line: 247
+    - line: 255
       method: delete
       methodDesc: (Ljava/lang/String;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
       indexes: [139]
       status: SURVIVED
       coveringTestClasses: [org.jwcarman.substrate.dynamodb.journal.DynamoDbJournalSpiIT]
-    - line: 263
+    - line: 271
       method: exists
       methodDesc: (Ljava/lang/String;)Z
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
@@ -824,7 +884,7 @@ files:
       killingTest: org.jwcarman.substrate.dynamodb.journal.DynamoDbJournalSpiIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.dynamodb.journal.DynamoDbJournalSpiIT]/[method:existsReturnsTrueAfterAppend()]
       killingTestClass: org.jwcarman.substrate.dynamodb.journal.DynamoDbJournalSpiIT
       coveringTestClasses: [org.jwcarman.substrate.dynamodb.journal.DynamoDbJournalSpiIT]
-    - line: 263
+    - line: 271
       method: exists
       methodDesc: (Ljava/lang/String;)Z
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanTrueReturnValsMutator
@@ -833,7 +893,47 @@ files:
       killingTest: org.jwcarman.substrate.dynamodb.journal.DynamoDbJournalSpiIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.dynamodb.journal.DynamoDbJournalSpiIT]/[method:existsReturnsFalseForNeverCreatedKey()]
       killingTestClass: org.jwcarman.substrate.dynamodb.journal.DynamoDbJournalSpiIT
       coveringTestClasses: [org.jwcarman.substrate.dynamodb.journal.DynamoDbJournalSpiIT]
-    - line: 268
+    - line: 276
+      method: withRoomForMarker
+      methodDesc: (I)I
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [5]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.dynamodb.journal.DynamoDbJournalSpiIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.dynamodb.journal.DynamoDbJournalSpiIT]/[method:readLastOfAnEmptyJournalReturnsNothingWhenAskedForEverything()]
+      killingTestClass: org.jwcarman.substrate.dynamodb.journal.DynamoDbJournalSpiIT
+      coveringTestClasses: [org.jwcarman.substrate.dynamodb.journal.DynamoDbJournalSpiIT,
+        org.jwcarman.substrate.dynamodb.journal.DynamoDbJournalSpiTest]
+    - line: 276
+      method: withRoomForMarker
+      methodDesc: (I)I
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
+      indexes: [5]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.dynamodb.journal.DynamoDbJournalSpiTest.[engine:junit-jupiter]/[class:org.jwcarman.substrate.dynamodb.journal.DynamoDbJournalSpiTest]/[method:readLastQueriesInReverseOrder()]
+      killingTestClass: org.jwcarman.substrate.dynamodb.journal.DynamoDbJournalSpiTest
+      coveringTestClasses: [org.jwcarman.substrate.dynamodb.journal.DynamoDbJournalSpiIT,
+        org.jwcarman.substrate.dynamodb.journal.DynamoDbJournalSpiTest]
+    - line: 276
+      method: withRoomForMarker
+      methodDesc: (I)I
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.MathMutator
+      indexes: [12]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.dynamodb.journal.DynamoDbJournalSpiTest.[engine:junit-jupiter]/[class:org.jwcarman.substrate.dynamodb.journal.DynamoDbJournalSpiTest]/[method:readLastQueriesInReverseOrder()]
+      killingTestClass: org.jwcarman.substrate.dynamodb.journal.DynamoDbJournalSpiTest
+      coveringTestClasses: [org.jwcarman.substrate.dynamodb.journal.DynamoDbJournalSpiIT,
+        org.jwcarman.substrate.dynamodb.journal.DynamoDbJournalSpiTest]
+    - line: 276
+      method: withRoomForMarker
+      methodDesc: (I)I
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.PrimitiveReturnsMutator
+      indexes: [15]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.dynamodb.journal.DynamoDbJournalSpiTest.[engine:junit-jupiter]/[class:org.jwcarman.substrate.dynamodb.journal.DynamoDbJournalSpiTest]/[method:readLastQueriesInReverseOrder()]
+      killingTestClass: org.jwcarman.substrate.dynamodb.journal.DynamoDbJournalSpiTest
+      coveringTestClasses: [org.jwcarman.substrate.dynamodb.journal.DynamoDbJournalSpiIT,
+        org.jwcarman.substrate.dynamodb.journal.DynamoDbJournalSpiTest]
+    - line: 281
       method: mapItem
       methodDesc: (Ljava/util/Map;Ljava/lang/String;)Lorg/jwcarman/substrate/core/journal/RawJournalEntry;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
@@ -842,14 +942,14 @@ files:
       killingTest: org.jwcarman.substrate.dynamodb.journal.DynamoDbJournalSpiIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.dynamodb.journal.DynamoDbJournalSpiIT]/[method:readLastReturnsAllWhenCountExceedsSize()]
       killingTestClass: org.jwcarman.substrate.dynamodb.journal.DynamoDbJournalSpiIT
       coveringTestClasses: [org.jwcarman.substrate.dynamodb.journal.DynamoDbJournalSpiIT]
-    - line: 268
+    - line: 281
       method: mapItem
       methodDesc: (Ljava/util/Map;Ljava/lang/String;)Lorg/jwcarman/substrate/core/journal/RawJournalEntry;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
       indexes: [6]
       status: SURVIVED
       coveringTestClasses: [org.jwcarman.substrate.dynamodb.journal.DynamoDbJournalSpiIT]
-    - line: 270
+    - line: 283
       method: mapItem
       methodDesc: (Ljava/util/Map;Ljava/lang/String;)Lorg/jwcarman/substrate/core/journal/RawJournalEntry;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
