@@ -22,17 +22,26 @@ A TTL above its ceiling throws `IllegalArgumentException`. See
 
 ### How often subscriptions read
 
-An open subscription reads the backend when a notification arrives, and otherwise once every
-`poll-interval`:
+The backend is read when a notification arrives, and otherwise once every `poll-interval`: for each
+Atom and Mailbox subscription, and for each journal that has subscriptions on a node.
 
 | Property | Default | Meaning |
 |---|---|---|
 | `substrate.atom.subscription.poll-interval` | `1s` | Longest an idle Atom subscription waits before it reads again. |
-| `substrate.journal.subscription.poll-interval` | `1s` | The same for Journal subscriptions. |
+| `substrate.journal.subscription.poll-interval` | `1s` | The same for the reader that a journal's subscriptions share. |
 | `substrate.mailbox.subscription.poll-interval` | `1s` | The same for Mailbox subscriptions. |
 
 The value must be positive. See
 [Choosing a poll interval](../guides/operating.md#choosing-a-poll-interval).
+
+### When reads fail
+
+| Property | Default | Meaning |
+|---|---|---|
+| `substrate.subscription.error-after` | `30s` | How long reads may keep failing before Journal subscriptions end with `Errored`. `0s` ends them at the first failure. Must not be negative. |
+
+Atom and Mailbox subscriptions still end at the first failure. See
+[When the backend is unavailable](../guides/operating.md#when-the-backend-is-unavailable).
 
 ### Journal subscriptions
 

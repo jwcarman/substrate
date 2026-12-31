@@ -80,11 +80,12 @@ entries and removes its completion record, so its name can be used again.
 
 ## Behaviour to know
 
-- **Journal reads create short-lived consumers.** Each read creates a pull consumer filtered to
-  the journal's subject and removes it afterwards; `subscribeLast` reads every message of the
+- **Journal reads create short-lived consumers.** A read first asks for the sequence of the
+  journal's last message. If there is something new, it creates a pull consumer filtered to the
+  journal's subject and removes it afterwards; `subscribeLast` reads every message of the
   journal to find the last few. Prefer modest journal sizes.
 - **Core NATS notifications are at-most-once.** A node that is disconnected misses them; its
-  subscriptions catch up on their next once-a-second read.
+  subscriptions catch up at the next [poll interval](../reference/configuration.md#how-often-subscriptions-read).
 
 ## Local development
 
