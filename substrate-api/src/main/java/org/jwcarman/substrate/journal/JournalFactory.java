@@ -39,6 +39,9 @@ import org.jwcarman.specular.TypeRef;
  *       in the normal way.
  * </ul>
  *
+ * <p>Once a journal has expired or been deleted, its name can be used again. Handles of the old
+ * journal don't reach the new one; connect again for that.
+ *
  * @see Journal
  */
 public interface JournalFactory {

@@ -25,7 +25,8 @@ needs only Liquibase besides (see [Tables](#tables)). It is also the backend tha
 - PostgreSQL 16 is what Substrate's tests run against.
 
 The notifier keeps one connection from the `DataSource` open for `LISTEN`, so size the pool for
-one extra connection per node.
+one extra connection per node. Code that uses a journal inside a transaction needs a second connection
+while it does; see [Journals and your transactions](#journals-and-your-transactions).
 
 ## Tables
 
@@ -41,7 +42,7 @@ application's own Liquibase changelog:
 
 When a release changes the schema, it ships the change as a new changeset, and the next start
 applies whatever your database is missing, even if you skipped releases. Changes only add tables,
-nullable columns and indexes, so instances still on the previous release keep working during a
+indexes, and columns that are nullable or have a default, so instances still on the previous release keep working during a
 rolling deploy.
 
 All three primitives' tables are created, even when you turn one off with
@@ -93,9 +94,26 @@ from it with `liquibase update-sql`.
 | Primitive | Storage |
 |---|---|
 | Atom | One row per atom with its value, token and `expires_at`. Compare-and-set is a conditional `UPDATE`. |
-| Journal | A row per journal (its inactivity TTL, completion and deadline) and a row per entry, ordered by a sequence ID. |
+| Journal | A row per journal (its token, inactivity TTL, completion and deadline) and a row per entry, ordered by a sequence ID. |
 | Mailbox | One row per mailbox; delivery succeeds only if nothing has been delivered. |
 | Notifier | `pg_notify` on the channel `substrate_notify`; each node `LISTEN`s on one connection. |
+
+## Journals and your transactions
+
+Every journal operation runs in a transaction of its own, on a connection of its own, even when the
+calling thread is in a `@Transactional` method:
+
+- **An entry stays when your transaction rolls back.** `append` returns an ID that subscribers may
+  already have seen, so it can't be taken back. If an entry should exist only when your transaction
+  commits, append it after the commit, for example from a `@TransactionalEventListener`.
+- **Your transaction can't hold up other appenders.** Appends to one journal take turns, and each turn
+  lasts only as long as the append itself.
+- **The caller needs a second connection.** A thread that is in a transaction holds one connection, and
+  a journal operation takes another. If the threads that do this at the same moment can use up the
+  whole pool, they wait for each other until the pool's timeout, and then fail. Make the pool larger
+  than the number of such threads.
+
+Atoms and mailboxes do take part in the caller's transaction.
 
 ## Expiry and sweeping
 
@@ -108,9 +126,9 @@ Two consequences of sweeping:
 
 - **An expired atom keeps its name until it is swept.** `AtomFactory.create` on that name throws
   `AtomAlreadyExistsException` for up to one sweep interval after expiry.
-- **Deadlines use two clocks.** They are computed from the application's clock when written and
-  compared with the database's clock when read. Keep server clocks synchronised; any skew
-  lengthens or shortens every TTL by that amount.
+- **Deadlines of atoms and mailboxes use two clocks.** They are computed from the application's clock
+  when written and compared with the database's clock when read. Keep server clocks synchronised; any
+  skew lengthens or shortens their TTLs by that amount. Journals use only the database's clock.
 
 ## Configuration
 

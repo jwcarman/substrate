@@ -56,6 +56,10 @@ What `create` does when the name is taken depends on the primitive:
 | `JournalFactory.create` | throws `JournalAlreadyExistsException` |
 | `MailboxFactory.create` | replaces the existing mailbox, with the new TTL |
 
+A handle belongs to the primitive it was created for or first found. On PostgreSQL and the in-memory
+backend, a journal's handles and subscriptions never move on to another journal that uses the name
+later; see [Using a name again](../primitives/journal.md#using-a-name-again).
+
 Only the name is compared: an existing atom with a different value or TTL is still a collision.
 Get-or-create is a `try`/`catch`:
 

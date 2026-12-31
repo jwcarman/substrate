@@ -74,6 +74,25 @@ occur between minor versions. The 1.0.0 release will mark API stability.
   on the callback's own thread, and once for each subscription. A slow codec or
   payload transformer can therefore keep `next` past its timeout, and sees that
   thread's transaction and security context.
+- On `substrate-postgresql`, journal operations no longer take part in the
+  caller's transaction. Each has a connection and a transaction of its own.
+  1. An entry stays when the transaction around `append` rolls back. If it should
+     exist only after a commit, append it then, for example from a
+     `@TransactionalEventListener`.
+  2. A thread that uses a journal inside a transaction needs a second connection.
+     Make the pool larger than the number of threads that do so at once.
+- On `substrate-postgresql` and the in-memory backend, a journal's handles and
+  subscriptions belong to that journal, not to its name. When it has expired or
+  been deleted and the name is used again, they throw `JournalExpiredException`
+  or end; before, they went on with the new journal. Call `connect` again.
+- On the same two backends, a journal that was deleted or swept throws
+  `JournalExpiredException` when it is read, and its subscriptions end. It used
+  to read as empty, so a subscriber could wait for ever.
+- `JournalSpi`, for other journal backends: `create` returns a `JournalRef`, `find`
+  replaces `exists`, all other operations take the `JournalRef` instead of the
+  key, `delete` returns whether it removed the journal, and `idOrder()` is
+  required. `DefaultJournal`'s constructors changed with it. The Javadoc of
+  `JournalSpi` now lists what a backend has to keep.
 - In `substrate-core`, `JournalContext` takes `JournalReaders`, `AtomContext` and
   `MailboxContext` take `StateReaders`, `SubstrateProperties` has a fourth
   component, and `FeederSupport` is gone. This only concerns code that uses them
@@ -90,9 +109,8 @@ occur between minor versions. The 1.0.0 release will mark API stability.
   take that long to arrive.
 - `substrate.subscription.error-after` sets how long reads may keep failing
   before subscriptions end with `Errored`: 30 seconds by default.
-- `JournalSpi.idOrder()`, for journal backends to tell the order of their entry
-  IDs. All of Substrate's do. It is optional, but with it more subscribers can
-  share what was read.
+- `JournalSpi.idOrder()`, with which journal backends tell the order of their
+  entry IDs.
 - Every module publishes a CycloneDX SBOM (`-cyclonedx.json`) to Maven Central
   beside its jar, signed like the jar.
 - Every push to `main` publishes the current `-SNAPSHOT` version to Maven
@@ -137,6 +155,18 @@ occur between minor versions. The 1.0.0 release will mark API stability.
   deleted, if it read the backend just before the deletion notice arrived. It
   now waits up to 250 milliseconds for the notice, so a real `Expired` comes that
   much later.
+- `substrate-postgresql`: a subscriber could miss an entry when several nodes or
+  threads appended to one journal at once. Entries now become visible in the order
+  of their IDs.
+- `substrate-postgresql`: a journal created while a sweep removed an expired one
+  with its name could lose its first entries.
+- `substrate-postgresql`: journal deadlines go by the database's clock alone, so
+  a node whose clock is off no longer shortens or lengthens them. The
+  `substrate_journal` table has a new column, `token`, which the next start adds.
+- `substrate-postgresql`: `append` threw for an entry that was stored, when removing
+  old entries afterwards failed. It now logs a warning.
+- The in-memory journal could keep an entry in a journal that was completed,
+  deleted or replaced at the same moment.
 - `substrate-postgresql`: a sweep could delete more expired rows at once than
   its batch size, depending on the query plan PostgreSQL chose.
 - `substrate-rabbitmq`: after its connection to RabbitMQ dropped, a node never

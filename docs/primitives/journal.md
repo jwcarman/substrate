@@ -49,9 +49,9 @@ its own. It may not be negative or exceed `substrate.journal.max-entry-ttl` (7 d
 Backends that manage retention for the whole stream rather than per entry ignore it; their
 pages say so.
 
-Any number of nodes may append to the same journal at once. On Redis, NATS, Hazelcast and the
-in-memory backend the store assigns IDs in the order it receives entries. On PostgreSQL, MongoDB,
-DynamoDB and Cassandra it does not, as [Ordering with concurrent
+Any number of nodes may append to the same journal at once. On PostgreSQL, Redis, NATS, Hazelcast and
+the in-memory backend, entries become visible in the order of their IDs. On MongoDB, DynamoDB and
+Cassandra they may not, as [Ordering with concurrent
 appenders](#ordering-with-concurrent-appenders) explains.
 
 `append` throws:
@@ -153,9 +153,22 @@ events.delete();
 ```
 
 `delete` removes the journal and all its entries at once, in any state, and notifies subscribers,
-which end with `Deleted`. A subscriber that misses the notification may instead end with
-`Expired`, or on most backends keep waiting, because its next read finds nothing. Deleting a
-journal that doesn't exist does nothing.
+which end with `Deleted`. A subscriber that misses the notification ends with `Expired` on
+PostgreSQL and the in-memory backend; on the others it keeps waiting, because its next read finds
+nothing. Deleting a journal that doesn't exist does nothing.
+
+## Using a name again
+
+Once a journal has expired or been deleted, `create` can use its name for a new one. On PostgreSQL and
+the in-memory backend, whoever held the old journal still holds the old one:
+
+- Its handles throw `JournalExpiredException`. They never write to, read, complete or delete the new
+  journal. Call `connect` again to reach it.
+- Its subscriptions end with `Expired` or `Deleted`, and never deliver an entry of the new journal.
+- The new journal's IDs are greater than those of the old one, so a client that resumes with an old ID
+  gets every entry of the new journal.
+
+On the other backends, a handle goes by the name alone and reaches whichever journal has it.
 
 ## Lifecycle at a glance
 
@@ -176,7 +189,7 @@ journal that doesn't exist does nothing.
 
 | Backend | `create` on a taken name | Inactivity TTL | `append` after `complete` | Entry TTL | Retention TTL | Expired or deleted journal |
 |---|---|---|---|---|---|---|
-| In-memory, [PostgreSQL](../backends/postgresql.md) | throws | enforced | throws | per entry | enforced | `Expired` while the journal's record remains; once it is deleted or swept, reads as empty |
+| In-memory, [PostgreSQL](../backends/postgresql.md) | throws | enforced | throws | per entry | enforced | throws, and ends subscriptions |
 | [Redis](../backends/redis.md) | not checked | not enforced | accepted | resets the whole stream's expiry | expires the stream | reads as empty |
 | [Hazelcast](../backends/hazelcast.md) | not checked | not enforced | accepted | ignored; ring-buffer TTL and capacity apply | clears the completed flag only | reads as empty |
 | [NATS](../backends/nats.md) | not checked | not enforced | accepted | ignored; stream max age and size apply | ignored | reads as empty |
@@ -199,20 +212,18 @@ What the differences mean in practice on the backends other than PostgreSQL and 
 ## Ordering with concurrent appenders
 
 Subscribers read entries in ID order and remember the last ID they delivered. That is exact when
-IDs are assigned in the order entries become visible, which holds on Redis, NATS, Hazelcast and the
-in-memory backend.
+entries become visible in the order of their IDs, which holds on PostgreSQL, Redis, NATS, Hazelcast
+and the in-memory backend.
 
 On the other backends an ID can be lower than one already visible:
 
-- **MongoDB and DynamoDB** generate the ID on the appending node, from its clock;
-  **Cassandra** uses a time-based UUID the same way.
-- **PostgreSQL** takes the ID from a sequence when the entry is inserted, and two concurrent
-  appends can commit in the opposite order.
+- **MongoDB and DynamoDB** generate the ID on the appending node, from its clock.
+- **Cassandra** uses a time-based UUID the same way.
 
 With one appender per journal, which is the usual shape (one job, one producer), none of this
 matters. With several nodes appending to the same journal at the same moment, a subscriber can
 move past an entry that becomes visible a moment later with a lower ID, and never receive it. If you
-need concurrent appenders with no gaps, use Redis, NATS or Hazelcast.
+need concurrent appenders with no gaps, use PostgreSQL, Redis, NATS or Hazelcast.
 
 ## Methods
 

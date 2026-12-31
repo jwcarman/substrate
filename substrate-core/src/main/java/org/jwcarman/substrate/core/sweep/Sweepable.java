@@ -45,6 +45,9 @@ public interface Sweepable {
    * database backends, use the canonical "concurrent workers" pattern for your engine (e.g., {@code
    * SELECT ... FOR UPDATE SKIP LOCKED} on Postgres).
    *
+   * <p>A name may be used again while its old record is being swept. A sweep must remove a record
+   * and whatever belongs to it as one step, so that nothing of the new one goes with them.
+   *
    * @param maxToSweep maximum number of records to delete in this call; must be positive
    * @return the actual number of records deleted
    */
