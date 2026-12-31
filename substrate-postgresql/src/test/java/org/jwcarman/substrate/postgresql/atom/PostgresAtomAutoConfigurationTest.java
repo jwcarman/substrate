@@ -41,11 +41,10 @@ class PostgresAtomAutoConfigurationTest {
                 PostgresAtomAutoConfiguration.class,
                 SubstrateAutoConfiguration.class))
         .withUserConfiguration(MockDataSourceConfiguration.class)
-        .run(
-            context -> {
-              assertThat(context).hasSingleBean(PostgresAtomSpi.class);
-              assertThat(context).hasSingleBean(AtomSpi.class);
-            });
+        .run(context -> {
+          assertThat(context).hasSingleBean(PostgresAtomSpi.class);
+          assertThat(context).hasSingleBean(AtomSpi.class);
+        });
   }
 
   @Test
@@ -68,12 +67,11 @@ class PostgresAtomAutoConfigurationTest {
                 PostgresAtomAutoConfiguration.class,
                 SubstrateAutoConfiguration.class))
         .withUserConfiguration(MockDataSourceConfiguration.class)
-        .run(
-            context -> {
-              assertThat(context).hasSingleBean(AtomSpi.class);
-              assertThat(context.getBean(AtomSpi.class)).isInstanceOf(PostgresAtomSpi.class);
-              assertThat(context).doesNotHaveBean(InMemoryAtomSpi.class);
-            });
+        .run(context -> {
+          assertThat(context).hasSingleBean(AtomSpi.class);
+          assertThat(context.getBean(AtomSpi.class)).isInstanceOf(PostgresAtomSpi.class);
+          assertThat(context).doesNotHaveBean(InMemoryAtomSpi.class);
+        });
   }
 
   @Configuration(proxyBeanMethods = false)

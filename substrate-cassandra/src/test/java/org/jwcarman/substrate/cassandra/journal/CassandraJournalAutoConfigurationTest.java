@@ -41,11 +41,10 @@ class CassandraJournalAutoConfigurationTest {
             AutoConfigurations.of(
                 CassandraAutoConfiguration.class, CassandraJournalAutoConfiguration.class))
         .withUserConfiguration(MockCqlSessionConfiguration.class)
-        .run(
-            context -> {
-              assertThat(context).hasSingleBean(CassandraJournalSpi.class);
-              assertThat(context).hasSingleBean(JournalSpi.class);
-            });
+        .run(context -> {
+          assertThat(context).hasSingleBean(CassandraJournalSpi.class);
+          assertThat(context).hasSingleBean(JournalSpi.class);
+        });
   }
 
   @Test
@@ -68,12 +67,11 @@ class CassandraJournalAutoConfigurationTest {
                 CassandraJournalAutoConfiguration.class,
                 SubstrateAutoConfiguration.class))
         .withUserConfiguration(MockCqlSessionConfiguration.class)
-        .run(
-            context -> {
-              assertThat(context).hasSingleBean(JournalSpi.class);
-              assertThat(context.getBean(JournalSpi.class)).isInstanceOf(CassandraJournalSpi.class);
-              assertThat(context).doesNotHaveBean(InMemoryJournalSpi.class);
-            });
+        .run(context -> {
+          assertThat(context).hasSingleBean(JournalSpi.class);
+          assertThat(context.getBean(JournalSpi.class)).isInstanceOf(CassandraJournalSpi.class);
+          assertThat(context).doesNotHaveBean(InMemoryJournalSpi.class);
+        });
   }
 
   @Configuration(proxyBeanMethods = false)

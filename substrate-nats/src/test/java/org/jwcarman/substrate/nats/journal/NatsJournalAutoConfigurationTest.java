@@ -42,11 +42,10 @@ class NatsJournalAutoConfigurationTest {
         .withConfiguration(
             AutoConfigurations.of(NatsAutoConfiguration.class, NatsJournalAutoConfiguration.class))
         .withUserConfiguration(MockNatsConfiguration.class)
-        .run(
-            context -> {
-              assertThat(context).hasSingleBean(NatsJournalSpi.class);
-              assertThat(context).hasSingleBean(JournalSpi.class);
-            });
+        .run(context -> {
+          assertThat(context).hasSingleBean(NatsJournalSpi.class);
+          assertThat(context).hasSingleBean(JournalSpi.class);
+        });
   }
 
   @Test
@@ -58,12 +57,11 @@ class NatsJournalAutoConfigurationTest {
                 NatsJournalAutoConfiguration.class,
                 SubstrateAutoConfiguration.class))
         .withUserConfiguration(MockNatsConfiguration.class)
-        .run(
-            context -> {
-              assertThat(context).hasSingleBean(JournalSpi.class);
-              assertThat(context.getBean(JournalSpi.class)).isInstanceOf(NatsJournalSpi.class);
-              assertThat(context).doesNotHaveBean(InMemoryJournalSpi.class);
-            });
+        .run(context -> {
+          assertThat(context).hasSingleBean(JournalSpi.class);
+          assertThat(context.getBean(JournalSpi.class)).isInstanceOf(NatsJournalSpi.class);
+          assertThat(context).doesNotHaveBean(InMemoryJournalSpi.class);
+        });
   }
 
   @Configuration(proxyBeanMethods = false)

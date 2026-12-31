@@ -38,65 +38,58 @@ class SubstratePropertiesTest {
 
   @Test
   void propertiesBeanIsCreated() {
-    contextRunner.run(
-        context -> {
-          SubstrateProperties properties = context.getBean(SubstrateProperties.class);
-          assertNotNull(properties);
-        });
+    contextRunner.run(context -> {
+      SubstrateProperties properties = context.getBean(SubstrateProperties.class);
+      assertNotNull(properties);
+    });
   }
 
   @Test
   void defaultAtomMaxTtlIs24Hours() {
-    contextRunner.run(
-        context -> {
-          SubstrateProperties props = context.getBean(SubstrateProperties.class);
-          assertEquals(Duration.ofHours(24), props.atom().maxTtl());
-        });
+    contextRunner.run(context -> {
+      SubstrateProperties props = context.getBean(SubstrateProperties.class);
+      assertEquals(Duration.ofHours(24), props.atom().maxTtl());
+    });
   }
 
   @Test
   void defaultJournalMaxEntryTtlIs7Days() {
-    contextRunner.run(
-        context -> {
-          SubstrateProperties props = context.getBean(SubstrateProperties.class);
-          assertEquals(Duration.ofDays(7), props.journal().maxEntryTtl());
-        });
+    contextRunner.run(context -> {
+      SubstrateProperties props = context.getBean(SubstrateProperties.class);
+      assertEquals(Duration.ofDays(7), props.journal().maxEntryTtl());
+    });
   }
 
   @Test
   void defaultJournalMaxInactivityTtlIs24Hours() {
-    contextRunner.run(
-        context -> {
-          SubstrateProperties props = context.getBean(SubstrateProperties.class);
-          assertEquals(Duration.ofHours(24), props.journal().maxInactivityTtl());
-        });
+    contextRunner.run(context -> {
+      SubstrateProperties props = context.getBean(SubstrateProperties.class);
+      assertEquals(Duration.ofHours(24), props.journal().maxInactivityTtl());
+    });
   }
 
   @Test
   void defaultJournalMaxRetentionTtlIs30Days() {
-    contextRunner.run(
-        context -> {
-          SubstrateProperties props = context.getBean(SubstrateProperties.class);
-          assertEquals(Duration.ofDays(30), props.journal().maxRetentionTtl());
-        });
+    contextRunner.run(context -> {
+      SubstrateProperties props = context.getBean(SubstrateProperties.class);
+      assertEquals(Duration.ofDays(30), props.journal().maxRetentionTtl());
+    });
   }
 
   @Test
   void defaultMailboxMaxTtlIs30Minutes() {
-    contextRunner.run(
-        context -> {
-          SubstrateProperties props = context.getBean(SubstrateProperties.class);
-          assertEquals(Duration.ofMinutes(30), props.mailbox().maxTtl());
-        });
+    contextRunner.run(context -> {
+      SubstrateProperties props = context.getBean(SubstrateProperties.class);
+      assertEquals(Duration.ofMinutes(30), props.mailbox().maxTtl());
+    });
   }
 
   @Test
   void defaultJournalSubscriptionQueueCapacityIs1024() {
-    contextRunner.run(
-        context -> {
-          SubstrateProperties props = context.getBean(SubstrateProperties.class);
-          assertEquals(1024, props.journal().subscription().queueCapacity());
-        });
+    contextRunner.run(context -> {
+      SubstrateProperties props = context.getBean(SubstrateProperties.class);
+      assertEquals(1024, props.journal().subscription().queueCapacity());
+    });
   }
 
   @Test
@@ -104,11 +97,10 @@ class SubstratePropertiesTest {
     new ApplicationContextRunner()
         .withUserConfiguration(PropertiesConfiguration.class)
         .withPropertyValues("substrate.journal.subscription.queue-capacity=4096")
-        .run(
-            context -> {
-              SubstrateProperties props = context.getBean(SubstrateProperties.class);
-              assertEquals(4096, props.journal().subscription().queueCapacity());
-            });
+        .run(context -> {
+          SubstrateProperties props = context.getBean(SubstrateProperties.class);
+          assertEquals(4096, props.journal().subscription().queueCapacity());
+        });
   }
 
   @Test

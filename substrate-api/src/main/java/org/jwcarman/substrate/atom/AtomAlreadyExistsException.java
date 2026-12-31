@@ -24,6 +24,8 @@ package org.jwcarman.substrate.atom;
  */
 public class AtomAlreadyExistsException extends RuntimeException {
 
+  private static final long serialVersionUID = 1L;
+
   /**
    * Constructs a new {@code AtomAlreadyExistsException} for the given atom key.
    *

@@ -75,11 +75,10 @@ class RedisNotifierSpiIT {
 
     await()
         .atMost(Duration.ofSeconds(5))
-        .untilAsserted(
-            () -> {
-              assertThat(received).hasSize(1);
-              assertThat(received.get(0)).isEqualTo(payload);
-            });
+        .untilAsserted(() -> {
+          assertThat(received).hasSize(1);
+          assertThat(received.get(0)).isEqualTo(payload);
+        });
   }
 
   @Test
@@ -112,10 +111,9 @@ class RedisNotifierSpiIT {
 
     await()
         .atMost(Duration.ofSeconds(5))
-        .untilAsserted(
-            () -> {
-              assertThat(handler1).containsExactly(payload);
-              assertThat(handler2).containsExactly(payload);
-            });
+        .untilAsserted(() -> {
+          assertThat(handler1).containsExactly(payload);
+          assertThat(handler2).containsExactly(payload);
+        });
   }
 }

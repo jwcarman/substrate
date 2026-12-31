@@ -130,27 +130,24 @@ class HazelcastMailboxIT extends AbstractHazelcastIT {
     AtomicInteger failures = new AtomicInteger();
 
     IntStream.range(0, threadCount)
-        .mapToObj(
-            i ->
-                Thread.ofVirtual()
-                    .start(
-                        () -> {
-                          try {
-                            mailbox.deliver(key, ("payload-" + i).getBytes(StandardCharsets.UTF_8));
-                            successes.incrementAndGet();
-                          } catch (MailboxFullException _) {
-                            failures.incrementAndGet();
-                          }
-                        }))
+        .mapToObj(i ->
+            Thread.ofVirtual()
+                .start(() -> {
+                  try {
+                    mailbox.deliver(key, ("payload-" + i).getBytes(StandardCharsets.UTF_8));
+                    successes.incrementAndGet();
+                  } catch (MailboxFullException _) {
+                    failures.incrementAndGet();
+                  }
+                }))
         .toList()
-        .forEach(
-            t -> {
-              try {
-                t.join();
-              } catch (InterruptedException _) {
-                Thread.currentThread().interrupt();
-              }
-            });
+        .forEach(t -> {
+          try {
+            t.join();
+          } catch (InterruptedException _) {
+            Thread.currentThread().interrupt();
+          }
+        });
 
     assertThat(successes.get()).isEqualTo(1);
     assertThat(failures.get()).isEqualTo(threadCount - 1);

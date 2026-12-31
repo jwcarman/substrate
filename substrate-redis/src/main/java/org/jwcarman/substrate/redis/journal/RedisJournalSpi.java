@@ -19,9 +19,12 @@ import io.lettuce.core.Limit;
 import io.lettuce.core.Range;
 import io.lettuce.core.StreamMessage;
 import io.lettuce.core.XAddArgs;
-import io.lettuce.core.XReadArgs;
-import io.lettuce.core.XReadArgs.StreamOffset;
 import io.lettuce.core.api.sync.RedisCommands;
+import io.lettuce.core.codec.StringCodec;
+import io.lettuce.core.output.StreamReadOutput;
+import io.lettuce.core.protocol.CommandArgs;
+import io.lettuce.core.protocol.CommandKeyword;
+import io.lettuce.core.protocol.CommandType;
 import java.time.Duration;
 import java.time.Instant;
 import java.util.Base64;
@@ -69,8 +72,7 @@ public class RedisJournalSpi extends AbstractJournalSpi {
 
   @Override
   public List<RawJournalEntry> readAfter(String key, String afterId) {
-    List<StreamMessage<String, String>> messages =
-        commands.xread(XReadArgs.Builder.count(READ_BATCH_SIZE), StreamOffset.from(key, afterId));
+    List<StreamMessage<String, String>> messages = xread(key, afterId);
     if (messages == null || messages.isEmpty()) {
       return List.of();
     }
@@ -106,6 +108,22 @@ public class RedisJournalSpi extends AbstractJournalSpi {
   @Override
   public boolean exists(String key) {
     return commands.exists(key) > 0;
+  }
+
+  /**
+   * Reads up to {@value #READ_BATCH_SIZE} entries of one stream after {@code afterId}. Lettuce's
+   * own {@code xread} takes its streams as generic varargs, which cannot be called without an
+   * unchecked array creation, so this sends the same command through {@code dispatch}.
+   */
+  private List<StreamMessage<String, String>> xread(String key, String afterId) {
+    CommandArgs<String, String> args =
+        new CommandArgs<>(StringCodec.UTF8)
+            .add(CommandKeyword.COUNT)
+            .add(READ_BATCH_SIZE)
+            .add("STREAMS")
+            .addKey(key)
+            .add(afterId);
+    return commands.dispatch(CommandType.XREAD, new StreamReadOutput<>(StringCodec.UTF8), args);
   }
 
   private RawJournalEntry toJournalEntry(String key, StreamMessage<String, String> message) {

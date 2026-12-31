@@ -41,11 +41,10 @@ class NatsAtomAutoConfigurationTest {
         .withConfiguration(
             AutoConfigurations.of(NatsAutoConfiguration.class, NatsAtomAutoConfiguration.class))
         .withUserConfiguration(MockNatsConfiguration.class)
-        .run(
-            context -> {
-              assertThat(context).hasSingleBean(NatsAtomSpi.class);
-              assertThat(context).hasSingleBean(AtomSpi.class);
-            });
+        .run(context -> {
+          assertThat(context).hasSingleBean(NatsAtomSpi.class);
+          assertThat(context).hasSingleBean(AtomSpi.class);
+        });
   }
 
   @Test
@@ -57,12 +56,11 @@ class NatsAtomAutoConfigurationTest {
                 NatsAtomAutoConfiguration.class,
                 SubstrateAutoConfiguration.class))
         .withUserConfiguration(MockNatsConfiguration.class)
-        .run(
-            context -> {
-              assertThat(context).hasSingleBean(AtomSpi.class);
-              assertThat(context.getBean(AtomSpi.class)).isInstanceOf(NatsAtomSpi.class);
-              assertThat(context).doesNotHaveBean(InMemoryAtomSpi.class);
-            });
+        .run(context -> {
+          assertThat(context).hasSingleBean(AtomSpi.class);
+          assertThat(context.getBean(AtomSpi.class)).isInstanceOf(NatsAtomSpi.class);
+          assertThat(context).doesNotHaveBean(InMemoryAtomSpi.class);
+        });
   }
 
   @Test

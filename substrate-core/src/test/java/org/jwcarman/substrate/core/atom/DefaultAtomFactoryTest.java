@@ -129,18 +129,17 @@ class DefaultAtomFactoryTest {
 
     for (int i = 0; i < threadCount; i++) {
       final int index = i;
-      executor.submit(
-          () -> {
-            try {
-              latch.await();
-              factory.create("contested", String.class, "value-" + index, Duration.ofSeconds(10));
-              successes.incrementAndGet();
-            } catch (AtomAlreadyExistsException _) {
-              failures.incrementAndGet();
-            } catch (InterruptedException _) {
-              Thread.currentThread().interrupt();
-            }
-          });
+      executor.submit(() -> {
+        try {
+          latch.await();
+          factory.create("contested", String.class, "value-" + index, Duration.ofSeconds(10));
+          successes.incrementAndGet();
+        } catch (AtomAlreadyExistsException _) {
+          failures.incrementAndGet();
+        } catch (InterruptedException _) {
+          Thread.currentThread().interrupt();
+        }
+      });
     }
 
     latch.countDown();

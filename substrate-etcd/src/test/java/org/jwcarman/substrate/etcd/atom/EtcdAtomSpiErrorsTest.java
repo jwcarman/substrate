@@ -226,9 +226,10 @@ class EtcdAtomSpiErrorsTest {
     when(absent.getKvs()).thenReturn(absentKvs);
     CompletableFuture<GetResponse> presentFuture = CompletableFuture.completedFuture(present);
     CompletableFuture<GetResponse> absentFuture = CompletableFuture.completedFuture(absent);
-    when(kv.get(any(ByteSequence.class))).thenReturn(presentFuture, absentFuture);
+    when(kv.get(any(ByteSequence.class))).thenReturn(presentFuture).thenReturn(absentFuture);
     when(kv.get(any(ByteSequence.class), any(GetOption.class)))
-        .thenReturn(presentFuture, absentFuture);
+        .thenReturn(presentFuture)
+        .thenReturn(absentFuture);
     stubGrantLease(99L);
     stubTxn(false);
     doReturn(CompletableFuture.completedFuture(null)).when(lease).revoke(anyLong());

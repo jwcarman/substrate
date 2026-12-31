@@ -63,11 +63,10 @@ class RedisNotifierAutoConfigurationTest {
             AutoConfigurations.of(
                 RedisAutoConfiguration.class, RedisNotifierAutoConfiguration.class))
         .withUserConfiguration(MockRedisConfiguration.class)
-        .run(
-            context -> {
-              assertThat(context).hasSingleBean(RedisNotifierSpi.class);
-              assertThat(context).hasSingleBean(NotifierSpi.class);
-            });
+        .run(context -> {
+          assertThat(context).hasSingleBean(RedisNotifierSpi.class);
+          assertThat(context).hasSingleBean(NotifierSpi.class);
+        });
   }
 
   @Test
@@ -79,12 +78,11 @@ class RedisNotifierAutoConfigurationTest {
                 RedisNotifierAutoConfiguration.class,
                 SubstrateAutoConfiguration.class))
         .withUserConfiguration(MockRedisConfiguration.class)
-        .run(
-            context -> {
-              assertThat(context).hasSingleBean(NotifierSpi.class);
-              assertThat(context.getBean(NotifierSpi.class)).isInstanceOf(RedisNotifierSpi.class);
-              assertThat(context).doesNotHaveBean(InMemoryNotifier.class);
-            });
+        .run(context -> {
+          assertThat(context).hasSingleBean(NotifierSpi.class);
+          assertThat(context.getBean(NotifierSpi.class)).isInstanceOf(RedisNotifierSpi.class);
+          assertThat(context).doesNotHaveBean(InMemoryNotifier.class);
+        });
   }
 
   @Configuration(proxyBeanMethods = false)

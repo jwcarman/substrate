@@ -46,11 +46,10 @@ class RabbitMqNotifierAutoConfigurationTest {
             AutoConfigurations.of(
                 RabbitMqAutoConfiguration.class, RabbitMqNotifierAutoConfiguration.class))
         .withUserConfiguration(MockRabbitMqConfiguration.class)
-        .run(
-            context -> {
-              assertThat(context).hasSingleBean(RabbitMqNotifierSpi.class);
-              assertThat(context).hasSingleBean(NotifierSpi.class);
-            });
+        .run(context -> {
+          assertThat(context).hasSingleBean(RabbitMqNotifierSpi.class);
+          assertThat(context).hasSingleBean(NotifierSpi.class);
+        });
   }
 
   @Test
@@ -62,13 +61,11 @@ class RabbitMqNotifierAutoConfigurationTest {
                 RabbitMqNotifierAutoConfiguration.class,
                 SubstrateAutoConfiguration.class))
         .withUserConfiguration(MockRabbitMqConfiguration.class)
-        .run(
-            context -> {
-              assertThat(context).hasSingleBean(NotifierSpi.class);
-              assertThat(context.getBean(NotifierSpi.class))
-                  .isInstanceOf(RabbitMqNotifierSpi.class);
-              assertThat(context).doesNotHaveBean(InMemoryNotifier.class);
-            });
+        .run(context -> {
+          assertThat(context).hasSingleBean(NotifierSpi.class);
+          assertThat(context.getBean(NotifierSpi.class)).isInstanceOf(RabbitMqNotifierSpi.class);
+          assertThat(context).doesNotHaveBean(InMemoryNotifier.class);
+        });
   }
 
   @Configuration(proxyBeanMethods = false)

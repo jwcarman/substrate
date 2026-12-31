@@ -27,6 +27,8 @@ package org.jwcarman.substrate.atom;
  */
 public class AtomExpiredException extends RuntimeException {
 
+  private static final long serialVersionUID = 1L;
+
   /**
    * Constructs a new {@code AtomExpiredException} for the given atom key.
    *

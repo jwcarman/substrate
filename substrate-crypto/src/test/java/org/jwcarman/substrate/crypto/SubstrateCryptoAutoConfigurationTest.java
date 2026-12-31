@@ -38,13 +38,11 @@ class SubstrateCryptoAutoConfigurationTest {
 
   @Test
   void noPropertyNoResolverNoTransformerBean() {
-    contextRunner.run(
-        context -> {
-          assertThat(context).doesNotHaveBean(SecretKeyResolver.class);
-          assertThat(context).hasSingleBean(PayloadTransformer.class);
-          assertThat(context.getBean(PayloadTransformer.class))
-              .isSameAs(PayloadTransformer.IDENTITY);
-        });
+    contextRunner.run(context -> {
+      assertThat(context).doesNotHaveBean(SecretKeyResolver.class);
+      assertThat(context).hasSingleBean(PayloadTransformer.class);
+      assertThat(context.getBean(PayloadTransformer.class)).isSameAs(PayloadTransformer.IDENTITY);
+    });
   }
 
   @Test
@@ -52,38 +50,35 @@ class SubstrateCryptoAutoConfigurationTest {
     String b64Key = generateBase64Key(256);
     contextRunner
         .withPropertyValues("substrate.crypto.shared-key=" + b64Key)
-        .run(
-            context -> {
-              assertThat(context).hasSingleBean(SecretKeyResolver.class);
-              assertThat(context).hasSingleBean(PayloadTransformer.class);
-              assertThat(context.getBean(PayloadTransformer.class))
-                  .isInstanceOf(AesGcmPayloadTransformer.class);
-            });
+        .run(context -> {
+          assertThat(context).hasSingleBean(SecretKeyResolver.class);
+          assertThat(context).hasSingleBean(PayloadTransformer.class);
+          assertThat(context.getBean(PayloadTransformer.class))
+              .isInstanceOf(AesGcmPayloadTransformer.class);
+        });
   }
 
   @Test
   void userResolverBeanWithNoSharedKeyCreatesTransformer() {
     contextRunner
         .withUserConfiguration(CustomResolverConfiguration.class)
-        .run(
-            context -> {
-              assertThat(context).hasSingleBean(SecretKeyResolver.class);
-              assertThat(context).hasSingleBean(PayloadTransformer.class);
-              assertThat(context.getBean(PayloadTransformer.class))
-                  .isInstanceOf(AesGcmPayloadTransformer.class);
-            });
+        .run(context -> {
+          assertThat(context).hasSingleBean(SecretKeyResolver.class);
+          assertThat(context).hasSingleBean(PayloadTransformer.class);
+          assertThat(context.getBean(PayloadTransformer.class))
+              .isInstanceOf(AesGcmPayloadTransformer.class);
+        });
   }
 
   @Test
   void userTransformerBeanWins() {
     contextRunner
         .withUserConfiguration(CustomTransformerConfiguration.class)
-        .run(
-            context -> {
-              assertThat(context).hasSingleBean(PayloadTransformer.class);
-              assertThat(context.getBean(PayloadTransformer.class))
-                  .isInstanceOf(StubPayloadTransformer.class);
-            });
+        .run(context -> {
+          assertThat(context).hasSingleBean(PayloadTransformer.class);
+          assertThat(context.getBean(PayloadTransformer.class))
+              .isInstanceOf(StubPayloadTransformer.class);
+        });
   }
 
   @Test
@@ -91,15 +86,14 @@ class SubstrateCryptoAutoConfigurationTest {
     String badKey = Base64.getEncoder().encodeToString(new byte[24]);
     contextRunner
         .withPropertyValues("substrate.crypto.shared-key=" + badKey)
-        .run(
-            context ->
-                assertThat(context)
-                    .hasFailed()
-                    .getFailure()
-                    .rootCause()
-                    .isInstanceOf(IllegalStateException.class)
-                    .hasMessageContaining("16 bytes (AES-128) or 32 bytes (AES-256)")
-                    .hasMessageContaining("got 24 bytes"));
+        .run(context ->
+            assertThat(context)
+                .hasFailed()
+                .getFailure()
+                .rootCause()
+                .isInstanceOf(IllegalStateException.class)
+                .hasMessageContaining("16 bytes (AES-128) or 32 bytes (AES-256)")
+                .hasMessageContaining("got 24 bytes"));
   }
 
   @Test
@@ -107,12 +101,11 @@ class SubstrateCryptoAutoConfigurationTest {
     String b64Key = generateBase64Key(128);
     contextRunner
         .withPropertyValues("substrate.crypto.shared-key=" + b64Key)
-        .run(
-            context -> {
-              assertThat(context).hasSingleBean(PayloadTransformer.class);
-              assertThat(context.getBean(PayloadTransformer.class))
-                  .isInstanceOf(AesGcmPayloadTransformer.class);
-            });
+        .run(context -> {
+          assertThat(context).hasSingleBean(PayloadTransformer.class);
+          assertThat(context.getBean(PayloadTransformer.class))
+              .isInstanceOf(AesGcmPayloadTransformer.class);
+        });
   }
 
   private static String generateBase64Key(int bits) throws Exception {

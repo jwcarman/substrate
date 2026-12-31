@@ -54,13 +54,12 @@ public class HazelcastNotifierSpi implements NotifierSpi, SmartLifecycle {
   public void start() {
     ITopic<byte[]> topic = hazelcastInstance.getTopic(topicName);
     UUID id =
-        topic.addMessageListener(
-            message -> {
-              byte[] data = message.getMessageObject();
-              for (Consumer<byte[]> handler : handlers) {
-                handler.accept(data);
-              }
-            });
+        topic.addMessageListener(message -> {
+          byte[] data = message.getMessageObject();
+          for (Consumer<byte[]> handler : handlers) {
+            handler.accept(data);
+          }
+        });
     registrationId.set(id);
   }
 

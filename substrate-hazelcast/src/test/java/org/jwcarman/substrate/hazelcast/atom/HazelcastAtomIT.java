@@ -145,11 +145,10 @@ class HazelcastAtomIT extends AbstractHazelcastIT {
     String key = spi.atomKey("idempotent-" + System.nanoTime());
 
     assertThatNoException()
-        .isThrownBy(
-            () -> {
-              spi.delete(key);
-              spi.delete(key);
-            });
+        .isThrownBy(() -> {
+          spi.delete(key);
+          spi.delete(key);
+        });
   }
 
   @Test
@@ -171,31 +170,28 @@ class HazelcastAtomIT extends AbstractHazelcastIT {
     AtomicInteger failures = new AtomicInteger();
 
     IntStream.range(0, threadCount)
-        .mapToObj(
-            i ->
-                Thread.ofVirtual()
-                    .start(
-                        () -> {
-                          try {
-                            spi.create(
-                                key,
-                                ("payload-" + i).getBytes(StandardCharsets.UTF_8),
-                                "token-" + i,
-                                Duration.ofMinutes(5));
-                            successes.incrementAndGet();
-                          } catch (AtomAlreadyExistsException _) {
-                            failures.incrementAndGet();
-                          }
-                        }))
+        .mapToObj(i ->
+            Thread.ofVirtual()
+                .start(() -> {
+                  try {
+                    spi.create(
+                        key,
+                        ("payload-" + i).getBytes(StandardCharsets.UTF_8),
+                        "token-" + i,
+                        Duration.ofMinutes(5));
+                    successes.incrementAndGet();
+                  } catch (AtomAlreadyExistsException _) {
+                    failures.incrementAndGet();
+                  }
+                }))
         .toList()
-        .forEach(
-            t -> {
-              try {
-                t.join();
-              } catch (InterruptedException _) {
-                Thread.currentThread().interrupt();
-              }
-            });
+        .forEach(t -> {
+          try {
+            t.join();
+          } catch (InterruptedException _) {
+            Thread.currentThread().interrupt();
+          }
+        });
 
     assertThat(successes.get()).isEqualTo(1);
     assertThat(failures.get()).isEqualTo(threadCount - 1);
@@ -251,11 +247,10 @@ class HazelcastAtomIT extends AbstractHazelcastIT {
 
     assertThat(result).isEqualTo(CasResult.COMMITTED);
     assertThat(spi.read(key))
-        .hasValueSatisfying(
-            raw -> {
-              assertThat(raw.value()).isEqualTo("v2".getBytes(StandardCharsets.UTF_8));
-              assertThat(raw.token()).isEqualTo("tok-2");
-            });
+        .hasValueSatisfying(raw -> {
+          assertThat(raw.value()).isEqualTo("v2".getBytes(StandardCharsets.UTF_8));
+          assertThat(raw.token()).isEqualTo("tok-2");
+        });
   }
 
   @Test
@@ -290,11 +285,10 @@ class HazelcastAtomIT extends AbstractHazelcastIT {
 
     assertThat(result).isEqualTo(CasResult.TOKEN_MISMATCH);
     assertThat(spi.read(key))
-        .hasValueSatisfying(
-            raw -> {
-              assertThat(raw.value()).isEqualTo("v1".getBytes(StandardCharsets.UTF_8));
-              assertThat(raw.token()).isEqualTo("tok-1");
-            });
+        .hasValueSatisfying(raw -> {
+          assertThat(raw.value()).isEqualTo("v1".getBytes(StandardCharsets.UTF_8));
+          assertThat(raw.token()).isEqualTo("tok-1");
+        });
   }
 
   @Test

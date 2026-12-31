@@ -25,11 +25,13 @@ import org.jwcarman.substrate.mailbox.MailboxExpiredException;
 import org.jwcarman.substrate.mailbox.MailboxFullException;
 import software.amazon.awssdk.core.SdkBytes;
 import software.amazon.awssdk.services.dynamodb.DynamoDbClient;
+import software.amazon.awssdk.services.dynamodb.model.AttributeDefinition;
 import software.amazon.awssdk.services.dynamodb.model.AttributeValue;
 import software.amazon.awssdk.services.dynamodb.model.ConditionalCheckFailedException;
 import software.amazon.awssdk.services.dynamodb.model.DeleteItemRequest;
 import software.amazon.awssdk.services.dynamodb.model.GetItemRequest;
 import software.amazon.awssdk.services.dynamodb.model.GetItemResponse;
+import software.amazon.awssdk.services.dynamodb.model.KeySchemaElement;
 import software.amazon.awssdk.services.dynamodb.model.KeyType;
 import software.amazon.awssdk.services.dynamodb.model.PutItemRequest;
 import software.amazon.awssdk.services.dynamodb.model.ResourceInUseException;
@@ -53,13 +55,16 @@ public class DynamoDbMailboxSpi extends AbstractMailboxSpi {
 
   public void createTable() {
     try {
-      client.createTable(
-          b ->
-              b.tableName(tableName)
-                  .keySchema(ks -> ks.attributeName(FIELD_KEY).keyType(KeyType.HASH))
-                  .attributeDefinitions(
-                      ad -> ad.attributeName(FIELD_KEY).attributeType(ScalarAttributeType.S))
-                  .provisionedThroughput(pt -> pt.readCapacityUnits(5L).writeCapacityUnits(5L)));
+      client.createTable(b ->
+          b.tableName(tableName)
+              .keySchema(
+                  KeySchemaElement.builder().attributeName(FIELD_KEY).keyType(KeyType.HASH).build())
+              .attributeDefinitions(
+                  AttributeDefinition.builder()
+                      .attributeName(FIELD_KEY)
+                      .attributeType(ScalarAttributeType.S)
+                      .build())
+              .provisionedThroughput(pt -> pt.readCapacityUnits(5L).writeCapacityUnits(5L)));
     } catch (ResourceInUseException _) {
       // table already exists
     }

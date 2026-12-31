@@ -107,12 +107,11 @@ class DefaultMailboxTest {
     AtomicReference<NextResult<String>> result = new AtomicReference<>();
 
     Thread.ofVirtual()
-        .start(
-            () -> {
-              BlockingSubscription<String> sub = mailbox.subscribe();
-              subscribed.countDown();
-              result.set(sub.next(Duration.ofSeconds(5)));
-            });
+        .start(() -> {
+          BlockingSubscription<String> sub = mailbox.subscribe();
+          subscribed.countDown();
+          result.set(sub.next(Duration.ofSeconds(5)));
+        });
 
     assertThat(subscribed.await(5, TimeUnit.SECONDS)).isTrue();
 
@@ -120,12 +119,11 @@ class DefaultMailboxTest {
 
     await()
         .atMost(Duration.ofSeconds(5))
-        .untilAsserted(
-            () -> {
-              assertThat(result.get()).isNotNull();
-              assertThat(result.get()).isInstanceOf(NextResult.Value.class);
-              assertThat(((NextResult.Value<String>) result.get()).value()).isEqualTo("world");
-            });
+        .untilAsserted(() -> {
+          assertThat(result.get()).isNotNull();
+          assertThat(result.get()).isInstanceOf(NextResult.Value.class);
+          assertThat(((NextResult.Value<String>) result.get()).value()).isEqualTo("world");
+        });
   }
 
   @Test
@@ -175,27 +173,25 @@ class DefaultMailboxTest {
 
     await()
         .atMost(Duration.ofSeconds(5))
-        .untilAsserted(
-            () -> {
-              NextResult<String> result = sub.next(Duration.ofMillis(50));
-              assertThat(result).isInstanceOf(NextResult.Deleted.class);
-            });
+        .untilAsserted(() -> {
+          NextResult<String> result = sub.next(Duration.ofMillis(50));
+          assertThat(result).isInstanceOf(NextResult.Deleted.class);
+        });
   }
 
   @Test
   void subscribeReturnsValueWhenNotificationArrivesForMatchingKey() {
     CountDownLatch readyToDeliver = new CountDownLatch(1);
     Thread.ofVirtual()
-        .start(
-            () -> {
-              try {
-                readyToDeliver.await(5, TimeUnit.SECONDS);
-              } catch (InterruptedException _) {
-                Thread.currentThread().interrupt();
-                return;
-              }
-              mailbox.deliver("async-value");
-            });
+        .start(() -> {
+          try {
+            readyToDeliver.await(5, TimeUnit.SECONDS);
+          } catch (InterruptedException _) {
+            Thread.currentThread().interrupt();
+            return;
+          }
+          mailbox.deliver("async-value");
+        });
 
     BlockingSubscription<String> sub = mailbox.subscribe();
     readyToDeliver.countDown();
@@ -248,11 +244,10 @@ class DefaultMailboxTest {
     CountDownLatch delivered = new CountDownLatch(1);
 
     Subscription sub =
-        mailbox.subscribe(
-            value -> {
-              captured.set(value);
-              delivered.countDown();
-            });
+        mailbox.subscribe(value -> {
+          captured.set(value);
+          delivered.countDown();
+        });
     mailbox.deliver("callback-value");
     assertThat(delivered.await(5, TimeUnit.SECONDS)).isTrue();
     assertThat(captured.get()).isEqualTo("callback-value");
@@ -266,18 +261,16 @@ class DefaultMailboxTest {
     AtomicReference<String> order = new AtomicReference<>("");
 
     Subscription sub =
-        mailbox.subscribeWith(
-            cfg ->
-                cfg.onNext(
-                        value -> {
-                          order.updateAndGet(s -> s + "next,");
-                          nextLatch.countDown();
-                        })
-                    .onCompleted(
-                        () -> {
-                          order.updateAndGet(s -> s + "complete");
-                          completeLatch.countDown();
-                        }));
+        mailbox.subscribeWith(cfg ->
+            cfg.onNext(
+                    value -> {
+                      order.updateAndGet(s -> s + "next,");
+                      nextLatch.countDown();
+                    })
+                .onCompleted(() -> {
+                  order.updateAndGet(s -> s + "complete");
+                  completeLatch.countDown();
+                }));
     mailbox.deliver("value");
     assertThat(completeLatch.await(5, TimeUnit.SECONDS)).isTrue();
     assertThat(order.get()).isEqualTo("next,complete");
@@ -311,9 +304,8 @@ class DefaultMailboxTest {
     AtomicReference<Boolean> onNextFired = new AtomicReference<>(false);
 
     Subscription sub =
-        shortMailbox.subscribeWith(
-            cfg ->
-                cfg.onNext(value -> onNextFired.set(true)).onExpired(expirationLatch::countDown));
+        shortMailbox.subscribeWith(cfg ->
+            cfg.onNext(value -> onNextFired.set(true)).onExpired(expirationLatch::countDown));
     assertThat(expirationLatch.await(5, TimeUnit.SECONDS)).isTrue();
     assertThat(onNextFired.get()).isFalse();
     sub.cancel();
@@ -330,11 +322,10 @@ class DefaultMailboxTest {
     BlockingSubscription<String> sub = shortMailbox.subscribe();
     await()
         .atMost(Duration.ofSeconds(5))
-        .untilAsserted(
-            () -> {
-              NextResult<String> result = sub.next(Duration.ofMillis(50));
-              assertThat(result).isInstanceOf(NextResult.Expired.class);
-            });
+        .untilAsserted(() -> {
+          NextResult<String> result = sub.next(Duration.ofMillis(50));
+          assertThat(result).isInstanceOf(NextResult.Expired.class);
+        });
   }
 
   @Test
@@ -365,15 +356,14 @@ class DefaultMailboxTest {
 
     await()
         .atMost(Duration.ofSeconds(5))
-        .untilAsserted(
-            () -> {
-              long feederCount =
-                  Thread.getAllStackTraces().keySet().stream()
-                      .filter(t -> t.getName().startsWith("substrate-mailbox-feeder"))
-                      .filter(Thread::isAlive)
-                      .count();
-              assertThat(feederCount).isZero();
-            });
+        .untilAsserted(() -> {
+          long feederCount =
+              Thread.getAllStackTraces().keySet().stream()
+                  .filter(t -> t.getName().startsWith("substrate-mailbox-feeder"))
+                  .filter(Thread::isAlive)
+                  .count();
+          assertThat(feederCount).isZero();
+        });
   }
 
   private DefaultMailbox<String> connectedMailbox(MailboxSpi mockSpi) {

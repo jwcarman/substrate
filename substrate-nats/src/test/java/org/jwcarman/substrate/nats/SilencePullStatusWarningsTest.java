@@ -109,11 +109,10 @@ class SilencePullStatusWarningsTest {
     assertThat(records)
         .hasSize(1)
         .first()
-        .satisfies(
-            logRecord -> {
-              assertThat(logRecord.getLevel()).isEqualTo(Level.WARNING);
-              assertThat(logRecord.getMessage()).contains("409");
-            });
+        .satisfies(logRecord -> {
+          assertThat(logRecord.getLevel()).isEqualTo(Level.WARNING);
+          assertThat(logRecord.getMessage()).contains("409");
+        });
   }
 
   @Test

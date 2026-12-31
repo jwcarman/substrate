@@ -57,11 +57,10 @@ class RedisJournalAutoConfigurationTest {
             AutoConfigurations.of(
                 RedisAutoConfiguration.class, RedisJournalAutoConfiguration.class))
         .withUserConfiguration(MockRedisConfiguration.class)
-        .run(
-            context -> {
-              assertThat(context).hasSingleBean(RedisJournalSpi.class);
-              assertThat(context).hasSingleBean(JournalSpi.class);
-            });
+        .run(context -> {
+          assertThat(context).hasSingleBean(RedisJournalSpi.class);
+          assertThat(context).hasSingleBean(JournalSpi.class);
+        });
   }
 
   @Test
@@ -73,12 +72,11 @@ class RedisJournalAutoConfigurationTest {
                 RedisJournalAutoConfiguration.class,
                 SubstrateAutoConfiguration.class))
         .withUserConfiguration(MockRedisConfiguration.class)
-        .run(
-            context -> {
-              assertThat(context).hasSingleBean(JournalSpi.class);
-              assertThat(context.getBean(JournalSpi.class)).isInstanceOf(RedisJournalSpi.class);
-              assertThat(context).doesNotHaveBean(InMemoryJournalSpi.class);
-            });
+        .run(context -> {
+          assertThat(context).hasSingleBean(JournalSpi.class);
+          assertThat(context.getBean(JournalSpi.class)).isInstanceOf(RedisJournalSpi.class);
+          assertThat(context).doesNotHaveBean(InMemoryJournalSpi.class);
+        });
   }
 
   @Configuration(proxyBeanMethods = false)

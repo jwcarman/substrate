@@ -149,11 +149,10 @@ class CallbackPumpSubscriptionTest {
             handoff,
             new DefaultSubscriberBuilder<String>()
                 .onNext(v -> {})
-                .onError(
-                    cause -> {
-                      errorRef.set(cause);
-                      errorLatch.countDown();
-                    })
+                .onError(cause -> {
+                  errorRef.set(cause);
+                  errorLatch.countDown();
+                })
                 .build());
 
     var boom = new RuntimeException("boom");
@@ -411,10 +410,9 @@ class CallbackPumpSubscriptionTest {
             handoff,
             new DefaultSubscriberBuilder<String>()
                 .onNext(v -> {})
-                .onCompleted(
-                    () -> {
-                      throw new RuntimeException("onComplete blew up");
-                    })
+                .onCompleted(() -> {
+                  throw new RuntimeException("onComplete blew up");
+                })
                 .build());
 
     handoff.markCompleted();
@@ -431,10 +429,9 @@ class CallbackPumpSubscriptionTest {
             handoff,
             new DefaultSubscriberBuilder<String>()
                 .onNext(v -> {})
-                .onExpired(
-                    () -> {
-                      throw new RuntimeException("onExpiration blew up");
-                    })
+                .onExpired(() -> {
+                  throw new RuntimeException("onExpiration blew up");
+                })
                 .build());
 
     handoff.markExpired();
@@ -451,10 +448,9 @@ class CallbackPumpSubscriptionTest {
             handoff,
             new DefaultSubscriberBuilder<String>()
                 .onNext(v -> {})
-                .onDeleted(
-                    () -> {
-                      throw new RuntimeException("onDelete blew up");
-                    })
+                .onDeleted(() -> {
+                  throw new RuntimeException("onDelete blew up");
+                })
                 .build());
 
     handoff.markDeleted();
@@ -471,10 +467,9 @@ class CallbackPumpSubscriptionTest {
             handoff,
             new DefaultSubscriberBuilder<String>()
                 .onNext(v -> {})
-                .onError(
-                    cause -> {
-                      throw new RuntimeException("onError blew up");
-                    })
+                .onError(cause -> {
+                  throw new RuntimeException("onError blew up");
+                })
                 .build());
 
     handoff.error(new RuntimeException("original"));
@@ -491,10 +486,9 @@ class CallbackPumpSubscriptionTest {
             handoff,
             new DefaultSubscriberBuilder<String>()
                 .onNext(v -> {})
-                .onCancelled(
-                    () -> {
-                      throw new RuntimeException("onCancelled blew up");
-                    })
+                .onCancelled(() -> {
+                  throw new RuntimeException("onCancelled blew up");
+                })
                 .build());
 
     handoff.markCancelled();
@@ -538,11 +532,10 @@ class CallbackPumpSubscriptionTest {
             source,
             new DefaultSubscriberBuilder<String>()
                 .onNext(v -> {})
-                .onCancelled(
-                    () -> {
-                      cancelledCount.incrementAndGet();
-                      latch.countDown();
-                    })
+                .onCancelled(() -> {
+                  cancelledCount.incrementAndGet();
+                  latch.countDown();
+                })
                 .build());
 
     await().atMost(Duration.ofSeconds(1)).until(() -> latch.getCount() == 0);

@@ -99,11 +99,10 @@ class SweeperTest {
     Sweepable target = mock(Sweepable.class);
     AtomicInteger callCount = new AtomicInteger();
     when(target.sweep(100))
-        .thenAnswer(
-            inv -> {
-              callCount.incrementAndGet();
-              return 100;
-            });
+        .thenAnswer(inv -> {
+          callCount.incrementAndGet();
+          return 100;
+        });
 
     Sweeper sweeper = new Sweeper(Atom.class, target, Duration.ofMinutes(1), 100);
     sweeper.tick();
@@ -136,10 +135,9 @@ class SweeperTest {
 
     await()
         .atMost(Duration.ofSeconds(2))
-        .untilAsserted(
-            () -> {
-              // After close, scheduler is shut down and no further ticks run
-            });
+        .untilAsserted(() -> {
+          // After close, scheduler is shut down and no further ticks run
+        });
   }
 
   @Test

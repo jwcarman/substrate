@@ -50,12 +50,11 @@ class EtcdAtomAutoConfigurationTest {
   void customPrefixIsApplied() {
     contextRunner
         .withPropertyValues("substrate.etcd.atom.prefix=custom:prefix:")
-        .run(
-            context -> {
-              assertThat(context).hasSingleBean(EtcdAtomSpi.class);
-              EtcdAtomSpi atom = context.getBean(EtcdAtomSpi.class);
-              assertThat(atom.atomKey("my-key")).isEqualTo("custom:prefix:my-key");
-            });
+        .run(context -> {
+          assertThat(context).hasSingleBean(EtcdAtomSpi.class);
+          EtcdAtomSpi atom = context.getBean(EtcdAtomSpi.class);
+          assertThat(atom.atomKey("my-key")).isEqualTo("custom:prefix:my-key");
+        });
   }
 
   @Configuration(proxyBeanMethods = false)

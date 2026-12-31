@@ -138,16 +138,12 @@ class PostgresAtomIT {
 
     await()
         .atMost(Duration.ofSeconds(2))
-        .untilAsserted(
-            () -> {
-              boolean updated =
-                  atom.set(
-                      key,
-                      "new".getBytes(StandardCharsets.UTF_8),
-                      "token-2",
-                      Duration.ofMinutes(5));
-              assertThat(updated).isFalse();
-            });
+        .untilAsserted(() -> {
+          boolean updated =
+              atom.set(
+                  key, "new".getBytes(StandardCharsets.UTF_8), "token-2", Duration.ofMinutes(5));
+          assertThat(updated).isFalse();
+        });
   }
 
   @Test
@@ -175,11 +171,10 @@ class PostgresAtomIT {
 
     await()
         .atMost(Duration.ofSeconds(2))
-        .untilAsserted(
-            () -> {
-              boolean touched = atom.touch(key, Duration.ofMinutes(5));
-              assertThat(touched).isFalse();
-            });
+        .untilAsserted(() -> {
+          boolean touched = atom.touch(key, Duration.ofMinutes(5));
+          assertThat(touched).isFalse();
+        });
   }
 
   @Test
@@ -232,31 +227,28 @@ class PostgresAtomIT {
     AtomicInteger failures = new AtomicInteger();
 
     IntStream.range(0, threadCount)
-        .mapToObj(
-            i ->
-                Thread.ofVirtual()
-                    .start(
-                        () -> {
-                          try {
-                            atom.create(
-                                key,
-                                ("payload-" + i).getBytes(StandardCharsets.UTF_8),
-                                "token-" + i,
-                                Duration.ofMinutes(5));
-                            successes.incrementAndGet();
-                          } catch (AtomAlreadyExistsException _) {
-                            failures.incrementAndGet();
-                          }
-                        }))
+        .mapToObj(i ->
+            Thread.ofVirtual()
+                .start(() -> {
+                  try {
+                    atom.create(
+                        key,
+                        ("payload-" + i).getBytes(StandardCharsets.UTF_8),
+                        "token-" + i,
+                        Duration.ofMinutes(5));
+                    successes.incrementAndGet();
+                  } catch (AtomAlreadyExistsException _) {
+                    failures.incrementAndGet();
+                  }
+                }))
         .toList()
-        .forEach(
-            t -> {
-              try {
-                t.join();
-              } catch (InterruptedException _) {
-                Thread.currentThread().interrupt();
-              }
-            });
+        .forEach(t -> {
+          try {
+            t.join();
+          } catch (InterruptedException _) {
+            Thread.currentThread().interrupt();
+          }
+        });
 
     assertThat(successes.get()).isEqualTo(1);
     assertThat(failures.get()).isEqualTo(threadCount - 1);
@@ -275,11 +267,10 @@ class PostgresAtomIT {
 
     await()
         .atMost(Duration.ofSeconds(2))
-        .untilAsserted(
-            () -> {
-              int swept = atom.sweep(100);
-              assertThat(swept).isEqualTo(10);
-            });
+        .untilAsserted(() -> {
+          int swept = atom.sweep(100);
+          assertThat(swept).isEqualTo(10);
+        });
 
     Integer count =
         jdbcTemplate.queryForObject("SELECT COUNT(*) FROM substrate_atom", Integer.class);
@@ -298,11 +289,10 @@ class PostgresAtomIT {
 
     await()
         .atMost(Duration.ofSeconds(2))
-        .untilAsserted(
-            () -> {
-              int swept = atom.sweep(5);
-              assertThat(swept).isEqualTo(5);
-            });
+        .untilAsserted(() -> {
+          int swept = atom.sweep(5);
+          assertThat(swept).isEqualTo(5);
+        });
   }
 
   @Test
@@ -320,11 +310,10 @@ class PostgresAtomIT {
 
     await()
         .atMost(Duration.ofSeconds(2))
-        .untilAsserted(
-            () -> {
-              int swept = atom.sweep(100);
-              assertThat(swept).isEqualTo(1);
-            });
+        .untilAsserted(() -> {
+          int swept = atom.sweep(100);
+          assertThat(swept).isEqualTo(1);
+        });
 
     assertThat(atom.read(atom.atomKey("live"))).isPresent();
   }
@@ -348,26 +337,23 @@ class PostgresAtomIT {
     AtomicInteger totalDeleted = new AtomicInteger();
 
     IntStream.range(0, threadCount)
-        .mapToObj(
-            i ->
-                Thread.ofVirtual()
-                    .start(
-                        () -> {
-                          int swept;
-                          do {
-                            swept = atom.sweep(1000);
-                            totalDeleted.addAndGet(swept);
-                          } while (swept > 0);
-                        }))
+        .mapToObj(i ->
+            Thread.ofVirtual()
+                .start(() -> {
+                  int swept;
+                  do {
+                    swept = atom.sweep(1000);
+                    totalDeleted.addAndGet(swept);
+                  } while (swept > 0);
+                }))
         .toList()
-        .forEach(
-            t -> {
-              try {
-                t.join(Duration.ofSeconds(10));
-              } catch (InterruptedException _) {
-                Thread.currentThread().interrupt();
-              }
-            });
+        .forEach(t -> {
+          try {
+            t.join(Duration.ofSeconds(10));
+          } catch (InterruptedException _) {
+            Thread.currentThread().interrupt();
+          }
+        });
 
     assertThat(totalDeleted.get()).isEqualTo(totalAtoms);
 
@@ -387,11 +373,10 @@ class PostgresAtomIT {
 
     assertThat(result).isEqualTo(CasResult.COMMITTED);
     assertThat(atom.read(key))
-        .hasValueSatisfying(
-            raw -> {
-              assertThat(raw.value()).isEqualTo("v2".getBytes(StandardCharsets.UTF_8));
-              assertThat(raw.token()).isEqualTo("tok-2");
-            });
+        .hasValueSatisfying(raw -> {
+          assertThat(raw.value()).isEqualTo("v2".getBytes(StandardCharsets.UTF_8));
+          assertThat(raw.token()).isEqualTo("tok-2");
+        });
   }
 
   @Test
@@ -423,11 +408,10 @@ class PostgresAtomIT {
 
     assertThat(result).isEqualTo(CasResult.TOKEN_MISMATCH);
     assertThat(atom.read(key))
-        .hasValueSatisfying(
-            raw -> {
-              assertThat(raw.value()).isEqualTo("v1".getBytes(StandardCharsets.UTF_8));
-              assertThat(raw.token()).isEqualTo("tok-1");
-            });
+        .hasValueSatisfying(raw -> {
+          assertThat(raw.value()).isEqualTo("v1".getBytes(StandardCharsets.UTF_8));
+          assertThat(raw.token()).isEqualTo("tok-1");
+        });
   }
 
   @Test

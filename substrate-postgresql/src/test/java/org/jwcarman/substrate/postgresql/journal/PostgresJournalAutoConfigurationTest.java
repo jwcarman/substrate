@@ -38,11 +38,10 @@ class PostgresJournalAutoConfigurationTest {
             AutoConfigurations.of(
                 PostgresAutoConfiguration.class, PostgresJournalAutoConfiguration.class))
         .withUserConfiguration(MockDataSourceConfiguration.class)
-        .run(
-            context -> {
-              assertThat(context).hasSingleBean(PostgresJournalSpi.class);
-              assertThat(context).hasSingleBean(JournalSpi.class);
-            });
+        .run(context -> {
+          assertThat(context).hasSingleBean(PostgresJournalSpi.class);
+          assertThat(context).hasSingleBean(JournalSpi.class);
+        });
   }
 
   @Test
@@ -65,12 +64,11 @@ class PostgresJournalAutoConfigurationTest {
                 PostgresJournalAutoConfiguration.class,
                 SubstrateAutoConfiguration.class))
         .withUserConfiguration(MockDataSourceConfiguration.class)
-        .run(
-            context -> {
-              assertThat(context).hasSingleBean(JournalSpi.class);
-              assertThat(context.getBean(JournalSpi.class)).isInstanceOf(PostgresJournalSpi.class);
-              assertThat(context).doesNotHaveBean(InMemoryJournalSpi.class);
-            });
+        .run(context -> {
+          assertThat(context).hasSingleBean(JournalSpi.class);
+          assertThat(context.getBean(JournalSpi.class)).isInstanceOf(PostgresJournalSpi.class);
+          assertThat(context).doesNotHaveBean(InMemoryJournalSpi.class);
+        });
   }
 
   @Configuration(proxyBeanMethods = false)

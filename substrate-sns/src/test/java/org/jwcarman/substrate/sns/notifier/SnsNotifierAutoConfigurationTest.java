@@ -21,16 +21,20 @@ import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.when;
 
 import java.util.Map;
+import java.util.function.Consumer;
 import org.junit.jupiter.api.Test;
 import org.jwcarman.substrate.core.autoconfigure.SubstrateAutoConfiguration;
 import org.jwcarman.substrate.core.memory.notifier.InMemoryNotifier;
 import org.jwcarman.substrate.core.notifier.NotifierSpi;
 import org.jwcarman.substrate.sns.SnsAutoConfiguration;
+import org.mockito.ArgumentMatchers;
 import org.springframework.boot.autoconfigure.AutoConfigurations;
 import org.springframework.boot.test.context.runner.ApplicationContextRunner;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import software.amazon.awssdk.services.sns.SnsClient;
+import software.amazon.awssdk.services.sns.model.CreateTopicRequest;
+import software.amazon.awssdk.services.sns.model.CreateTopicResponse;
 import software.amazon.awssdk.services.sns.model.SubscribeRequest;
 import software.amazon.awssdk.services.sns.model.SubscribeResponse;
 import software.amazon.awssdk.services.sqs.SqsClient;
@@ -53,11 +57,10 @@ class SnsNotifierAutoConfigurationTest {
             AutoConfigurations.of(SnsAutoConfiguration.class, SnsNotifierAutoConfiguration.class))
         .withUserConfiguration(MockAwsConfiguration.class)
         .withPropertyValues("substrate.sns.notifier.topic-arn=arn:aws:sns:us-east-1:123456789:test")
-        .run(
-            context -> {
-              assertThat(context).hasSingleBean(SnsNotifierSpi.class);
-              assertThat(context).hasSingleBean(NotifierSpi.class);
-            });
+        .run(context -> {
+          assertThat(context).hasSingleBean(SnsNotifierSpi.class);
+          assertThat(context).hasSingleBean(NotifierSpi.class);
+        });
   }
 
   @Test
@@ -67,12 +70,11 @@ class SnsNotifierAutoConfigurationTest {
             AutoConfigurations.of(SnsAutoConfiguration.class, SnsNotifierAutoConfiguration.class))
         .withUserConfiguration(MockAwsConfiguration.class)
         .withPropertyValues("substrate.sns.notifier.topic-arn=arn:aws:sns:us-east-1:123456789:test")
-        .run(
-            context -> {
-              assertThat(context).hasSingleBean(SnsClient.class);
-              // The bean should be the one from MockAwsConfiguration, not auto-created
-              assertThat(context.getBean(SnsClient.class)).isNotNull();
-            });
+        .run(context -> {
+          assertThat(context).hasSingleBean(SnsClient.class);
+          // The bean should be the one from MockAwsConfiguration, not auto-created
+          assertThat(context.getBean(SnsClient.class)).isNotNull();
+        });
   }
 
   @Test
@@ -82,20 +84,19 @@ class SnsNotifierAutoConfigurationTest {
             AutoConfigurations.of(SnsAutoConfiguration.class, SnsNotifierAutoConfiguration.class))
         .withUserConfiguration(MockAwsConfiguration.class)
         .withPropertyValues("substrate.sns.notifier.topic-arn=arn:aws:sns:us-east-1:123456789:test")
-        .run(
-            context -> {
-              assertThat(context).hasSingleBean(SqsClient.class);
-              // The bean should be the one from MockAwsConfiguration, not auto-created
-              assertThat(context.getBean(SqsClient.class)).isNotNull();
-            });
+        .run(context -> {
+          assertThat(context).hasSingleBean(SqsClient.class);
+          // The bean should be the one from MockAwsConfiguration, not auto-created
+          assertThat(context.getBean(SqsClient.class)).isNotNull();
+        });
   }
 
   @Test
   void autoCreatesTopicWhenAutoCreateTopicEnabledAndNoTopicArn() {
     SnsClient mockSnsClient = mock(SnsClient.class);
-    when(mockSnsClient.createTopic(any(java.util.function.Consumer.class)))
+    when(mockSnsClient.createTopic(ArgumentMatchers.<Consumer<CreateTopicRequest.Builder>>any()))
         .thenReturn(
-            software.amazon.awssdk.services.sns.model.CreateTopicResponse.builder()
+            CreateTopicResponse.builder()
                 .topicArn("arn:aws:sns:us-east-1:123456789:substrate-notifications")
                 .build());
     when(mockSnsClient.subscribe(any(SubscribeRequest.class)))
@@ -110,10 +111,9 @@ class SnsNotifierAutoConfigurationTest {
         .withBean(SnsClient.class, () -> mockSnsClient)
         .withUserConfiguration(MockSqsOnlyConfiguration.class)
         .withPropertyValues("substrate.sns.notifier.auto-create-topic=true")
-        .run(
-            context -> {
-              assertThat(context).hasSingleBean(SnsNotifierSpi.class);
-            });
+        .run(context -> {
+          assertThat(context).hasSingleBean(SnsNotifierSpi.class);
+        });
   }
 
   @Test
@@ -123,10 +123,9 @@ class SnsNotifierAutoConfigurationTest {
             AutoConfigurations.of(SnsAutoConfiguration.class, SnsNotifierAutoConfiguration.class))
         .withUserConfiguration(MockAwsConfiguration.class)
         .withPropertyValues("substrate.sns.notifier.enabled=false")
-        .run(
-            context -> {
-              assertThat(context).doesNotHaveBean(SnsNotifierSpi.class);
-            });
+        .run(context -> {
+          assertThat(context).doesNotHaveBean(SnsNotifierSpi.class);
+        });
   }
 
   @Test
@@ -139,12 +138,11 @@ class SnsNotifierAutoConfigurationTest {
                 SubstrateAutoConfiguration.class))
         .withUserConfiguration(MockAwsConfiguration.class)
         .withPropertyValues("substrate.sns.notifier.topic-arn=arn:aws:sns:us-east-1:123456789:test")
-        .run(
-            context -> {
-              assertThat(context).hasSingleBean(NotifierSpi.class);
-              assertThat(context.getBean(NotifierSpi.class)).isInstanceOf(SnsNotifierSpi.class);
-              assertThat(context).doesNotHaveBean(InMemoryNotifier.class);
-            });
+        .run(context -> {
+          assertThat(context).hasSingleBean(NotifierSpi.class);
+          assertThat(context.getBean(NotifierSpi.class)).isInstanceOf(SnsNotifierSpi.class);
+          assertThat(context).doesNotHaveBean(InMemoryNotifier.class);
+        });
   }
 
   @Configuration(proxyBeanMethods = false)

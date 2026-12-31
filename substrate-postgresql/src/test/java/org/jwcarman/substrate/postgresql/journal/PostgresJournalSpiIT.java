@@ -246,11 +246,10 @@ class PostgresJournalSpiIT {
 
     await()
         .atMost(Duration.ofSeconds(2))
-        .untilAsserted(
-            () ->
-                assertThat(journal.readLast(key, 100))
-                    .extracting(e -> new String(e.data(), StandardCharsets.UTF_8))
-                    .containsExactly("durable"));
+        .untilAsserted(() ->
+            assertThat(journal.readLast(key, 100))
+                .extracting(e -> new String(e.data(), StandardCharsets.UTF_8))
+                .containsExactly("durable"));
   }
 
   @Test
@@ -317,12 +316,11 @@ class PostgresJournalSpiIT {
         .pollDelay(Duration.ofMillis(200))
         .pollInterval(Duration.ofMillis(200))
         .atMost(Duration.ofSeconds(5))
-        .until(
-            () -> {
-              journal.append(
-                  key, ("event-" + appended.get()).getBytes(StandardCharsets.UTF_8), ONE_HOUR);
-              return appended.incrementAndGet() == 4;
-            });
+        .until(() -> {
+          journal.append(
+              key, ("event-" + appended.get()).getBytes(StandardCharsets.UTF_8), ONE_HOUR);
+          return appended.incrementAndGet() == 4;
+        });
 
     assertThat(journal.exists(key)).isTrue();
     assertThat(journal.readLast(key, 100)).hasSize(4);
@@ -336,10 +334,9 @@ class PostgresJournalSpiIT {
 
     await()
         .atMost(Duration.ofSeconds(2))
-        .untilAsserted(
-            () ->
-                assertThatThrownBy(() -> journal.append(key, late, ONE_HOUR))
-                    .isInstanceOf(JournalExpiredException.class));
+        .untilAsserted(() ->
+            assertThatThrownBy(() -> journal.append(key, late, ONE_HOUR))
+                .isInstanceOf(JournalExpiredException.class));
   }
 
   @Test
@@ -359,10 +356,9 @@ class PostgresJournalSpiIT {
 
     await()
         .atMost(Duration.ofSeconds(2))
-        .untilAsserted(
-            () ->
-                assertThatThrownBy(() -> journal.readLast(key, 100))
-                    .isInstanceOf(JournalExpiredException.class));
+        .untilAsserted(() ->
+            assertThatThrownBy(() -> journal.readLast(key, 100))
+                .isInstanceOf(JournalExpiredException.class));
   }
 
   @Test
@@ -373,10 +369,9 @@ class PostgresJournalSpiIT {
 
     await()
         .atMost(Duration.ofSeconds(2))
-        .untilAsserted(
-            () ->
-                assertThatThrownBy(() -> journal.readAfter(key, id))
-                    .isInstanceOf(JournalExpiredException.class));
+        .untilAsserted(() ->
+            assertThatThrownBy(() -> journal.readAfter(key, id))
+                .isInstanceOf(JournalExpiredException.class));
   }
 
   @Test
@@ -396,11 +391,10 @@ class PostgresJournalSpiIT {
 
     await()
         .atMost(Duration.ofSeconds(2))
-        .untilAsserted(
-            () -> {
-              journal.create(key, Duration.ofHours(1));
-              assertThat(journal.readLast(key, 100)).isEmpty();
-            });
+        .untilAsserted(() -> {
+          journal.create(key, Duration.ofHours(1));
+          assertThat(journal.readLast(key, 100)).isEmpty();
+        });
   }
 
   @Test
@@ -437,11 +431,10 @@ class PostgresJournalSpiIT {
 
     await()
         .atMost(Duration.ofSeconds(2))
-        .untilAsserted(
-            () -> {
-              assertThat(journal.exists(key)).isFalse();
-              assertThat(journal.isComplete(key)).isFalse();
-            });
+        .untilAsserted(() -> {
+          assertThat(journal.exists(key)).isFalse();
+          assertThat(journal.isComplete(key)).isFalse();
+        });
   }
 
   @Test
@@ -463,10 +456,9 @@ class PostgresJournalSpiIT {
 
     await()
         .atMost(Duration.ofSeconds(2))
-        .untilAsserted(
-            () ->
-                assertThatThrownBy(() -> journal.complete(key, ONE_HOUR))
-                    .isInstanceOf(JournalExpiredException.class));
+        .untilAsserted(() ->
+            assertThatThrownBy(() -> journal.complete(key, ONE_HOUR))
+                .isInstanceOf(JournalExpiredException.class));
   }
 
   @Test

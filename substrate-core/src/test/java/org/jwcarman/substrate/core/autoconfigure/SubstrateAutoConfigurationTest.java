@@ -62,75 +62,68 @@ class SubstrateAutoConfigurationTest {
 
   @Test
   void createsInMemoryJournalSpiWhenNoOtherBeanExists() {
-    contextRunner.run(
-        context -> {
-          assertThat(context).hasSingleBean(JournalSpi.class);
-          assertThat(context.getBean(JournalSpi.class)).isInstanceOf(InMemoryJournalSpi.class);
-        });
+    contextRunner.run(context -> {
+      assertThat(context).hasSingleBean(JournalSpi.class);
+      assertThat(context.getBean(JournalSpi.class)).isInstanceOf(InMemoryJournalSpi.class);
+    });
   }
 
   @Test
   void createsInMemoryMailboxSpiWhenNoOtherBeanExists() {
-    contextRunner.run(
-        context -> {
-          assertThat(context).hasSingleBean(MailboxSpi.class);
-          assertThat(context.getBean(MailboxSpi.class)).isInstanceOf(InMemoryMailboxSpi.class);
-        });
+    contextRunner.run(context -> {
+      assertThat(context).hasSingleBean(MailboxSpi.class);
+      assertThat(context.getBean(MailboxSpi.class)).isInstanceOf(InMemoryMailboxSpi.class);
+    });
   }
 
   @Test
   void createsInMemoryNotifierWhenNoOtherBeanExists() {
-    contextRunner.run(
-        context -> {
-          assertThat(context).hasSingleBean(NotifierSpi.class);
-          assertThat(context.getBean(NotifierSpi.class)).isInstanceOf(InMemoryNotifier.class);
-        });
+    contextRunner.run(context -> {
+      assertThat(context).hasSingleBean(NotifierSpi.class);
+      assertThat(context.getBean(NotifierSpi.class)).isInstanceOf(InMemoryNotifier.class);
+    });
   }
 
   @Test
   void doesNotCreateInMemoryJournalSpiWhenExternalBeanExists() {
     contextRunner
         .withUserConfiguration(CustomJournalSpiConfiguration.class)
-        .run(
-            context -> {
-              assertThat(context).hasSingleBean(JournalSpi.class);
-              assertThat(context.getBean(JournalSpi.class)).isInstanceOf(StubJournalSpi.class);
-              assertThat(context).doesNotHaveBean(InMemoryJournalSpi.class);
-            });
+        .run(context -> {
+          assertThat(context).hasSingleBean(JournalSpi.class);
+          assertThat(context.getBean(JournalSpi.class)).isInstanceOf(StubJournalSpi.class);
+          assertThat(context).doesNotHaveBean(InMemoryJournalSpi.class);
+        });
   }
 
   @Test
   void doesNotCreateInMemoryMailboxSpiWhenExternalBeanExists() {
     contextRunner
         .withUserConfiguration(CustomMailboxSpiConfiguration.class)
-        .run(
-            context -> {
-              assertThat(context).hasSingleBean(MailboxSpi.class);
-              assertThat(context.getBean(MailboxSpi.class)).isInstanceOf(StubMailboxSpi.class);
-              assertThat(context).doesNotHaveBean(InMemoryMailboxSpi.class);
-            });
+        .run(context -> {
+          assertThat(context).hasSingleBean(MailboxSpi.class);
+          assertThat(context.getBean(MailboxSpi.class)).isInstanceOf(StubMailboxSpi.class);
+          assertThat(context).doesNotHaveBean(InMemoryMailboxSpi.class);
+        });
   }
 
   @Test
   void doesNotCreateInMemoryNotifierWhenExternalBeanExists() {
     contextRunner
         .withUserConfiguration(CustomNotifierConfiguration.class)
-        .run(
-            context -> {
-              assertThat(context).hasSingleBean(NotifierSpi.class);
-              assertThat(context.getBean(NotifierSpi.class)).isInstanceOf(StubNotifierSpi.class);
-              assertThat(context).doesNotHaveBean(InMemoryNotifier.class);
-            });
+        .run(context -> {
+          assertThat(context).hasSingleBean(NotifierSpi.class);
+          assertThat(context.getBean(NotifierSpi.class)).isInstanceOf(StubNotifierSpi.class);
+          assertThat(context).doesNotHaveBean(InMemoryNotifier.class);
+        });
   }
 
   @Test
   void logsWarningsWhenFallingBackToInMemoryImplementations(CapturedOutput output) {
-    contextRunner.run(
-        context -> {
-          assertThat(context).hasSingleBean(InMemoryJournalSpi.class);
-          assertThat(context).hasSingleBean(InMemoryMailboxSpi.class);
-          assertThat(context).hasSingleBean(InMemoryNotifier.class);
-        });
+    contextRunner.run(context -> {
+      assertThat(context).hasSingleBean(InMemoryJournalSpi.class);
+      assertThat(context).hasSingleBean(InMemoryMailboxSpi.class);
+      assertThat(context).hasSingleBean(InMemoryNotifier.class);
+    });
     assertThat(output)
         .contains("No Journal implementation found; using in-memory fallback")
         .contains("No Mailbox implementation found; using in-memory fallback")
@@ -144,12 +137,11 @@ class SubstrateAutoConfigurationTest {
             CustomJournalSpiConfiguration.class,
             CustomMailboxSpiConfiguration.class,
             CustomNotifierConfiguration.class)
-        .run(
-            context -> {
-              assertThat(context).doesNotHaveBean(InMemoryJournalSpi.class);
-              assertThat(context).doesNotHaveBean(InMemoryMailboxSpi.class);
-              assertThat(context).doesNotHaveBean(InMemoryNotifier.class);
-            });
+        .run(context -> {
+          assertThat(context).doesNotHaveBean(InMemoryJournalSpi.class);
+          assertThat(context).doesNotHaveBean(InMemoryMailboxSpi.class);
+          assertThat(context).doesNotHaveBean(InMemoryNotifier.class);
+        });
     assertThat(output)
         .doesNotContain("No Journal implementation found; using in-memory fallback")
         .doesNotContain("No Mailbox implementation found; using in-memory fallback")
@@ -188,14 +180,13 @@ class SubstrateAutoConfigurationTest {
         .withConfiguration(
             AutoConfigurations.of(
                 JacksonCodecAutoConfiguration.class, SubstrateAutoConfiguration.class))
-        .run(
-            context -> {
-              assertThat(context).hasSingleBean(CodecFactory.class);
-              assertThat(context).hasSingleBean(Notifier.class);
-              assertThat(context).hasSingleBean(AtomFactory.class);
-              assertThat(context).hasSingleBean(JournalFactory.class);
-              assertThat(context).hasSingleBean(MailboxFactory.class);
-            });
+        .run(context -> {
+          assertThat(context).hasSingleBean(CodecFactory.class);
+          assertThat(context).hasSingleBean(Notifier.class);
+          assertThat(context).hasSingleBean(AtomFactory.class);
+          assertThat(context).hasSingleBean(JournalFactory.class);
+          assertThat(context).hasSingleBean(MailboxFactory.class);
+        });
   }
 
   /**
@@ -258,28 +249,26 @@ class SubstrateAutoConfigurationTest {
             "substrate.journal.max-retention-ttl=P7D",
             "substrate.mailbox.max-ttl=PT10M",
             "substrate.atom.max-ttl=PT2H")
-        .run(
-            context -> {
-              SubstrateProperties props = context.getBean(SubstrateProperties.class);
-              assertThat(props.journal().maxEntryTtl()).isEqualTo(Duration.ofHours(1));
-              assertThat(props.journal().maxInactivityTtl()).isEqualTo(Duration.ofHours(6));
-              assertThat(props.journal().maxRetentionTtl()).isEqualTo(Duration.ofDays(7));
-              assertThat(props.mailbox().maxTtl()).isEqualTo(Duration.ofMinutes(10));
-              assertThat(props.atom().maxTtl()).isEqualTo(Duration.ofHours(2));
-            });
+        .run(context -> {
+          SubstrateProperties props = context.getBean(SubstrateProperties.class);
+          assertThat(props.journal().maxEntryTtl()).isEqualTo(Duration.ofHours(1));
+          assertThat(props.journal().maxInactivityTtl()).isEqualTo(Duration.ofHours(6));
+          assertThat(props.journal().maxRetentionTtl()).isEqualTo(Duration.ofDays(7));
+          assertThat(props.mailbox().maxTtl()).isEqualTo(Duration.ofMinutes(10));
+          assertThat(props.atom().maxTtl()).isEqualTo(Duration.ofHours(2));
+        });
   }
 
   @Test
   void sweepersCreatedByDefault() {
-    contextRunner.run(
-        context -> {
-          assertThat(context).hasBean("atomSweeper");
-          assertThat(context).hasBean("journalSweeper");
-          assertThat(context).hasBean("mailboxSweeper");
-          assertThat(context.getBean("atomSweeper")).isInstanceOf(Sweeper.class);
-          assertThat(context.getBean("journalSweeper")).isInstanceOf(Sweeper.class);
-          assertThat(context.getBean("mailboxSweeper")).isInstanceOf(Sweeper.class);
-        });
+    contextRunner.run(context -> {
+      assertThat(context).hasBean("atomSweeper");
+      assertThat(context).hasBean("journalSweeper");
+      assertThat(context).hasBean("mailboxSweeper");
+      assertThat(context.getBean("atomSweeper")).isInstanceOf(Sweeper.class);
+      assertThat(context.getBean("journalSweeper")).isInstanceOf(Sweeper.class);
+      assertThat(context.getBean("mailboxSweeper")).isInstanceOf(Sweeper.class);
+    });
   }
 
   @Test
@@ -307,11 +296,10 @@ class SubstrateAutoConfigurationTest {
   void sweepIntervalConfigurationOverrideViaProperties() {
     contextRunner
         .withPropertyValues("substrate.atom.sweep.interval=PT5M")
-        .run(
-            context -> {
-              SubstrateProperties props = context.getBean(SubstrateProperties.class);
-              assertThat(props.atom().sweep().interval()).isEqualTo(Duration.ofMinutes(5));
-            });
+        .run(context -> {
+          SubstrateProperties props = context.getBean(SubstrateProperties.class);
+          assertThat(props.atom().sweep().interval()).isEqualTo(Duration.ofMinutes(5));
+        });
   }
 
   @Configuration(proxyBeanMethods = false)

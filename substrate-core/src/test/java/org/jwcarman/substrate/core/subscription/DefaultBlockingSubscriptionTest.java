@@ -221,19 +221,17 @@ class DefaultBlockingSubscriptionTest {
 
     Thread consumer =
         Thread.ofVirtual()
-            .start(
-                () -> {
-                  resultRef.set(sub.next(Duration.ofSeconds(30)));
-                  latch.countDown();
-                });
+            .start(() -> {
+              resultRef.set(sub.next(Duration.ofSeconds(30)));
+              latch.countDown();
+            });
 
     await()
         .atMost(Duration.ofSeconds(1))
-        .until(
-            () -> {
-              var s = consumer.getState();
-              return s == Thread.State.WAITING || s == Thread.State.TIMED_WAITING;
-            });
+        .until(() -> {
+          var s = consumer.getState();
+          return s == Thread.State.WAITING || s == Thread.State.TIMED_WAITING;
+        });
     consumer.interrupt();
 
     assertThat(latch.await(1, TimeUnit.SECONDS)).isTrue();
@@ -249,21 +247,19 @@ class DefaultBlockingSubscriptionTest {
 
     Thread consumer =
         Thread.ofVirtual()
-            .start(
-                () -> {
-                  while (sub.isActive()) {
-                    sub.next(Duration.ofSeconds(30));
-                  }
-                  loopExited.set(true);
-                });
+            .start(() -> {
+              while (sub.isActive()) {
+                sub.next(Duration.ofSeconds(30));
+              }
+              loopExited.set(true);
+            });
 
     await()
         .atMost(Duration.ofSeconds(1))
-        .until(
-            () -> {
-              var s = consumer.getState();
-              return s == Thread.State.WAITING || s == Thread.State.TIMED_WAITING;
-            });
+        .until(() -> {
+          var s = consumer.getState();
+          return s == Thread.State.WAITING || s == Thread.State.TIMED_WAITING;
+        });
     consumer.interrupt();
     consumer.join(500);
 

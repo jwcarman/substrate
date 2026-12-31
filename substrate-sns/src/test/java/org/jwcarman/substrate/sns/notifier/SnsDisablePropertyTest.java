@@ -30,9 +30,8 @@ class SnsDisablePropertyTest {
         .withConfiguration(
             AutoConfigurations.of(SnsAutoConfiguration.class, SnsNotifierAutoConfiguration.class))
         .withPropertyValues("substrate.sns.notifier.enabled=false")
-        .run(
-            context -> {
-              assertThat(context).doesNotHaveBean(SnsNotifierSpi.class);
-            });
+        .run(context -> {
+          assertThat(context).doesNotHaveBean(SnsNotifierSpi.class);
+        });
   }
 }

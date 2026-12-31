@@ -23,6 +23,8 @@ package org.jwcarman.substrate.journal;
  */
 public class JournalAlreadyExistsException extends RuntimeException {
 
+  private static final long serialVersionUID = 1L;
+
   /**
    * Creates an exception indicating a journal with the given backend key already exists.
    *

@@ -26,6 +26,8 @@ package org.jwcarman.substrate.journal;
  */
 public class JournalNotFoundException extends RuntimeException {
 
+  private static final long serialVersionUID = 1L;
+
   /**
    * Creates an exception indicating no journal exists at the given backend key.
    *

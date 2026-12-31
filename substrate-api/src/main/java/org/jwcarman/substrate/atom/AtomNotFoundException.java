@@ -25,6 +25,8 @@ package org.jwcarman.substrate.atom;
  */
 public class AtomNotFoundException extends RuntimeException {
 
+  private static final long serialVersionUID = 1L;
+
   /**
    * Creates an exception indicating no atom exists at the given backend key.
    *

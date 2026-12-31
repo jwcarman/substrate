@@ -25,6 +25,8 @@ package org.jwcarman.substrate.mailbox;
  */
 public class MailboxNotFoundException extends RuntimeException {
 
+  private static final long serialVersionUID = 1L;
+
   /**
    * Creates an exception indicating no mailbox exists at the given backend key.
    *
