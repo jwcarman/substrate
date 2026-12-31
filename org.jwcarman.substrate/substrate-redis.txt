@@ -18,6 +18,29 @@ classPath:
 - {name: org.jwcarman.substrate.atom.AtomNotFoundException, hash: 662309781, hierarchicalHash: 277a0b95}
 - {name: org.jwcarman.substrate.atom.Snapshot, hash: 3757809175, hierarchicalHash: dffb9e17}
 - {name: org.jwcarman.substrate.atom.package-info, hash: 692134921, hierarchicalHash: '29412409'}
+- {name: org.jwcarman.substrate.contract.JournalSpiContract, hash: 45051352, hierarchicalHash: 2af6dd8}
+- {name: org.jwcarman.substrate.contract.JournalSpiContract$Contents, hash: 1871201440,
+  hierarchicalHash: 7237b278}
+- {name: org.jwcarman.substrate.contract.JournalSpiContract$Rule_1_create, hash: 2690702631,
+  hierarchicalHash: a3104aff}
+- {name: org.jwcarman.substrate.contract.JournalSpiContract$Rule_2_inactivity, hash: 609588249,
+  hierarchicalHash: 270501f1}
+- {name: org.jwcarman.substrate.contract.JournalSpiContract$Rule_3_entry_ttl, hash: 2776537226,
+  hierarchicalHash: a82e0662}
+- {name: org.jwcarman.substrate.contract.JournalSpiContract$Rule_4_complete, hash: 1030558023,
+  hierarchicalHash: 401c7f1f}
+- {name: org.jwcarman.substrate.contract.JournalSpiContract$Rule_5_append_or_complete,
+  hash: 598833804, hierarchicalHash: '2660e864'}
+- {name: org.jwcarman.substrate.contract.JournalSpiContract$Rule_6_expired_or_gone,
+  hash: 2803243620, hierarchicalHash: a9c5883c}
+- {name: org.jwcarman.substrate.contract.JournalSpiContract$Rule_7_order, hash: 4289160519,
+  hierarchicalHash: 10256d31f}
+- {name: org.jwcarman.substrate.contract.JournalSpiContract$Rule_8_ids, hash: 2807951325,
+  hierarchicalHash: aa0d5db5}
+- {name: org.jwcarman.substrate.contract.JournalSpiContract$Work, hash: 2757914764,
+  hierarchicalHash: a711de64}
+- {name: org.jwcarman.substrate.contract.JournalSubscriberContract, hash: 1595314860,
+  hierarchicalHash: 5f1692ac}
 - {name: org.jwcarman.substrate.core.atom.AbstractAtomSpi, hash: 1004090731, hierarchicalHash: 3bd9356b}
 - {name: org.jwcarman.substrate.core.atom.AtomContext, hash: 2220021899, hierarchicalHash: 8452d88b}
 - {name: org.jwcarman.substrate.core.atom.AtomSpi, hash: 3232176789, hierarchicalHash: c0a71a95}
@@ -178,16 +201,16 @@ classPath:
 - {name: org.jwcarman.substrate.redis.RedisDisablePropertyTest, hash: 1083011479, hierarchicalHash: 408d7197}
 - {name: org.jwcarman.substrate.redis.RedisDisablePropertyTest$MockRedisConfiguration,
   hash: 3183346458, hierarchicalHash: fe4b74b1}
-- {name: org.jwcarman.substrate.redis.RedisProperties, hash: 1855282942, hierarchicalHash: 6e955efe}
-- {name: org.jwcarman.substrate.redis.RedisProperties$AtomProperties, hash: 3521619384,
-  hierarchicalHash: 1407d04b6}
-- {name: org.jwcarman.substrate.redis.RedisProperties$JournalProperties, hash: 1342431751,
-  hierarchicalHash: be994105}
-- {name: org.jwcarman.substrate.redis.RedisProperties$MailboxProperties, hash: 1789701396,
-  hierarchicalHash: d9420c12}
-- {name: org.jwcarman.substrate.redis.RedisProperties$NotifierProperties, hash: 1727377526,
-  hierarchicalHash: d58b0f74}
-- {name: org.jwcarman.substrate.redis.RedisTestContainer, hash: 501867802, hierarchicalHash: 1de9e51a}
+- {name: org.jwcarman.substrate.redis.RedisProperties, hash: 1645698806, hierarchicalHash: 62175ef6}
+- {name: org.jwcarman.substrate.redis.RedisProperties$AtomProperties, hash: 3304695212,
+  hierarchicalHash: 1271104a2}
+- {name: org.jwcarman.substrate.redis.RedisProperties$JournalProperties, hash: 1478277833,
+  hierarchicalHash: ba3419bf}
+- {name: org.jwcarman.substrate.redis.RedisProperties$MailboxProperties, hash: 1572777224,
+  hierarchicalHash: bfd60bfe}
+- {name: org.jwcarman.substrate.redis.RedisProperties$NotifierProperties, hash: 1510453354,
+  hierarchicalHash: bc1f0f60}
+- {name: org.jwcarman.substrate.redis.RedisTestContainer, hash: 3915077697, hierarchicalHash: e95b5841}
 - {name: org.jwcarman.substrate.redis.atom.RedisAtomAutoConfiguration, hash: 1789440707,
   hierarchicalHash: 6aa8b2c3}
 - {name: org.jwcarman.substrate.redis.atom.RedisAtomAutoConfigurationTest, hash: 3083287467,
@@ -196,24 +219,35 @@ classPath:
   hash: 1845477035, hierarchicalHash: 125c6fa56}
 - {name: org.jwcarman.substrate.redis.atom.RedisAtomIT, hash: 272966955, hierarchicalHash: 1045252b}
 - {name: org.jwcarman.substrate.redis.atom.RedisAtomSpi, hash: 475005431, hierarchicalHash: '58293762'}
-- {name: org.jwcarman.substrate.redis.journal.RedisJournalAutoConfiguration, hash: 3141229,
-  hierarchicalHash: 2fee6d}
+- {name: org.jwcarman.substrate.redis.journal.RedisJournalAutoConfiguration, hash: 2882327886,
+  hierarchicalHash: abccd54e}
 - {name: org.jwcarman.substrate.redis.journal.RedisJournalAutoConfigurationTest, hash: 188134522,
   hierarchicalHash: b36b47a}
 - {name: org.jwcarman.substrate.redis.journal.RedisJournalAutoConfigurationTest$MockRedisConfiguration,
   hash: 3488560513, hierarchicalHash: db25e9fb}
-- {name: org.jwcarman.substrate.redis.journal.RedisJournalPropertiesTest, hash: 2644988245,
-  hierarchicalHash: 9da75155}
-- {name: org.jwcarman.substrate.redis.journal.RedisJournalPropertiesTest$Config, hash: 2326197346,
-  hierarchicalHash: 1284e45b7}
-- {name: org.jwcarman.substrate.redis.journal.RedisJournalSpi, hash: 156490559, hierarchicalHash: 603c9747}
-- {name: org.jwcarman.substrate.redis.journal.RedisJournalSpiIT, hash: 2941416332, hierarchicalHash: af52738c}
-- {name: org.jwcarman.substrate.redis.journal.RedisJournalSpiIT$1, hash: 1198270543,
-  hierarchicalHash: f6be9bdb}
-- {name: org.jwcarman.substrate.redis.journal.RedisJournalSpiIT$Id_order, hash: 1456471035,
-  hierarchicalHash: 106226f87}
-- {name: org.jwcarman.substrate.redis.journal.RedisJournalSpiTest, hash: 3914400885,
-  hierarchicalHash: e9510475}
+- {name: org.jwcarman.substrate.redis.journal.RedisJournalNodesIT, hash: 889469003,
+  hierarchicalHash: 3504384b}
+- {name: org.jwcarman.substrate.redis.journal.RedisJournalPropertiesTest, hash: 1890707194,
+  hierarchicalHash: 70b1e6fa}
+- {name: org.jwcarman.substrate.redis.journal.RedisJournalPropertiesTest$Config, hash: 2315056224,
+  hierarchicalHash: faaedb5a}
+- {name: org.jwcarman.substrate.redis.journal.RedisJournalScripts, hash: 370385471,
+  hierarchicalHash: 1613a23f}
+- {name: org.jwcarman.substrate.redis.journal.RedisJournalSpi, hash: 2083988730, hierarchicalHash: d31fe102}
+- {name: org.jwcarman.substrate.redis.journal.RedisJournalSpi$Page, hash: 1942891881,
+  hierarchicalHash: f0055263}
+- {name: org.jwcarman.substrate.redis.journal.RedisJournalSpiContractIT, hash: 634812172,
+  hierarchicalHash: 2885e4e4}
+- {name: org.jwcarman.substrate.redis.journal.RedisJournalSpiIT, hash: 2846898811, hierarchicalHash: a9b03a7b}
+- {name: org.jwcarman.substrate.redis.journal.RedisJournalSpiIT$1, hash: 1257383475,
+  hierarchicalHash: f4a260ae}
+- {name: org.jwcarman.substrate.redis.journal.RedisJournalSpiIT$Id_order, hash: 4053591942,
+  hierarchicalHash: 19b4d2201}
+- {name: org.jwcarman.substrate.redis.journal.RedisJournalStorageIT, hash: 2338438111,
+  hierarchicalHash: 8b61bbdf}
+- {name: org.jwcarman.substrate.redis.journal.RedisJournalSubscriberContractIT, hash: 3063788230,
+  hierarchicalHash: 115b44572}
+- {name: org.jwcarman.substrate.redis.journal.RedisScript, hash: 3591469398, hierarchicalHash: d6117956}
 - {name: org.jwcarman.substrate.redis.mailbox.RedisMailboxAutoConfiguration, hash: 800902150,
   hierarchicalHash: 2fbccc06}
 - {name: org.jwcarman.substrate.redis.mailbox.RedisMailboxAutoConfigurationTest, hash: 3928011985,
@@ -468,7 +502,7 @@ files:
       method: redisJournal
       methodDesc: (Lorg/springframework/data/redis/connection/RedisConnectionFactory;Lorg/jwcarman/substrate/redis/RedisProperties;)Lorg/jwcarman/substrate/redis/journal/RedisJournalSpi;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
-      indexes: [51]
+      indexes: [42]
       status: KILLED
       killingTest: org.jwcarman.substrate.redis.journal.RedisJournalAutoConfigurationTest.[engine:junit-jupiter]/[class:org.jwcarman.substrate.redis.journal.RedisJournalAutoConfigurationTest]/[method:redisJournalSuppressesInMemoryFallback()]
       killingTestClass: org.jwcarman.substrate.redis.journal.RedisJournalAutoConfigurationTest
@@ -478,62 +512,114 @@ files:
   classes:
   - name: org.jwcarman.substrate.redis.journal.RedisJournalSpi
     mutants:
-    - line: 63
+    - line: 67
+      method: create
+      methodDesc: (Ljava/lang/String;Ljava/time/Duration;)Lorg/jwcarman/substrate/core/journal/JournalRef;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
+      indexes: [15]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.redis.journal.RedisJournalStorageIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.redis.journal.RedisJournalStorageIT]/[method:a_journal_without_an_inactivity_ttl_stays()]
+      killingTestClass: org.jwcarman.substrate.redis.journal.RedisJournalStorageIT
+      coveringTestClasses: [org.jwcarman.substrate.redis.journal.RedisJournalNodesIT,
+        org.jwcarman.substrate.redis.journal.RedisJournalSpiContractIT, org.jwcarman.substrate.redis.journal.RedisJournalSpiIT,
+        org.jwcarman.substrate.redis.journal.RedisJournalStorageIT, org.jwcarman.substrate.redis.journal.RedisJournalSubscriberContractIT]
+    - line: 68
       method: create
       methodDesc: (Ljava/lang/String;Ljava/time/Duration;)Lorg/jwcarman/substrate/core/journal/JournalRef;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
-      indexes: [5]
-      status: SURVIVED
-      coveringTestClasses: [org.jwcarman.substrate.redis.journal.RedisJournalSpiIT]
-    - line: 76
+      indexes: [19]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.redis.journal.RedisJournalStorageIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.redis.journal.RedisJournalStorageIT]/[method:a_journal_without_an_inactivity_ttl_stays()]
+      killingTestClass: org.jwcarman.substrate.redis.journal.RedisJournalStorageIT
+      coveringTestClasses: [org.jwcarman.substrate.redis.journal.RedisJournalNodesIT,
+        org.jwcarman.substrate.redis.journal.RedisJournalSpiContractIT, org.jwcarman.substrate.redis.journal.RedisJournalSpiIT,
+        org.jwcarman.substrate.redis.journal.RedisJournalStorageIT, org.jwcarman.substrate.redis.journal.RedisJournalSubscriberContractIT]
+    - line: 73
+      method: create
+      methodDesc: (Lorg/jwcarman/substrate/core/journal/JournalRef;Ljava/time/Duration;)V
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [21]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.redis.journal.RedisJournalSpiContractIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.redis.journal.RedisJournalSpiContractIT]/[nested-class:Rule_1_create]/[method:a_completed_journal_keeps_its_name()]
+      killingTestClass: org.jwcarman.substrate.redis.journal.RedisJournalSpiContractIT
+      coveringTestClasses: [org.jwcarman.substrate.redis.journal.RedisJournalNodesIT,
+        org.jwcarman.substrate.redis.journal.RedisJournalSpiContractIT, org.jwcarman.substrate.redis.journal.RedisJournalSpiIT,
+        org.jwcarman.substrate.redis.journal.RedisJournalStorageIT, org.jwcarman.substrate.redis.journal.RedisJournalSubscriberContractIT]
+    - line: 73
+      method: create
+      methodDesc: (Lorg/jwcarman/substrate/core/journal/JournalRef;Ljava/time/Duration;)V
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
+      indexes: [21]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.redis.journal.RedisJournalStorageIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.redis.journal.RedisJournalStorageIT]/[method:a_journal_without_an_inactivity_ttl_stays()]
+      killingTestClass: org.jwcarman.substrate.redis.journal.RedisJournalStorageIT
+      coveringTestClasses: [org.jwcarman.substrate.redis.journal.RedisJournalNodesIT,
+        org.jwcarman.substrate.redis.journal.RedisJournalSpiContractIT, org.jwcarman.substrate.redis.journal.RedisJournalSpiIT,
+        org.jwcarman.substrate.redis.journal.RedisJournalStorageIT, org.jwcarman.substrate.redis.journal.RedisJournalSubscriberContractIT]
+    - line: 81
+      method: find
+      methodDesc: (Ljava/lang/String;)Ljava/util/Optional;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [17]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.redis.journal.RedisJournalSpiContractIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.redis.journal.RedisJournalSpiContractIT]/[nested-class:Rule_1_create]/[method:a_new_journal_is_found_by_its_key()]
+      killingTestClass: org.jwcarman.substrate.redis.journal.RedisJournalSpiContractIT
+      coveringTestClasses: [org.jwcarman.substrate.redis.journal.RedisJournalSpiContractIT,
+        org.jwcarman.substrate.redis.journal.RedisJournalStorageIT, org.jwcarman.substrate.redis.journal.RedisJournalSubscriberContractIT]
+    - line: 81
+      method: find
+      methodDesc: (Ljava/lang/String;)Ljava/util/Optional;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
+      indexes: [17]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.redis.journal.RedisJournalSpiContractIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.redis.journal.RedisJournalSpiContractIT]/[nested-class:Rule_1_create]/[method:a_completed_journal_keeps_its_name()]
+      killingTestClass: org.jwcarman.substrate.redis.journal.RedisJournalSpiContractIT
+      coveringTestClasses: [org.jwcarman.substrate.redis.journal.RedisJournalSpiContractIT,
+        org.jwcarman.substrate.redis.journal.RedisJournalStorageIT, org.jwcarman.substrate.redis.journal.RedisJournalSubscriberContractIT]
+    - line: 81
+      method: find
+      methodDesc: (Ljava/lang/String;)Ljava/util/Optional;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator
+      indexes: [37]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.redis.journal.RedisJournalSpiContractIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.redis.journal.RedisJournalSpiContractIT]/[nested-class:Rule_1_create]/[method:a_completed_journal_keeps_its_name()]
+      killingTestClass: org.jwcarman.substrate.redis.journal.RedisJournalSpiContractIT
+      coveringTestClasses: [org.jwcarman.substrate.redis.journal.RedisJournalSpiContractIT,
+        org.jwcarman.substrate.redis.journal.RedisJournalStorageIT, org.jwcarman.substrate.redis.journal.RedisJournalSubscriberContractIT]
+    - line: 95
       method: append
       methodDesc: (Lorg/jwcarman/substrate/core/journal/JournalRef;[BLjava/time/Duration;)Ljava/lang/String;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
-      indexes: [51]
+      indexes: [41]
       status: KILLED
-      killingTest: org.jwcarman.substrate.redis.journal.RedisJournalSpiTest.[engine:junit-jupiter]/[class:org.jwcarman.substrate.redis.journal.RedisJournalSpiTest]/[method:appendWithCustomTtlUsesProvidedDuration()]
-      killingTestClass: org.jwcarman.substrate.redis.journal.RedisJournalSpiTest
-      coveringTestClasses: [org.jwcarman.substrate.redis.journal.RedisJournalSpiIT,
-        org.jwcarman.substrate.redis.journal.RedisJournalSpiTest]
-    - line: 76
+      killingTest: org.jwcarman.substrate.redis.journal.RedisJournalSpiContractIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.redis.journal.RedisJournalSpiContractIT]/[nested-class:Rule_4_complete]/[method:a_completed_journal_can_be_read_but_not_appended_to()]
+      killingTestClass: org.jwcarman.substrate.redis.journal.RedisJournalSpiContractIT
+      coveringTestClasses: [org.jwcarman.substrate.redis.journal.RedisJournalNodesIT,
+        org.jwcarman.substrate.redis.journal.RedisJournalSpiContractIT, org.jwcarman.substrate.redis.journal.RedisJournalSpiIT,
+        org.jwcarman.substrate.redis.journal.RedisJournalStorageIT, org.jwcarman.substrate.redis.journal.RedisJournalSubscriberContractIT]
+    - line: 95
       method: append
       methodDesc: (Lorg/jwcarman/substrate/core/journal/JournalRef;[BLjava/time/Duration;)Ljava/lang/String;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
-      indexes: [51]
-      status: SURVIVED
-      coveringTestClasses: [org.jwcarman.substrate.redis.journal.RedisJournalSpiIT,
-        org.jwcarman.substrate.redis.journal.RedisJournalSpiTest]
-    - line: 77
-      method: append
-      methodDesc: (Lorg/jwcarman/substrate/core/journal/JournalRef;[BLjava/time/Duration;)Ljava/lang/String;
-      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
-      indexes: [64]
+      indexes: [41]
       status: KILLED
-      killingTest: org.jwcarman.substrate.redis.journal.RedisJournalSpiTest.[engine:junit-jupiter]/[class:org.jwcarman.substrate.redis.journal.RedisJournalSpiTest]/[method:appendWithCustomTtlUsesProvidedDuration()]
-      killingTestClass: org.jwcarman.substrate.redis.journal.RedisJournalSpiTest
-      coveringTestClasses: [org.jwcarman.substrate.redis.journal.RedisJournalSpiIT,
-        org.jwcarman.substrate.redis.journal.RedisJournalSpiTest]
-    - line: 77
-      method: append
-      methodDesc: (Lorg/jwcarman/substrate/core/journal/JournalRef;[BLjava/time/Duration;)Ljava/lang/String;
-      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
-      indexes: [67]
-      status: KILLED
-      killingTest: org.jwcarman.substrate.redis.journal.RedisJournalSpiTest.[engine:junit-jupiter]/[class:org.jwcarman.substrate.redis.journal.RedisJournalSpiTest]/[method:appendWithCustomTtlUsesProvidedDuration()]
-      killingTestClass: org.jwcarman.substrate.redis.journal.RedisJournalSpiTest
-      coveringTestClasses: [org.jwcarman.substrate.redis.journal.RedisJournalSpiIT,
-        org.jwcarman.substrate.redis.journal.RedisJournalSpiTest]
-    - line: 81
+      killingTest: org.jwcarman.substrate.redis.journal.RedisJournalStorageIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.redis.journal.RedisJournalStorageIT]/[method:a_journal_without_an_inactivity_ttl_stays()]
+      killingTestClass: org.jwcarman.substrate.redis.journal.RedisJournalStorageIT
+      coveringTestClasses: [org.jwcarman.substrate.redis.journal.RedisJournalNodesIT,
+        org.jwcarman.substrate.redis.journal.RedisJournalSpiContractIT, org.jwcarman.substrate.redis.journal.RedisJournalSpiIT,
+        org.jwcarman.substrate.redis.journal.RedisJournalStorageIT, org.jwcarman.substrate.redis.journal.RedisJournalSubscriberContractIT]
+    - line: 98
       method: append
       methodDesc: (Lorg/jwcarman/substrate/core/journal/JournalRef;[BLjava/time/Duration;)Ljava/lang/String;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator
-      indexes: [81]
+      indexes: [57]
       status: KILLED
-      killingTest: org.jwcarman.substrate.redis.journal.RedisJournalSpiTest.[engine:junit-jupiter]/[class:org.jwcarman.substrate.redis.journal.RedisJournalSpiTest]/[method:appendPerformsXaddWithMaxlenTrimming()]
-      killingTestClass: org.jwcarman.substrate.redis.journal.RedisJournalSpiTest
-      coveringTestClasses: [org.jwcarman.substrate.redis.journal.RedisJournalSpiIT,
-        org.jwcarman.substrate.redis.journal.RedisJournalSpiTest]
-    - line: 86
+      killingTest: org.jwcarman.substrate.redis.journal.RedisJournalStorageIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.redis.journal.RedisJournalStorageIT]/[method:a_create_that_is_sent_twice_succeeds()]
+      killingTestClass: org.jwcarman.substrate.redis.journal.RedisJournalStorageIT
+      coveringTestClasses: [org.jwcarman.substrate.redis.journal.RedisJournalNodesIT,
+        org.jwcarman.substrate.redis.journal.RedisJournalSpiContractIT, org.jwcarman.substrate.redis.journal.RedisJournalSpiIT,
+        org.jwcarman.substrate.redis.journal.RedisJournalStorageIT, org.jwcarman.substrate.redis.journal.RedisJournalSubscriberContractIT]
+    - line: 103
       method: idOrder
       methodDesc: ()Ljava/util/Comparator;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
@@ -541,184 +627,282 @@ files:
       status: KILLED
       killingTest: org.jwcarman.substrate.redis.journal.RedisJournalSpiIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.redis.journal.RedisJournalSpiIT]/[nested-class:Id_order]/[method:an_id_in_another_format_is_rejected()]
       killingTestClass: org.jwcarman.substrate.redis.journal.RedisJournalSpiIT
-      coveringTestClasses: [org.jwcarman.substrate.redis.journal.RedisJournalSpiIT]
-    - line: 93
+      coveringTestClasses: [org.jwcarman.substrate.redis.journal.RedisJournalNodesIT,
+        org.jwcarman.substrate.redis.journal.RedisJournalSpiContractIT, org.jwcarman.substrate.redis.journal.RedisJournalSpiIT,
+        org.jwcarman.substrate.redis.journal.RedisJournalStorageIT, org.jwcarman.substrate.redis.journal.RedisJournalSubscriberContractIT]
+    - line: 111
       method: readAfter
       methodDesc: (Lorg/jwcarman/substrate/core/journal/JournalRef;Ljava/lang/String;)Ljava/util/List;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
-      indexes: [16]
+      indexes: [20]
       status: KILLED
-      killingTest: org.jwcarman.substrate.redis.journal.RedisJournalSpiTest.[engine:junit-jupiter]/[class:org.jwcarman.substrate.redis.journal.RedisJournalSpiTest]/[method:readAfterReturnsEntriesAfterGivenId()]
-      killingTestClass: org.jwcarman.substrate.redis.journal.RedisJournalSpiTest
-      coveringTestClasses: [org.jwcarman.substrate.redis.journal.RedisJournalSpiIT,
-        org.jwcarman.substrate.redis.journal.RedisJournalSpiTest]
-    - line: 93
+      killingTest: org.jwcarman.substrate.redis.journal.RedisJournalStorageIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.redis.journal.RedisJournalStorageIT]/[method:reads_forwards_past_pages_of_expired_entries()]
+      killingTestClass: org.jwcarman.substrate.redis.journal.RedisJournalStorageIT
+      coveringTestClasses: [org.jwcarman.substrate.redis.journal.RedisJournalNodesIT,
+        org.jwcarman.substrate.redis.journal.RedisJournalSpiContractIT, org.jwcarman.substrate.redis.journal.RedisJournalSpiIT,
+        org.jwcarman.substrate.redis.journal.RedisJournalStorageIT, org.jwcarman.substrate.redis.journal.RedisJournalSubscriberContractIT]
+    - line: 111
       method: readAfter
       methodDesc: (Lorg/jwcarman/substrate/core/journal/JournalRef;Ljava/lang/String;)Ljava/util/List;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
-      indexes: [19]
-      status: SURVIVED
-      coveringTestClasses: [org.jwcarman.substrate.redis.journal.RedisJournalSpiIT,
-        org.jwcarman.substrate.redis.journal.RedisJournalSpiTest]
-    - line: 96
+      indexes: [23]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.redis.journal.RedisJournalStorageIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.redis.journal.RedisJournalStorageIT]/[method:reading_forwards_removes_the_expired_entries_it_finds()]
+      killingTestClass: org.jwcarman.substrate.redis.journal.RedisJournalStorageIT
+      coveringTestClasses: [org.jwcarman.substrate.redis.journal.RedisJournalNodesIT,
+        org.jwcarman.substrate.redis.journal.RedisJournalSpiContractIT, org.jwcarman.substrate.redis.journal.RedisJournalSpiIT,
+        org.jwcarman.substrate.redis.journal.RedisJournalStorageIT, org.jwcarman.substrate.redis.journal.RedisJournalSubscriberContractIT]
+    - line: 112
       method: readAfter
       methodDesc: (Lorg/jwcarman/substrate/core/journal/JournalRef;Ljava/lang/String;)Ljava/util/List;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator
-      indexes: [35]
+      indexes: [29]
       status: KILLED
-      killingTest: org.jwcarman.substrate.redis.journal.RedisJournalSpiTest.[engine:junit-jupiter]/[class:org.jwcarman.substrate.redis.journal.RedisJournalSpiTest]/[method:readAfterReturnsEntriesAfterGivenId()]
-      killingTestClass: org.jwcarman.substrate.redis.journal.RedisJournalSpiTest
-      coveringTestClasses: [org.jwcarman.substrate.redis.journal.RedisJournalSpiIT,
-        org.jwcarman.substrate.redis.journal.RedisJournalSpiTest]
-    - line: 104
+      killingTest: org.jwcarman.substrate.redis.journal.RedisJournalStorageIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.redis.journal.RedisJournalStorageIT]/[method:reads_work_while_redis_refuses_writes()]
+      killingTestClass: org.jwcarman.substrate.redis.journal.RedisJournalStorageIT
+      coveringTestClasses: [org.jwcarman.substrate.redis.journal.RedisJournalNodesIT,
+        org.jwcarman.substrate.redis.journal.RedisJournalSpiContractIT, org.jwcarman.substrate.redis.journal.RedisJournalSpiIT,
+        org.jwcarman.substrate.redis.journal.RedisJournalStorageIT, org.jwcarman.substrate.redis.journal.RedisJournalSubscriberContractIT]
+    - line: 126
+      method: readLast
+      methodDesc: (Lorg/jwcarman/substrate/core/journal/JournalRef;I)Ljava/util/List;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.ConditionalsBoundaryMutator
+      indexes: [41]
+      status: SURVIVED
+      coveringTestClasses: [org.jwcarman.substrate.redis.journal.RedisJournalNodesIT,
+        org.jwcarman.substrate.redis.journal.RedisJournalSpiContractIT, org.jwcarman.substrate.redis.journal.RedisJournalSpiIT,
+        org.jwcarman.substrate.redis.journal.RedisJournalStorageIT, org.jwcarman.substrate.redis.journal.RedisJournalSubscriberContractIT]
+    - line: 126
+      method: readLast
+      methodDesc: (Lorg/jwcarman/substrate/core/journal/JournalRef;I)Ljava/util/List;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_ORDER_ELSE
+      indexes: [41]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.redis.journal.RedisJournalStorageIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.redis.journal.RedisJournalStorageIT]/[method:reads_backwards_past_pages_of_expired_entries()]
+      killingTestClass: org.jwcarman.substrate.redis.journal.RedisJournalStorageIT
+      coveringTestClasses: [org.jwcarman.substrate.redis.journal.RedisJournalNodesIT,
+        org.jwcarman.substrate.redis.journal.RedisJournalSpiContractIT, org.jwcarman.substrate.redis.journal.RedisJournalSpiIT,
+        org.jwcarman.substrate.redis.journal.RedisJournalStorageIT, org.jwcarman.substrate.redis.journal.RedisJournalSubscriberContractIT]
+    - line: 126
+      method: readLast
+      methodDesc: (Lorg/jwcarman/substrate/core/journal/JournalRef;I)Ljava/util/List;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [44]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.redis.journal.RedisJournalSpiContractIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.redis.journal.RedisJournalSpiContractIT]/[nested-class:Rule_1_create]/[method:a_new_journal_is_found_by_its_key()]
+      killingTestClass: org.jwcarman.substrate.redis.journal.RedisJournalSpiContractIT
+      coveringTestClasses: [org.jwcarman.substrate.redis.journal.RedisJournalNodesIT,
+        org.jwcarman.substrate.redis.journal.RedisJournalSpiContractIT, org.jwcarman.substrate.redis.journal.RedisJournalStorageIT,
+        org.jwcarman.substrate.redis.journal.RedisJournalSubscriberContractIT]
+    - line: 126
+      method: readLast
+      methodDesc: (Lorg/jwcarman/substrate/core/journal/JournalRef;I)Ljava/util/List;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
+      indexes: [44]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.redis.journal.RedisJournalStorageIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.redis.journal.RedisJournalStorageIT]/[method:reads_backwards_past_pages_of_expired_entries()]
+      killingTestClass: org.jwcarman.substrate.redis.journal.RedisJournalStorageIT
+      coveringTestClasses: [org.jwcarman.substrate.redis.journal.RedisJournalNodesIT,
+        org.jwcarman.substrate.redis.journal.RedisJournalSpiContractIT, org.jwcarman.substrate.redis.journal.RedisJournalStorageIT,
+        org.jwcarman.substrate.redis.journal.RedisJournalSubscriberContractIT]
+    - line: 127
       method: readLast
       methodDesc: (Lorg/jwcarman/substrate/core/journal/JournalRef;I)Ljava/util/List;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator
-      indexes: [30]
+      indexes: [58]
       status: KILLED
-      killingTest: org.jwcarman.substrate.redis.journal.RedisJournalSpiTest.[engine:junit-jupiter]/[class:org.jwcarman.substrate.redis.journal.RedisJournalSpiTest]/[method:readLastReturnsEntriesInChronologicalOrder()]
-      killingTestClass: org.jwcarman.substrate.redis.journal.RedisJournalSpiTest
-      coveringTestClasses: [org.jwcarman.substrate.redis.journal.RedisJournalSpiIT,
-        org.jwcarman.substrate.redis.journal.RedisJournalSpiTest]
-    - line: 111
-      method: complete
-      methodDesc: (Lorg/jwcarman/substrate/core/journal/JournalRef;Ljava/time/Duration;)V
-      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
-      indexes: [18]
-      status: SURVIVED
-      coveringTestClasses: [org.jwcarman.substrate.redis.journal.RedisJournalSpiIT,
-        org.jwcarman.substrate.redis.journal.RedisJournalSpiTest]
-    - line: 111
-      method: complete
-      methodDesc: (Lorg/jwcarman/substrate/core/journal/JournalRef;Ljava/time/Duration;)V
-      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
-      indexes: [21]
-      status: SURVIVED
-      coveringTestClasses: [org.jwcarman.substrate.redis.journal.RedisJournalSpiIT,
-        org.jwcarman.substrate.redis.journal.RedisJournalSpiTest]
-    - line: 120
+      killingTest: org.jwcarman.substrate.redis.journal.RedisJournalStorageIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.redis.journal.RedisJournalStorageIT]/[method:a_create_that_is_sent_twice_succeeds()]
+      killingTestClass: org.jwcarman.substrate.redis.journal.RedisJournalStorageIT
+      coveringTestClasses: [org.jwcarman.substrate.redis.journal.RedisJournalNodesIT,
+        org.jwcarman.substrate.redis.journal.RedisJournalSpiContractIT, org.jwcarman.substrate.redis.journal.RedisJournalSpiIT,
+        org.jwcarman.substrate.redis.journal.RedisJournalStorageIT, org.jwcarman.substrate.redis.journal.RedisJournalSubscriberContractIT]
+    - line: 141
       method: isComplete
       methodDesc: (Lorg/jwcarman/substrate/core/journal/JournalRef;)Z
-      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
-      indexes: [13]
-      status: TIMED_OUT
-      coveringTestClasses: [org.jwcarman.substrate.redis.journal.RedisJournalSpiIT]
-    - line: 120
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanFalseReturnValsMutator
+      indexes: [16]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.redis.journal.RedisJournalSpiContractIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.redis.journal.RedisJournalSpiContractIT]/[nested-class:Rule_1_create]/[method:a_completed_journal_keeps_its_name()]
+      killingTestClass: org.jwcarman.substrate.redis.journal.RedisJournalSpiContractIT
+      coveringTestClasses: [org.jwcarman.substrate.redis.journal.RedisJournalSpiContractIT,
+        org.jwcarman.substrate.redis.journal.RedisJournalSpiIT, org.jwcarman.substrate.redis.journal.RedisJournalStorageIT,
+        org.jwcarman.substrate.redis.journal.RedisJournalSubscriberContractIT]
+    - line: 141
       method: isComplete
       methodDesc: (Lorg/jwcarman/substrate/core/journal/JournalRef;)Z
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanTrueReturnValsMutator
-      indexes: [21]
-      status: SURVIVED
-      coveringTestClasses: [org.jwcarman.substrate.redis.journal.RedisJournalSpiIT]
-    - line: 127
+      indexes: [16]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.redis.journal.RedisJournalSpiContractIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.redis.journal.RedisJournalSpiContractIT]/[nested-class:Rule_1_create]/[method:a_new_journal_is_found_by_its_key()]
+      killingTestClass: org.jwcarman.substrate.redis.journal.RedisJournalSpiContractIT
+      coveringTestClasses: [org.jwcarman.substrate.redis.journal.RedisJournalSpiContractIT,
+        org.jwcarman.substrate.redis.journal.RedisJournalSpiIT, org.jwcarman.substrate.redis.journal.RedisJournalStorageIT,
+        org.jwcarman.substrate.redis.journal.RedisJournalSubscriberContractIT]
+    - line: 147
       method: delete
       methodDesc: (Lorg/jwcarman/substrate/core/journal/JournalRef;)Z
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanFalseReturnValsMutator
-      indexes: [26]
-      status: SURVIVED
-      coveringTestClasses: [org.jwcarman.substrate.redis.journal.RedisJournalSpiIT,
-        org.jwcarman.substrate.redis.journal.RedisJournalSpiTest]
-    - line: 132
-      method: find
-      methodDesc: (Ljava/lang/String;)Ljava/util/Optional;
-      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
-      indexes: [6]
+      indexes: [12]
       status: KILLED
-      killingTest: org.jwcarman.substrate.redis.journal.RedisJournalSpiIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.redis.journal.RedisJournalSpiIT]/[method:existsReturnsTrueForCreatedKey()]
-      killingTestClass: org.jwcarman.substrate.redis.journal.RedisJournalSpiIT
-      coveringTestClasses: [org.jwcarman.substrate.redis.journal.RedisJournalSpiIT]
-    - line: 132
-      method: find
-      methodDesc: (Ljava/lang/String;)Ljava/util/Optional;
-      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
-      indexes: [6]
-      status: KILLED
-      killingTest: org.jwcarman.substrate.redis.journal.RedisJournalSpiIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.redis.journal.RedisJournalSpiIT]/[method:existsReturnsFalseForNeverCreatedKey()]
-      killingTestClass: org.jwcarman.substrate.redis.journal.RedisJournalSpiIT
-      coveringTestClasses: [org.jwcarman.substrate.redis.journal.RedisJournalSpiIT]
-    - line: 136
-      method: exists
-      methodDesc: (Ljava/lang/String;)Z
-      mutator: org.pitest.mutationtest.engine.gregor.mutators.ConditionalsBoundaryMutator
-      indexes: [15]
-      status: KILLED
-      killingTest: org.jwcarman.substrate.redis.journal.RedisJournalSpiIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.redis.journal.RedisJournalSpiIT]/[method:existsReturnsFalseForNeverCreatedKey()]
-      killingTestClass: org.jwcarman.substrate.redis.journal.RedisJournalSpiIT
-      coveringTestClasses: [org.jwcarman.substrate.redis.journal.RedisJournalSpiIT]
-    - line: 136
-      method: exists
-      methodDesc: (Ljava/lang/String;)Z
-      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_ORDER_ELSE
-      indexes: [15]
-      status: KILLED
-      killingTest: org.jwcarman.substrate.redis.journal.RedisJournalSpiIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.redis.journal.RedisJournalSpiIT]/[method:existsReturnsTrueForCreatedKey()]
-      killingTestClass: org.jwcarman.substrate.redis.journal.RedisJournalSpiIT
-      coveringTestClasses: [org.jwcarman.substrate.redis.journal.RedisJournalSpiIT]
-    - line: 136
-      method: exists
-      methodDesc: (Ljava/lang/String;)Z
+      killingTest: org.jwcarman.substrate.redis.journal.RedisJournalSpiContractIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.redis.journal.RedisJournalSpiContractIT]/[nested-class:Rule_6_expired_or_gone]/[method:after_a_completed_journal_is_deleted()]
+      killingTestClass: org.jwcarman.substrate.redis.journal.RedisJournalSpiContractIT
+      coveringTestClasses: [org.jwcarman.substrate.redis.journal.RedisJournalSpiContractIT,
+        org.jwcarman.substrate.redis.journal.RedisJournalStorageIT, org.jwcarman.substrate.redis.journal.RedisJournalSubscriberContractIT]
+    - line: 147
+      method: delete
+      methodDesc: (Lorg/jwcarman/substrate/core/journal/JournalRef;)Z
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanTrueReturnValsMutator
-      indexes: [23]
+      indexes: [12]
       status: KILLED
-      killingTest: org.jwcarman.substrate.redis.journal.RedisJournalSpiIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.redis.journal.RedisJournalSpiIT]/[method:existsReturnsFalseForNeverCreatedKey()]
-      killingTestClass: org.jwcarman.substrate.redis.journal.RedisJournalSpiIT
-      coveringTestClasses: [org.jwcarman.substrate.redis.journal.RedisJournalSpiIT]
+      killingTest: org.jwcarman.substrate.redis.journal.RedisJournalSpiContractIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.redis.journal.RedisJournalSpiContractIT]/[nested-class:Rule_6_expired_or_gone]/[method:after_a_delete()]
+      killingTestClass: org.jwcarman.substrate.redis.journal.RedisJournalSpiContractIT
+      coveringTestClasses: [org.jwcarman.substrate.redis.journal.RedisJournalSpiContractIT,
+        org.jwcarman.substrate.redis.journal.RedisJournalStorageIT, org.jwcarman.substrate.redis.journal.RedisJournalSubscriberContractIT]
     - line: 152
-      method: xread
-      methodDesc: (Ljava/lang/String;Ljava/lang/String;)Ljava/util/List;
-      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator
-      indexes: [40]
-      status: KILLED
-      killingTest: org.jwcarman.substrate.redis.journal.RedisJournalSpiTest.[engine:junit-jupiter]/[class:org.jwcarman.substrate.redis.journal.RedisJournalSpiTest]/[method:readAfterReturnsEntriesAfterGivenId()]
-      killingTestClass: org.jwcarman.substrate.redis.journal.RedisJournalSpiTest
-      coveringTestClasses: [org.jwcarman.substrate.redis.journal.RedisJournalSpiIT,
-        org.jwcarman.substrate.redis.journal.RedisJournalSpiTest]
-    - line: 158
-      method: toJournalEntry
-      methodDesc: (Ljava/lang/String;Lio/lettuce/core/StreamMessage;)Lorg/jwcarman/substrate/core/journal/RawJournalEntry;
-      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
-      indexes: [16]
-      status: KILLED
-      killingTest: org.jwcarman.substrate.redis.journal.RedisJournalSpiTest.[engine:junit-jupiter]/[class:org.jwcarman.substrate.redis.journal.RedisJournalSpiTest]/[method:readLastReturnsEntriesInChronologicalOrder()]
-      killingTestClass: org.jwcarman.substrate.redis.journal.RedisJournalSpiTest
-      coveringTestClasses: [org.jwcarman.substrate.redis.journal.RedisJournalSpiIT,
-        org.jwcarman.substrate.redis.journal.RedisJournalSpiTest]
-    - line: 158
-      method: toJournalEntry
-      methodDesc: (Ljava/lang/String;Lio/lettuce/core/StreamMessage;)Lorg/jwcarman/substrate/core/journal/RawJournalEntry;
-      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
-      indexes: [16]
-      status: SURVIVED
-      coveringTestClasses: [org.jwcarman.substrate.redis.journal.RedisJournalSpiIT,
-        org.jwcarman.substrate.redis.journal.RedisJournalSpiTest]
-    - line: 160
-      method: toJournalEntry
-      methodDesc: (Ljava/lang/String;Lio/lettuce/core/StreamMessage;)Lorg/jwcarman/substrate/core/journal/RawJournalEntry;
-      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
-      indexes: [38]
-      status: SURVIVED
-      coveringTestClasses: [org.jwcarman.substrate.redis.journal.RedisJournalSpiIT,
-        org.jwcarman.substrate.redis.journal.RedisJournalSpiTest]
-    - line: 160
-      method: toJournalEntry
-      methodDesc: (Ljava/lang/String;Lio/lettuce/core/StreamMessage;)Lorg/jwcarman/substrate/core/journal/RawJournalEntry;
-      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
-      indexes: [38]
-      status: KILLED
-      killingTest: org.jwcarman.substrate.redis.journal.RedisJournalSpiTest.[engine:junit-jupiter]/[class:org.jwcarman.substrate.redis.journal.RedisJournalSpiTest]/[method:toJournalEntryUsesInstantNowWhenTimestampIsMissing()]
-      killingTestClass: org.jwcarman.substrate.redis.journal.RedisJournalSpiTest
-      coveringTestClasses: [org.jwcarman.substrate.redis.journal.RedisJournalSpiIT,
-        org.jwcarman.substrate.redis.journal.RedisJournalSpiTest]
-    - line: 161
-      method: toJournalEntry
-      methodDesc: (Ljava/lang/String;Lio/lettuce/core/StreamMessage;)Lorg/jwcarman/substrate/core/journal/RawJournalEntry;
+      method: read
+      methodDesc: (Lorg/jwcarman/substrate/redis/journal/RedisScript;Lorg/jwcarman/substrate/core/journal/JournalRef;Ljava/lang/String;I)Lorg/jwcarman/substrate/redis/journal/RedisJournalSpi$Page;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
-      indexes: [58]
+      indexes: [43]
       status: KILLED
-      killingTest: org.jwcarman.substrate.redis.journal.RedisJournalSpiTest.[engine:junit-jupiter]/[class:org.jwcarman.substrate.redis.journal.RedisJournalSpiTest]/[method:readLastReturnsEntriesInChronologicalOrder()]
-      killingTestClass: org.jwcarman.substrate.redis.journal.RedisJournalSpiTest
-      coveringTestClasses: [org.jwcarman.substrate.redis.journal.RedisJournalSpiIT,
-        org.jwcarman.substrate.redis.journal.RedisJournalSpiTest]
+      killingTest: org.jwcarman.substrate.redis.journal.RedisJournalSpiContractIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.redis.journal.RedisJournalSpiContractIT]/[nested-class:Rule_1_create]/[method:a_new_journal_is_found_by_its_key()]
+      killingTestClass: org.jwcarman.substrate.redis.journal.RedisJournalSpiContractIT
+      coveringTestClasses: [org.jwcarman.substrate.redis.journal.RedisJournalNodesIT,
+        org.jwcarman.substrate.redis.journal.RedisJournalSpiContractIT, org.jwcarman.substrate.redis.journal.RedisJournalSpiIT,
+        org.jwcarman.substrate.redis.journal.RedisJournalStorageIT, org.jwcarman.substrate.redis.journal.RedisJournalSubscriberContractIT]
+    - line: 159
+      method: runOnLive
+      methodDesc: (Lorg/jwcarman/substrate/redis/journal/RedisScript;Lorg/jwcarman/substrate/core/journal/JournalRef;[Ljava/lang/String;)Ljava/util/List;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [15]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.redis.journal.RedisJournalSpiContractIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.redis.journal.RedisJournalSpiContractIT]/[nested-class:Rule_6_expired_or_gone]/[method:after_a_completed_journal_is_deleted()]
+      killingTestClass: org.jwcarman.substrate.redis.journal.RedisJournalSpiContractIT
+      coveringTestClasses: [org.jwcarman.substrate.redis.journal.RedisJournalNodesIT,
+        org.jwcarman.substrate.redis.journal.RedisJournalSpiContractIT, org.jwcarman.substrate.redis.journal.RedisJournalSpiIT,
+        org.jwcarman.substrate.redis.journal.RedisJournalStorageIT, org.jwcarman.substrate.redis.journal.RedisJournalSubscriberContractIT]
+    - line: 159
+      method: runOnLive
+      methodDesc: (Lorg/jwcarman/substrate/redis/journal/RedisScript;Lorg/jwcarman/substrate/core/journal/JournalRef;[Ljava/lang/String;)Ljava/util/List;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
+      indexes: [15]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.redis.journal.RedisJournalStorageIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.redis.journal.RedisJournalStorageIT]/[method:a_journal_without_an_inactivity_ttl_stays()]
+      killingTestClass: org.jwcarman.substrate.redis.journal.RedisJournalStorageIT
+      coveringTestClasses: [org.jwcarman.substrate.redis.journal.RedisJournalNodesIT,
+        org.jwcarman.substrate.redis.journal.RedisJournalSpiContractIT, org.jwcarman.substrate.redis.journal.RedisJournalSpiIT,
+        org.jwcarman.substrate.redis.journal.RedisJournalStorageIT, org.jwcarman.substrate.redis.journal.RedisJournalSubscriberContractIT]
+    - line: 162
+      method: runOnLive
+      methodDesc: (Lorg/jwcarman/substrate/redis/journal/RedisScript;Lorg/jwcarman/substrate/core/journal/JournalRef;[Ljava/lang/String;)Ljava/util/List;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator
+      indexes: [28]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.redis.journal.RedisJournalStorageIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.redis.journal.RedisJournalStorageIT]/[method:a_journal_without_an_inactivity_ttl_stays()]
+      killingTestClass: org.jwcarman.substrate.redis.journal.RedisJournalStorageIT
+      coveringTestClasses: [org.jwcarman.substrate.redis.journal.RedisJournalNodesIT,
+        org.jwcarman.substrate.redis.journal.RedisJournalSpiContractIT, org.jwcarman.substrate.redis.journal.RedisJournalSpiIT,
+        org.jwcarman.substrate.redis.journal.RedisJournalStorageIT, org.jwcarman.substrate.redis.journal.RedisJournalSubscriberContractIT]
+    - line: 166
+      method: run
+      methodDesc: (Lorg/jwcarman/substrate/redis/journal/RedisScript;Lorg/jwcarman/substrate/core/journal/JournalRef;[Ljava/lang/String;)Ljava/util/List;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.MathMutator
+      indexes: [6]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.redis.journal.RedisJournalStorageIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.redis.journal.RedisJournalStorageIT]/[method:a_journal_without_an_inactivity_ttl_stays()]
+      killingTestClass: org.jwcarman.substrate.redis.journal.RedisJournalStorageIT
+      coveringTestClasses: [org.jwcarman.substrate.redis.journal.RedisJournalNodesIT,
+        org.jwcarman.substrate.redis.journal.RedisJournalSpiContractIT, org.jwcarman.substrate.redis.journal.RedisJournalSpiIT,
+        org.jwcarman.substrate.redis.journal.RedisJournalStorageIT, org.jwcarman.substrate.redis.journal.RedisJournalSubscriberContractIT]
+    - line: 168
+      method: run
+      methodDesc: (Lorg/jwcarman/substrate/redis/journal/RedisScript;Lorg/jwcarman/substrate/core/journal/JournalRef;[Ljava/lang/String;)Ljava/util/List;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
+      indexes: [24]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.redis.journal.RedisJournalStorageIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.redis.journal.RedisJournalStorageIT]/[method:a_journal_without_an_inactivity_ttl_stays()]
+      killingTestClass: org.jwcarman.substrate.redis.journal.RedisJournalStorageIT
+      coveringTestClasses: [org.jwcarman.substrate.redis.journal.RedisJournalNodesIT,
+        org.jwcarman.substrate.redis.journal.RedisJournalSpiContractIT, org.jwcarman.substrate.redis.journal.RedisJournalSpiIT,
+        org.jwcarman.substrate.redis.journal.RedisJournalStorageIT, org.jwcarman.substrate.redis.journal.RedisJournalSubscriberContractIT]
+    - line: 171
+      method: run
+      methodDesc: (Lorg/jwcarman/substrate/redis/journal/RedisScript;Lorg/jwcarman/substrate/core/journal/JournalRef;[Ljava/lang/String;)Ljava/util/List;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator
+      indexes: [43]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.redis.journal.RedisJournalStorageIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.redis.journal.RedisJournalStorageIT]/[method:a_journal_without_an_inactivity_ttl_stays()]
+      killingTestClass: org.jwcarman.substrate.redis.journal.RedisJournalStorageIT
+      coveringTestClasses: [org.jwcarman.substrate.redis.journal.RedisJournalNodesIT,
+        org.jwcarman.substrate.redis.journal.RedisJournalSpiContractIT, org.jwcarman.substrate.redis.journal.RedisJournalSpiIT,
+        org.jwcarman.substrate.redis.journal.RedisJournalStorageIT, org.jwcarman.substrate.redis.journal.RedisJournalSubscriberContractIT]
+    - line: 176
+      method: millisOf
+      methodDesc: (Ljava/time/Duration;)Ljava/lang/String;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [5]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.redis.journal.RedisJournalStorageIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.redis.journal.RedisJournalStorageIT]/[method:a_journal_without_an_inactivity_ttl_stays()]
+      killingTestClass: org.jwcarman.substrate.redis.journal.RedisJournalStorageIT
+      coveringTestClasses: [org.jwcarman.substrate.redis.journal.RedisJournalNodesIT,
+        org.jwcarman.substrate.redis.journal.RedisJournalSpiContractIT, org.jwcarman.substrate.redis.journal.RedisJournalSpiIT,
+        org.jwcarman.substrate.redis.journal.RedisJournalStorageIT, org.jwcarman.substrate.redis.journal.RedisJournalSubscriberContractIT]
+    - line: 176
+      method: millisOf
+      methodDesc: (Ljava/time/Duration;)Ljava/lang/String;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
+      indexes: [5]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.redis.journal.RedisJournalStorageIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.redis.journal.RedisJournalStorageIT]/[method:both_keys_expire_with_the_journal()]
+      killingTestClass: org.jwcarman.substrate.redis.journal.RedisJournalStorageIT
+      coveringTestClasses: [org.jwcarman.substrate.redis.journal.RedisJournalNodesIT,
+        org.jwcarman.substrate.redis.journal.RedisJournalSpiContractIT, org.jwcarman.substrate.redis.journal.RedisJournalSpiIT,
+        org.jwcarman.substrate.redis.journal.RedisJournalStorageIT, org.jwcarman.substrate.redis.journal.RedisJournalSubscriberContractIT]
+    - line: 176
+      method: millisOf
+      methodDesc: (Ljava/time/Duration;)Ljava/lang/String;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator
+      indexes: [17]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.redis.journal.RedisJournalStorageIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.redis.journal.RedisJournalStorageIT]/[method:a_journal_without_an_inactivity_ttl_stays()]
+      killingTestClass: org.jwcarman.substrate.redis.journal.RedisJournalStorageIT
+      coveringTestClasses: [org.jwcarman.substrate.redis.journal.RedisJournalNodesIT,
+        org.jwcarman.substrate.redis.journal.RedisJournalSpiContractIT, org.jwcarman.substrate.redis.journal.RedisJournalSpiIT,
+        org.jwcarman.substrate.redis.journal.RedisJournalStorageIT, org.jwcarman.substrate.redis.journal.RedisJournalSubscriberContractIT]
+    - line: 188
+      method: entryOf
+      methodDesc: (Ljava/lang/String;Ljava/lang/Object;)Lorg/jwcarman/substrate/core/journal/RawJournalEntry;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
+      indexes: [44]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.redis.journal.RedisJournalStorageIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.redis.journal.RedisJournalStorageIT]/[method:a_create_that_is_sent_twice_succeeds()]
+      killingTestClass: org.jwcarman.substrate.redis.journal.RedisJournalStorageIT
+      coveringTestClasses: [org.jwcarman.substrate.redis.journal.RedisJournalNodesIT,
+        org.jwcarman.substrate.redis.journal.RedisJournalSpiContractIT, org.jwcarman.substrate.redis.journal.RedisJournalSpiIT,
+        org.jwcarman.substrate.redis.journal.RedisJournalStorageIT, org.jwcarman.substrate.redis.journal.RedisJournalSubscriberContractIT]
+  - name: org.jwcarman.substrate.redis.journal.RedisJournalSpi$Page
+    mutants:
+    - line: 195
+      method: isEnd
+      methodDesc: ()Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanFalseReturnValsMutator
+      indexes: [6]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.redis.journal.RedisJournalSpiContractIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.redis.journal.RedisJournalSpiContractIT]/[nested-class:Rule_1_create]/[method:a_new_journal_is_found_by_its_key()]
+      killingTestClass: org.jwcarman.substrate.redis.journal.RedisJournalSpiContractIT
+      coveringTestClasses: [org.jwcarman.substrate.redis.journal.RedisJournalNodesIT,
+        org.jwcarman.substrate.redis.journal.RedisJournalSpiContractIT, org.jwcarman.substrate.redis.journal.RedisJournalSpiIT,
+        org.jwcarman.substrate.redis.journal.RedisJournalStorageIT, org.jwcarman.substrate.redis.journal.RedisJournalSubscriberContractIT]
+    - line: 195
+      method: isEnd
+      methodDesc: ()Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanTrueReturnValsMutator
+      indexes: [6]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.redis.journal.RedisJournalStorageIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.redis.journal.RedisJournalStorageIT]/[method:reads_forwards_past_pages_of_expired_entries()]
+      killingTestClass: org.jwcarman.substrate.redis.journal.RedisJournalStorageIT
+      coveringTestClasses: [org.jwcarman.substrate.redis.journal.RedisJournalNodesIT,
+        org.jwcarman.substrate.redis.journal.RedisJournalSpiContractIT, org.jwcarman.substrate.redis.journal.RedisJournalSpiIT,
+        org.jwcarman.substrate.redis.journal.RedisJournalStorageIT, org.jwcarman.substrate.redis.journal.RedisJournalSubscriberContractIT]
 - name: RedisMailboxAutoConfiguration.java
   classes:
   - name: org.jwcarman.substrate.redis.mailbox.RedisMailboxAutoConfiguration
@@ -869,8 +1053,8 @@ files:
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
       indexes: [13]
       status: SURVIVED
-      coveringTestClasses: [org.jwcarman.substrate.redis.notifier.RedisNotifierSpiIT,
-        org.jwcarman.substrate.redis.notifier.RedisNotifierSpiTest]
+      coveringTestClasses: [org.jwcarman.substrate.redis.journal.RedisJournalSubscriberContractIT,
+        org.jwcarman.substrate.redis.notifier.RedisNotifierSpiIT, org.jwcarman.substrate.redis.notifier.RedisNotifierSpiTest]
     - line: 64
       method: message
       methodDesc: ([B[B)V
@@ -879,8 +1063,8 @@ files:
       status: KILLED
       killingTest: org.jwcarman.substrate.redis.notifier.RedisNotifierSpiTest.[engine:junit-jupiter]/[class:org.jwcarman.substrate.redis.notifier.RedisNotifierSpiTest]/[method:subscribeDispatchesIncomingMessagesToHandler()]
       killingTestClass: org.jwcarman.substrate.redis.notifier.RedisNotifierSpiTest
-      coveringTestClasses: [org.jwcarman.substrate.redis.notifier.RedisNotifierSpiIT,
-        org.jwcarman.substrate.redis.notifier.RedisNotifierSpiTest]
+      coveringTestClasses: [org.jwcarman.substrate.redis.journal.RedisJournalSubscriberContractIT,
+        org.jwcarman.substrate.redis.notifier.RedisNotifierSpiIT, org.jwcarman.substrate.redis.notifier.RedisNotifierSpiTest]
     - line: 70
       method: start
       methodDesc: ()V
@@ -890,7 +1074,7 @@ files:
       killingTest: org.jwcarman.substrate.redis.notifier.RedisNotifierSpiTest.[engine:junit-jupiter]/[class:org.jwcarman.substrate.redis.notifier.RedisNotifierSpiTest]/[method:startIssuesSubscribeOnDedicatedConnection()]
       killingTestClass: org.jwcarman.substrate.redis.notifier.RedisNotifierSpiTest
       coveringTestClasses: [org.jwcarman.substrate.redis.RedisDisablePropertyTest,
-        org.jwcarman.substrate.redis.notifier.RedisNotifierAutoConfigurationTest,
+        org.jwcarman.substrate.redis.journal.RedisJournalSubscriberContractIT, org.jwcarman.substrate.redis.notifier.RedisNotifierAutoConfigurationTest,
         org.jwcarman.substrate.redis.notifier.RedisNotifierSpiIT, org.jwcarman.substrate.redis.notifier.RedisNotifierSpiTest]
     - line: 71
       method: start
@@ -901,7 +1085,7 @@ files:
       killingTest: org.jwcarman.substrate.redis.notifier.RedisNotifierSpiTest.[engine:junit-jupiter]/[class:org.jwcarman.substrate.redis.notifier.RedisNotifierSpiTest]/[method:startIssuesSubscribeOnDedicatedConnection()]
       killingTestClass: org.jwcarman.substrate.redis.notifier.RedisNotifierSpiTest
       coveringTestClasses: [org.jwcarman.substrate.redis.RedisDisablePropertyTest,
-        org.jwcarman.substrate.redis.notifier.RedisNotifierAutoConfigurationTest,
+        org.jwcarman.substrate.redis.journal.RedisJournalSubscriberContractIT, org.jwcarman.substrate.redis.notifier.RedisNotifierAutoConfigurationTest,
         org.jwcarman.substrate.redis.notifier.RedisNotifierSpiIT, org.jwcarman.substrate.redis.notifier.RedisNotifierSpiTest]
     - line: 72
       method: start
@@ -912,7 +1096,7 @@ files:
       killingTest: org.jwcarman.substrate.redis.notifier.RedisNotifierSpiTest.[engine:junit-jupiter]/[class:org.jwcarman.substrate.redis.notifier.RedisNotifierSpiTest]/[method:startIssuesSubscribeOnDedicatedConnection()]
       killingTestClass: org.jwcarman.substrate.redis.notifier.RedisNotifierSpiTest
       coveringTestClasses: [org.jwcarman.substrate.redis.RedisDisablePropertyTest,
-        org.jwcarman.substrate.redis.notifier.RedisNotifierAutoConfigurationTest,
+        org.jwcarman.substrate.redis.journal.RedisJournalSubscriberContractIT, org.jwcarman.substrate.redis.notifier.RedisNotifierAutoConfigurationTest,
         org.jwcarman.substrate.redis.notifier.RedisNotifierSpiIT, org.jwcarman.substrate.redis.notifier.RedisNotifierSpiTest]
     - line: 77
       method: stop
@@ -923,7 +1107,7 @@ files:
       killingTest: org.jwcarman.substrate.redis.notifier.RedisNotifierSpiTest.[engine:junit-jupiter]/[class:org.jwcarman.substrate.redis.notifier.RedisNotifierSpiTest]/[method:stopUnsubscribesAndRemovesListener()]
       killingTestClass: org.jwcarman.substrate.redis.notifier.RedisNotifierSpiTest
       coveringTestClasses: [org.jwcarman.substrate.redis.RedisDisablePropertyTest,
-        org.jwcarman.substrate.redis.notifier.RedisNotifierAutoConfigurationTest,
+        org.jwcarman.substrate.redis.mailbox.RedisMailboxAutoConfigurationTest, org.jwcarman.substrate.redis.notifier.RedisNotifierAutoConfigurationTest,
         org.jwcarman.substrate.redis.notifier.RedisNotifierSpiIT, org.jwcarman.substrate.redis.notifier.RedisNotifierSpiTest]
     - line: 78
       method: stop
@@ -934,7 +1118,7 @@ files:
       killingTest: org.jwcarman.substrate.redis.notifier.RedisNotifierSpiTest.[engine:junit-jupiter]/[class:org.jwcarman.substrate.redis.notifier.RedisNotifierSpiTest]/[method:stopUnsubscribesAndRemovesListener()]
       killingTestClass: org.jwcarman.substrate.redis.notifier.RedisNotifierSpiTest
       coveringTestClasses: [org.jwcarman.substrate.redis.RedisDisablePropertyTest,
-        org.jwcarman.substrate.redis.notifier.RedisNotifierAutoConfigurationTest,
+        org.jwcarman.substrate.redis.mailbox.RedisMailboxAutoConfigurationTest, org.jwcarman.substrate.redis.notifier.RedisNotifierAutoConfigurationTest,
         org.jwcarman.substrate.redis.notifier.RedisNotifierSpiIT, org.jwcarman.substrate.redis.notifier.RedisNotifierSpiTest]
     - line: 79
       method: stop
@@ -945,7 +1129,7 @@ files:
       killingTest: org.jwcarman.substrate.redis.notifier.RedisNotifierSpiTest.[engine:junit-jupiter]/[class:org.jwcarman.substrate.redis.notifier.RedisNotifierSpiTest]/[method:stopUnsubscribesAndRemovesListener()]
       killingTestClass: org.jwcarman.substrate.redis.notifier.RedisNotifierSpiTest
       coveringTestClasses: [org.jwcarman.substrate.redis.RedisDisablePropertyTest,
-        org.jwcarman.substrate.redis.notifier.RedisNotifierAutoConfigurationTest,
+        org.jwcarman.substrate.redis.mailbox.RedisMailboxAutoConfigurationTest, org.jwcarman.substrate.redis.notifier.RedisNotifierAutoConfigurationTest,
         org.jwcarman.substrate.redis.notifier.RedisNotifierSpiIT, org.jwcarman.substrate.redis.notifier.RedisNotifierSpiTest]
     - line: 84
       method: isRunning
@@ -969,3 +1153,39 @@ files:
       coveringTestClasses: [org.jwcarman.substrate.redis.RedisDisablePropertyTest,
         org.jwcarman.substrate.redis.notifier.RedisNotifierAutoConfigurationTest,
         org.jwcarman.substrate.redis.notifier.RedisNotifierSpiIT, org.jwcarman.substrate.redis.notifier.RedisNotifierSpiTest]
+- name: RedisScript.java
+  classes:
+  - name: org.jwcarman.substrate.redis.journal.RedisScript
+    mutants:
+    - line: 32
+      method: lambda$run$0
+      methodDesc: (I)[Ljava/lang/String;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
+      indexes: [5]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.redis.journal.RedisJournalStorageIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.redis.journal.RedisJournalStorageIT]/[method:a_journal_without_an_inactivity_ttl_stays()]
+      killingTestClass: org.jwcarman.substrate.redis.journal.RedisJournalStorageIT
+      coveringTestClasses: [org.jwcarman.substrate.redis.journal.RedisJournalNodesIT,
+        org.jwcarman.substrate.redis.journal.RedisJournalSpiContractIT, org.jwcarman.substrate.redis.journal.RedisJournalSpiIT,
+        org.jwcarman.substrate.redis.journal.RedisJournalStorageIT, org.jwcarman.substrate.redis.journal.RedisJournalSubscriberContractIT]
+    - line: 34
+      method: run
+      methodDesc: (Lio/lettuce/core/api/sync/RedisCommands;Ljava/util/List;[Ljava/lang/String;)Ljava/util/List;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator
+      indexes: [21]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.redis.journal.RedisJournalStorageIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.redis.journal.RedisJournalStorageIT]/[method:a_journal_without_an_inactivity_ttl_stays()]
+      killingTestClass: org.jwcarman.substrate.redis.journal.RedisJournalStorageIT
+      coveringTestClasses: [org.jwcarman.substrate.redis.journal.RedisJournalNodesIT,
+        org.jwcarman.substrate.redis.journal.RedisJournalSpiContractIT, org.jwcarman.substrate.redis.journal.RedisJournalSpiIT,
+        org.jwcarman.substrate.redis.journal.RedisJournalStorageIT, org.jwcarman.substrate.redis.journal.RedisJournalSubscriberContractIT]
+    - line: 36
+      method: run
+      methodDesc: (Lio/lettuce/core/api/sync/RedisCommands;Ljava/util/List;[Ljava/lang/String;)Ljava/util/List;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator
+      indexes: [36]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.redis.journal.RedisJournalStorageIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.redis.journal.RedisJournalStorageIT]/[method:works_after_the_script_cache_is_flushed()]
+      killingTestClass: org.jwcarman.substrate.redis.journal.RedisJournalStorageIT
+      coveringTestClasses: [org.jwcarman.substrate.redis.journal.RedisJournalNodesIT,
+        org.jwcarman.substrate.redis.journal.RedisJournalSpiContractIT, org.jwcarman.substrate.redis.journal.RedisJournalStorageIT]
