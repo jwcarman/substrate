@@ -88,16 +88,32 @@ occur between minor versions. The 1.0.0 release will mark API stability.
   it lasts: notifications between old and new instances are lost for journals that
   a new instance created, and a subscriber on an old instance doesn't learn that
   one of those was deleted. Keep the deploy short.
+- `substrate-redis` stores journals in a new way and keeps the whole journal
+  contract. `create` throws `JournalAlreadyExistsException` for a name in use,
+  journals expire when nothing is appended for their inactivity TTL, each entry
+  has a TTL of its own, and `append` after `complete` throws
+  `JournalCompletedException`. To upgrade:
+  1. Let journals finish first. **Journals written by an earlier version can't be
+     read**, and instances of both versions must not run side by side: they don't
+     see each other's journals.
+  2. Remove what is left of the old ones once no old instance runs. Some have no
+     TTL and would stay for ever. The new keys begin with a brace, so this
+     doesn't match them:
+     `redis-cli --scan --pattern 'substrate:journal:*' | xargs redis-cli unlink`
+  3. Use a Redis that doesn't evict keys (`maxmemory-policy noeviction`). A
+     journal that loses one of its keys counts as expired.
+  4. Remove `substrate.redis.journal.default-ttl`. It never had an effect through
+     the Journal API. `RedisJournalSpi`'s constructor no longer takes it.
 - A handle from `JournalFactory.connect` throws `JournalNotFoundException` until it
-  finds the journal, not only the first time. On Redis, NATS, Hazelcast, MongoDB,
+  finds the journal, not only the first time. On NATS, Hazelcast, MongoDB,
   DynamoDB and Cassandra a journal can't be found before its first entry, so
   append that one through the handle from `create`, and let consumers that wait
   for the journal use `subscribeLast`; `subscribe` would skip the entry.
-- On `substrate-postgresql` and the in-memory backend, a journal's handles and
+- On `substrate-postgresql`, `substrate-redis` and the in-memory backend, a journal's handles and
   subscriptions belong to that journal, not to its name. When it has expired or
   been deleted and the name is used again, they throw `JournalExpiredException`
   or end; before, they went on with the new journal. Call `connect` again.
-- On the same two backends, a journal that was deleted or swept throws
+- On the same backends, a journal that was deleted or has expired throws
   `JournalExpiredException` when it is read, and its subscriptions end. It used
   to read as empty, so a subscriber could wait for ever.
 - `JournalSpi`, for other journal backends: `create` returns a `JournalRef`, `find`

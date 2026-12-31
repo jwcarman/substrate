@@ -56,7 +56,7 @@ What `create` does when the name is taken depends on the primitive:
 | `JournalFactory.create` | throws `JournalAlreadyExistsException` |
 | `MailboxFactory.create` | replaces the existing mailbox, with the new TTL |
 
-A handle belongs to the primitive it was created for or first found. On PostgreSQL and the in-memory
+A handle belongs to the primitive it was created for or first found. On PostgreSQL, Redis and the in-memory
 backend, a journal's handles and subscriptions never move on to another journal that uses the name
 later; see [Using a name again](../primitives/journal.md#using-a-name-again).
 
@@ -138,7 +138,7 @@ Each primitive has a small state machine, and subscriptions report its end state
 
 `delete()` ends a journal in any state.
 
-PostgreSQL and the in-memory backend enforce this whole lifecycle; most other backends enforce
+PostgreSQL, Redis and the in-memory backend enforce this whole lifecycle; most other backends enforce
 only part of it. [How backends differ](../primitives/journal.md#how-backends-differ) has the
 details.
 
