@@ -37,11 +37,12 @@
 
     <dependencyManagement>
         <dependencies>
-            <!-- jetcd, gRPC and Vert.x each ask for another version. -->
+            <!-- jetcd, gRPC and Vert.x each ask for another version, all of them open to
+                 GHSA-xxph-c9ww-hj94. -->
             <dependency>
                 <groupId>com.google.guava</groupId>
                 <artifactId>guava</artifactId>
-                <version>33.6.0-jre</version>
+                <version>33.8.0-jre</version>
             </dependency>
         </dependencies>
     </dependencyManagement>
@@ -56,6 +57,12 @@
             <groupId>io.etcd</groupId>
             <artifactId>jetcd-core</artifactId>
             <version>${jetcd.version}</version>
+        </dependency>
+        <!-- For jetcd. Declared here because an application that uses this module does not see its
+             dependencyManagement, and would get jetcd's older version. -->
+        <dependency>
+            <groupId>com.google.guava</groupId>
+            <artifactId>guava</artifactId>
         </dependency>
         <dependency>
             <groupId>org.springframework.boot</groupId>
@@ -106,4 +113,24 @@
             <scope>test</scope>
         </dependency>
     </dependencies>
+
+    <build>
+        <plugins>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-dependency-plugin</artifactId>
+                <executions>
+                    <execution>
+                        <id>analyze-dependencies</id>
+                        <configuration>
+                            <!-- Only jetcd uses it. -->
+                            <ignoredUnusedDeclaredDependencies combine.children="append">
+                                <ignoredUnusedDeclaredDependency>com.google.guava:guava</ignoredUnusedDeclaredDependency>
+                            </ignoredUnusedDeclaredDependencies>
+                        </configuration>
+                    </execution>
+                </executions>
+            </plugin>
+        </plugins>
+    </build>
 </project>

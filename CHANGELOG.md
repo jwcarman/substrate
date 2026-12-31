@@ -73,6 +73,8 @@ occur between minor versions. The 1.0.0 release will mark API stability.
 - `substrate-rabbitmq` brings `spring-boot-starter-rabbitmq` instead of
   `spring-boot-starter-amqp`, which in Spring Boot 4.2 no longer includes the
   RabbitMQ client.
+- `substrate-etcd` brings Guava 33.8.0-jre. jetcd asks for 33.5.0-jre, which is
+  open to [GHSA-xxph-c9ww-hj94](https://github.com/advisories/GHSA-xxph-c9ww-hj94).
 - `Sweeper` and `DefaultBlockingSubscription` in `substrate-core` are final.
 
 ### Requirements
