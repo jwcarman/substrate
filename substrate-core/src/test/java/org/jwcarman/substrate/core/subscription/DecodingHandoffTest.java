@@ -91,7 +91,7 @@ class DecodingHandoffTest {
 
     handoff.poll(SOON);
 
-    assertThat(output).contains("IllegalStateException").doesNotContain("secret");
+    assertThat(output).contains("number 'n'", "IllegalStateException").doesNotContain("secret");
   }
 
   @Test
@@ -157,7 +157,7 @@ class DecodingHandoffTest {
   }
 
   private DecodingHandoff<Integer, String> decoding(Function<Integer, String> decode) {
-    return new DecodingHandoff<>(raw, decode, left::incrementAndGet);
+    return new DecodingHandoff<>("number 'n'", raw, decode, left::incrementAndGet);
   }
 
   private DecodingHandoff<Integer, String> failing(RuntimeException cause) {

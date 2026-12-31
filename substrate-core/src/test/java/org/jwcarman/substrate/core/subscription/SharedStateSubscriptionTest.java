@@ -34,6 +34,7 @@ import org.junit.jupiter.api.DisplayNameGeneration;
 import org.junit.jupiter.api.DisplayNameGenerator.ReplaceUnderscores;
 import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
 import org.jwcarman.codec.Codec;
 import org.jwcarman.codec.jackson.JacksonCodecFactory;
 import org.jwcarman.substrate.BlockingSubscription;
@@ -51,9 +52,12 @@ import org.jwcarman.substrate.core.memory.notifier.InMemoryNotifier;
 import org.jwcarman.substrate.core.notifier.DefaultNotifier;
 import org.jwcarman.substrate.core.notifier.Notifier;
 import org.jwcarman.substrate.core.transform.PayloadTransformer;
+import org.springframework.boot.test.system.CapturedOutput;
+import org.springframework.boot.test.system.OutputCaptureExtension;
 import tools.jackson.databind.json.JsonMapper;
 
 @DisplayNameGeneration(ReplaceUnderscores.class)
+@ExtendWith(OutputCaptureExtension.class)
 class SharedStateSubscriptionTest {
 
   private static final String KEY = "substrate:test:shared";
@@ -158,6 +162,21 @@ class SharedStateSubscriptionTest {
 
       working.cancel();
       assertThat(readers.size()).isZero();
+    }
+
+    @Test
+    void a_failed_decoding_is_logged_without_content(CapturedOutput output) {
+      atom(STRINGS).set("a secret", TTL);
+
+      var subscription = atom(FAILING).subscribe();
+
+      assertThat(subscription.next(SOON))
+          .isInstanceOfSatisfying(
+              NextResult.Errored.class,
+              errored -> assertThat(errored.cause()).hasMessage("a secret"));
+      assertThat(output)
+          .contains("atom '" + KEY + "'", "IllegalArgumentException")
+          .doesNotContain("a secret");
     }
 
     @Test
@@ -342,6 +361,23 @@ class SharedStateSubscriptionTest {
         assertThat(subscription.next(SOON)).isInstanceOf(NextResult.Completed.class);
       });
       assertThat(readers.size()).isZero();
+    }
+
+    @Test
+    void a_failed_decoding_is_logged_without_content(CapturedOutput output) {
+      var context =
+          new MailboxContext(spi, PayloadTransformer.IDENTITY, notifier, readers, coordinator);
+      var subscription = new DefaultMailbox<>(context, KEY, FAILING, false).subscribe();
+
+      mailbox.deliver("a secret");
+
+      assertThat(subscription.next(SOON))
+          .isInstanceOfSatisfying(
+              NextResult.Errored.class,
+              errored -> assertThat(errored.cause()).hasMessage("a secret"));
+      assertThat(output)
+          .contains("mailbox '" + KEY + "'", "IllegalArgumentException")
+          .doesNotContain("a secret");
     }
 
     @Test

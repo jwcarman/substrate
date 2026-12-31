@@ -225,3 +225,15 @@ public record MailboxContext(MailboxSpi spi, PayloadTransformer transformer, Not
 - [ ] **Step 3:** `CHANGELOG.md`, `[Unreleased]`. Breaking: a failed read no longer ends atom and mailbox subscriptions at once; decoding moves to the caller's thread; `FeederSupport` is gone; `AtomContext` and `MailboxContext` take readers. Changed: shared reads. Fixed: DynamoDB mailboxes; the second joiner.
 - [ ] **Step 4:** Full build, `./mvnw -P release compile javadoc:jar -DskipTests`, `mkdocs build --strict`. Commit: `docs: shared readers for atoms and mailboxes`.
 - [ ] **Step 5:** Review of the whole branch by someone who hasn't seen the code, on the most capable model, with the Review Focus above and the spec's "What would make this a failure". Fix what it finds, each with a test that failed first. Then push and open the pull request with the table of measurements. Merging needs James's OK.
+
+### Task 7: Keep content out of the logs when decoding fails
+
+Added at James's request while the plan was carried out.
+
+A codec's exception can quote part of what it couldn't read. `JournalFollower` logs it whole, because a failed decoding and a failed read both end in `fail`. Subscribers still get the whole exception.
+
+**Files:** `journal/JournalFollower.java`, `subscription/DecodingHandoff.java`, `atom/DefaultAtom.java`, `mailbox/DefaultMailbox.java`; tests `SharedJournalSubscriptionTest`, `SharedStateSubscriptionTest`, `DecodingHandoffTest`.
+
+- [ ] **Step 1: Failing tests.** For an atom, a journal and a mailbox: when the codec throws, the log has the key and the exception's class, not its message, and `next` returns `Errored` with the exception itself. For a journal: when reads fail for longer than `error-after`, the log still has the message, since the backend's exception is what an operator needs.
+- [ ] **Step 2:** `JournalFollower.deliver` catches what `decode` throws, logs the key, the entry's ID and the class, and ends the subscription. `DecodingHandoff` is told what it decodes, such as `atom 'substrate:atom:x'`, for its log line.
+- [ ] **Step 3:** Update the log table in `docs/guides/operating.md` and `CHANGELOG.md`. Commit: `fix: no content in the log when decoding fails`.

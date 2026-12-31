@@ -146,6 +146,9 @@ occur between minor versions. The 1.0.0 release will mark API stability.
   and `onCancelled` was then never called. The callback now finishes
   uninterrupted and `onCancelled` follows. Code that relied on the interrupt to
   end a blocked callback needs a timeout of its own.
+- When a value or a journal entry can't be decoded, the log no longer has the
+  codec's message, which can quote part of the content. It names the key and the
+  exception's class. The subscription still ends with the whole exception.
 - Mailboxes on DynamoDB expire on time. They used to last until DynamoDB deleted
   the item, days later or never: a late `deliver` succeeded, and subscribers
   waited instead of ending with `Expired`. A mailbox can now last up to a second

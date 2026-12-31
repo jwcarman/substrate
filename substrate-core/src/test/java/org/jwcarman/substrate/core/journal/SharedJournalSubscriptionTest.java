@@ -37,6 +37,7 @@ import org.junit.jupiter.api.DisplayNameGeneration;
 import org.junit.jupiter.api.DisplayNameGenerator.ReplaceUnderscores;
 import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
 import org.jwcarman.codec.Codec;
 import org.jwcarman.codec.jackson.JacksonCodecFactory;
 import org.jwcarman.substrate.BlockingSubscription;
@@ -48,9 +49,12 @@ import org.jwcarman.substrate.core.notifier.Notifier;
 import org.jwcarman.substrate.core.subscription.ReaderTimings;
 import org.jwcarman.substrate.core.transform.PayloadTransformer;
 import org.jwcarman.substrate.journal.JournalEntry;
+import org.springframework.boot.test.system.CapturedOutput;
+import org.springframework.boot.test.system.OutputCaptureExtension;
 import tools.jackson.databind.json.JsonMapper;
 
 @DisplayNameGeneration(ReplaceUnderscores.class)
+@ExtendWith(OutputCaptureExtension.class)
 class SharedJournalSubscriptionTest {
 
   private static final String KEY = "substrate:journal:shared";
@@ -269,6 +273,35 @@ class SharedJournalSubscriptionTest {
 
     assertThat(unlucky.next(SOON)).isInstanceOf(NextResult.Errored.class);
     assertThat(nextId(lucky)).isEqualTo(id);
+  }
+
+  @Test
+  void a_failed_decoding_is_logged_without_content(CapturedOutput output) {
+    var readers = readers(LONG);
+    var failing = new DefaultJournal<>(context(spi, readers, 10), KEY, codec(true), false);
+    var subscription = failing.subscribe();
+
+    String id = failing.append("one", TTL);
+
+    assertThat(subscription.next(SOON))
+        .isInstanceOfSatisfying(
+            NextResult.Errored.class,
+            errored -> assertThat(errored.cause()).hasMessage("can't decode this"));
+    await().atMost(SOON).until(() -> readers.size() == 0);
+    assertThat(output)
+        .contains(KEY, id, "IllegalArgumentException")
+        .doesNotContain("can't decode this");
+  }
+
+  @Test
+  void a_failed_read_is_logged_with_its_message(CapturedOutput output) {
+    var journal = journal(new JournalReaders(spi, notifier, POLL, Duration.ZERO));
+    spi.failWith(new IllegalStateException("connection refused"));
+
+    var subscription = journal.subscribeAfter("0-0");
+
+    assertThat(subscription.next(SOON)).isInstanceOf(NextResult.Errored.class);
+    assertThat(output).contains(KEY, "connection refused");
   }
 
   @Test

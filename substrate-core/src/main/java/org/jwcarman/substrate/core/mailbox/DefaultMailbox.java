@@ -84,7 +84,7 @@ public class DefaultMailbox<T> implements Mailbox<T> {
     SingleSlotHandoff<byte[]> slot = new SingleSlotHandoff<>();
     Runnable leave = context.readers().join(key, null, slot);
     return new DefaultBlockingSubscription<>(
-        new DecodingHandoff<>(slot, this::decodeOwnCopy, leave),
+        new DecodingHandoff<>("mailbox '" + key + "'", slot, this::decodeOwnCopy, leave),
         leave,
         context.shutdownCoordinator());
   }
