@@ -53,8 +53,7 @@ public final class CallersTransaction {
    * @return how many rows it changed
    */
   public int update(String sql, Object... arguments) {
-    Integer changed = run(sql, PreparedStatement::executeUpdate, arguments);
-    return changed == null ? 0 : changed;
+    return run(sql, PreparedStatement::executeUpdate, arguments);
   }
 
   /**
