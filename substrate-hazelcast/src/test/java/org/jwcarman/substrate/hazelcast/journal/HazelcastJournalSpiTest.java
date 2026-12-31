@@ -16,15 +16,18 @@
 package org.jwcarman.substrate.hazelcast.journal;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.anyInt;
 import static org.mockito.ArgumentMatchers.anyLong;
 import static org.mockito.ArgumentMatchers.anyString;
+import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
 import com.hazelcast.core.HazelcastInstance;
 import com.hazelcast.map.IMap;
+import com.hazelcast.ringbuffer.ReadResultSet;
 import com.hazelcast.ringbuffer.Ringbuffer;
 import java.nio.charset.StandardCharsets;
 import java.time.Duration;
@@ -116,43 +119,55 @@ class HazelcastJournalSpiTest {
   }
 
   @Test
-  void readAfterReturnsEmptyListWhenReadManyAsyncThrowsException() {
+  void readAfterThrowsWhenTheReadFails() {
     when(hazelcastInstance.<String>getRingbuffer("test-key")).thenReturn(ringbuffer);
     when(ringbuffer.tailSequence()).thenReturn(10L);
     when(ringbuffer.headSequence()).thenReturn(0L);
-    CompletableFuture<com.hazelcast.ringbuffer.ReadResultSet<String>> failedFuture =
-        new CompletableFuture<>();
+    CompletableFuture<ReadResultSet<String>> failedFuture = new CompletableFuture<>();
     failedFuture.completeExceptionally(new RuntimeException("read failed"));
     when(ringbuffer.readManyAsync(anyLong(), anyInt(), anyInt(), any())).thenReturn(failedFuture);
 
-    List<RawJournalEntry> entries = journal.readAfter("test-key", "0");
-
-    assertThat(entries).isEmpty();
+    assertThatThrownBy(() -> journal.readAfter("test-key", "0")).hasRootCauseMessage("read failed");
   }
 
   @Test
-  void readLastReturnsEmptyListWhenExceptionOccurs() {
+  void readAfterReturnsWhatItReadBeforeAFailure() {
+    var twoBatches =
+        new HazelcastJournalSpi(hazelcastInstance, objectMapper, "substrate:journal:", 1500);
+    when(hazelcastInstance.<String>getRingbuffer("test-key")).thenReturn(ringbuffer);
+    when(ringbuffer.tailSequence()).thenReturn(1500L);
+    when(ringbuffer.headSequence()).thenReturn(0L);
+    ReadResultSet<String> firstBatch = mock();
+    when(firstBatch.readCount()).thenReturn(1000);
+    when(firstBatch.get(anyInt()))
+        .thenReturn("{\"data\":\"\",\"timestamp\":\"2026-12-31T00:00:00Z\"}");
+    when(ringbuffer.readManyAsync(anyLong(), anyInt(), anyInt(), any()))
+        .thenReturn(CompletableFuture.completedFuture(firstBatch))
+        .thenReturn(CompletableFuture.failedFuture(new IllegalStateException("read failed")));
+
+    assertThat(twoBatches.readAfter("test-key", "0")).hasSize(1000);
+  }
+
+  @Test
+  void readLastThrowsWhenTheReadFails() {
     when(hazelcastInstance.<String>getRingbuffer("test-key")).thenReturn(ringbuffer);
     when(ringbuffer.tailSequence()).thenReturn(5L);
     when(ringbuffer.headSequence()).thenReturn(0L);
-    CompletableFuture<com.hazelcast.ringbuffer.ReadResultSet<String>> failedFuture =
-        new CompletableFuture<>();
+    CompletableFuture<ReadResultSet<String>> failedFuture = new CompletableFuture<>();
     failedFuture.completeExceptionally(new RuntimeException("read failed"));
     when(ringbuffer.readManyAsync(anyLong(), anyInt(), anyInt(), any())).thenReturn(failedFuture);
 
-    List<RawJournalEntry> entries = journal.readLast("test-key", 5);
-
-    assertThat(entries).isEmpty();
+    assertThatThrownBy(() -> journal.readLast("test-key", 5)).hasRootCauseMessage("read failed");
   }
 
   @Test
-  void deserializeWithCorruptJsonReturnsEmptyList() {
+  void readAfterThrowsWhenTheFirstEntryIsCorrupt() {
     when(hazelcastInstance.<String>getRingbuffer("test-key")).thenReturn(ringbuffer);
     when(ringbuffer.tailSequence()).thenReturn(0L);
     when(ringbuffer.headSequence()).thenReturn(0L);
 
     var resultSet =
-        new com.hazelcast.ringbuffer.ReadResultSet<String>() {
+        new ReadResultSet<String>() {
           @Override
           public int readCount() {
             return 1;
@@ -184,13 +199,11 @@ class HazelcastJournalSpiTest {
           }
         };
 
-    CompletableFuture<com.hazelcast.ringbuffer.ReadResultSet<String>> future =
-        CompletableFuture.completedFuture(resultSet);
+    CompletableFuture<ReadResultSet<String>> future = CompletableFuture.completedFuture(resultSet);
     when(ringbuffer.readManyAsync(anyLong(), anyInt(), anyInt(), any())).thenReturn(future);
 
-    // deserialize throws IllegalStateException, which readAfter catches and returns empty list
-    List<RawJournalEntry> entries = journal.readAfter("test-key", "-1");
-    assertThat(entries).isEmpty();
+    assertThatThrownBy(() -> journal.readAfter("test-key", "-1"))
+        .hasMessageContaining("Failed to deserialize journal entry");
   }
 
   @Test

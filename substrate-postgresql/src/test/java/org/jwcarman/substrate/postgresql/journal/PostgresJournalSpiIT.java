@@ -491,6 +491,24 @@ class PostgresJournalSpiIT {
     return ds;
   }
 
+  @Test
+  void readAfterReturnsAThousandEntriesAtATime() {
+    String key = journal.journalKey("read-in-parts");
+    journal.create(key, ONE_HOUR);
+    String first = journal.append(key, new byte[] {0}, ONE_HOUR);
+    jdbcTemplate.update(
+        "INSERT INTO substrate_journal_entries (key, data, timestamp)"
+            + " SELECT ?, decode('01', 'hex'), NOW() FROM generate_series(1, 1001)",
+        key);
+
+    List<RawJournalEntry> part = journal.readAfter(key, first);
+    List<RawJournalEntry> rest = journal.readAfter(key, part.getLast().id());
+
+    assertThat(part).hasSize(1000);
+    assertThat(rest).hasSize(1);
+    assertThat(journal.readAfter(key, rest.getLast().id())).isEmpty();
+  }
+
   @Nested
   @DisplayNameGeneration(ReplaceUnderscores.class)
   class Id_order {

@@ -49,6 +49,12 @@ public class NatsJournalSpi extends AbstractJournalSpi {
 
   private static final String SUBJECT_PREFIX = "substrate.journal.";
   private static final String COMPLETED_BUCKET = "substrate-journal-completed";
+  private static final String READ_FAILED = "Failed to read from NATS JetStream";
+
+  /** What the server answers when a subject has no messages. */
+  private static final int NO_MESSAGE_FOUND = 10037;
+
+  private static final int MAX_BATCH_SIZE = 1000;
 
   private final JetStream jetStream;
   private final JetStreamManagement jsm;
@@ -110,40 +116,25 @@ public class NatsJournalSpi extends AbstractJournalSpi {
 
   @Override
   public List<RawJournalEntry> readAfter(String key, String afterId) {
-    long startSeq = Long.parseLong(afterId) + 1;
-    String subject = toSubject(key);
-
-    try {
-      StreamInfo info = jsm.getStreamInfo(streamName);
-      long lastSeq = info.getStreamState().getLastSequence();
-      if (startSeq > lastSeq) {
-        return List.of();
-      }
-      return fetchMessages(subject, DeliverPolicy.ByStartSequence, startSeq, key);
-    } catch (IOException | JetStreamApiException _) {
-      return List.of();
-    }
+    long after = Long.parseLong(afterId);
+    return read(
+        key,
+        after,
+        ConsumerConfiguration.builder()
+            .deliverPolicy(DeliverPolicy.ByStartSequence)
+            .startSequence(after + 1),
+        tailBatchSize);
   }
 
   @Override
   public List<RawJournalEntry> readLast(String key, int count) {
-    String subject = toSubject(key);
-
-    try {
-      long subjectMessageCount = getSubjectMessageCount(subject);
-      if (subjectMessageCount == 0) {
-        return List.of();
-      }
-
-      List<RawJournalEntry> allEntries = fetchAllForSubject(subject, key);
-      int start = Math.max(0, allEntries.size() - count);
-      return List.copyOf(allEntries.subList(start, allEntries.size()));
-    } catch (IOException | JetStreamApiException _) {
-      return List.of();
-    } catch (InterruptedException _) {
-      Thread.currentThread().interrupt();
-      return List.of();
-    }
+    List<RawJournalEntry> all =
+        read(
+            key,
+            0,
+            ConsumerConfiguration.builder().deliverPolicy(DeliverPolicy.All),
+            MAX_BATCH_SIZE);
+    return List.copyOf(all.subList(Math.max(0, all.size() - count), all.size()));
   }
 
   @Override
@@ -176,8 +167,10 @@ public class NatsJournalSpi extends AbstractJournalSpi {
       var kv = connection.keyValue(COMPLETED_BUCKET);
       var entry = kv.get(key.replace(':', '.'));
       return entry != null;
-    } catch (IOException | JetStreamApiException _) {
-      return false;
+    } catch (IOException e) {
+      throw new UncheckedIOException("Failed to tell whether a journal is complete", e);
+    } catch (JetStreamApiException e) {
+      throw new IllegalStateException("Failed to tell whether a journal is complete", e);
     }
   }
 
@@ -185,8 +178,10 @@ public class NatsJournalSpi extends AbstractJournalSpi {
   public boolean exists(String key) {
     try {
       return getSubjectMessageCount(toSubject(key)) > 0;
-    } catch (IOException | JetStreamApiException _) {
-      return false;
+    } catch (IOException e) {
+      throw new UncheckedIOException("Failed to tell whether a journal exists", e);
+    } catch (JetStreamApiException e) {
+      throw new IllegalStateException("Failed to tell whether a journal exists", e);
     }
   }
 
@@ -235,77 +230,71 @@ public class NatsJournalSpi extends AbstractJournalSpi {
     return SUBJECT_PREFIX + key.replace(':', '.');
   }
 
-  private List<RawJournalEntry> fetchMessages(
-      String subject, DeliverPolicy deliverPolicy, long startSeq, String key) {
+  /**
+   * Reads everything after the given sequence, up to the journal's last message as of now.
+   *
+   * <p>The client answers a pull with {@code null} both when there are no more messages and when
+   * they didn't come in time. So this asks for the last sequence first, and a read that doesn't get
+   * that far has failed.
+   */
+  private List<RawJournalEntry> read(
+      String key, long after, ConsumerConfiguration.Builder consumer, int batchSize) {
+    String subject = toSubject(key);
     try {
-      ConsumerConfiguration.Builder ccBuilder =
-          ConsumerConfiguration.builder().filterSubject(subject).deliverPolicy(deliverPolicy);
-      if (deliverPolicy == DeliverPolicy.ByStartSequence) {
-        ccBuilder.startSequence(startSeq);
+      long last = lastSequence(subject);
+      if (last <= after) {
+        return List.of();
       }
-
-      PullSubscribeOptions pullOptions =
-          PullSubscribeOptions.builder().stream(streamName)
-              .configuration(ccBuilder.build())
-              .build();
-
-      JetStreamSubscription sub = jetStream.subscribe(subject, pullOptions);
-
-      List<RawJournalEntry> entries = new ArrayList<>();
+      JetStreamSubscription subscription =
+          jetStream.subscribe(
+              subject,
+              PullSubscribeOptions.builder().stream(streamName)
+                  .configuration(consumer.filterSubject(subject).build())
+                  .build());
       try {
-        drainAvailable(sub, key, entries, tailBatchSize);
+        return readUpTo(last, subscription, key, Math.max(batchSize, 1));
       } finally {
-        sub.unsubscribe();
+        subscription.unsubscribe();
       }
-      return entries;
-    } catch (IOException | JetStreamApiException _) {
-      return List.of();
-    } catch (InterruptedException _) {
+    } catch (IOException e) {
+      throw new UncheckedIOException(READ_FAILED, e);
+    } catch (JetStreamApiException e) {
+      throw new IllegalStateException(READ_FAILED, e);
+    } catch (InterruptedException e) {
       Thread.currentThread().interrupt();
-      return List.of();
+      throw new IllegalStateException(READ_FAILED, e);
     }
   }
 
-  private List<RawJournalEntry> fetchAllForSubject(String subject, String key)
-      throws IOException, JetStreamApiException, InterruptedException {
-    PullSubscribeOptions pullOptions =
-        PullSubscribeOptions.builder().stream(streamName)
-            .configuration(
-                ConsumerConfiguration.builder()
-                    .filterSubject(subject)
-                    .deliverPolicy(DeliverPolicy.All)
-                    .build())
-            .build();
-
-    JetStreamSubscription sub = jetStream.subscribe(subject, pullOptions);
-
+  private List<RawJournalEntry> readUpTo(
+      long last, JetStreamSubscription subscription, String key, int batchSize)
+      throws InterruptedException {
     List<RawJournalEntry> entries = new ArrayList<>();
-    try {
-      drainAvailable(sub, key, entries, 1000);
-    } finally {
-      sub.unsubscribe();
+    long reached = 0;
+    while (reached < last) {
+      subscription.pullNoWait(batchSize);
+      for (int i = 0; i < batchSize && reached < last; i++) {
+        Message message = subscription.nextMessage(fetchTimeout);
+        if (message == null) {
+          throw new IllegalStateException(
+              READ_FAILED + ": got to message " + reached + " of " + last + " in time");
+        }
+        entries.add(toJournalEntry(message, key));
+        reached = message.metaData().streamSequence();
+      }
     }
     return entries;
   }
 
-  private void drainAvailable(
-      JetStreamSubscription sub, String key, List<RawJournalEntry> entries, int batchSize)
-      throws InterruptedException {
-    int effectiveBatch = Math.max(batchSize, 1);
-    while (true) {
-      sub.pullNoWait(effectiveBatch);
-      int collected = 0;
-      while (true) {
-        Message msg = sub.nextMessage(fetchTimeout);
-        if (msg == null || msg.isStatusMessage()) {
-          break;
-        }
-        entries.add(toJournalEntry(msg, key));
-        collected++;
+  /** Returns the sequence of the subject's last message, or 0 if it has none. */
+  private long lastSequence(String subject) throws IOException, JetStreamApiException {
+    try {
+      return jsm.getLastMessage(streamName, subject).getSeq();
+    } catch (JetStreamApiException e) {
+      if (e.getApiErrorCode() == NO_MESSAGE_FOUND) {
+        return 0;
       }
-      if (collected < effectiveBatch) {
-        return;
-      }
+      throw e;
     }
   }
 

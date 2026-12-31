@@ -22,6 +22,7 @@ import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.Mockito.lenient;
 import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
@@ -29,18 +30,22 @@ import io.nats.client.Connection;
 import io.nats.client.JetStream;
 import io.nats.client.JetStreamApiException;
 import io.nats.client.JetStreamManagement;
+import io.nats.client.JetStreamSubscription;
 import io.nats.client.KeyValueManagement;
+import io.nats.client.Message;
+import io.nats.client.PullSubscribeOptions;
 import io.nats.client.PurgeOptions;
 import io.nats.client.api.Error;
 import io.nats.client.api.KeyValueStatus;
+import io.nats.client.api.MessageInfo;
 import io.nats.client.api.PublishAck;
 import io.nats.client.api.StreamConfiguration;
+import io.nats.client.impl.NatsJetStreamMetaData;
 import io.nats.client.impl.NatsMessage;
 import java.io.IOException;
 import java.io.UncheckedIOException;
 import java.nio.charset.StandardCharsets;
 import java.time.Duration;
-import java.util.List;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.Mock;
@@ -156,16 +161,17 @@ class NatsJournalSpiTest {
   }
 
   @Test
-  void isCompleteReturnsFalseOnIOException() throws Exception {
+  void isCompleteThrowsOnIOException() throws Exception {
     wireConnectionForConstruction();
     when(connection.keyValueManagement()).thenThrow(new IOException("kv failed"));
 
     NatsJournalSpi journal = createJournal();
-    assertThat(journal.isComplete("substrate:journal:test")).isFalse();
+    assertThatThrownBy(() -> journal.isComplete("substrate:journal:test"))
+        .isInstanceOf(UncheckedIOException.class);
   }
 
   @Test
-  void isCompleteReturnsFalseOnJetStreamApiException() throws Exception {
+  void isCompleteThrowsOnJetStreamApiException() throws Exception {
     wireConnectionForConstruction();
     JetStreamApiException apiException = mockApiException(500);
     var kvm = mock(KeyValueManagement.class);
@@ -175,7 +181,8 @@ class NatsJournalSpiTest {
     when(kvm.create(any())).thenThrow(createException);
 
     NatsJournalSpi journal = createJournal();
-    assertThat(journal.isComplete("substrate:journal:test")).isFalse();
+    assertThatThrownBy(() -> journal.isComplete("substrate:journal:test"))
+        .isInstanceOf(IllegalStateException.class);
   }
 
   @Test
@@ -200,45 +207,108 @@ class NatsJournalSpiTest {
   }
 
   @Test
-  void readAfterReturnsEmptyListOnIOException() throws Exception {
+  void readAfterThrowsOnIOException() throws Exception {
     wireConnectionForConstruction();
-    when(jsm.getStreamInfo(anyString())).thenThrow(new IOException("stream info failed"));
+    when(jsm.getLastMessage(anyString(), anyString()))
+        .thenThrow(new IOException("stream info failed"));
 
     NatsJournalSpi journal = createJournal();
-    List<?> result = journal.readAfter("substrate:journal:test", "1");
-    assertThat(result).isEmpty();
+    assertThatThrownBy(() -> journal.readAfter("substrate:journal:test", "1"))
+        .isInstanceOf(UncheckedIOException.class);
   }
 
   @Test
-  void readAfterReturnsEmptyListOnJetStreamApiException() throws Exception {
+  void readAfterThrowsOnJetStreamApiException() throws Exception {
     wireConnectionForConstruction();
     JetStreamApiException apiException = mockApiException(500);
-    when(jsm.getStreamInfo(anyString())).thenThrow(apiException);
+    when(jsm.getLastMessage(anyString(), anyString())).thenThrow(apiException);
 
     NatsJournalSpi journal = createJournal();
-    List<?> result = journal.readAfter("substrate:journal:test", "1");
-    assertThat(result).isEmpty();
+    assertThatThrownBy(() -> journal.readAfter("substrate:journal:test", "1"))
+        .isInstanceOf(IllegalStateException.class);
   }
 
   @Test
-  void readLastReturnsEmptyListOnIOException() throws Exception {
+  void readLastThrowsOnIOException() throws Exception {
+    wireConnectionForConstruction();
+    when(jsm.getLastMessage(anyString(), anyString()))
+        .thenThrow(new IOException("stream info failed"));
+
+    NatsJournalSpi journal = createJournal();
+    assertThatThrownBy(() -> journal.readLast("substrate:journal:test", 10))
+        .isInstanceOf(UncheckedIOException.class);
+  }
+
+  @Test
+  void readLastThrowsOnJetStreamApiException() throws Exception {
+    wireConnectionForConstruction();
+    JetStreamApiException apiException = mockApiException(500);
+    when(jsm.getLastMessage(anyString(), anyString())).thenThrow(apiException);
+
+    NatsJournalSpi journal = createJournal();
+    assertThatThrownBy(() -> journal.readLast("substrate:journal:test", 10))
+        .isInstanceOf(IllegalStateException.class);
+  }
+
+  @Test
+  void existsThrowsOnIOException() throws Exception {
     wireConnectionForConstruction();
     when(jsm.getStreamInfo(anyString(), any())).thenThrow(new IOException("stream info failed"));
 
     NatsJournalSpi journal = createJournal();
-    List<?> result = journal.readLast("substrate:journal:test", 10);
-    assertThat(result).isEmpty();
+    assertThatThrownBy(() -> journal.exists("substrate:journal:test"))
+        .isInstanceOf(UncheckedIOException.class);
   }
 
   @Test
-  void readLastReturnsEmptyListOnJetStreamApiException() throws Exception {
+  void aJournalWithoutMessagesIsEmpty() throws Exception {
     wireConnectionForConstruction();
-    JetStreamApiException apiException = mockApiException(500);
-    when(jsm.getStreamInfo(anyString(), any())).thenThrow(apiException);
+    JetStreamApiException noMessage = mockApiException(10037);
+    when(jsm.getLastMessage(anyString(), anyString())).thenThrow(noMessage);
 
     NatsJournalSpi journal = createJournal();
-    List<?> result = journal.readLast("substrate:journal:test", 10);
-    assertThat(result).isEmpty();
+    assertThat(journal.readAfter("substrate:journal:test", "1")).isEmpty();
+    assertThat(journal.readLast("substrate:journal:test", 10)).isEmpty();
+  }
+
+  @Test
+  void aCaughtUpReadCreatesNoConsumer() throws Exception {
+    wireConnectionForConstruction();
+    lastMessageIs(7);
+
+    NatsJournalSpi journal = createJournal();
+    assertThat(journal.readAfter("substrate:journal:test", "7")).isEmpty();
+    verify(jetStream, never()).subscribe(anyString(), any(PullSubscribeOptions.class));
+  }
+
+  @Test
+  void aReadThatGetsOnlyPartInTimeThrows() throws Exception {
+    wireConnectionForConstruction();
+    lastMessageIs(9);
+    JetStreamSubscription consumer = mock(JetStreamSubscription.class);
+    when(jetStream.subscribe(anyString(), any(PullSubscribeOptions.class))).thenReturn(consumer);
+    Message eighth = messageWithSequence(8);
+    when(consumer.nextMessage(any(Duration.class))).thenReturn(eighth).thenReturn(null);
+
+    NatsJournalSpi journal = createJournal();
+    assertThatThrownBy(() -> journal.readAfter("substrate:journal:test", "7"))
+        .isInstanceOf(IllegalStateException.class)
+        .hasMessageContaining("8 of 9");
+    verify(consumer).unsubscribe();
+  }
+
+  private void lastMessageIs(long sequence) throws Exception {
+    MessageInfo last = mock(MessageInfo.class);
+    when(last.getSeq()).thenReturn(sequence);
+    when(jsm.getLastMessage(anyString(), anyString())).thenReturn(last);
+  }
+
+  private static Message messageWithSequence(long sequence) {
+    Message message = mock(Message.class);
+    NatsJetStreamMetaData metaData = mock(NatsJetStreamMetaData.class);
+    when(metaData.streamSequence()).thenReturn(sequence);
+    when(message.metaData()).thenReturn(metaData);
+    return message;
   }
 
   @Test
