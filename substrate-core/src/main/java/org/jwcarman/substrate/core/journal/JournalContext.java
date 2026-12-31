@@ -17,7 +17,7 @@ package org.jwcarman.substrate.core.journal;
 
 import org.jwcarman.substrate.core.lifecycle.ShutdownCoordinator;
 import org.jwcarman.substrate.core.notifier.Notifier;
-import org.jwcarman.substrate.core.subscription.FeederSupport;
+import org.jwcarman.substrate.core.subscription.ReaderTimings;
 import org.jwcarman.substrate.core.transform.PayloadTransformer;
 
 /**
@@ -43,8 +43,8 @@ public record JournalContext(
 
   /**
    * Creates a context with readers of its own, which read an idle journal at {@link
-   * FeederSupport#DEFAULT_POLL_INTERVAL} and report a failing backend after {@link
-   * JournalReaders#DEFAULT_ERROR_AFTER}.
+   * ReaderTimings#DEFAULT_POLL_INTERVAL} and report a failing backend after {@link
+   * ReaderTimings#DEFAULT_ERROR_AFTER}.
    *
    * @param spi the journal SPI used for backend operations
    * @param transformer the payload transformer applied to bytes on write and read
@@ -65,7 +65,7 @@ public record JournalContext(
         notifier,
         limits,
         new JournalReaders(
-            spi, notifier, FeederSupport.DEFAULT_POLL_INTERVAL, JournalReaders.DEFAULT_ERROR_AFTER),
+            spi, notifier, ReaderTimings.DEFAULT_POLL_INTERVAL, ReaderTimings.DEFAULT_ERROR_AFTER),
         shutdownCoordinator);
   }
 }

@@ -63,7 +63,7 @@ class FeederSupportTest {
             notifier::subscribeToAtom,
             handoff,
             "test-feeder",
-            FeederSupport.DEFAULT_POLL_INTERVAL,
+            ReaderTimings.DEFAULT_POLL_INTERVAL,
             () -> {
               int count = invocations.incrementAndGet();
               if (count <= 3) {
@@ -90,7 +90,7 @@ class FeederSupportTest {
             notifier::subscribeToAtom,
             handoff,
             "test-feeder",
-            FeederSupport.DEFAULT_POLL_INTERVAL,
+            ReaderTimings.DEFAULT_POLL_INTERVAL,
             () -> {
               handoff.deliver("only-once");
               return StepResult.DONE;
@@ -114,7 +114,7 @@ class FeederSupportTest {
             notifier::subscribeToAtom,
             handoff,
             "test-feeder",
-            FeederSupport.DEFAULT_POLL_INTERVAL,
+            ReaderTimings.DEFAULT_POLL_INTERVAL,
             () -> {
               throw cause;
             });
@@ -137,7 +137,7 @@ class FeederSupportTest {
             notifier::subscribeToAtom,
             handoff,
             "test-feeder",
-            FeederSupport.DEFAULT_POLL_INTERVAL,
+            ReaderTimings.DEFAULT_POLL_INTERVAL,
             () -> {
               stepEntered.countDown();
               return StepResult.CONTINUE;
@@ -164,7 +164,7 @@ class FeederSupportTest {
             notifier::subscribeToAtom,
             handoff,
             "test-feeder",
-            FeederSupport.DEFAULT_POLL_INTERVAL,
+            ReaderTimings.DEFAULT_POLL_INTERVAL,
             () -> {
               invocations.incrementAndGet();
               return StepResult.CONTINUE;
@@ -194,7 +194,7 @@ class FeederSupportTest {
             notifier::subscribeToAtom,
             handoff,
             "test-feeder",
-            FeederSupport.DEFAULT_POLL_INTERVAL,
+            ReaderTimings.DEFAULT_POLL_INTERVAL,
             () -> {
               stepEntered.countDown();
               return StepResult.CONTINUE;
@@ -226,7 +226,7 @@ class FeederSupportTest {
             notifier::subscribeToAtom,
             handoff,
             "test-feeder",
-            FeederSupport.DEFAULT_POLL_INTERVAL,
+            ReaderTimings.DEFAULT_POLL_INTERVAL,
             () -> {
               stepEntered.countDown();
               try {
@@ -264,7 +264,7 @@ class FeederSupportTest {
             notifier::subscribeToAtom,
             handoff,
             "test-feeder",
-            FeederSupport.DEFAULT_POLL_INTERVAL,
+            ReaderTimings.DEFAULT_POLL_INTERVAL,
             () -> {
               throw cause;
             });
@@ -285,7 +285,7 @@ class FeederSupportTest {
             notifier::subscribeToAtom,
             handoff,
             "test-feeder",
-            FeederSupport.DEFAULT_POLL_INTERVAL,
+            ReaderTimings.DEFAULT_POLL_INTERVAL,
             () -> {
               stepCount.incrementAndGet();
               return StepResult.CONTINUE;
@@ -315,7 +315,7 @@ class FeederSupportTest {
           notifier::subscribeToAtom,
           handoff,
           "test-feeder",
-          FeederSupport.DEFAULT_POLL_INTERVAL,
+          ReaderTimings.DEFAULT_POLL_INTERVAL,
           () -> {
             gone.countDown();
             return StepResult.GONE;

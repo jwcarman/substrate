@@ -18,7 +18,7 @@ package org.jwcarman.substrate.core.atom;
 import java.time.Duration;
 import org.jwcarman.substrate.core.lifecycle.ShutdownCoordinator;
 import org.jwcarman.substrate.core.notifier.Notifier;
-import org.jwcarman.substrate.core.subscription.FeederSupport;
+import org.jwcarman.substrate.core.subscription.ReaderTimings;
 import org.jwcarman.substrate.core.transform.PayloadTransformer;
 import org.jwcarman.substrate.core.ttl.TtlBounds;
 
@@ -45,11 +45,11 @@ public record AtomContext(
     ShutdownCoordinator shutdownCoordinator) {
   /** Rejects a poll interval that is not positive. */
   public AtomContext {
-    FeederSupport.requirePositive(pollInterval);
+    ReaderTimings.requirePositive(pollInterval);
   }
 
   /**
-   * Creates a context whose subscriptions poll at {@link FeederSupport#DEFAULT_POLL_INTERVAL}.
+   * Creates a context whose subscriptions poll at {@link ReaderTimings#DEFAULT_POLL_INTERVAL}.
    *
    * @param spi the atom SPI used for backend operations
    * @param transformer the payload transformer applied to bytes on write and read
@@ -69,7 +69,7 @@ public record AtomContext(
         transformer,
         notifier,
         maxTtl,
-        FeederSupport.DEFAULT_POLL_INTERVAL,
+        ReaderTimings.DEFAULT_POLL_INTERVAL,
         shutdownCoordinator);
   }
 

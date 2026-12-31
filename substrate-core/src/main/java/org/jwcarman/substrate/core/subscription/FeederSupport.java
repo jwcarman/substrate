@@ -42,24 +42,7 @@ public final class FeederSupport {
   /** How much later than the data's removal a deletion notice may come and still be told apart. */
   private static final Duration DELETION_NOTICE_WAIT = Duration.ofMillis(250);
 
-  /** How long an idle feeder waits before it reads again, unless configured otherwise. */
-  public static final Duration DEFAULT_POLL_INTERVAL = Duration.ofSeconds(1);
-
   private FeederSupport() {}
-
-  /**
-   * Validates a poll interval. Zero or less would have every idle feeder read in a tight loop.
-   *
-   * @param pollInterval the interval to check
-   * @return the same interval
-   * @throws IllegalArgumentException if {@code pollInterval} is zero or negative
-   */
-  public static Duration requirePositive(Duration pollInterval) {
-    if (!pollInterval.isPositive()) {
-      throw new IllegalArgumentException("pollInterval must be positive: " + pollInterval);
-    }
-    return pollInterval;
-  }
 
   /**
    * Start a feeder virtual thread that drives {@code step} in a loop until the step returns
@@ -94,7 +77,7 @@ public final class FeederSupport {
       Duration pollInterval,
       FeederStep step) {
 
-    requirePositive(pollInterval);
+    ReaderTimings.requirePositive(pollInterval);
     AtomicBoolean running = new AtomicBoolean(true);
     Semaphore semaphore = new Semaphore(0);
 
