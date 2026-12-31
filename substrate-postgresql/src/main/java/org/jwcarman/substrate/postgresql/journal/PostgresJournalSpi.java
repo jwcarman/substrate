@@ -216,16 +216,17 @@ public class PostgresJournalSpi extends AbstractJournalSpi {
    */
   private int sweepDeadJournals(int maxToSweep) {
     // SKIP LOCKED allows concurrent sweepers on multiple nodes to grab
-    // disjoint batches without blocking each other.
+    // disjoint batches without blocking each other. ARRAY(...) runs the subquery exactly once;
+    // with IN, some query plans run it again for every row, and the limit no longer holds.
     List<String> keys =
         jdbcTemplate.queryForList(
-            "DELETE FROM substrate_journal WHERE ctid IN ("
+            "DELETE FROM substrate_journal WHERE ctid = ANY (ARRAY("
                 + " SELECT ctid FROM substrate_journal"
                 + " WHERE dies_at IS NOT NULL AND dies_at < NOW()"
                 + " ORDER BY dies_at"
                 + " LIMIT ?"
                 + " FOR UPDATE SKIP LOCKED"
-                + ") RETURNING key",
+                + ")) RETURNING key",
             String.class,
             maxToSweep);
 
@@ -238,13 +239,13 @@ public class PostgresJournalSpi extends AbstractJournalSpi {
   /** Removes entries that have outlived their own TTL inside a journal that is still alive. */
   private int sweepExpiredEntries(int maxToSweep) {
     return jdbcTemplate.update(
-        "DELETE FROM substrate_journal_entries WHERE ctid IN ("
+        "DELETE FROM substrate_journal_entries WHERE ctid = ANY (ARRAY("
             + " SELECT ctid FROM substrate_journal_entries"
             + " WHERE expires_at IS NOT NULL AND expires_at < NOW()"
             + " ORDER BY expires_at"
             + " LIMIT ?"
             + " FOR UPDATE SKIP LOCKED"
-            + ")",
+            + "))",
         maxToSweep);
   }
 
