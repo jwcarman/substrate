@@ -185,7 +185,7 @@ public class CassandraJournalSpi extends AbstractJournalSpi {
   @Override
   public List<RawJournalEntry> readLast(String key, int count) {
     // Request extra to account for possible completion marker
-    ResultSet rs = session.execute(readLastStatement.bind(key, count + 1));
+    ResultSet rs = session.execute(readLastStatement.bind(key, withRoomForMarker(count)));
 
     List<RawJournalEntry> entries = new ArrayList<>();
     for (Row row : rs) {
@@ -237,6 +237,11 @@ public class CassandraJournalSpi extends AbstractJournalSpi {
   @Override
   public boolean exists(String key) {
     return session.execute(existsStatement.bind(key)).one() != null;
+  }
+
+  /** One more than {@code count}, for the completion marker, without overflowing. */
+  private static int withRoomForMarker(int count) {
+    return count == Integer.MAX_VALUE ? count : count + 1;
   }
 
   private RawJournalEntry mapRow(String key, Row row) {

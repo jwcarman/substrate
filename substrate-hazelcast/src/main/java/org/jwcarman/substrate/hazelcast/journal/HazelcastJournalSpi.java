@@ -31,6 +31,9 @@ public class HazelcastJournalSpi extends AbstractJournalSpi {
 
   private static final String COMPLETED_MAP_NAME = "substrate-journal-completed";
 
+  /** Hazelcast rejects a single ringbuffer read of more entries than this. */
+  private static final int MAX_RINGBUFFER_READ = 1000;
+
   private final HazelcastInstance hazelcast;
   private final ObjectMapper objectMapper;
   private final int batchSize;
@@ -64,23 +67,7 @@ public class HazelcastJournalSpi extends AbstractJournalSpi {
     long headSequence = ringbuffer.headSequence();
     long readFrom = Math.max(startSequence, headSequence);
     int count = (int) Math.min(tailSequence - readFrom + 1, batchSize);
-
-    if (count <= 0) {
-      return List.of();
-    }
-
-    try {
-      var resultSet =
-          ringbuffer.readManyAsync(readFrom, 0, count, null).toCompletableFuture().join();
-      List<RawJournalEntry> entries = new ArrayList<>();
-      for (int i = 0; i < resultSet.readCount(); i++) {
-        String json = resultSet.get(i);
-        entries.add(deserialize(json, key, String.valueOf(readFrom + i)));
-      }
-      return entries;
-    } catch (Exception _) {
-      return List.of();
-    }
+    return readRange(ringbuffer, key, readFrom, count);
   }
 
   @Override
@@ -95,23 +82,32 @@ public class HazelcastJournalSpi extends AbstractJournalSpi {
     long headSequence = ringbuffer.headSequence();
     long startSequence = Math.max(headSequence, tailSequence - count + 1);
     int readCount = (int) (tailSequence - startSequence + 1);
+    return readRange(ringbuffer, key, startSequence, readCount);
+  }
 
-    if (readCount <= 0) {
-      return List.of();
-    }
-
+  /**
+   * Reads {@code count} entries from {@code from} on, in as many ringbuffer reads as that takes. If
+   * one fails, returns the entries read before it; the next read carries on from there.
+   */
+  private List<RawJournalEntry> readRange(
+      Ringbuffer<String> ringbuffer, String key, long from, int count) {
+    List<RawJournalEntry> entries = new ArrayList<>();
     try {
-      var resultSet =
-          ringbuffer.readManyAsync(startSequence, 0, readCount, null).toCompletableFuture().join();
-      List<RawJournalEntry> entries = new ArrayList<>();
-      for (int i = 0; i < resultSet.readCount(); i++) {
-        String json = resultSet.get(i);
-        entries.add(deserialize(json, key, String.valueOf(startSequence + i)));
+      while (entries.size() < count) {
+        long start = from + entries.size();
+        int size = Math.min(count - entries.size(), MAX_RINGBUFFER_READ);
+        var resultSet = ringbuffer.readManyAsync(start, 0, size, null).toCompletableFuture().join();
+        if (resultSet.readCount() == 0) {
+          break;
+        }
+        for (int i = 0; i < resultSet.readCount(); i++) {
+          entries.add(deserialize(resultSet.get(i), key, String.valueOf(start + i)));
+        }
       }
-      return entries;
     } catch (Exception _) {
-      return List.of();
+      // Keep what was read before the failure.
     }
+    return entries;
   }
 
   @Override

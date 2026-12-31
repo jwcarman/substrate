@@ -20,6 +20,7 @@ import static org.assertj.core.api.Assertions.assertThatNoException;
 
 import java.nio.charset.StandardCharsets;
 import java.time.Duration;
+import java.util.ArrayList;
 import java.util.List;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -256,5 +257,37 @@ class DynamoDbJournalSpiIT extends AbstractDynamoDbIT {
 
     List<RawJournalEntry> entries = journal.readAfter(key, id1);
     assertThat(entries).isEmpty();
+  }
+
+  @Test
+  void readLastOfAnEmptyJournalReturnsNothingWhenAskedForEverything() {
+    assertThat(journal.readLast(journal.journalKey("empty"), Integer.MAX_VALUE)).isEmpty();
+  }
+
+  @Test
+  void readLastReturnsEveryEntryWhenAskedForEverything() {
+    String key = journal.journalKey("everything");
+    String id1 = journal.append(key, "first".getBytes(StandardCharsets.UTF_8), Duration.ofHours(1));
+    String id2 =
+        journal.append(key, "second".getBytes(StandardCharsets.UTF_8), Duration.ofHours(1));
+    journal.complete(key, Duration.ofHours(1));
+
+    assertThat(journal.readLast(key, Integer.MAX_VALUE))
+        .extracting(RawJournalEntry::id)
+        .containsExactly(id1, id2);
+  }
+
+  @Test
+  void readLastReadsPastTheOneMegabyteQueryPage() {
+    String key = journal.journalKey("large");
+    byte[] data = new byte[300 * 1024];
+    List<String> ids = new ArrayList<>();
+    for (int i = 0; i < 8; i++) {
+      ids.add(journal.append(key, data, Duration.ofHours(1)));
+    }
+
+    assertThat(journal.readLast(key, 7))
+        .extracting(RawJournalEntry::id)
+        .containsExactlyElementsOf(ids.subList(1, 8));
   }
 }

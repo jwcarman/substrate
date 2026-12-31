@@ -254,4 +254,22 @@ class CassandraJournalSpiIT {
     // createSchema was already called in setUp; calling again should not throw
     assertThatNoException().isThrownBy(() -> journal.createSchema());
   }
+
+  @Test
+  void readLastOfAnEmptyJournalReturnsNothingWhenAskedForEverything() {
+    assertThat(journal.readLast(journal.journalKey("empty"), Integer.MAX_VALUE)).isEmpty();
+  }
+
+  @Test
+  void readLastReturnsEveryEntryWhenAskedForEverything() {
+    String key = journal.journalKey("everything");
+    String id1 = journal.append(key, "first".getBytes(StandardCharsets.UTF_8), Duration.ofHours(1));
+    String id2 =
+        journal.append(key, "second".getBytes(StandardCharsets.UTF_8), Duration.ofHours(1));
+    journal.complete(key, Duration.ofHours(1));
+
+    assertThat(journal.readLast(key, Integer.MAX_VALUE))
+        .extracting(RawJournalEntry::id)
+        .containsExactly(id1, id2);
+  }
 }
