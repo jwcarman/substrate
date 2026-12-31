@@ -4107,8 +4107,8 @@ files:
       coveringTestClasses: [org.jwcarman.substrate.core.atom.DefaultAtomTest, org.jwcarman.substrate.core.journal.ConsumerEscapeHatchTest,
         org.jwcarman.substrate.core.journal.DefaultJournalTest, org.jwcarman.substrate.core.journal.JournalFactoryTest,
         org.jwcarman.substrate.core.journal.JournalStrictConnectEndToEndTest, org.jwcarman.substrate.core.journal.JournalSubscriptionTest,
-        org.jwcarman.substrate.core.mailbox.DefaultMailboxTest, org.jwcarman.substrate.core.subscription.FeederSupportTest,
-        org.jwcarman.substrate.core.transform.PayloadTransformerRoundTripTest]
+        org.jwcarman.substrate.core.mailbox.DefaultMailboxFactoryTest, org.jwcarman.substrate.core.mailbox.DefaultMailboxTest,
+        org.jwcarman.substrate.core.subscription.FeederSupportTest, org.jwcarman.substrate.core.transform.PayloadTransformerRoundTripTest]
     - line: 160
       method: waitForNudge
       methodDesc: (Ljava/util/concurrent/Semaphore;)V
@@ -4118,8 +4118,8 @@ files:
       coveringTestClasses: [org.jwcarman.substrate.core.atom.DefaultAtomTest, org.jwcarman.substrate.core.journal.ConsumerEscapeHatchTest,
         org.jwcarman.substrate.core.journal.DefaultJournalTest, org.jwcarman.substrate.core.journal.JournalFactoryTest,
         org.jwcarman.substrate.core.journal.JournalStrictConnectEndToEndTest, org.jwcarman.substrate.core.journal.JournalSubscriptionTest,
-        org.jwcarman.substrate.core.mailbox.DefaultMailboxTest, org.jwcarman.substrate.core.subscription.FeederSupportTest,
-        org.jwcarman.substrate.core.transform.PayloadTransformerRoundTripTest]
+        org.jwcarman.substrate.core.mailbox.DefaultMailboxFactoryTest, org.jwcarman.substrate.core.mailbox.DefaultMailboxTest,
+        org.jwcarman.substrate.core.subscription.FeederSupportTest, org.jwcarman.substrate.core.transform.PayloadTransformerRoundTripTest]
 - name: InMemoryAtomSpi.java
   classes:
   - name: org.jwcarman.substrate.core.memory.atom.InMemoryAtomSpi
