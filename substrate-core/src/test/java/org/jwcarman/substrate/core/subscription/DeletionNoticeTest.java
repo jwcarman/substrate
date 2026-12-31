@@ -23,6 +23,7 @@ import java.time.Duration;
 import java.util.List;
 import java.util.Optional;
 import java.util.concurrent.atomic.AtomicBoolean;
+import java.util.function.Supplier;
 import org.junit.jupiter.api.DisplayNameGeneration;
 import org.junit.jupiter.api.DisplayNameGenerator.ReplaceUnderscores;
 import org.junit.jupiter.api.Test;
@@ -154,12 +155,12 @@ class DeletionNoticeTest {
         new InMemoryJournalSpi() {
           @Override
           public List<RawJournalEntry> readAfter(JournalRef journal, String afterId) {
-            try {
-              return super.readAfter(journal, afterId);
-            } catch (JournalExpiredException e) {
-              foundNothing.set(true);
-              throw e;
-            }
+            return noting(() -> super.readAfter(journal, afterId));
+          }
+
+          @Override
+          public boolean isComplete(JournalRef journal) {
+            return noting(() -> super.isComplete(journal));
           }
 
           @Override
@@ -182,6 +183,16 @@ class DeletionNoticeTest {
     journal.delete();
 
     assertDeleted(subscription);
+  }
+
+  /** Any operation of the reader can be the one that finds the journal gone. */
+  private <T> T noting(Supplier<T> operation) {
+    try {
+      return operation.get();
+    } catch (JournalExpiredException e) {
+      foundNothing.set(true);
+      throw e;
+    }
   }
 
   /** Returns a little after the read, by when the feeder has acted on it. */
