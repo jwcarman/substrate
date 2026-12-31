@@ -5,18 +5,30 @@ cleans up, how it fails and how it shuts down — so you can size and watch it.
 
 ## What each subscription costs
 
-Every open subscription, blocking or callback, has:
+Subscriptions read when a notification arrives and, regardless, **once every poll interval**, one
+second by default. What that costs depends on the primitive:
 
-- one virtual thread (a *feeder*) that reads the primitive from the backend;
-- for callback subscriptions, a second virtual thread that calls your `Subscriber`;
-- a registration with the node's notifier.
+| | Backend reads when idle | Virtual threads |
+|---|---|---|
+| Atom, Mailbox | one per interval **for each subscription** | one for each subscription |
+| Journal | two small ones per interval **for each journal on each node** | one for each subscription, and one for each journal |
 
-The feeder reads when a notification arrives and, regardless, **once every poll interval**, one
-second by default. Load on the backend therefore grows with the number of open subscriptions across
-the cluster, even when nothing is being written. By default, a thousand idle subscriptions are
-roughly a thousand small reads per second; a Journal read can take two commands, one for new
-entries and one to see whether the journal is complete. Size the backend — and, for PostgreSQL, the
-connection pool — for your peak number of concurrent subscriptions, or raise the interval.
+A callback subscription has one more virtual thread, which calls your `Subscriber`.
+
+A thousand idle subscribers to one journal on a node therefore cost about two reads per second, and
+a thousand idle subscribers to atoms about a thousand. A thousand journals with one subscriber each
+cost about two thousand. Size the backend — and, for PostgreSQL, the connection pool — for your peak,
+or raise the interval.
+
+### How journal subscriptions share reads
+
+One *reader* for each journal on a node reads what is new, and keeps the entries of the last five
+seconds, up to about 1 MB, for its subscribers. A subscriber that is further behind than that reads
+the backend itself until it has caught up, so a slow one holds up nobody else. Because of those few
+seconds, a subscriber can still receive an entry shortly after the entry's TTL has run out.
+
+Opening a subscription costs one or two reads of its own, and the first subscription to a journal
+one more.
 
 Close subscriptions you no longer need. `BlockingSubscription` is `AutoCloseable`, so
 try-with-resources does it for you; a callback `Subscription` needs an explicit `cancel()`.
@@ -46,7 +58,7 @@ delay for everything else:
 
 Each Journal subscription buffers up to `substrate.journal.subscription.queue-capacity` entries
 (1,024 by default) between the backend and the consumer. A consumer that falls behind fills its
-buffer, and its feeder pauses until there is room. Nothing is dropped, and other subscriptions are
+buffer, and gets no more entries until there is room. Nothing is dropped, and other subscriptions are
 unaffected. Memory per subscription is bounded by the capacity times your entry size.
 
 ## TTL ceilings
@@ -115,18 +127,23 @@ Sweep failures are logged as warnings and retried on the next tick.
   notifies other nodes after storing, so a failed notification can make a write throw after the
   data was saved: a retried `append` then stores the entry twice, and a retried `deliver` throws
   `MailboxFullException`.
-- **Subscriptions** end with `Errored` (or `onError`) carrying the cause, and are then finished.
-  The NATS and Hazelcast journals are the exception: their reads treat a client error
-  as no new entries, so their subscriptions keep returning `Timeout` through an outage.
-  To keep watching, open a new subscription once the backend is back. For a Journal, resume with
-  `subscribeAfter` and the last ID you processed, and nothing is missed that the backend still
-  holds.
+- **Journal subscriptions** carry on through a short outage. Reads are tried again after 1, 2 and 4
+  seconds, and then every 5, while `next` returns `Timeout`. If they still fail 30 seconds after
+  the first failure
+  ([`substrate.subscription.error-after`](../reference/configuration.md#when-reads-fail)), the
+  subscription ends with `Errored` (or `onError`) carrying the cause. Because reads are only tried
+  every few seconds, this can come up to five seconds later. To keep watching, resume with
+  `subscribeAfter` and the last ID you processed; nothing is missed that the backend still holds.
+- **Atom and Mailbox subscriptions** end with `Errored` at the first read that fails. Open a new
+  one once the backend is back.
 - **Notifiers** reconnect where their client does. Notifications missed meanwhile don't lose
   changes: subscriptions still re-read every
   [poll interval](#choosing-a-poll-interval).
 
-Feeder failures are logged at `WARN` by `org.jwcarman.substrate.core.subscription.FeederSupport`,
-with the primitive key, before the subscription ends.
+The first failure of an outage is logged at `WARN` with the key; the retries are not.
+
+Give your backend client a timeout. A read that never returns is not a failure, and holds up every
+subscription that waits for it.
 
 ## Errors in your callbacks
 
@@ -144,7 +161,7 @@ proceeds anyway and the stragglers are logged.
 A callback that is running when its subscription is cancelled is not interrupted. It finishes, and
 `onCancelled` follows. If it blocks for long, give it a timeout of its own.
 
-A step already in progress — a backend call a feeder is making — is allowed to finish rather than
+A step already in progress — a backend call that a subscription is waiting for — is allowed to finish rather than
 being interrupted, so database connections aren't torn down mid-query.
 
 ## Logging and monitoring
@@ -154,7 +171,9 @@ Substrate publishes no metrics of its own. What it logs:
 | Logger | Level | When |
 |---|---|---|
 | `…core.autoconfigure.SubstrateAutoConfiguration` | `WARN` | A primitive fell back to the in-memory backend. In a cluster, treat this as a misconfiguration. |
-| `…core.subscription.FeederSupport` | `WARN` | A subscription ended with an error. |
+| `…core.subscription.FeederSupport` | `WARN` | An Atom or Mailbox subscription ended with an error. |
+| `…core.journal.JournalReader` | `WARN` / `ERROR` | Reads of a journal started to fail / its reader ended unexpectedly. |
+| `…core.journal.JournalFollower` | `WARN` | Reads for one Journal subscription started to fail, or it ended with an error. |
 | `…core.subscription.CallbackPumpSubscription` | `WARN` | Your callback threw. |
 | `…core.notifier.DefaultNotifier` | `WARN` | A notification could not be decoded or a handler failed. |
 | `…core.sweep.Sweeper` | `WARN` / `DEBUG` | A sweep failed / how many records a sweep deleted. |

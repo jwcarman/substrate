@@ -130,9 +130,13 @@ Two consequences of sweeping:
 
 - **Notifications reach every node listening on the channel.** If the listening connection drops, the notifier reconnects; notifications sent while it
   was down are lost, and subscriptions catch up on their next regular read.
-- **Every subscription polls the database.** Each active subscription reads its row once every
-  [poll interval](../reference/configuration.md#how-often-subscriptions-read), one second by default. Many thousands of concurrent subscriptions mean many thousands of small queries per
-  second; see [Operating in Production](../guides/operating.md).
+- **Subscriptions poll the database.** Every
+  [poll interval](../reference/configuration.md#how-often-subscriptions-read), one second by default,
+  each Atom and Mailbox subscription reads its row, and each journal with subscribers is read once
+  on every node; see
+  [What each subscription costs](../guides/operating.md#what-each-subscription-costs).
+- **A journal is read 1,000 entries at a time** by subscribers that are behind, so a long one doesn't
+  have to fit in memory at once.
 
 ## Local development
 

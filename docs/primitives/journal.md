@@ -102,8 +102,7 @@ Subscription sub = events.subscribeAfterWith(lastEventId, cfg -> cfg
 ### Resuming after a disconnect
 
 Save the ID of the last entry you processed. To resume, pass it to `subscribeAfter`; you receive
-the entries after it, then live ones. On a completed Redis journal, see the
-[completion limit](#completing) below.
+the entries after it, then live ones.
 
 ```java
 // The client reconnects with the ID of the last event it received.
@@ -113,7 +112,8 @@ var sub = (lastEventId == null) ? events.subscribeLast(50) : events.subscribeAft
 `subscribeAfter` can only replay what the backend still holds. Entries whose TTL has run out,
 or that the backend trimmed to stay under its length limit, are gone, and the subscription does
 not tell you that something was skipped. Size entry TTLs and length limits for the longest
-reconnect you need to survive. Pass only IDs that this journal returned.
+reconnect you need to survive. Pass only IDs that this journal returned: `subscribeAfter` throws
+`IllegalArgumentException` for one that isn't in the backend's format.
 
 ### Backpressure
 
@@ -121,7 +121,13 @@ Each subscription keeps a bounded queue of entries read from the backend but not
 `next` (`substrate.journal.subscription.queue-capacity`, 1024 by default). When a consumer falls
 behind and its queue fills, that subscription stops reading from the backend until the consumer
 catches up. Nothing is dropped, and other subscriptions are unaffected. A consumer that stops
-calling `next` altogether holds its feeder thread until the subscription is cancelled or closed.
+calling `next` altogether holds its thread until the subscription is cancelled or closed.
+
+### Many subscribers
+
+Subscribers to the same journal on one node share its reads, so an announcement channel with
+thousands of listeners costs the backend no more than one with a single listener. See
+[What each subscription costs](../guides/operating.md#what-each-subscription-costs).
 
 ## Completing
 
@@ -136,13 +142,6 @@ TTL* you pass, then the journal expires. `Duration.ZERO` means retain with no TT
 Subscribers see completion after they have read what remains: each one receives the remaining
 entries, then `Completed`. A subscription opened on an already completed journal does the same —
 `subscribeLast(20)` on a finished journal delivers up to 20 entries and then `Completed`.
-
-!!! warning "Redis: at most about 200 entries after completion"
-    Redis reads a journal 100 entries at a time, and a subscription on a completed journal reads
-    one more batch before it ends with `Completed`. A subscriber more than about 200 entries
-    behind when the journal completes — or resuming with `subscribeAfter` that far back —
-    receives those entries and `Completed`, and never the rest. On Redis, keep subscribers close
-    to the head, or don't complete a journal until its consumers have caught up.
 
 Completing is the clean way to end a stream. Consumers can tell "the producer finished"
 (`Completed`) from "the journal timed out" (`Expired`) and "someone removed it" (`Deleted`).

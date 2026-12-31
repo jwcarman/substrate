@@ -59,6 +59,19 @@ occur between minor versions. The 1.0.0 release will mark API stability.
   3. Entries already in RabbitMQ Streams are not moved. The module no longer
      brings `com.rabbitmq:stream-client`.
 
+- A journal subscription no longer ends with `Errored` at the first read that
+  fails. Reads are tried again, and it ends once they have failed for 30
+  seconds. Set `substrate.subscription.error-after=0s` for the old behaviour.
+- `subscribeAfter` throws `IllegalArgumentException` at once for an ID that
+  isn't in the backend's format. The subscription used to end with `Errored`,
+  or with whatever the backend made of the ID.
+- Reads of a journal on NATS and Hazelcast throw when they fail. They used to
+  return nothing, so an outage looked like a quiet journal, and on NATS a slow
+  answer could end a completed journal early.
+- In `substrate-core`, `JournalContext` takes `JournalReaders`, and
+  `SubstrateProperties` has a fourth component. This only concerns code that
+  builds them itself.
+
 ### Added
 
 - `substrate.atom.subscription.poll-interval`,
@@ -68,6 +81,11 @@ occur between minor versions. The 1.0.0 release will mark API stability.
   The default is still one second. A longer interval means fewer idle reads;
   `Expired`, and changes whose notification was lost or never sent, can then
   take that long to arrive.
+- `substrate.subscription.error-after` sets how long a journal's reads may keep
+  failing before its subscriptions end with `Errored`: 30 seconds by default.
+- `JournalSpi.idOrder()`, for journal backends to tell the order of their entry
+  IDs. All of Substrate's do. It is optional, but with it more subscribers can
+  share what was read.
 - Every module publishes a CycloneDX SBOM (`-cyclonedx.json`) to Maven Central
   beside its jar, signed like the jar.
 - Every push to `main` publishes the current `-SNAPSHOT` version to Maven
@@ -81,6 +99,13 @@ occur between minor versions. The 1.0.0 release will mark API stability.
 
 ### Changed
 
+- The subscriptions to a journal on one node share their reads. An idle journal
+  is read once every poll interval, however many subscriptions it has; before,
+  each subscription read it. A new entry is read once and handed to all of them.
+  A subscriber may now receive an entry up to about five seconds after its TTL
+  has run out.
+- `substrate-postgresql` reads a journal 1,000 entries at a time for a subscriber
+  that is behind, instead of all at once.
 - `substrate-bom` inherits from `substrate-parent` and is flattened on the way
   out, as the BOMs of the other `org.jwcarman` libraries are. The published BOM
   still has no parent and manages only substrate's own modules.
@@ -128,6 +153,9 @@ occur between minor versions. The 1.0.0 release will mark API stability.
   to more than 1 MB.
 - Deleting a journal on NATS now removes its completion marker too. A new journal
   with the same name started out completed.
+- Interrupting the thread that waits in `next` left the subscription's feeder
+  running, and `cancel()` didn't stop it any more. It now ends with the
+  subscription.
 - Memory leak: every atom, journal or mailbox key that was ever subscribed to
   stayed in memory after its last subscription ended, until the application
   restarted. An application that uses a new key per request, as most do with

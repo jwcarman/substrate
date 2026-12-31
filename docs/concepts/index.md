@@ -213,12 +213,8 @@ names all seven needs no `default`, and the compiler reports a missing one.
 `isTerminal()` on a result tells you whether it ended the subscription. After a terminal result,
 `isActive()` is `false` and every further `next` returns the same result.
 
-!!! warning "Don't rely on interrupting `next`"
-    If the thread blocked in `next` is interrupted, `next` returns with the interrupt flag
-    restored, but as of 0.12.0 the subscription's feeder keeps running, and a later `close()` or
-    `cancel()` does not stop it. Cancel a subscription with `cancel()` or `close()` instead of
-    interrupting the thread that reads it; where a framework interrupts that thread (for
-    example, on a client disconnect), cancel from the disconnect callback first.
+If the thread blocked in `next` is interrupted, the subscription is cancelled: `next` returns with
+the interrupt flag restored, and `isActive()` is `false`.
 
 What a subscription delivers differs by primitive:
 
@@ -286,15 +282,16 @@ subject and so on. A node with a subscription on that primitive wakes and reads 
 from the backend.
 
 Notifications are a wake-up call, not the data, and Substrate does not depend on them arriving.
-Each active subscription also re-reads its primitive every
+What subscriptions watch is also read again every
 [poll interval](../reference/configuration.md#how-often-subscriptions-read), one second by default.
 A lost notification delays a change by up to that long; it never loses one.
 
 Two consequences:
 
-- **Every active subscription reads from the backend every poll interval**, as well as on each
-  notification. Plan backend capacity for the number of concurrent subscriptions, not just the
-  write rate. See [Operating in Production](../guides/operating.md).
+- **Open subscriptions read from the backend every poll interval**, as well as on each
+  notification. For journals, that is once for each journal on each node, however many
+  subscriptions it has; for atoms and mailboxes, once for each subscription. Plan backend capacity
+  for that, not just for the write rate. See [Operating in Production](../guides/operating.md).
 - **The notifier can be a different technology from the storage.** A backend without a notifier
   of its own — MongoDB, DynamoDB, Cassandra, etcd — can be paired with one that has one, such as
   `substrate-sns` or `substrate-rabbitmq`. Without any notifier module, the in-memory notifier
@@ -303,10 +300,11 @@ Two consequences:
 
 ## Threads and shutdown
 
-Each subscription runs a *feeder* on its own virtual thread, which reads the backend and hands
-results to the subscription. A callback subscription adds a second virtual thread that calls
-your `Subscriber`. Both end when the subscription is cancelled, closed, or ends with a terminal
-result (but see the warning on interrupting `next`, above).
+Each subscription has a virtual thread of its own that brings it results. For an atom or a mailbox,
+it reads the backend. For a journal, it takes entries from a *reader* that all of a node's
+subscriptions to that journal share, on one more virtual thread. A callback subscription adds a
+thread that calls your `Subscriber`. A subscription's threads end when it is cancelled, closed, or
+ends with a terminal result; a reader ends with its last subscription.
 
 When the Spring context shuts down, Substrate cancels every open subscription before the web
 server's graceful shutdown starts. Blocked `next` calls return `Cancelled`, callbacks receive
