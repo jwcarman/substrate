@@ -20,7 +20,7 @@ import org.jwcarman.codec.CodecFactory;
 import org.jwcarman.specular.TypeRef;
 import org.jwcarman.substrate.core.lifecycle.ShutdownCoordinator;
 import org.jwcarman.substrate.core.notifier.Notifier;
-import org.jwcarman.substrate.core.subscription.FeederSupport;
+import org.jwcarman.substrate.core.subscription.ReaderTimings;
 import org.jwcarman.substrate.core.transform.PayloadTransformer;
 import org.jwcarman.substrate.core.ttl.TtlBounds;
 import org.jwcarman.substrate.journal.Journal;
@@ -34,7 +34,7 @@ public class DefaultJournalFactory implements JournalFactory {
 
   /**
    * Creates a factory that hands out journal handles over the given backend, whose subscriptions
-   * poll at {@link FeederSupport#DEFAULT_POLL_INTERVAL}.
+   * poll at {@link ReaderTimings#DEFAULT_POLL_INTERVAL}.
    *
    * @param journalSpi the backend implementation
    * @param codecFactory supplies per-type codecs
@@ -56,8 +56,8 @@ public class DefaultJournalFactory implements JournalFactory {
         transformer,
         notifier,
         limits,
-        FeederSupport.DEFAULT_POLL_INTERVAL,
-        JournalReaders.DEFAULT_ERROR_AFTER,
+        ReaderTimings.DEFAULT_POLL_INTERVAL,
+        ReaderTimings.DEFAULT_ERROR_AFTER,
         shutdownCoordinator);
   }
 

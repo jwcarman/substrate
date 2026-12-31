@@ -17,12 +17,11 @@ package org.jwcarman.substrate.core.journal;
 
 import java.time.Duration;
 import java.util.Optional;
-import java.util.concurrent.ConcurrentHashMap;
-import java.util.concurrent.ConcurrentMap;
-import java.util.concurrent.atomic.AtomicReference;
 import org.jwcarman.substrate.core.journal.JournalReader.Member;
 import org.jwcarman.substrate.core.notifier.Notifier;
 import org.jwcarman.substrate.core.subscription.Handoff;
+import org.jwcarman.substrate.core.subscription.ReaderTimings;
+import org.jwcarman.substrate.core.subscription.SharedReaders;
 
 /**
  * The readers of the journals that have subscribers on this node: one for each journal, however
@@ -30,12 +29,7 @@ import org.jwcarman.substrate.core.subscription.Handoff;
  */
 public final class JournalReaders {
 
-  /** How long a backend's reads may keep failing before subscribers are told, by default. */
-  public static final Duration DEFAULT_ERROR_AFTER = Duration.ofSeconds(30);
-
-  private final ConcurrentMap<String, JournalReader> readers = new ConcurrentHashMap<>();
-  private final JournalSpi spi;
-  private final Notifier notifier;
+  private final SharedReaders<Member, JournalReader> readers;
   private final ReaderTimings timings;
 
   /**
@@ -53,9 +47,10 @@ public final class JournalReaders {
   }
 
   JournalReaders(JournalSpi spi, Notifier notifier, ReaderTimings timings) {
-    this.spi = spi;
-    this.notifier = notifier;
     this.timings = timings;
+    this.readers =
+        new SharedReaders<>(
+            (key, registry) -> new JournalReader(key, spi, notifier, timings, registry));
   }
 
   ReaderTimings timings() {
@@ -64,30 +59,12 @@ public final class JournalReaders {
 
   /** Joins the reader of the key, starting one if there is none. */
   Member join(String key, Handoff<?> handoff) {
-    AtomicReference<Member> joined = new AtomicReference<>();
-    readers.compute(
-        key,
-        (_, current) -> {
-          if (current != null && current.tryAdd(handoff, joined)) {
-            return current;
-          }
-          JournalReader created = new JournalReader(key, spi, notifier, timings, this);
-          created.tryAdd(handoff, joined);
-          return created;
-        });
-    Member member = joined.get();
-    // Outside compute: starting subscribes to the notifier, which may take a while.
-    member.reader().start();
-    return member;
+    return readers.join(key, reader -> reader.newMember(handoff));
   }
 
   /** The ID of the newest entry held for the key, if there is one. */
   Optional<String> newest(String key) {
-    return Optional.ofNullable(readers.get(key)).flatMap(JournalReader::newest);
-  }
-
-  void remove(String key, JournalReader reader) {
-    readers.remove(key, reader);
+    return readers.find(key).flatMap(JournalReader::newest);
   }
 
   /** How many journals have a reader. */

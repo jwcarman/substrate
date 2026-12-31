@@ -17,8 +17,7 @@ package org.jwcarman.substrate.core.autoconfigure;
 
 import java.time.Duration;
 import org.jwcarman.substrate.core.journal.JournalLimits;
-import org.jwcarman.substrate.core.journal.JournalReaders;
-import org.jwcarman.substrate.core.subscription.FeederSupport;
+import org.jwcarman.substrate.core.subscription.ReaderTimings;
 import org.springframework.boot.context.properties.ConfigurationProperties;
 
 @ConfigurationProperties(prefix = "substrate")
@@ -43,7 +42,7 @@ public record SubstrateProperties(
    */
   public record FailureProperties(Duration errorAfter) {
     public FailureProperties {
-      if (errorAfter == null) errorAfter = JournalReaders.DEFAULT_ERROR_AFTER;
+      if (errorAfter == null) errorAfter = ReaderTimings.DEFAULT_ERROR_AFTER;
       if (errorAfter.isNegative()) {
         throw new IllegalArgumentException("errorAfter must not be negative: " + errorAfter);
       }
@@ -82,15 +81,15 @@ public record SubstrateProperties(
       if (queueCapacity <= 0) {
         throw new IllegalArgumentException("queueCapacity must be positive: " + queueCapacity);
       }
-      if (pollInterval == null) pollInterval = FeederSupport.DEFAULT_POLL_INTERVAL;
-      FeederSupport.requirePositive(pollInterval);
+      if (pollInterval == null) pollInterval = ReaderTimings.DEFAULT_POLL_INTERVAL;
+      ReaderTimings.requirePositive(pollInterval);
     }
   }
 
   public record PollingProperties(Duration pollInterval) {
     public PollingProperties {
-      if (pollInterval == null) pollInterval = FeederSupport.DEFAULT_POLL_INTERVAL;
-      FeederSupport.requirePositive(pollInterval);
+      if (pollInterval == null) pollInterval = ReaderTimings.DEFAULT_POLL_INTERVAL;
+      ReaderTimings.requirePositive(pollInterval);
     }
   }
 

@@ -18,7 +18,7 @@ package org.jwcarman.substrate.core.mailbox;
 import java.time.Duration;
 import org.jwcarman.substrate.core.lifecycle.ShutdownCoordinator;
 import org.jwcarman.substrate.core.notifier.Notifier;
-import org.jwcarman.substrate.core.subscription.FeederSupport;
+import org.jwcarman.substrate.core.subscription.ReaderTimings;
 import org.jwcarman.substrate.core.transform.PayloadTransformer;
 
 /**
@@ -42,11 +42,11 @@ public record MailboxContext(
     ShutdownCoordinator shutdownCoordinator) {
   /** Rejects a poll interval that is not positive. */
   public MailboxContext {
-    FeederSupport.requirePositive(pollInterval);
+    ReaderTimings.requirePositive(pollInterval);
   }
 
   /**
-   * Creates a context whose subscriptions poll at {@link FeederSupport#DEFAULT_POLL_INTERVAL}.
+   * Creates a context whose subscriptions poll at {@link ReaderTimings#DEFAULT_POLL_INTERVAL}.
    *
    * @param spi the mailbox SPI used for backend operations
    * @param transformer the payload transformer applied to bytes on write and read
@@ -59,6 +59,6 @@ public record MailboxContext(
       PayloadTransformer transformer,
       Notifier notifier,
       ShutdownCoordinator shutdownCoordinator) {
-    this(spi, transformer, notifier, FeederSupport.DEFAULT_POLL_INTERVAL, shutdownCoordinator);
+    this(spi, transformer, notifier, ReaderTimings.DEFAULT_POLL_INTERVAL, shutdownCoordinator);
   }
 }

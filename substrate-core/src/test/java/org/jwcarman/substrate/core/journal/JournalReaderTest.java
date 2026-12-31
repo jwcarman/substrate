@@ -19,9 +19,11 @@ import static java.nio.charset.StandardCharsets.UTF_8;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.awaitility.Awaitility.await;
 
+import java.lang.reflect.Proxy;
 import java.time.Duration;
 import java.util.List;
 import java.util.concurrent.CompletableFuture;
+import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.function.Consumer;
 import java.util.stream.IntStream;
@@ -38,6 +40,7 @@ import org.jwcarman.substrate.core.notifier.DefaultNotifier;
 import org.jwcarman.substrate.core.notifier.Notification;
 import org.jwcarman.substrate.core.notifier.Notifier;
 import org.jwcarman.substrate.core.notifier.NotifierSubscription;
+import org.jwcarman.substrate.core.subscription.ReaderTimings;
 import org.jwcarman.substrate.core.subscription.SingleSlotHandoff;
 import tools.jackson.databind.json.JsonMapper;
 
@@ -315,6 +318,34 @@ class JournalReaderTest {
     await()
         .atMost(SOON)
         .until(() -> normal.look() instanceof Look.Completed(boolean caughtUp) && caughtUp);
+  }
+
+  @Test
+  void a_second_joiner_waits_for_the_notifier_subscription() throws InterruptedException {
+    var reached = new CountDownLatch(1);
+    var released = new CountDownLatch(1);
+    var held =
+        (Notifier)
+            Proxy.newProxyInstance(
+                getClass().getClassLoader(),
+                new Class<?>[] {Notifier.class},
+                (_, method, arguments) -> {
+                  if (method.getName().equals("subscribeToJournal")) {
+                    reached.countDown();
+                    released.await();
+                  }
+                  return method.invoke(notifier, arguments);
+                });
+    var readers = new JournalReaders(spi, held, LONG, LONG);
+    var first = Thread.ofVirtual().start(() -> join(readers));
+    reached.await();
+    var second = Thread.ofVirtual().start(() -> join(readers));
+
+    assertThat(second.join(POLL.multipliedBy(3))).isFalse();
+    released.countDown();
+
+    assertThat(second.join(SOON)).isTrue();
+    assertThat(first.join(SOON)).isTrue();
   }
 
   @Test

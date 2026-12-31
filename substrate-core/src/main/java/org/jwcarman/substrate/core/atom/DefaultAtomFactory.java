@@ -23,7 +23,7 @@ import org.jwcarman.substrate.atom.Atom;
 import org.jwcarman.substrate.atom.AtomFactory;
 import org.jwcarman.substrate.core.lifecycle.ShutdownCoordinator;
 import org.jwcarman.substrate.core.notifier.Notifier;
-import org.jwcarman.substrate.core.subscription.FeederSupport;
+import org.jwcarman.substrate.core.subscription.ReaderTimings;
 import org.jwcarman.substrate.core.transform.PayloadTransformer;
 
 /** Default {@link AtomFactory}, creating and attaching {@link DefaultAtom} handles. */
@@ -34,7 +34,7 @@ public class DefaultAtomFactory implements AtomFactory {
 
   /**
    * Creates a factory that hands out atom handles over the given backend, whose subscriptions poll
-   * at {@link FeederSupport#DEFAULT_POLL_INTERVAL}.
+   * at {@link ReaderTimings#DEFAULT_POLL_INTERVAL}.
    *
    * @param atomSpi the backend implementation
    * @param codecFactory supplies per-type codecs
@@ -56,7 +56,7 @@ public class DefaultAtomFactory implements AtomFactory {
         transformer,
         notifier,
         maxTtl,
-        FeederSupport.DEFAULT_POLL_INTERVAL,
+        ReaderTimings.DEFAULT_POLL_INTERVAL,
         shutdownCoordinator);
   }
 
