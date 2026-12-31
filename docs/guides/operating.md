@@ -102,7 +102,8 @@ asks the backend to delete expired records in batches.
 |---|---|
 | PostgreSQL | Substrate's sweeper. Keep it enabled. |
 | In-memory | Substrate's sweeper. |
-| Redis, Hazelcast, NATS, MongoDB, Cassandra, etcd | The store, natively. The sweeper runs and finds nothing to do. |
+| Redis, Hazelcast, MongoDB, Cassandra, etcd | The store, natively. The sweeper runs and finds nothing to do. |
+| NATS | The store, natively, and for journals also Substrate's sweeper. Keep the journal's enabled: without it, entries that have no TTL of their own stay in ended journals. |
 | DynamoDB | DynamoDB's TTL feature, which you must [enable on the tables](../backends/dynamodb.md#enable-ttl-on-every-table). |
 
 Each tick, a sweeper deletes up to `batch-size` records, and keeps going while batches come back

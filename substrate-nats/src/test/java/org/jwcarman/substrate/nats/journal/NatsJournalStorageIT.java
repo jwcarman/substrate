@@ -19,8 +19,10 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatExceptionOfType;
 import static org.awaitility.Awaitility.await;
 
+import io.nats.client.Connection;
 import io.nats.client.JetStreamApiException;
 import io.nats.client.JetStreamManagement;
+import io.nats.client.Nats;
 import io.nats.client.api.StreamConfiguration;
 import io.nats.client.api.StreamInfoOptions;
 import io.nats.client.api.Subject;
@@ -39,6 +41,7 @@ import org.junit.jupiter.api.Test;
 import org.jwcarman.substrate.core.journal.JournalRef;
 import org.jwcarman.substrate.core.journal.RawJournalEntry;
 import org.jwcarman.substrate.nats.AbstractNatsIT;
+import org.jwcarman.substrate.nats.NatsTestContainer;
 
 /** What journals leave in NATS, and what becomes of them when NATS removes some of it. */
 @DisplayNameGeneration(ReplaceUnderscores.class)
@@ -260,6 +263,23 @@ class NatsJournalStorageIT extends AbstractNatsIT {
           .withMessageContaining(old)
           .withMessageContaining("substrate.nats.journal.stream-name");
       management.deleteStream(old);
+    }
+  }
+
+  @Test
+  void a_server_that_ignores_message_ttls_is_refused() throws Exception {
+    try (NatsTestContainer server = new NatsTestContainer("2.10.29")) {
+      server.start();
+      Connection old = Nats.connect(server.url());
+      try {
+        assertThatExceptionOfType(IllegalStateException.class)
+            .isThrownBy(
+                () -> new NatsJournalSpi(old, "storage:", "journals", 100_000, TIMEOUT, 100))
+            .withMessageContaining("NATS Server 2.11 or later")
+            .withMessageContaining("2.10.29");
+      } finally {
+        old.close();
+      }
     }
   }
 

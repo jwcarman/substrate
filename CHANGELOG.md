@@ -104,13 +104,36 @@ occur between minor versions. The 1.0.0 release will mark API stability.
      journal that loses one of its keys counts as expired.
   4. Remove `substrate.redis.journal.default-ttl`. It never had an effect through
      the Journal API. `RedisJournalSpi`'s constructor no longer takes it.
+- `substrate-nats` stores journals in a new way and keeps the whole journal
+  contract, as `substrate-redis` does. TTLs are now those that the application
+  gives, not one age for all journals. To upgrade:
+  1. Use NATS Server 2.11 or later. An application with journals doesn't start on
+     an older one.
+  2. Remove `substrate.nats.journal.max-age`. The application doesn't start while
+     it is set.
+  3. Let journals finish first. **Journals written by an earlier version can't be
+     read**, and instances of both versions must not run side by side: they don't
+     see each other's journals.
+  4. If you set `substrate.nats.journal.stream-name`, choose another name. The
+     application doesn't start with a stream of an earlier version.
+  5. Remove the old stream and bucket once no old instance runs:
+     `nats stream rm substrate-journal` and
+     `nats kv del substrate-journal-completed`.
+  6. In a cluster, give the new stream replicas:
+     `nats stream edit substrate-journals --replicas 3`. It starts with one.
+
+  `substrate.nats.journal.max-messages` now applies to each journal, not to all
+  together, so NATS may need more space. `substrate.nats.journal.fetch-timeout` is
+  2 seconds by default instead of 50 milliseconds. `NatsJournalSpi`'s constructor
+  no longer takes a maximum age. Threads that append to the same journal now wait
+  for each other, so together they are no faster than one.
 - A handle from `JournalFactory.connect` throws `JournalNotFoundException` until it
-  finds the journal, not only the first time. On NATS, Hazelcast, MongoDB,
-  DynamoDB and Cassandra a journal can't be found before its first entry, so
+  finds the journal, not only the first time. On Hazelcast, MongoDB, DynamoDB
+  and Cassandra a journal can't be found before its first entry, so
   append that one through the handle from `create`, and let consumers that wait
   for the journal use `subscribeLast`; `subscribe` would skip the entry.
-- On `substrate-postgresql`, `substrate-redis` and the in-memory backend, a journal's handles and
-  subscriptions belong to that journal, not to its name. When it has expired or
+- On `substrate-postgresql`, `substrate-redis`, `substrate-nats` and the in-memory
+  backend, a journal's handles and subscriptions belong to that journal, not to its name. When it has expired or
   been deleted and the name is used again, they throw `JournalExpiredException`
   or end; before, they went on with the new journal. Call `connect` again.
 - On the same backends, a journal that was deleted or has expired throws
@@ -232,8 +255,8 @@ occur between minor versions. The 1.0.0 release will mark API stability.
   written, it also no longer waits up to a second between batches.
 - `subscribeLast` on DynamoDB left out older entries when the ones asked for came
   to more than 1 MB.
-- Deleting a journal on NATS now removes its completion marker too. A new journal
-  with the same name started out completed.
+- A journal on NATS with more than about 1,000 entries couldn't be read from its
+  start.
 - Interrupting the thread that waits in `next` left the subscription's feeder
   running, and `cancel()` didn't stop it any more. It now ends with the
   subscription.

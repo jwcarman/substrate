@@ -22,19 +22,22 @@ core NATS subject. It suits applications that already run NATS with JetStream.
     ```
 
 - **JetStream enabled on the server** (`nats-server -js`), with permission to create key-value
-  buckets and a stream.
+  buckets, and to create, update and purge a stream.
+- **NATS Server 2.11 or later,** for journals. Older servers ignore the TTL of a message, so an
+  application with journals doesn't start on them.
 
 ## How it stores each primitive
 
 | Primitive | Storage |
 |---|---|
 | Atom | Keys in the key-value bucket `substrate-atoms`. Compare-and-set uses the key's revision. |
-| Journal | One JetStream stream, `substrate-journal`, shared by every journal; each journal is a subject under `substrate.journal.`. Completion is recorded in the bucket `substrate-journal-completed`. |
+| Journal | One JetStream stream, `substrate-journals`, shared by every journal; each journal is a subject under `substrate.journals.substrate-journals.`, where the second part is the stream's name. The last message on it tells whether the journal lives and is completed. |
 | Mailbox | Keys in the key-value bucket `substrate-mailbox`. |
 | Notifier | The core NATS subject `substrate.notifications`. |
 
-The buckets and the stream are created at startup if they don't exist. In journal subjects,
-colons become dots. In key-value keys, both colons and dots become dashes, so atom or mailbox
+The buckets and the stream are created at startup if they don't exist. In journal subjects, every
+character but ASCII letters, digits, `-` and `_` is written as `%` and its hexadecimal code, so each
+name has a subject of its own. In key-value keys, both colons and dots become dashes, so atom or mailbox
 names that differ only by `:`, `.` or `-` share a key.
 
 ## TTLs are per bucket, not per call
@@ -49,12 +52,26 @@ names that differ only by `:`, `.` or `-` share a key.
     time; changing the property later does not change an existing bucket — update or recreate the
     bucket with the NATS CLI.
 
-The Journal is limited the same way: retention is set for the whole stream, by
-`substrate.nats.journal.max-age` (24 hours) and `substrate.nats.journal.max-messages` (100,000
-messages across all journals together). Per-entry and retention TTLs are ignored, and the rest of
-the Journal lifecycle is partly enforced; see
-[How backends differ](../primitives/journal.md#how-backends-differ). Deleting a journal purges its
-entries and removes its completion record, so its name can be used again.
+Journals are different: each keeps the inactivity, entry and retention TTLs that it is given, and
+the rest of the [Journal lifecycle](../primitives/journal.md#lifecycle-at-a-glance). NATS removes
+messages whose TTL has run out, and Substrate's sweeper removes what is left of ended journals.
+
+## Replicas and limits of the journal stream
+
+Substrate creates the stream with one replica, in file storage. In a cluster, give it more:
+
+```bash
+nats stream edit substrate-journals --replicas 3
+```
+
+Substrate keeps that, as it keeps everything that journals don't depend on. You can also create the
+stream yourself before the first start, with the subject `substrate.journals.substrate-journals.>`.
+
+At each start, Substrate sets what journals do depend on: the subject, the number of messages per
+subject from `substrate.nats.journal.max-messages`, no maximum age or number of messages for the
+whole stream, message TTLs, and no direct reads, which could come from a replica that is behind. It
+doesn't touch a maximum size in bytes. If you set one, NATS removes the oldest messages of all
+journals when it is reached, and a quiet journal can disappear.
 
 ## Configuration
 
@@ -65,11 +82,10 @@ entries and removes its completion record, so its name can be used again.
 | `substrate.nats.atom.bucket-name` | `substrate-atoms` | The key-value bucket for atoms. |
 | `substrate.nats.atom.default-ttl` | `5m` | The atom bucket's maximum age — the lifetime of every atom. |
 | `substrate.nats.journal.enabled` | `true` | Serve Journal from NATS. |
-| `substrate.nats.journal.prefix` | `substrate:journal:` | Key prefix for journals. |
-| `substrate.nats.journal.stream-name` | `substrate-journal` | The stream holding every journal. |
-| `substrate.nats.journal.max-age` | `24h` | The stream's maximum message age. |
-| `substrate.nats.journal.max-messages` | `100000` | The stream's maximum message count, for all journals together. |
-| `substrate.nats.journal.fetch-timeout` | `50ms` | How long a read waits for each message from a pull consumer. |
+| `substrate.nats.journal.prefix` | `substrate:journal:` | What the names of journals begin with. |
+| `substrate.nats.journal.stream-name` | `substrate-journals` | The stream holding every journal. It is part of the subjects, so applications with streams of their own don't meet. |
+| `substrate.nats.journal.max-messages` | `100000` | How many messages NATS keeps of each journal; the oldest go first. The creation and the completion of a journal take one each. |
+| `substrate.nats.journal.fetch-timeout` | `2s` | How long a message that NATS has may take to arrive before the read has failed. |
 | `substrate.nats.journal.tail-batch-size` | `100` | Messages requested per pull when reading. |
 | `substrate.nats.mailbox.enabled` | `true` | Serve Mailbox from NATS. |
 | `substrate.nats.mailbox.prefix` | `substrate:mailbox:` | Key prefix for mailboxes. |
@@ -80,10 +96,22 @@ entries and removes its completion record, so its name can be used again.
 
 ## Behaviour to know
 
-- **Journal reads create short-lived consumers.** A read first asks for the sequence of the
-  journal's last message. If there is something new, it creates a pull consumer filtered to the
-  journal's subject and removes it afterwards; `subscribeLast` reads every message of the
-  journal to find the last few. Prefer modest journal sizes.
+- **Appends to one journal take turns.** An append waits until NATS has confirmed the one before,
+  because entries are visible in the order of their IDs. Different journals don't wait for each other.
+  With several nodes appending to one journal at once, NATS refuses the slower ones, and they try
+  again.
+- **An entry can be stored although `append` throws.** That happens when NATS stored it but its
+  answer was lost. Appending it again stores it twice, with two IDs. If that matters, put an ID of
+  your own into the entry.
+- **Longer reads use a consumer.** A subscriber that keeps up reads the newest messages directly. One
+  that is more than 8 messages behind reads through a short-lived pull consumer, 1,000 messages at a
+  time.
+- **The servers of a cluster need clocks that agree.** TTLs go by the clock of the server that leads
+  the stream. When another takes over, they can be off by as much as the two clocks differ.
+- **Don't delete the stream to clean up.** Its sequences are the IDs of entries, and a new stream
+  begins again at 1. To remove everything, use `nats stream purge substrate-journals`.
+- **Trimming is silent.** A subscriber resuming with `subscribeAfter` from an entry that has been
+  removed by `max-messages` receives what remains, with no indication of the gap.
 - **Core NATS notifications are at-most-once.** A node that is disconnected misses them; its
   subscriptions catch up at the next [poll interval](../reference/configuration.md#how-often-subscriptions-read).
 
