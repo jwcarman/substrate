@@ -78,7 +78,7 @@ asks the backend to delete expired records in batches.
 |---|---|
 | PostgreSQL | Substrate's sweeper. Keep it enabled. |
 | In-memory | Substrate's sweeper. |
-| Redis, Hazelcast, NATS, MongoDB, Cassandra, etcd, RabbitMQ | The store, natively. The sweeper runs and finds nothing to do. |
+| Redis, Hazelcast, NATS, MongoDB, Cassandra, etcd | The store, natively. The sweeper runs and finds nothing to do. |
 | DynamoDB | DynamoDB's TTL feature, which you must [enable on the tables](../backends/dynamodb.md#enable-ttl-on-every-table). |
 
 Each tick, a sweeper deletes up to `batch-size` records, and keeps going while batches come back
@@ -116,7 +116,7 @@ Sweep failures are logged as warnings and retried on the next tick.
   data was saved: a retried `append` then stores the entry twice, and a retried `deliver` throws
   `MailboxFullException`.
 - **Subscriptions** end with `Errored` (or `onError`) carrying the cause, and are then finished.
-  The NATS, Hazelcast and RabbitMQ journals are the exception: their reads treat a client error
+  The NATS and Hazelcast journals are the exception: their reads treat a client error
   as no new entries, so their subscriptions keep returning `Timeout` through an outage.
   To keep watching, open a new subscription once the backend is back. For a Journal, resume with
   `subscribeAfter` and the last ID you processed, and nothing is missed that the backend still

@@ -15,13 +15,9 @@
  */
 package org.jwcarman.substrate.rabbitmq;
 
-import java.time.Duration;
 import org.springframework.boot.context.properties.ConfigurationProperties;
 
 @ConfigurationProperties(prefix = "substrate.rabbitmq")
-public record RabbitMqProperties(JournalProperties journal, NotifierProperties notifier) {
-  public record JournalProperties(
-      boolean enabled, String prefix, Duration maxAge, long maxLengthBytes) {}
-
+public record RabbitMqProperties(NotifierProperties notifier) {
   public record NotifierProperties(boolean enabled, String exchangeName) {}
 }

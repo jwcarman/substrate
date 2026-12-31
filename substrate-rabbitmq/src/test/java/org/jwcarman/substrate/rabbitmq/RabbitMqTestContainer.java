@@ -15,17 +15,12 @@
  */
 package org.jwcarman.substrate.rabbitmq;
 
-import org.testcontainers.images.builder.Transferable;
 import org.testcontainers.rabbitmq.RabbitMQContainer;
 
 public final class RabbitMqTestContainer {
 
   public static final RabbitMQContainer INSTANCE =
-      new RabbitMQContainer("rabbitmq:4-management")
-          .withExposedPorts(5552, 5672, 15672)
-          .withCopyToContainer(
-              Transferable.of("[rabbitmq_management,rabbitmq_stream]."),
-              "/etc/rabbitmq/enabled_plugins");
+      new RabbitMQContainer("rabbitmq:4-management").withExposedPorts(5672, 15672);
 
   static {
     INSTANCE.start();

@@ -203,7 +203,7 @@ Minimum viable deployments:
 | NATS | `substrate-nats` | yes | yes | yes |
 | MongoDB | `substrate-mongodb` | yes | yes | — |
 | DynamoDB | `substrate-dynamodb` | yes | yes | — |
-| RabbitMQ | `substrate-rabbitmq` | yes | — | yes |
+| RabbitMQ | `substrate-rabbitmq` | — | — | yes |
 | Cassandra | `substrate-cassandra` | yes | — | — |
 | SNS/SQS | `substrate-sns` | — | — | yes |
 
