@@ -32,6 +32,7 @@ import java.util.concurrent.ExecutionException;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.Future;
+import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.stream.IntStream;
 import org.assertj.core.api.ThrowableAssert.ThrowingCallable;
@@ -363,17 +364,22 @@ public abstract class JournalSpiContract {
         JournalRef journal = create(LONG);
         List<String> atCompletion = new ArrayList<>();
         AtomicInteger written = new AtomicInteger();
+        AtomicBoolean completed = new AtomicBoolean();
         List<List<String>> appended =
             atOnce(
                 WRITERS + 1,
                 writer -> {
                   if (writer < WRITERS) {
-                    return appendUntilCompleted(journal, written);
+                    return appendUntilCompleted(journal, written, completed);
                   }
                   while (written.get() < 50) {
                     Thread.onSpinWait(); // until everybody is at it
                   }
-                  spi().complete(journal, LONG);
+                  try {
+                    spi().complete(journal, LONG);
+                  } finally {
+                    completed.set(true);
+                  }
                   atCompletion.addAll(ids(all(journal)));
                   return List.of();
                 });
@@ -385,11 +391,14 @@ public abstract class JournalSpiContract {
       }
     }
 
-    private List<String> appendUntilCompleted(JournalRef journal, AtomicInteger written) {
+    private List<String> appendUntilCompleted(
+        JournalRef journal, AtomicInteger written, AtomicBoolean completed) {
       List<String> ids = new ArrayList<>();
       while (true) {
+        boolean tooLate = completed.get();
         try {
           ids.add(append(journal, "entry", LONG));
+          assertThat(tooLate).as("an append that began after complete is refused").isFalse();
           written.incrementAndGet();
         } catch (JournalCompletedException _) {
           return ids;

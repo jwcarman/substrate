@@ -15,6 +15,8 @@
  */
 package org.jwcarman.substrate.redis;
 
+import io.lettuce.core.RedisClient;
+import io.lettuce.core.RedisURI;
 import org.testcontainers.containers.GenericContainer;
 
 public final class RedisTestContainer {
@@ -27,4 +29,9 @@ public final class RedisTestContainer {
   }
 
   private RedisTestContainer() {}
+
+  /** A client for the caller to shut down. */
+  public static RedisClient client() {
+    return RedisClient.create(RedisURI.create(INSTANCE.getHost(), INSTANCE.getFirstMappedPort()));
+  }
 }

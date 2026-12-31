@@ -52,9 +52,6 @@ public class RedisJournalAutoConfiguration {
     StatefulRedisConnection<String, String> connection = client.connect(StringCodec.UTF8);
 
     return new RedisJournalSpi(
-        connection.sync(),
-        properties.journal().prefix(),
-        properties.journal().maxLen(),
-        properties.journal().defaultTtl());
+        connection.sync(), properties.journal().prefix(), properties.journal().maxLen());
   }
 }
