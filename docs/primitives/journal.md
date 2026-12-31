@@ -199,8 +199,10 @@ On the other backends, a handle goes by the name alone and reaches whichever jou
 
 What the differences mean in practice on the backends other than PostgreSQL and in-memory:
 
-- A journal exists in storage only once something has been appended, so a `connect` handle used
-  before the first `append` throws `JournalNotFoundException`.
+- A journal exists in storage only once something has been appended. Until then every operation on a
+  `connect` handle but `delete` throws `JournalNotFoundException`, so append the first entry through the
+  handle from `create`. A consumer that waits for the journal should use `subscribeLast` once it is
+  there: `subscribe` would skip that first entry.
 - A journal never times out for inactivity. Producers that may die should `complete` or `delete`
   explicitly, and consumers should bound how long they wait.
 - A subscriber on a deleted or expired journal keeps receiving `Timeout` rather than `Expired`,

@@ -45,6 +45,18 @@ applies whatever your database is missing, even if you skipped releases. Changes
 indexes, and columns that are nullable or have a default, so instances still on the previous release keep working during a
 rolling deploy.
 
+!!! warning "Rolling deploys from 0.12 and journals"
+    Instances on 0.12 and on a later release can use the same journals, but until the last 0.12 instance
+    is gone:
+
+    - for journals that a newer instance created, notifications between old and new instances are
+      lost. Entries arrive at the next [poll](../reference/configuration.md#how-often-subscriptions-read)
+      instead, and a subscriber on a 0.12 instance doesn't learn that such a journal was deleted;
+    - entries appended by 0.12 instances can still become visible out of order, and a handle can still
+      reach a later journal with the same name that a 0.12 instance created.
+
+    Keep the deploy short, or stop the old instances first if you rely on one of these.
+
 All three primitives' tables are created, even when you turn one off with
 `substrate.postgresql.<primitive>.enabled=false`.
 
@@ -103,15 +115,23 @@ from it with `liquibase update-sql`.
 Every journal operation runs in a transaction of its own, on a connection of its own, even when the
 calling thread is in a `@Transactional` method:
 
-- **An entry stays when your transaction rolls back.** `append` returns an ID that subscribers may
-  already have seen, so it can't be taken back. If an entry should exist only when your transaction
-  commits, append it after the commit, for example from a `@TransactionalEventListener`.
-- **Your transaction can't hold up other appenders.** Appends to one journal take turns, and each turn
-  lasts only as long as the append itself.
+- **What you do to a journal stays when your transaction rolls back.** `append` returns an ID that
+  subscribers may already have seen, so it can't be taken back. If an entry should exist only when your
+  transaction commits, append it after the commit, for example from a `@TransactionalEventListener`.
+  The same goes for `create`, `complete` and `delete`: a transaction that created a journal, rolled back
+  and is tried again gets `JournalAlreadyExistsException`.
+- **Your transaction can't hold up other appenders or subscribers.** Appends to one journal take turns,
+  and each turn lasts only as long as the append itself. Subscribers hear of an entry at once.
 - **The caller needs a second connection.** A thread that is in a transaction holds one connection, and
-  a journal operation takes another. If the threads that do this at the same moment can use up the
-  whole pool, they wait for each other until the pool's timeout, and then fail. Make the pool larger
-  than the number of such threads.
+  a journal operation takes another.
+
+!!! warning "Size the pool for this"
+    When every connection is held by a thread that is in a transaction and now needs one for a journal,
+    none of them can go on. They wait until the pool gives up, 30 seconds by default with HikariCP,
+    and so does everything else that uses the pool. Make the pool larger than the number of threads that
+    can be in such a transaction at the same time; ten request threads are enough to use up HikariCP's
+    default of ten connections. Or use the journal before or after the transaction. Give the pool a
+    timeout: some, such as DBCP and c3p0, wait forever by default.
 
 Atoms and mailboxes do take part in the caller's transaction.
 

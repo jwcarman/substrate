@@ -30,11 +30,13 @@ import java.util.regex.Pattern;
 import javax.sql.DataSource;
 import org.jwcarman.substrate.core.notifier.NotifierSpi;
 import org.jwcarman.substrate.core.notifier.NotifierSubscription;
+import org.jwcarman.substrate.postgresql.OwnTransactions;
 import org.postgresql.PGConnection;
 import org.postgresql.PGNotification;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.context.SmartLifecycle;
+import org.springframework.dao.DataAccessException;
 import org.springframework.jdbc.core.JdbcTemplate;
 
 public class PostgresNotifierSpi implements NotifierSpi, SmartLifecycle {
@@ -55,6 +57,7 @@ public class PostgresNotifierSpi implements NotifierSpi, SmartLifecycle {
 
   private final JdbcTemplate jdbcTemplate;
   private final DataSource dataSource;
+  private final OwnTransactions ownTransactions;
   private final String channel;
   private final List<Consumer<byte[]>> handlers = new CopyOnWriteArrayList<>();
 
@@ -70,6 +73,7 @@ public class PostgresNotifierSpi implements NotifierSpi, SmartLifecycle {
     }
     this.jdbcTemplate = jdbcTemplate;
     this.dataSource = dataSource;
+    this.ownTransactions = new OwnTransactions(jdbcTemplate);
     this.channel = channel;
   }
 
@@ -84,6 +88,16 @@ public class PostgresNotifierSpi implements NotifierSpi, SmartLifecycle {
         return null;
       }
     });
+  }
+
+  @Override
+  public void notifyAtOnce(byte[] payload) {
+    String encoded = Base64.getEncoder().encodeToString(payload);
+    try {
+      ownTransactions.query("SELECT pg_notify(?, ?)", (_, _) -> encoded, channel, encoded);
+    } catch (DataAccessException e) {
+      log.warn("A notification was not sent; subscribers find the change at their next read", e);
+    }
   }
 
   @Override

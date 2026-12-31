@@ -30,6 +30,7 @@ import org.jwcarman.substrate.core.journal.RawJournalEntry;
 import org.jwcarman.substrate.journal.JournalAlreadyExistsException;
 import org.jwcarman.substrate.journal.JournalCompletedException;
 import org.jwcarman.substrate.journal.JournalExpiredException;
+import org.jwcarman.substrate.postgresql.OwnTransactions;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.dao.DataAccessException;
@@ -53,10 +54,11 @@ import org.springframework.jdbc.core.JdbcTemplate;
  * physically removed by the next sweep. A stopped sweeper therefore delays reclamation but never
  * resurrects expired data. All deadlines go by the database's clock.
  *
- * <p>Whoever changes a journal locks its row in {@code substrate_journal} first, and holds the lock
- * until the change is committed. An append takes its entry's ID while it has the lock, so the
- * entries of a journal become visible in the order of their IDs. Every operation has a connection
- * and a transaction of its own; see {@link OwnTransactions}.
+ * <p>Whoever changes a journal, other than to trim it or to remove expired entries, locks its row
+ * in {@code substrate_journal} first, and holds the lock until the change is committed. An append
+ * takes its entry's ID while it has the lock, so the entries of a journal become visible in the
+ * order of their IDs. Every operation has a connection and a transaction of its own; see {@link
+ * OwnTransactions}.
  */
 public class PostgresJournalSpi extends AbstractJournalSpi {
 

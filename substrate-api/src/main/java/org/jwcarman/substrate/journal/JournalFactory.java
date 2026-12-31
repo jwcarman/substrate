@@ -30,13 +30,13 @@ import org.jwcarman.specular.TypeRef;
  *       here are not compared against the pre-existing resource; policy reconciliation is the
  *       caller's responsibility.
  *   <li>{@code connect} — returns a handle to an existing journal without performing backend I/O at
- *       factory call time. The first read, append, or subscribe operation on the handle probes the
- *       backend once: if no journal exists at {@code name}, that first operation throws {@link
- *       JournalNotFoundException}. {@link Journal#delete()} does not probe and remains a retry-safe
- *       no-op when the journal is already gone. Once the one-shot probe passes, subsequent
- *       operations behave exactly as they would on a {@code create}-sourced handle — terminal-state
- *       transitions surface as {@link JournalExpiredException} or {@link JournalCompletedException}
- *       in the normal way.
+ *       factory call time. Every read, append, or subscribe operation on the handle looks for the
+ *       journal until it is found, and throws {@link JournalNotFoundException} if none exists at
+ *       {@code name}. {@link Journal#delete()} never throws that and remains a retry-safe no-op
+ *       when the journal is already gone. Once the journal is found, subsequent operations behave
+ *       exactly as they would on a {@code create}-sourced handle — terminal-state transitions
+ *       surface as {@link JournalExpiredException} or {@link JournalCompletedException} in the
+ *       normal way.
  * </ul>
  *
  * <p>Once a journal has expired or been deleted, its name can be used again. Handles of the old
@@ -90,12 +90,12 @@ public interface JournalFactory {
   /**
    * Connects to an existing journal by name.
    *
-   * <p>No backend I/O is performed at factory call time. The first read, append, or subscribe
-   * operation on the returned handle probes the backend once and throws {@link
-   * JournalNotFoundException} if no journal exists at {@code name}. {@link Journal#delete()} does
-   * not probe and remains a retry-safe no-op. Once the one-shot probe passes, the handle behaves
-   * exactly as one returned from {@code create} — subsequent terminal-state transitions surface as
-   * {@link JournalExpiredException} or {@link JournalCompletedException}.
+   * <p>No backend I/O is performed at factory call time. Every read, append, or subscribe operation
+   * on the returned handle looks for the journal until it is found, and throws {@link
+   * JournalNotFoundException} if none exists at {@code name}. {@link Journal#delete()} never throws
+   * that and remains a retry-safe no-op. Once the journal is found, the handle behaves exactly as
+   * one returned from {@code create} — subsequent terminal-state transitions surface as {@link
+   * JournalExpiredException} or {@link JournalCompletedException}.
    *
    * @param <T> the entry payload type
    * @param name the name of the journal to connect to
@@ -109,12 +109,12 @@ public interface JournalFactory {
   /**
    * Connects to an existing journal by name, using a {@link TypeRef} for generic payload types.
    *
-   * <p>No backend I/O is performed at factory call time. The first read, append, or subscribe
-   * operation on the returned handle probes the backend once and throws {@link
-   * JournalNotFoundException} if no journal exists at {@code name}. {@link Journal#delete()} does
-   * not probe and remains a retry-safe no-op. Once the one-shot probe passes, the handle behaves
-   * exactly as one returned from {@code create} — subsequent terminal-state transitions surface as
-   * {@link JournalExpiredException} or {@link JournalCompletedException}.
+   * <p>No backend I/O is performed at factory call time. Every read, append, or subscribe operation
+   * on the returned handle looks for the journal until it is found, and throws {@link
+   * JournalNotFoundException} if none exists at {@code name}. {@link Journal#delete()} never throws
+   * that and remains a retry-safe no-op. Once the journal is found, the handle behaves exactly as
+   * one returned from {@code create} — subsequent terminal-state transitions surface as {@link
+   * JournalExpiredException} or {@link JournalCompletedException}.
    *
    * @param <T> the entry payload type
    * @param name the name of the journal to connect to

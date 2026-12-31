@@ -15,15 +15,17 @@
  */
 package org.jwcarman.substrate.postgresql.journal;
 
+import static org.awaitility.Awaitility.await;
+
 import com.zaxxer.hikari.HikariDataSource;
 import org.junit.jupiter.api.AfterAll;
 import org.junit.jupiter.api.BeforeAll;
 import org.jwcarman.substrate.contract.JournalSubscriberContract;
 import org.jwcarman.substrate.core.journal.JournalSpi;
-import org.jwcarman.substrate.core.memory.notifier.InMemoryNotifier;
 import org.jwcarman.substrate.core.notifier.NotifierSpi;
 import org.jwcarman.substrate.postgresql.PostgresTestContainer;
 import org.jwcarman.substrate.postgresql.PostgresTestSchema;
+import org.jwcarman.substrate.postgresql.notifier.PostgresNotifierSpi;
 import org.springframework.jdbc.core.JdbcTemplate;
 
 class PostgresJournalSubscriberContractIT extends JournalSubscriberContract {
@@ -31,17 +33,22 @@ class PostgresJournalSubscriberContractIT extends JournalSubscriberContract {
   private static HikariDataSource dataSource;
   private static PostgresJournalSpi spi;
 
-  private final InMemoryNotifier notifier = new InMemoryNotifier();
+  private static PostgresNotifierSpi notifier;
 
   @BeforeAll
   static void connect() {
     dataSource = PostgresTestContainer.pool();
     PostgresTestSchema.create(dataSource);
     spi = new PostgresJournalSpi(new JdbcTemplate(dataSource), "contract-subscribers:", 100_000);
+    notifier =
+        new PostgresNotifierSpi(new JdbcTemplate(dataSource), dataSource, "contract_subscribers");
+    notifier.start();
+    await().until(notifier::isListening);
   }
 
   @AfterAll
   static void disconnect() {
+    notifier.stop();
     dataSource.close();
   }
 
