@@ -159,7 +159,7 @@ public interface Journal<T> {
    * @param customizer lambda that configures the subscriber's handlers
    * @return a cancellable subscription handle
    */
-  Subscription subscribe(Consumer<SubscriberConfig<JournalEntry<T>>> customizer);
+  Subscription subscribeWith(Consumer<SubscriberConfig<JournalEntry<T>>> customizer);
 
   /**
    * Callback subscribe from a checkpoint with a ready-made {@link Subscriber}.
@@ -177,7 +177,7 @@ public interface Journal<T> {
    * @param customizer lambda that configures the subscriber's handlers
    * @return a cancellable subscription handle
    */
-  Subscription subscribeAfter(
+  Subscription subscribeAfterWith(
       String afterId, Consumer<SubscriberConfig<JournalEntry<T>>> customizer);
 
   /**
@@ -196,7 +196,7 @@ public interface Journal<T> {
    * @param customizer lambda that configures the subscriber's handlers
    * @return a cancellable subscription handle
    */
-  Subscription subscribeLast(int count, Consumer<SubscriberConfig<JournalEntry<T>>> customizer);
+  Subscription subscribeLastWith(int count, Consumer<SubscriberConfig<JournalEntry<T>>> customizer);
 
   /**
    * Returns the backend key that uniquely identifies this journal.

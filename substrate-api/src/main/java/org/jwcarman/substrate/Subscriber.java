@@ -31,7 +31,7 @@ package org.jwcarman.substrate;
  * primitive's {@code subscribe} method:
  *
  * <pre>{@code
- * atom.subscribe(snapshot, cfg -> cfg
+ * atom.subscribeWith(snapshot, cfg -> cfg
  *     .onNext(snap -> process(snap))
  *     .onExpired(() -> reconnect())
  *     .onError(err -> log.error("boom", err)));

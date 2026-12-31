@@ -89,10 +89,11 @@ try (BlockingSubscription<JournalEntry<OrderEvent>> sub = events.subscribeLast(2
 
 Each entry arrives as a [`JournalEntry<T>`](../concepts/index.md#journal-entries) with its ID,
 the journal's key, the payload and the time it was appended. Each method also has callback
-forms taking a `Subscriber` or a `SubscriberConfig` customizer:
+forms: the same name with a `Subscriber`, or the name ending in `With` and a
+`SubscriberConfig` customizer:
 
 ```java
-Subscription sub = events.subscribeAfter(lastEventId, (SubscriberConfig<JournalEntry<OrderEvent>> cfg) -> cfg
+Subscription sub = events.subscribeAfterWith(lastEventId, cfg -> cfg
     .onNext(entry -> send(entry.id(), entry.data()))
     .onCompleted(this::sendDone)
     .onExpired(this::sendGone));
@@ -226,7 +227,7 @@ Redis, NATS or Hazelcast.
 | `BlockingSubscription<JournalEntry<T>> subscribe()` | Reads entries appended from now on. |
 | `BlockingSubscription<JournalEntry<T>> subscribeLast(int count)` | Replays the last `count` entries, then reads on. |
 | `BlockingSubscription<JournalEntry<T>> subscribeAfter(String afterId)` | Replays entries after `afterId`, then reads on. |
-| `subscribe`, `subscribeLast`, `subscribeAfter` with a `Subscriber` or `SubscriberConfig` customizer | The callback forms. |
+| `subscribe`, `subscribeLast`, `subscribeAfter` with a `Subscriber`, and `subscribeWith`, `subscribeLastWith`, `subscribeAfterWith` with a `SubscriberConfig` customizer | The callback forms. |
 | `String key()` | The backend key. |
 
 ## Example: progress for a background job

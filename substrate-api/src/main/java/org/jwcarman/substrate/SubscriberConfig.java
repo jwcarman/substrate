@@ -19,11 +19,11 @@ import java.util.function.Consumer;
 
 /**
  * Fluent configuration interface for registering lifecycle handlers on a {@link Subscriber}. An
- * instance of this interface is passed as a customizer lambda to a primitive's {@code subscribe}
- * method:
+ * instance of this interface is passed as a customizer lambda to a primitive's {@code
+ * subscribeWith} method:
  *
  * <pre>{@code
- * atom.subscribe(snapshot, cfg -> cfg
+ * atom.subscribeWith(snapshot, cfg -> cfg
  *     .onNext(snap -> process(snap))
  *     .onExpired(() -> reconnect())
  *     .onDeleted(() -> cleanup())

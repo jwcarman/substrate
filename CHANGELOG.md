@@ -29,6 +29,24 @@ occur between minor versions. The 1.0.0 release will mark API stability.
   Codec's auto-configurations also declare their beans as `CodecFactory` rather
   than as `JacksonCodecFactory` and so on, so inject `CodecFactory`.
 
+- The callback methods that take a `Consumer<SubscriberConfig<T>>` have names of
+  their own: `subscribeWith` on `Atom`, `Journal` and `Mailbox`, and
+  `subscribeAfterWith` and `subscribeLastWith` on `Journal`. They were overloads
+  of `subscribe`, `subscribeAfter` and `subscribeLast`, which also take a
+  `Subscriber`, so a lambda matched both and did not compile unless its
+  parameter had a type. Rename the calls that pass a customizer; a plain lambda
+  now works for both:
+
+  ```java
+  // before
+  atom.subscribe((Snapshot<Session> s) -> render(s.value()));
+  atom.subscribe((SubscriberConfig<Snapshot<Session>> cfg) -> cfg.onNext(...));
+
+  // after
+  atom.subscribe(s -> render(s.value()));
+  atom.subscribeWith(cfg -> cfg.onNext(...));
+  ```
+
 ### Added
 
 - Every module publishes a CycloneDX SBOM (`-cyclonedx.json` and

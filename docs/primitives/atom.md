@@ -139,7 +139,7 @@ try (BlockingSubscription<Snapshot<Session>> sub = session.subscribe()) {
 Or with callbacks:
 
 ```java
-Subscription sub = session.subscribe((SubscriberConfig<Snapshot<Session>> cfg) -> cfg
+Subscription sub = session.subscribeWith(cfg -> cfg
     .onNext(snapshot -> push(snapshot.value()))
     .onExpired(() -> closeStream("session expired"))
     .onDeleted(() -> closeStream("session ended")));
@@ -186,7 +186,7 @@ between the overloads, so pass a variable of type `Snapshot<T>`. Every
 | `void delete()` | Removes the atom; safe to repeat. |
 | `BlockingSubscription<Snapshot<T>> subscribe()` | Watches from the current value. |
 | `BlockingSubscription<Snapshot<T>> subscribe(Snapshot<T> lastSeen)` | Watches for writes after `lastSeen`. |
-| `Subscription subscribe(Subscriber<Snapshot<T>>)` and `subscribe(Consumer<SubscriberConfig<Snapshot<T>>>)` | The callback forms, each also taking an optional `lastSeen` first. |
+| `Subscription subscribe(Subscriber<Snapshot<T>>)` and `subscribeWith(Consumer<SubscriberConfig<Snapshot<T>>>)` | The callback forms, each also taking an optional `lastSeen` first. |
 | `String key()` | The backend key. |
 
 ## Example: a heartbeat lease
