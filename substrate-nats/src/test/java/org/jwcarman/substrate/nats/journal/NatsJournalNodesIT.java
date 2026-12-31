@@ -17,11 +17,12 @@ package org.jwcarman.substrate.nats.journal;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatExceptionOfType;
-import static org.awaitility.Awaitility.await;
 
 import io.nats.client.Connection;
 import io.nats.client.Nats;
 import io.nats.client.Options;
+import io.nats.client.impl.SocketDataPort;
+import java.io.IOException;
 import java.io.UncheckedIOException;
 import java.time.Duration;
 import java.util.ArrayList;
@@ -30,6 +31,7 @@ import java.util.UUID;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
+import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.stream.IntStream;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.DisplayNameGeneration;
@@ -102,26 +104,39 @@ class NatsJournalNodesIT {
 
   @Test
   void a_nats_that_does_not_answer_is_an_error() throws Exception {
-    try (NatsTestContainer server = new NatsTestContainer()) {
-      server.start();
-      Connection impatient =
-          Nats.connect(
-              Options.builder()
-                  .server(server.url())
-                  .connectionTimeout(Duration.ofMillis(300))
-                  .build());
-      connections.add(impatient);
-      NatsJournalSpi node = node(impatient);
-      JournalRef journal = node.create(key, LONG);
-      append(node, journal);
+    Connection impatient =
+        Nats.connect(
+            Options.builder()
+                .server(NatsTestContainer.INSTANCE.url())
+                .connectionTimeout(Duration.ofMillis(300))
+                .dataPortType(LosingDataPort.class.getName())
+                .build());
+    connections.add(impatient);
+    NatsJournalSpi node = node(impatient);
+    JournalRef journal = node.create(key, LONG);
+    append(node, journal);
 
-      server.getDockerClient().pauseContainerCmd(server.getContainerId()).exec();
+    LosingDataPort.LOSING.set(true);
+    try {
       assertEverythingFails(node, journal);
-      server.getDockerClient().unpauseContainerCmd(server.getContainerId()).exec();
+    } finally {
+      LosingDataPort.LOSING.set(false);
+    }
 
-      await().ignoreExceptions().until(() -> !node.readLast(journal, 10).isEmpty());
-      String id = append(node, journal);
-      assertThat(node.readLast(journal, 1)).extracting(RawJournalEntry::id).containsExactly(id);
+    String id = append(node, journal);
+    assertThat(node.readLast(journal, 1)).extracting(RawJournalEntry::id).containsExactly(id);
+  }
+
+  /** While it loses what is sent, NATS never answers. */
+  public static class LosingDataPort extends SocketDataPort {
+
+    private static final AtomicBoolean LOSING = new AtomicBoolean();
+
+    @Override
+    public void write(byte[] src, int toWrite) throws IOException {
+      if (!LOSING.get()) {
+        super.write(src, toWrite);
+      }
     }
   }
 
