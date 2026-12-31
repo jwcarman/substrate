@@ -47,6 +47,18 @@ occur between minor versions. The 1.0.0 release will mark API stability.
   atom.subscribeWith(cfg -> cfg.onNext(...));
   ```
 
+- `substrate-rabbitmq` no longer provides a Journal, only its notifier. RabbitMQ
+  Streams can't keep what a Journal promises, and a slow answer from the broker
+  could make a journal look finished. To upgrade:
+  1. Add another backend module for journals, such as `substrate-redis` or
+     `substrate-postgresql`. **Without one, journals are kept in memory on each
+     node**, and only a warning in the log says so.
+  2. Remove the `substrate.rabbitmq.journal.*` properties. The application
+     doesn't start while one is set, unless
+     `substrate.rabbitmq.journal.enabled` is `false`.
+  3. Entries already in RabbitMQ Streams are not moved. The module no longer
+     brings `com.rabbitmq:stream-client`.
+
 ### Added
 
 - `substrate.atom.subscription.poll-interval`,

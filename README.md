@@ -113,7 +113,7 @@ warning.
 | DynamoDB | `substrate-dynamodb` | ✓ | ✓ | ✓ | — |
 | Cassandra | `substrate-cassandra` | ✓ | ✓ | — | — |
 | etcd | `substrate-etcd` | ✓ | — | — | — |
-| RabbitMQ | `substrate-rabbitmq` | — | ✓ | — | ✓ |
+| RabbitMQ | `substrate-rabbitmq` | — | — | — | ✓ |
 | SNS/SQS | `substrate-sns` | — | — | — | ✓ |
 | In-memory | built into `substrate-core` | ✓ | ✓ | ✓ | ✓ |
 

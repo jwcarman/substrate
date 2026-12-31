@@ -16,7 +16,7 @@ that technology suits.
 | [DynamoDB](dynamodb.md) | `substrate-dynamodb` | ✓ | ✓ | ✓ | — |
 | [Cassandra](cassandra.md) | `substrate-cassandra` | ✓ | ✓ | — | — |
 | [etcd](etcd.md) | `substrate-etcd` | ✓ | — | — | — |
-| [RabbitMQ](rabbitmq.md) | `substrate-rabbitmq` | — | ✓ | — | ✓ |
+| [RabbitMQ](rabbitmq.md) | `substrate-rabbitmq` | — | — | — | ✓ |
 | [SNS and SQS](sns.md) | `substrate-sns` | — | — | — | ✓ |
 | [In-memory](in-memory.md) | `substrate-core` | ✓ | ✓ | ✓ | ✓ (one node) |
 
@@ -35,8 +35,8 @@ Then weigh what matters to the application:
 - **One dependency, everything included.** Redis, PostgreSQL, Hazelcast or NATS.
 - **Fast change notification across nodes.** Pick a module with a notifier, or add one (below).
   Without one, other nodes notice changes only through their once-a-second re-read.
-- **Expired data cleaned up by the store itself.** Redis, Hazelcast, NATS, MongoDB, Cassandra,
-  etcd and RabbitMQ expire data natively. PostgreSQL and the in-memory backend rely on
+- **Expired data cleaned up by the store itself.** Redis, Hazelcast, NATS, MongoDB, Cassandra
+  and etcd expire data natively. PostgreSQL and the in-memory backend rely on
   Substrate's [sweeper](../guides/operating.md#sweeping), a scheduled delete that runs on every
   node. DynamoDB deletes expired items only once you
   [enable TTL on its tables](dynamodb.md#enable-ttl-on-every-table), and then within days.
@@ -84,8 +84,7 @@ explains the mechanism. The notifier needn't be the storage technology:
 - **MongoDB, DynamoDB, Cassandra and etcd have no notifier.** On their own, a change made on one
   node reaches subscribers on another within the [poll interval](../reference/configuration.md#how-often-subscriptions-read), one second by default,
   through the re-read every subscription does. Add `substrate-sns`, `substrate-rabbitmq` or another notifier module when
-  that delay matters. For `substrate-rabbitmq` as a notifier only, switch its Journal off
-  ([RabbitMQ](rabbitmq.md#the-notifier)).
+  that delay matters.
 - **Storage with a notifier, plus a different notifier.** Switch the storage module's notifier off
   so exactly one is active:
 

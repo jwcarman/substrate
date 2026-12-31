@@ -24,10 +24,7 @@ import static org.mockito.Mockito.when;
 
 import com.rabbitmq.client.AMQP;
 import com.rabbitmq.client.Channel;
-import com.rabbitmq.stream.Environment;
 import org.junit.jupiter.api.Test;
-import org.jwcarman.substrate.rabbitmq.journal.RabbitMqJournalAutoConfiguration;
-import org.jwcarman.substrate.rabbitmq.journal.RabbitMqJournalSpi;
 import org.jwcarman.substrate.rabbitmq.notifier.RabbitMqNotifierAutoConfiguration;
 import org.jwcarman.substrate.rabbitmq.notifier.RabbitMqNotifierSpi;
 import org.springframework.amqp.rabbit.connection.Connection;
@@ -39,17 +36,6 @@ import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
 class RabbitMqDisablePropertyTest {
-
-  @Test
-  void journalIsDisabledWhenPropertyIsFalse() {
-    new ApplicationContextRunner()
-        .withConfiguration(
-            AutoConfigurations.of(
-                RabbitMqAutoConfiguration.class, RabbitMqJournalAutoConfiguration.class))
-        .withUserConfiguration(MockConfiguration.class)
-        .withPropertyValues("substrate.rabbitmq.journal.enabled=false")
-        .run(context -> assertThat(context).doesNotHaveBean(RabbitMqJournalSpi.class));
-  }
 
   @Test
   void notifierIsDisabledWhenPropertyIsFalse() {
@@ -64,11 +50,6 @@ class RabbitMqDisablePropertyTest {
 
   @Configuration(proxyBeanMethods = false)
   static class MockConfiguration {
-
-    @Bean
-    Environment environment() {
-      return mock(Environment.class);
-    }
 
     @Bean
     ConnectionFactory connectionFactory() throws Exception {

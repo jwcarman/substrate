@@ -1,8 +1,8 @@
 # RabbitMQ
 
-`substrate-rabbitmq` provides two things: a Journal stored in RabbitMQ Streams, and a notifier
-that uses a fanout exchange. The notifier is the more common reason to add it — paired with a
-storage backend that has no notifier of its own, such as MongoDB or Cassandra.
+`substrate-rabbitmq` provides a notifier that uses a fanout exchange. Pair it with a storage backend
+that has no notifier of its own, such as MongoDB or Cassandra. It stores nothing itself: atoms,
+journals and mailboxes need [another module](index.md).
 
 ```xml
 <dependency>
@@ -13,11 +13,8 @@ storage backend that has no notifier of its own, such as MongoDB or Cassandra.
 
 ## What it needs
 
-- **For the notifier:** Spring AMQP's `ConnectionFactory` and `RabbitTemplate`, which Spring Boot
-  creates from `spring.rabbitmq.*` (`substrate-rabbitmq` brings `spring-boot-starter-rabbitmq`).
-- **For the Journal:** a RabbitMQ Stream client `com.rabbitmq.stream.Environment` bean, and the
-  `rabbitmq_stream` plugin enabled on the broker. Define the bean yourself, or add
-  `spring-rabbit-stream` so Spring Boot configures it from `spring.rabbitmq.stream.*`.
+Spring AMQP's `ConnectionFactory` and `RabbitTemplate`, which Spring Boot creates from
+`spring.rabbitmq.*` (`substrate-rabbitmq` brings `spring-boot-starter-rabbitmq`).
 
 RabbitMQ 4 is what Substrate's tests run against.
 
@@ -29,43 +26,21 @@ every notification. A node's queue disappears when it disconnects and is declare
 reconnects; notifications sent in between are missed, and subscriptions catch up on their next
 re-read.
 
-The Journal needs the `Environment` bean described above, and the stream client is always on the
-classpath, so without that bean the application fails to start. To use only the notifier, switch
-the Journal off:
+## Journals before 0.13.0
 
-```yaml
-substrate:
-  rabbitmq:
-    journal:
-      enabled: false
-```
-
-## The Journal
-
-Each journal is its own RabbitMQ stream, created on first append with the configured maximum age
-(`max-age`, 24 hours) and size (`max-length-bytes`, 1 GiB). Those limits replace the per-entry TTL,
-which this backend ignores; the retention TTL is also ignored, and the rest of the lifecycle is
-partly enforced. See [How backends differ](../primitives/journal.md#how-backends-differ).
-
-!!! warning "Reads scan the whole stream"
-    Each read consumes the journal's stream from the beginning and filters in memory, and every
-    subscription reads once every [poll interval](../reference/configuration.md#how-often-subscriptions-read), one second by default. Read cost grows with journal length times the number of
-    subscribers. Use this Journal for short streams; for long ones, choose another backend.
+Up to 0.12.0 the module also stored journals in RabbitMQ Streams. Use another backend for them now.
+An application that still sets a `substrate.rabbitmq.journal.*` property doesn't start, unless
+`substrate.rabbitmq.journal.enabled` is `false`.
 
 ## Configuration
 
 | Property | Default | Meaning |
 |---|---|---|
-| `substrate.rabbitmq.journal.enabled` | `true` | Serve Journal from RabbitMQ Streams. |
-| `substrate.rabbitmq.journal.prefix` | `substrate:journal:` | Prefix of each journal's stream name. |
-| `substrate.rabbitmq.journal.max-age` | `24h` | Maximum age of stream messages. |
-| `substrate.rabbitmq.journal.max-length-bytes` | `1073741824` | Maximum size of each stream, in bytes. |
 | `substrate.rabbitmq.notifier.enabled` | `true` | Use RabbitMQ as the notifier. |
 | `substrate.rabbitmq.notifier.exchange-name` | `substrate-notify` | The fanout exchange. |
 
 ## Local development
 
 ```bash
-docker run -p 5672:5672 -p 5552:5552 -p 15672:15672 rabbitmq:4-management
-docker exec <container> rabbitmq-plugins enable rabbitmq_stream
+docker run -p 5672:5672 -p 15672:15672 rabbitmq:4-management
 ```

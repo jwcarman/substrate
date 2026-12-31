@@ -51,7 +51,7 @@ pages say so.
 
 Any number of nodes may append to the same journal at once. On Redis, NATS, Hazelcast and the
 in-memory backend the store assigns IDs in the order it receives entries. On PostgreSQL, MongoDB,
-DynamoDB, Cassandra and RabbitMQ it does not, as [Ordering with concurrent
+DynamoDB and Cassandra it does not, as [Ordering with concurrent
 appenders](#ordering-with-concurrent-appenders) explains.
 
 `append` throws:
@@ -184,7 +184,6 @@ journal that doesn't exist does nothing.
 | [MongoDB](../backends/mongodb.md) | not checked | not enforced | accepted | per entry | completion marker only | reads as empty |
 | [DynamoDB](../backends/dynamodb.md) | not checked | not enforced | accepted | stored but not enforced | completion marker only | reads as empty |
 | [Cassandra](../backends/cassandra.md) | not checked | not enforced | accepted | per entry | completion marker only | reads as empty |
-| [RabbitMQ](../backends/rabbitmq.md) | not checked | not enforced | accepted | ignored; stream max age and size apply | ignored | reads as empty |
 
 What the differences mean in practice on the backends other than PostgreSQL and in-memory:
 
@@ -206,16 +205,15 @@ in-memory backend.
 
 On the other backends an ID can be lower than one already visible:
 
-- **MongoDB, DynamoDB and RabbitMQ** generate the ID on the appending node, from its clock;
+- **MongoDB and DynamoDB** generate the ID on the appending node, from its clock;
   **Cassandra** uses a time-based UUID the same way.
 - **PostgreSQL** takes the ID from a sequence when the entry is inserted, and two concurrent
   appends can commit in the opposite order.
 
 With one appender per journal, which is the usual shape (one job, one producer), none of this
 matters. With several nodes appending to the same journal at the same moment, a subscriber can
-move past an entry that becomes visible a moment later with a lower ID, and never receive it. On
-RabbitMQ it can also receive an entry twice. If you need concurrent appenders with no gaps, use
-Redis, NATS or Hazelcast.
+move past an entry that becomes visible a moment later with a lower ID, and never receive it. If you
+need concurrent appenders with no gaps, use Redis, NATS or Hazelcast.
 
 ## Methods
 

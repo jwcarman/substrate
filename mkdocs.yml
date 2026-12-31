@@ -121,7 +121,7 @@ plugins:
           - backends/dynamodb.md: substrate-dynamodb, tables and enabling DynamoDB TTL
           - backends/cassandra.md: substrate-cassandra, Atom and Journal with lightweight transactions
           - backends/etcd.md: substrate-etcd, Atom on leases and transactions
-          - backends/rabbitmq.md: substrate-rabbitmq, a stream-based Journal and a fanout notifier
+          - backends/rabbitmq.md: substrate-rabbitmq, a notifier over a fanout exchange
           - backends/sns.md: substrate-sns, a notifier over SNS and per-node SQS queues
         Guides:
           - guides/encryption.md: AES-GCM encryption at rest with substrate-crypto and key rotation
