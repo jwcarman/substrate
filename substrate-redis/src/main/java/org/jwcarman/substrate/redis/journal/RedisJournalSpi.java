@@ -108,9 +108,8 @@ public class RedisJournalSpi extends AbstractJournalSpi {
     String position = afterId;
     while (true) {
       Page page = read(RedisJournalScripts.READ_AFTER, journal, position, PAGE);
-      List<RawJournalEntry> living = page.living(journal.key());
-      if (!living.isEmpty() || page.entries().isEmpty()) {
-        return living;
+      if (!page.living().isEmpty() || page.isEnd()) {
+        return page.living();
       }
       position = page.lastId();
     }
@@ -123,8 +122,8 @@ public class RedisJournalSpi extends AbstractJournalSpi {
     int size = Math.clamp(count, 1, PAGE);
     while (true) {
       Page page = read(RedisJournalScripts.READ_BACKWARDS, journal, end, size);
-      backwards.addAll(page.living(journal.key()));
-      if (backwards.size() >= count || page.entries().isEmpty()) {
+      backwards.addAll(page.living());
+      if (backwards.size() >= count || page.isEnd()) {
         return backwards.stream().limit(count).collect(collectingAndThen(toList(), List::reversed));
       }
       end = "(" + page.lastId();
@@ -151,8 +150,8 @@ public class RedisJournalSpi extends AbstractJournalSpi {
   private Page read(RedisScript script, JournalRef journal, String position, int count) {
     List<Object> result = runOnLive(script, journal, position, Integer.toString(count));
     return new Page(
-        Long.parseLong((String) result.get(1)),
-        ((List<?>) result.get(2)).stream().map(StoredEntry::of).toList());
+        (String) result.get(1),
+        ((List<?>) result.get(2)).stream().map(entry -> entryOf(journal.key(), entry)).toList());
   }
 
   private List<Object> runOnLive(RedisScript script, JournalRef journal, String... arguments) {
@@ -177,35 +176,23 @@ public class RedisJournalSpi extends AbstractJournalSpi {
     return Long.toString(ttl.isZero() ? 0 : Math.max(1, ttl.toMillis()));
   }
 
-  /** What one script read, and when by the clock of Redis. */
-  private record Page(long now, List<StoredEntry> entries) {
-
-    String lastId() {
-      return entries.getLast().id();
-    }
-
-    List<RawJournalEntry> living(String key) {
-      return entries.stream()
-          .filter(entry -> entry.expires().isEmpty() || Long.parseLong(entry.expires()) > now)
-          .map(entry -> entry.toRaw(key))
-          .toList();
-    }
+  /**
+   * From an ID, which begins with the time of the append, and a list of names and values as {@code
+   * append} wrote them.
+   */
+  private static RawJournalEntry entryOf(String key, Object reply) {
+    List<?> entry = (List<?>) reply;
+    String id = (String) entry.getFirst();
+    String data = (String) ((List<?>) entry.get(1)).get(1);
+    Instant appended = Instant.ofEpochMilli(Long.parseLong(id.substring(0, id.indexOf('-'))));
+    return new RawJournalEntry(id, key, Base64.getDecoder().decode(data), appended);
   }
 
-  private record StoredEntry(String id, String data, String expires) {
+  /** What one script found: the last ID it looked at, and the entries that are living. */
+  private record Page(String lastId, List<RawJournalEntry> living) {
 
-    /** From an ID, and a list of names and values as {@code append} wrote them. */
-    static StoredEntry of(Object reply) {
-      List<?> entry = (List<?>) reply;
-      List<?> fields = (List<?>) entry.get(1);
-      return new StoredEntry(
-          (String) entry.getFirst(), (String) fields.get(1), (String) fields.get(3));
-    }
-
-    /** The ID begins with the time of the append. */
-    RawJournalEntry toRaw(String key) {
-      Instant appended = Instant.ofEpochMilli(Long.parseLong(id.substring(0, id.indexOf('-'))));
-      return new RawJournalEntry(id, key, Base64.getDecoder().decode(data), appended);
+    boolean isEnd() {
+      return lastId.isEmpty();
     }
   }
 }

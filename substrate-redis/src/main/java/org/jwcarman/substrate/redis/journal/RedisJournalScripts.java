@@ -108,28 +108,45 @@ final class RedisJournalScripts {
               return {'ok', id}
               """);
 
-  /** {@code ARGV}: token, ID, count. Returns the time, and entries that may have expired. */
+  /**
+   * Returns the ID of the last entry that was looked at, or nothing if there was none, and those
+   * that are living. Expired ones are removed, so that no later read has to pass them. If Redis
+   * refuses to write just now, they stay, and the read works all the same.
+   */
+  private static final String THE_LIVING =
+      """
+      local living = {}
+      for _, entry in ipairs(found) do
+        local expires = entry[2][4]
+        if expires ~= '' and tonumber(expires) <= now then
+          redis.pcall('XDEL', KEYS[2], entry[1])
+        else
+          living[#living + 1] = entry
+        end
+      end
+      return {'ok', #found > 0 and found[#found][1] or '', living}
+      """;
+
+  /** {@code ARGV}: token, ID, count of entries to look at. */
   static final RedisScript READ_AFTER =
       new RedisScript(
           THE_LIVE_JOURNAL
               + CLOCK
               + """
               local read = redis.call('XREAD', 'COUNT', ARGV[3], 'STREAMS', KEYS[2], ARGV[2])
-              return {'ok', whole(now), read and read[1][2] or {}}
-              """);
+              local found = read and read[1][2] or {}
+              """
+              + THE_LIVING);
 
-  /**
-   * {@code ARGV}: token, end, count. Returns the time, and entries from the end backwards that may
-   * have expired.
-   */
+  /** {@code ARGV}: token, end, count of entries to look at, from the end backwards. */
   static final RedisScript READ_BACKWARDS =
       new RedisScript(
           THE_LIVE_JOURNAL
               + CLOCK
               + """
-              return {'ok', whole(now),
-                  redis.call('XREVRANGE', KEYS[2], ARGV[2], '-', 'COUNT', ARGV[3])}
-              """);
+              local found = redis.call('XREVRANGE', KEYS[2], ARGV[2], '-', 'COUNT', ARGV[3])
+              """
+              + THE_LIVING);
 
   /** {@code ARGV}: token, retention TTL. */
   static final RedisScript COMPLETE =

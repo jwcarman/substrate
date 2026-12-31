@@ -95,18 +95,20 @@ class RedisJournalNodesIT {
   void a_redis_that_does_not_answer_is_an_error() {
     append(one);
     RedisJournalSpi impatient = node(Duration.ofMillis(100));
-    String key = journal.key() + ":other";
+    String key = journal.key();
+    String otherKey = key + ":other";
+    JournalRef other = new JournalRef(otherKey, "none");
 
     client.connect().sync().clientPause(2_000);
 
-    assertFails(() -> impatient.find(journal.key()));
-    assertFails(() -> impatient.create(key, LONG));
+    assertFails(() -> impatient.find(key));
+    assertFails(() -> impatient.create(otherKey, LONG));
     assertFails(() -> append(impatient));
     assertFails(() -> impatient.readAfter(journal, "0-0"));
     assertFails(() -> impatient.readLast(journal, 1));
     assertFails(() -> impatient.isComplete(journal));
     assertFails(() -> impatient.complete(journal, LONG));
-    assertFails(() -> impatient.delete(new JournalRef(key, "none")));
+    assertFails(() -> impatient.delete(other));
     await().ignoreExceptions().until(() -> !impatient.readLast(journal, 10).isEmpty());
   }
 

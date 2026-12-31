@@ -32,7 +32,7 @@ holds one more for its pub/sub subscription.
 
 Expiry is native: Redis deletes expired keys itself, and Substrate's sweeper has nothing to do. A
 journal's two keys expire together. A single entry whose TTL has run out is no longer read from that
-moment on. Later appends remove it from the stream, or `max-len` does.
+moment on, and later reads and appends remove it from the stream.
 
 ## Configuration
 
@@ -52,6 +52,7 @@ moment on. Later appends remove it from the stream, or `max-len` does.
 
 - **TTLs are whole seconds.** Atom TTLs are rounded down to whole seconds, with a minimum of one.
   Mailbox TTLs are rounded down too, with no minimum: a mailbox TTL under one second fails.
+- **Journals need Redis 6.2 or later,** or a compatible server such as Valkey.
 - **Journals keep the whole contract:** `create` refuses a name in use, the inactivity and retention
   TTLs end the journal, each entry has a TTL of its own, and `append` after `complete` throws. See
   [Lifecycle](../primitives/journal.md#lifecycle-at-a-glance).

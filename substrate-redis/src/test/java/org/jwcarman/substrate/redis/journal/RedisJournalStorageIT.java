@@ -67,18 +67,71 @@ class RedisJournalStorageIT {
   }
 
   @Test
-  void reads_past_pages_of_expired_entries() {
+  void reads_forwards_past_pages_of_expired_entries() {
     JournalRef journal = journals.create(key, LONG);
-    // Without appends that clean up after them.
-    for (int i = 1; i <= 250; i++) {
-      addExpired("1-" + i);
-    }
+    IntStream.rangeClosed(1, 250).forEach(i -> addExpired("1-" + i));
+    String living = append(journal, "living", LONG);
+
+    assertThat(ids(journals.readAfter(journal, "0-0"))).containsExactly(living);
+  }
+
+  @Test
+  void reads_backwards_past_pages_of_expired_entries() {
+    JournalRef journal = journals.create(key, LONG);
+    String living = append(journal, "living", LONG);
+    IntStream.rangeClosed(1, 250).forEach(i -> addExpired("9999999999999-" + i));
+
+    assertThat(ids(journals.readLast(journal, 1))).containsExactly(living);
+  }
+
+  @Test
+  void reading_forwards_removes_the_expired_entries_it_finds() {
+    JournalRef journal = journals.create(key, LONG);
+    String living = append(journal, "living", LONG);
+    IntStream.rangeClosed(1, 250).forEach(i -> addExpired("9999999999999-" + i));
+
+    assertThat(journals.readAfter(journal, living)).isEmpty();
+
+    assertThat(commands.xlen(entries)).isEqualTo(1);
+  }
+
+  @Test
+  void reading_backwards_removes_the_expired_entries_it_finds() {
+    JournalRef journal = journals.create(key, LONG);
+    append(journal, "living", LONG);
+    IntStream.rangeClosed(1, 250).forEach(i -> addExpired("9999999999999-" + i));
+
+    journals.readLast(journal, 10);
+
+    assertThat(commands.xlen(entries)).isEqualTo(1);
+  }
+
+  @Test
+  void reads_work_while_redis_refuses_writes() {
+    JournalRef journal = journals.create(key, LONG);
     String living = append(journal, "living", LONG);
     addExpired("9999999999999-1");
 
-    assertThat(ids(journals.readAfter(journal, "0-0"))).containsExactly(living);
-    assertThat(ids(journals.readLast(journal, 5))).containsExactly(living);
-    assertThat(ids(journals.readLast(journal, 1))).containsExactly(living);
+    commands.configSet("min-replicas-to-write", "1");
+    try {
+      assertThat(ids(journals.readAfter(journal, "0-0"))).containsExactly(living);
+      assertThat(ids(journals.readLast(journal, 10))).containsExactly(living);
+    } finally {
+      commands.configSet("min-replicas-to-write", "0");
+    }
+    assertThat(commands.xlen(entries)).isEqualTo(2);
+  }
+
+  @Test
+  void a_journal_whose_entries_have_all_been_removed_is_still_there() {
+    JournalRef journal = journals.create(key, LONG);
+    append(journal, "brief", Duration.ofNanos(1));
+    await().until(() -> journals.readLast(journal, 10).isEmpty());
+
+    assertThat(commands.xlen(entries)).isZero();
+    assertThat(journals.find(key)).contains(journal);
+    String next = append(journal, "next", LONG);
+    assertThat(ids(journals.readAfter(journal, "0-0"))).containsExactly(next);
   }
 
   @Test
@@ -175,7 +228,8 @@ class RedisJournalStorageIT {
   void expired_entries_are_removed_by_later_appends() {
     JournalRef journal = journals.create(key, LONG);
     IntStream.range(0, 100).forEach(i -> append(journal, "brief " + i, SHORT));
-    await().until(() -> journals.readLast(journal, 200).isEmpty());
+    // Not by reading, which would remove them.
+    await().pollDelay(SHORT.multipliedBy(4)).until(() -> true);
 
     IntStream.range(0, 100).forEach(i -> append(journal, "living " + i, LONG));
 
