@@ -30,6 +30,7 @@ import org.jwcarman.substrate.core.subscription.CallbackPumpSubscription;
 import org.jwcarman.substrate.core.subscription.DefaultBlockingSubscription;
 import org.jwcarman.substrate.core.subscription.DefaultSubscriberBuilder;
 import org.jwcarman.substrate.core.subscription.FeederSupport;
+import org.jwcarman.substrate.core.subscription.FeederSupport.StepResult;
 import org.jwcarman.substrate.core.ttl.TtlBounds;
 import org.jwcarman.substrate.journal.Journal;
 import org.jwcarman.substrate.journal.JournalEntry;
@@ -204,7 +205,7 @@ public class DefaultJournal<T> implements Journal<T> {
         () -> runOneIteration(handoff, checkpoint, preloaded, preload));
   }
 
-  private boolean runOneIteration(
+  private StepResult runOneIteration(
       BoundedQueueHandoff<JournalEntry<T>> handoff,
       AtomicReference<String> checkpoint,
       AtomicBoolean preloaded,
@@ -218,17 +219,17 @@ public class DefaultJournal<T> implements Journal<T> {
         // keep reading
       }
       if (!context.spi().isComplete(key)) {
-        return true;
+        return StepResult.CONTINUE;
       }
       // Nothing can be appended any more, so the first empty read is the end of the journal.
       while (readBatchAndPush(handoff, checkpoint) > 0 && !handoff.isTerminated()) {
         // keep reading
       }
       handoff.markCompleted();
+      return StepResult.DONE;
     } catch (JournalExpiredException _) {
-      handoff.markExpired();
+      return StepResult.GONE;
     }
-    return false;
   }
 
   private void pushPreloadIfNeeded(

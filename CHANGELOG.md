@@ -79,6 +79,10 @@ occur between minor versions. The 1.0.0 release will mark API stability.
 
 ### Fixed
 
+- A subscriber could end with `Expired` when its atom, journal or mailbox was
+  deleted, if it read the backend just before the deletion notice arrived. It
+  now waits up to 250 milliseconds for the notice, so a real `Expired` comes that
+  much later.
 - `substrate-postgresql`: a sweep could delete more expired rows at once than
   its batch size, depending on the query plan PostgreSQL chose.
 - `substrate-rabbitmq`: after its connection to RabbitMQ dropped, a node never

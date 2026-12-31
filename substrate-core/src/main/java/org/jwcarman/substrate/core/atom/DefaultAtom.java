@@ -36,6 +36,7 @@ import org.jwcarman.substrate.core.subscription.CallbackPumpSubscription;
 import org.jwcarman.substrate.core.subscription.DefaultBlockingSubscription;
 import org.jwcarman.substrate.core.subscription.DefaultSubscriberBuilder;
 import org.jwcarman.substrate.core.subscription.FeederSupport;
+import org.jwcarman.substrate.core.subscription.FeederSupport.StepResult;
 import org.jwcarman.substrate.core.subscription.SingleSlotHandoff;
 
 /**
@@ -196,8 +197,7 @@ public class DefaultAtom<T> implements Atom<T> {
         () -> {
           Optional<RawAtom> raw = context.spi().read(key);
           if (raw.isEmpty()) {
-            handoff.markExpired();
-            return false;
+            return StepResult.GONE;
           }
           String currentToken = raw.get().token();
           if (!currentToken.equals(lastToken.get())) {
@@ -207,7 +207,7 @@ public class DefaultAtom<T> implements Atom<T> {
             handoff.deliver(snap);
             lastToken.set(currentToken);
           }
-          return true;
+          return StepResult.CONTINUE;
         });
   }
 
