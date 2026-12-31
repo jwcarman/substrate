@@ -66,10 +66,9 @@ public final class CallbackPumpSubscription<T> implements Subscription {
 
   @Override
   public void cancel() {
-    // Cancelling the source marks its handoff, which wakes a pump parked in next(). A pump busy in
-    // a
-    // user callback is left to finish it: interrupting would break whatever the callback is doing,
-    // such as a JDBC call, whose driver closes the connection when interrupted.
+    // Cancelling the source marks its handoff, which wakes a pump parked in next(). A pump that is
+    // busy in a user callback is left to finish it: interrupting would break whatever the callback
+    // is doing, such as a JDBC call, whose driver closes the connection when interrupted.
     source.cancel();
   }
 
