@@ -37,6 +37,8 @@
         <cyclonedx.skip>true</cyclonedx.skip>
         <!-- The classes in src/main are tests, so there is nothing to mutate. -->
         <skipPitest>true</skipPitest>
+        <sonar.sources>pom.xml</sonar.sources>
+        <sonar.tests>src/main/java,src/test/java</sonar.tests>
     </properties>
 
     <!-- Compile scope: the tests are this module's main code, for the backends' test classes to extend. -->
