@@ -118,7 +118,7 @@ final class JournalPositions {
   record Position(long sequence, Duration inactivity, long sent) {}
 
   private static final class Place {
-    private final ReentrantLock turn = new ReentrantLock();
+    private final ReentrantLock turn = new ReentrantLock(true); // Whoever waits longest is next.
     private volatile Position position;
   }
 }
