@@ -39,6 +39,9 @@ exclude_docs: |
 theme:
   name: material
   custom_dir: docs/overrides
+  # The header is ink in both colour schemes, so it always has the dark mark.
+  logo: assets/logo/section-small-dark.svg
+  favicon: assets/logo/favicon.svg
   palette:
     - media: "(prefers-color-scheme: light)"
       scheme: default

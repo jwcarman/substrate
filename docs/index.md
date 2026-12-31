@@ -6,6 +6,11 @@ hide:
 
 <div class="jw-hero" markdown>
 
+<p class="jw-hero__logo">
+  <img src="assets/logo/section.svg#only-light" alt="" width="112" height="112">
+  <img src="assets/logo/section-dark.svg#only-dark" alt="" width="112" height="112">
+</p>
+
 # Substrate
 
 <p class="jw-hero__tagline">Distributed primitives for Java, on the infrastructure you already run.</p>
