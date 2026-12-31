@@ -98,9 +98,9 @@ occur between minor versions. The 1.0.0 release will mark API stability.
      see each other's journals.
   2. Remove what is left of the old ones once no old instance runs. Some have no
      TTL and would stay for ever. The new keys begin with a brace, so this
-     doesn't match them:
-     `redis-cli --scan --pattern 'substrate:journal:*' | xargs redis-cli unlink`
-  3. Use a Redis that doesn't evict keys (`maxmemory-policy noeviction`). A
+     doesn't match them. If you set `substrate.redis.journal.prefix`, put it here:
+     `redis-cli --scan --pattern 'substrate:journal:*' | while IFS= read -r key; do redis-cli unlink "$key"; done`
+  3. Use Redis 6.2 or later, and one that doesn't evict keys (`maxmemory-policy noeviction`). A
      journal that loses one of its keys counts as expired.
   4. Remove `substrate.redis.journal.default-ttl`. It never had an effect through
      the Journal API. `RedisJournalSpi`'s constructor no longer takes it.
