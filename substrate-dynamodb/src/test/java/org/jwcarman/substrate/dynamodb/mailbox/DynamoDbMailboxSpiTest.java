@@ -68,7 +68,9 @@ class DynamoDbMailboxSpiTest {
     UpdateItemRequest request = captor.getValue();
     assertThat(request.tableName()).isEqualTo("substrate_mailbox");
     assertThat(request.conditionExpression())
-        .isEqualTo("attribute_exists(#k) AND attribute_not_exists(#v)");
+        .isEqualTo(
+            "attribute_exists(#k) AND attribute_not_exists(#v)"
+                + " AND (attribute_not_exists(#t) OR #t > :now)");
   }
 
   @Test
