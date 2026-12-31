@@ -145,7 +145,7 @@ Subscription sub = session.subscribeWith(cfg -> cfg
     .onDeleted(() -> closeStream("session ended")));
 ```
 
-Three things to know:
+Four things to know:
 
 - **Subscriptions coalesce.** You see the latest value, not every value. If the atom is written
   five times while you are busy, the next `next` returns the fifth. Use a Journal when every
@@ -156,6 +156,9 @@ Three things to know:
   `Cancelled`. A subscriber that misses the deletion notification finds the atom gone on its next
   read and reports `Expired`, so treat `Expired` and `Deleted` alike unless the difference
   matters to you.
+- **Subscribers on the same node share their reads**, so thousands of them on one atom cost the
+  backend no more than one. See
+  [What each subscription costs](../guides/operating.md#what-each-subscription-costs).
 
 ### Resuming from a snapshot
 

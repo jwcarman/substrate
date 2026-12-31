@@ -83,7 +83,7 @@ explains the mechanism. The notifier needn't be the storage technology:
 
 - **MongoDB, DynamoDB, Cassandra and etcd have no notifier.** On their own, a change made on one
   node reaches subscribers on another within the [poll interval](../reference/configuration.md#how-often-subscriptions-read), one second by default,
-  through the re-read every subscription does. Add `substrate-sns`, `substrate-rabbitmq` or another notifier module when
+  through the regular re-read. Add `substrate-sns`, `substrate-rabbitmq` or another notifier module when
   that delay matters.
 - **Storage with a notifier, plus a different notifier.** Switch the storage module's notifier off
   so exactly one is active:

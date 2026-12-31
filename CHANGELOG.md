@@ -59,8 +59,7 @@ occur between minor versions. The 1.0.0 release will mark API stability.
   3. Entries already in RabbitMQ Streams are not moved. The module no longer
      brings `com.rabbitmq:stream-client`.
 
-- A journal subscription no longer ends with `Errored` at the first read that
-  fails. Reads are tried again, and it ends once they have failed for 30
+- A subscription no longer ends with `Errored` at the first read that fails. Reads are tried again, and it ends once they have failed for 30
   seconds. With
   `substrate.subscription.error-after=0s`, the first failure ends it, as before.
 - `subscribeAfter` throws `IllegalArgumentException` at once for an ID that
@@ -69,9 +68,14 @@ occur between minor versions. The 1.0.0 release will mark API stability.
 - Reads of a journal on NATS and Hazelcast throw when they fail. They used to
   return nothing, so an outage looked like a quiet journal, and on NATS a slow
   answer could end a completed journal early.
-- In `substrate-core`, `JournalContext` takes `JournalReaders`, and
-  `SubstrateProperties` has a fourth component. This only concerns code that
-  builds them itself.
+- Values of atoms and mailboxes are decoded on the thread that calls `next`, or
+  on the callback's own thread, and once for each subscription. A slow codec or
+  payload transformer can therefore keep `next` past its timeout, and sees that
+  thread's transaction and security context.
+- In `substrate-core`, `JournalContext` takes `JournalReaders`, `AtomContext` and
+  `MailboxContext` take `StateReaders`, `SubstrateProperties` has a fourth
+  component, and `FeederSupport` is gone. This only concerns code that uses them
+  itself.
 
 ### Added
 
@@ -82,8 +86,8 @@ occur between minor versions. The 1.0.0 release will mark API stability.
   The default is still one second. A longer interval means fewer idle reads;
   `Expired`, and changes whose notification was lost or never sent, can then
   take that long to arrive.
-- `substrate.subscription.error-after` sets how long a journal's reads may keep
-  failing before its subscriptions end with `Errored`: 30 seconds by default.
+- `substrate.subscription.error-after` sets how long reads may keep failing
+  before subscriptions end with `Errored`: 30 seconds by default.
 - `JournalSpi.idOrder()`, for journal backends to tell the order of their entry
   IDs. All of Substrate's do. It is optional, but with it more subscribers can
   share what was read.
@@ -105,6 +109,9 @@ occur between minor versions. The 1.0.0 release will mark API stability.
   each subscription read it. A new entry is read once and handed to all of them.
   A subscriber may now receive an entry up to about five seconds after its TTL
   has run out.
+- The subscriptions to an atom or a mailbox on one node share their reads too. A
+  thousand idle subscribers to one atom cost one read every poll interval
+  instead of a thousand, and one thread instead of one each.
 - `substrate-postgresql` reads a journal 1,000 entries at a time for a subscriber
   that is behind, instead of all at once.
 - `substrate-bom` inherits from `substrate-parent` and is flattened on the way
@@ -139,6 +146,10 @@ occur between minor versions. The 1.0.0 release will mark API stability.
   and `onCancelled` was then never called. The callback now finishes
   uninterrupted and `onCancelled` follows. Code that relied on the interrupt to
   end a blocked callback needs a timeout of its own.
+- Mailboxes on DynamoDB expire on time. They used to last until DynamoDB deleted
+  the item, days later or never: a late `deliver` succeeded, and subscribers
+  waited instead of ending with `Expired`. A mailbox can now last up to a second
+  longer than asked for, because DynamoDB counts in whole seconds.
 - Subscribing to an empty journal on DynamoDB or Cassandra ended the subscription
   with `Errored`. The read behind it asked the database for a negative number of
   entries, which both reject.

@@ -289,9 +289,8 @@ A lost notification delays a change by up to that long; it never loses one.
 Two consequences:
 
 - **Open subscriptions read from the backend every poll interval**, as well as on each
-  notification. For journals, that is once for each journal on each node, however many
-  subscriptions it has; for atoms and mailboxes, once for each subscription. Plan backend capacity
-  for that, not just for the write rate. See [Operating in Production](../guides/operating.md).
+  notification. That is once for each atom, journal or mailbox on each node, however many
+  subscriptions it has there. Plan backend capacity for that, not just for the write rate. See [Operating in Production](../guides/operating.md).
 - **The notifier can be a different technology from the storage.** A backend without a notifier
   of its own — MongoDB, DynamoDB, Cassandra, etcd — can be paired with one that has one, such as
   `substrate-sns` or `substrate-rabbitmq`. Without any notifier module, the in-memory notifier
@@ -300,11 +299,16 @@ Two consequences:
 
 ## Threads and shutdown
 
-Each subscription has a virtual thread of its own that brings it results. For an atom or a mailbox,
-it reads the backend. For a journal, it takes entries from a *reader* that all of a node's
-subscriptions to that journal share, on one more virtual thread. A callback subscription adds a
-thread that calls your `Subscriber`. A subscription's threads end when it is cancelled, closed, or
-ends with a terminal result; a reader ends with its last subscription.
+All of a node's subscriptions to the same atom, journal or mailbox share a *reader*, a virtual
+thread that reads the backend. Each journal subscription also has a virtual thread of its own, which
+takes entries from the reader at the subscriber's pace. A callback subscription adds a thread that
+calls your `Subscriber`. A subscription's threads end when it is cancelled, closed, or ends with a
+terminal result; a reader ends with its last subscription.
+
+Values of atoms and mailboxes are decoded on the thread that calls `next`, or on the callback's
+thread. So your codec and payload transformer see that thread's context, such as its transaction or
+security context, and the time they take comes on top of the timeout given to `next`. Journal
+entries are decoded on the subscription's own thread.
 
 When the Spring context shuts down, Substrate cancels every open subscription before the web
 server's graceful shutdown starts. Blocked `next` calls return `Cancelled`, callbacks receive

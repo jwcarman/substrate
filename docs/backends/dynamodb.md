@@ -54,8 +54,8 @@ days. Until then:
 
 - atoms are already treated as expired, because reads compare `ttl` with the current time, but
   an expired atom's name stays taken: `create` on it throws `AtomAlreadyExistsException`;
-- mailboxes are not checked at all: a late `deliver` succeeds and subscribers wait rather than
-  end with `Expired`;
+- mailboxes are already treated as expired too. Their lifetime is rounded up to a whole second, so
+  one can last up to a second longer than you asked for;
 - journal entries are not checked on read, so an expired entry can still be replayed by
   `subscribeLast` or `subscribeAfter`.
 

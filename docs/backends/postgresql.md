@@ -132,8 +132,8 @@ Two consequences of sweeping:
   was down are lost, and subscriptions catch up on their next regular read.
 - **Subscriptions poll the database.** Every
   [poll interval](../reference/configuration.md#how-often-subscriptions-read), one second by default,
-  each Atom and Mailbox subscription reads its row, and each journal with subscribers is read once
-  on every node; see
+  each atom, journal and mailbox with subscribers is read once on every node, however many
+  subscribers it has; see
   [What each subscription costs](../guides/operating.md#what-each-subscription-costs).
 - **A journal is read 1,000 entries at a time** by subscribers that are behind, so a long one doesn't
   have to fit in memory at once.
