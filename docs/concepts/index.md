@@ -271,10 +271,11 @@ public record JournalEntry<T>(String id, String key, T data, Instant timestamp) 
 ## Generic types
 
 The factories take a `Class<T>` for simple types. When the value type has type parameters of its
-own, such as `List<Order>`, a `Class` cannot describe it; pass a Codec `TypeRef` instead:
+own, such as `List<Order>`, a `Class` cannot describe it; pass a [Specular](https://jwcarman.org/specular/)
+`TypeRef` instead:
 
 ```java
-import org.jwcarman.codec.TypeRef;
+import org.jwcarman.specular.TypeRef;
 
 Atom<List<Order>> cart =
     atoms.create("cart:42", new TypeRef<List<Order>>() {}, List.of(), Duration.ofHours(1));

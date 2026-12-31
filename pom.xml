@@ -90,7 +90,8 @@
         <sonar.host.url>https://sonarcloud.io</sonar.host.url>
         <sonar.projectKey>jwcarman_substrate</sonar.projectKey>
         <sonar.coverage.exclusions>substrate-example/**</sonar.coverage.exclusions>
-        <codec.version>0.10.0</codec.version>
+        <codec.version>0.12.0</codec.version>
+        <specular.version>0.6.0</specular.version>
         <migratory.version>0.1.0</migratory.version>
     </properties>
 
@@ -115,6 +116,13 @@
                 <groupId>org.jwcarman.codec</groupId>
                 <artifactId>codec-autoconfigure</artifactId>
                 <version>${codec.version}</version>
+            </dependency>
+            <!-- TypeRef, which the factories in substrate-api take. Keep in step with the version
+                 codec-core brings. -->
+            <dependency>
+                <groupId>org.jwcarman</groupId>
+                <artifactId>specular</artifactId>
+                <version>${specular.version}</version>
             </dependency>
         </dependencies>
     </dependencyManagement>

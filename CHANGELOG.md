@@ -10,6 +10,25 @@ occur between minor versions. The 1.0.0 release will mark API stability.
 
 ## [Unreleased]
 
+### Breaking changes
+
+- codec 0.12.0 (was 0.10.0), which replaces its own `TypeRef` with
+  [Specular](https://jwcarman.org/specular/)'s. The `TypeRef` overloads of
+  `AtomFactory`, `JournalFactory` and `MailboxFactory` now take
+  `org.jwcarman.specular.TypeRef`. To upgrade:
+  1. Move your own `codec-bom` import to 0.12.0 or later. Codec 0.10.0 and
+     earlier no longer work with Substrate.
+  2. Replace `import org.jwcarman.codec.TypeRef` with
+     `import org.jwcarman.specular.TypeRef`, and any call to its `getType()`
+     with `type()`. `substrate-api` brings `org.jwcarman:specular` with it.
+  3. If you store a subclass of the type an atom, journal or mailbox was
+     created for, check that Jackson has type information for it
+     (`@JsonTypeInfo`). Without it, codec's Jackson modules now leave out the
+     fields the subclass adds when writing. They were already lost on reading.
+
+  Codec's auto-configurations also declare their beans as `CodecFactory` rather
+  than as `JacksonCodecFactory` and so on, so inject `CodecFactory`.
+
 ### Added
 
 - Every module publishes a CycloneDX SBOM (`-cyclonedx.json` and
