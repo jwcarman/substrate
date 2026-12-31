@@ -44,7 +44,6 @@ public final class CallbackPumpSubscription<T> implements Subscription {
   private static final Duration MAX_POLL_DURATION = Duration.ofDays(365);
 
   private final BlockingSubscription<T> source;
-  private final Thread pumpThread;
 
   /**
    * Starts pumping values from a blocking subscription into a callback subscriber.
@@ -55,10 +54,9 @@ public final class CallbackPumpSubscription<T> implements Subscription {
   public CallbackPumpSubscription(BlockingSubscription<T> source, Subscriber<T> subscriber) {
     this.source = source;
     // Capture source + subscriber as LOCALS — the lambda never touches `this`.
-    this.pumpThread =
-        Thread.ofVirtual()
-            .name("substrate-callback-handler", 0)
-            .start(() -> pumpLoop(source, subscriber));
+    Thread.ofVirtual()
+        .name("substrate-callback-handler", 0)
+        .start(() -> pumpLoop(source, subscriber));
   }
 
   @Override
@@ -68,13 +66,11 @@ public final class CallbackPumpSubscription<T> implements Subscription {
 
   @Override
   public void cancel() {
-    // Cancelling the underlying blocking subscription is the real teardown —
-    // it marks the handoff, which unblocks our pump thread's next() call.
-    // Interrupting the pump thread is a belt-and-suspenders wake-up for the
-    // rare case where cancel() is called while the pump is busy running a
-    // user callback (not parked in next()).
+    // Cancelling the source marks its handoff, which wakes a pump parked in next(). A pump busy in
+    // a
+    // user callback is left to finish it: interrupting would break whatever the callback is doing,
+    // such as a JDBC call, whose driver closes the connection when interrupted.
     source.cancel();
-    pumpThread.interrupt();
   }
 
   /**
@@ -82,15 +78,23 @@ public final class CallbackPumpSubscription<T> implements Subscription {
    * cancelled or terminated before the pump thread started still has its terminal marker dispatched
    * to the subscriber. Testing liveness at the top of the loop would skip that marker and the
    * subscriber would never see the terminal event.
+   *
+   * <p>A source cancelled while a callback runs is inactive before its terminal marker has been
+   * pulled. Pulling it now could first yield values queued before the cancellation, or a marker set
+   * earlier, so the cancellation is reported directly.
    */
   private static <T> void pumpLoop(BlockingSubscription<T> source, Subscriber<T> subscriber) {
+    NextResult<T> result;
     do {
-      NextResult<T> result = source.next(MAX_POLL_DURATION);
+      result = source.next(MAX_POLL_DURATION);
       dispatch(result, subscriber);
       if (Thread.currentThread().isInterrupted()) {
         return;
       }
     } while (source.isActive());
+    if (!result.isTerminal()) {
+      safeRun(subscriber::onCancelled, "onCancelled");
+    }
   }
 
   private static <T> void dispatch(NextResult<T> result, Subscriber<T> subscriber) {
