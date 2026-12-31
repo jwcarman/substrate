@@ -54,8 +54,7 @@ The Journal is limited the same way: retention is set for the whole stream, by
 messages across all journals together). Per-entry and retention TTLs are ignored, and the rest of
 the Journal lifecycle is partly enforced; see
 [How backends differ](../primitives/journal.md#how-backends-differ). Deleting a journal purges its
-entries but leaves its completion record in place, so subscribers to a deleted completed journal
-end with `Completed`, and a new journal created under the same name is complete from the start.
+entries and removes its completion record, so its name can be used again.
 
 ## Configuration
 
