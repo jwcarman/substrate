@@ -34,11 +34,13 @@ import org.jwcarman.substrate.journal.JournalAlreadyExistsException;
 import org.jwcarman.substrate.journal.JournalCompletedException;
 import org.jwcarman.substrate.journal.JournalExpiredException;
 import org.jwcarman.substrate.nats.journal.JournalMessage.Kind;
+import org.jwcarman.substrate.nats.journal.JournalPositions.Position;
 
 /**
  * Journals in one JetStream stream. The last message of a journal is its record: it tells whether
  * the journal lives, and is completed. Whoever writes names the message that has to be the last
- * one, and looks again if NATS refuses because it no longer is.
+ * one, and looks again if NATS refuses because it no longer is. A node that appends again to the
+ * same journal tries the message it wrote before.
  */
 public class NatsJournalSpi extends AbstractJournalSpi {
 
@@ -50,8 +52,11 @@ public class NatsJournalSpi extends AbstractJournalSpi {
 
   private static final int FEW_FROM_THE_END = 100;
 
+  private static final int REMEMBERED_JOURNALS = 10_000;
+
   private final JournalStream stream;
   private final ServerClock clock;
+  private final JournalPositions positions;
 
   /**
    * Creates the backend, and its stream if there is none yet.
@@ -76,6 +81,7 @@ public class NatsJournalSpi extends AbstractJournalSpi {
     this.stream =
         new JournalStream(connection, streamName, maxMessages, fetchTimeout, tailBatchSize);
     this.clock = new ServerClock(stream::time, System::nanoTime);
+    this.positions = new JournalPositions(REMEMBERED_JOURNALS, System::nanoTime);
   }
 
   @Override
@@ -87,12 +93,15 @@ public class NatsJournalSpi extends AbstractJournalSpi {
         throw new JournalAlreadyExistsException(key);
       }
       long expected = last.map(StoredMessage::sequence).orElse(0L);
+      long sent = positions.now();
       OptionalLong start = stream.publish(key, created, expected);
       if (start.isPresent()) {
         if (expected > 0) {
           discardBefore(key, start.getAsLong());
         }
-        return new JournalRef(key, Long.toString(start.getAsLong()));
+        JournalRef journal = new JournalRef(key, Long.toString(start.getAsLong()));
+        positions.remember(journal, start.getAsLong(), created.inactivity(), sent);
+        return journal;
       }
     }
   }
@@ -107,17 +116,41 @@ public class NatsJournalSpi extends AbstractJournalSpi {
 
   @Override
   public String append(JournalRef journal, byte[] data, Duration entryTtl) {
+    return positions.inTurn(journal, () -> appendInTurn(journal, data, entryTtl));
+  }
+
+  private String appendInTurn(JournalRef journal, byte[] data, Duration entryTtl) {
+    Optional<Position> known = positions.of(journal);
+    // Whatever happens until there is an answer, the position is no longer to be relied on.
+    positions.forget(journal);
+    if (known.isPresent()) {
+      Position last = known.get();
+      JournalMessage entry =
+          JournalMessage.entry(Long.parseLong(journal.token()), last.inactivity(), entryTtl, data);
+      OptionalLong id = publishEntry(journal, entry, last.sequence());
+      if (id.isPresent()) {
+        return Long.toString(id.getAsLong());
+      }
+    }
     while (true) {
       StoredMessage last = lastOf(journal);
       if (last.kind() == Kind.COMPLETED) {
         throw new JournalCompletedException(journal.key());
       }
-      OptionalLong id =
-          stream.publish(journal.key(), last.thenEntry(data, entryTtl), last.sequence());
+      OptionalLong id = publishEntry(journal, last.thenEntry(data, entryTtl), last.sequence());
       if (id.isPresent()) {
         return Long.toString(id.getAsLong());
       }
     }
+  }
+
+  private OptionalLong publishEntry(JournalRef journal, JournalMessage entry, long expectedLast) {
+    long sent = positions.now();
+    OptionalLong id = stream.publish(journal.key(), entry, expectedLast);
+    if (id.isPresent()) {
+      positions.remember(journal, id.getAsLong(), entry.inactivity(), sent);
+    }
+    return id;
   }
 
   @Override
