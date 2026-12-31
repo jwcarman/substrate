@@ -17,6 +17,7 @@ package org.jwcarman.substrate.core.autoconfigure;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.Mockito.doThrow;
 import static org.mockito.Mockito.spy;
 import static org.mockito.Mockito.timeout;
 import static org.mockito.Mockito.verify;
@@ -30,6 +31,7 @@ import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.ValueSource;
 import org.jwcarman.codec.autoconfigure.JacksonCodecAutoConfiguration;
 import org.jwcarman.substrate.BlockingSubscription;
+import org.jwcarman.substrate.NextResult;
 import org.jwcarman.substrate.atom.AtomFactory;
 import org.jwcarman.substrate.atom.Snapshot;
 import org.jwcarman.substrate.core.atom.AtomSpi;
@@ -158,6 +160,38 @@ class PollIntervalAutoConfigurationTest {
                   .rootCause()
                   .isInstanceOf(IllegalArgumentException.class)
                   .hasMessageContaining("pollInterval must be positive"));
+    }
+  }
+
+  @Nested
+  class The_time_until_a_failing_backend_is_reported {
+
+    @Test
+    void is_as_configured() {
+      var cause = new IllegalStateException("down");
+      contextRunner
+          .withPropertyValues("substrate.subscription.error-after=0s")
+          .run(context -> {
+            var journal = context.getBean(JournalFactory.class).create("down", String.class, TTL);
+            doThrow(cause).when(context.getBean(JournalSpi.class)).readAfter(any(), any());
+
+            var subscription = journal.subscribeAfter("0-0");
+
+            assertThat(subscription.next(Duration.ofSeconds(5)))
+                .isEqualTo(new NextResult.Errored<>(cause));
+          });
+    }
+
+    @Test
+    void must_not_be_negative() {
+      contextRunner
+          .withPropertyValues("substrate.subscription.error-after=-1s")
+          .run(context ->
+              assertThat(context)
+                  .getFailure()
+                  .rootCause()
+                  .isInstanceOf(IllegalArgumentException.class)
+                  .hasMessageContaining("errorAfter must not be negative"));
     }
   }
 }

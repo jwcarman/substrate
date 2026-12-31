@@ -17,17 +17,37 @@ package org.jwcarman.substrate.core.autoconfigure;
 
 import java.time.Duration;
 import org.jwcarman.substrate.core.journal.JournalLimits;
+import org.jwcarman.substrate.core.journal.JournalReaders;
 import org.jwcarman.substrate.core.subscription.FeederSupport;
 import org.springframework.boot.context.properties.ConfigurationProperties;
 
 @ConfigurationProperties(prefix = "substrate")
 public record SubstrateProperties(
-    AtomProperties atom, JournalProperties journal, MailboxProperties mailbox) {
+    AtomProperties atom,
+    JournalProperties journal,
+    MailboxProperties mailbox,
+    FailureProperties subscription) {
 
   public SubstrateProperties {
     if (atom == null) atom = new AtomProperties(null, null, null);
     if (journal == null) journal = new JournalProperties(null, null, null, null, null);
     if (mailbox == null) mailbox = new MailboxProperties(null, null, null);
+    if (subscription == null) subscription = new FailureProperties(null);
+  }
+
+  /**
+   * What subscriptions do when the backend fails.
+   *
+   * @param errorAfter how long reads may keep failing before subscriptions end with an error; zero
+   *     ends them at the first failure
+   */
+  public record FailureProperties(Duration errorAfter) {
+    public FailureProperties {
+      if (errorAfter == null) errorAfter = JournalReaders.DEFAULT_ERROR_AFTER;
+      if (errorAfter.isNegative()) {
+        throw new IllegalArgumentException("errorAfter must not be negative: " + errorAfter);
+      }
+    }
   }
 
   public record AtomProperties(
