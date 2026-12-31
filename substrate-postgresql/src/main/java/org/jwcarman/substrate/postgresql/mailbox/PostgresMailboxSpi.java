@@ -94,15 +94,16 @@ public class PostgresMailboxSpi extends AbstractMailboxSpi {
   @Override
   public int sweep(int maxToSweep) {
     // SKIP LOCKED allows concurrent sweepers on multiple nodes to grab
-    // disjoint batches without blocking each other.
+    // disjoint batches without blocking each other. ARRAY(...) runs the subquery exactly once;
+    // with IN, some query plans run it again for every row, and the limit no longer holds.
     return jdbcTemplate.update(
-        "DELETE FROM substrate_mailbox WHERE ctid IN ("
+        "DELETE FROM substrate_mailbox WHERE ctid = ANY (ARRAY("
             + " SELECT ctid FROM substrate_mailbox"
             + " WHERE expires_at < NOW()"
             + " ORDER BY expires_at"
             + " LIMIT ?"
             + " FOR UPDATE SKIP LOCKED"
-            + ")",
+            + "))",
         maxToSweep);
   }
 }

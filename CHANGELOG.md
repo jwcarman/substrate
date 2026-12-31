@@ -79,6 +79,8 @@ occur between minor versions. The 1.0.0 release will mark API stability.
 
 ### Fixed
 
+- `substrate-postgresql`: a sweep could delete more expired rows at once than
+  its batch size, depending on the query plan PostgreSQL chose.
 - `substrate-rabbitmq`: after its connection to RabbitMQ dropped, a node never
   received another notification until it restarted. It now declares its queue
   again when it reconnects. The queue is named after the exchange with a random
