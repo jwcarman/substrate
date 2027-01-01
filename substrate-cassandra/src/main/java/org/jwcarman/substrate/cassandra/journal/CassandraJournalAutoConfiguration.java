@@ -41,17 +41,10 @@ public class CassandraJournalAutoConfiguration {
   @ConditionalOnMissingBean(JournalSpi.class)
   public CassandraJournalSpi cassandraJournal(
       CqlSession cqlSession, CassandraProperties properties) {
-    CassandraJournalSpi journal =
-        new CassandraJournalSpi(
-            cqlSession,
-            properties.journal().prefix(),
-            properties.journal().tableName(),
-            properties.journal().defaultTtl());
-
-    if (properties.journal().autoCreateSchema()) {
-      journal.createSchema();
-    }
-
-    return journal;
+    return new CassandraJournalSpi(
+        cqlSession,
+        properties.journal().prefix(),
+        properties.journal().tableName(),
+        properties.journal().autoCreateSchema());
   }
 }

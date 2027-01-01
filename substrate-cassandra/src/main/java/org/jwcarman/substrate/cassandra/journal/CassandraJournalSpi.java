@@ -16,270 +16,166 @@
 package org.jwcarman.substrate.cassandra.journal;
 
 import com.datastax.oss.driver.api.core.CqlSession;
-import com.datastax.oss.driver.api.core.cql.PreparedStatement;
-import com.datastax.oss.driver.api.core.cql.ResultSet;
-import com.datastax.oss.driver.api.core.cql.Row;
-import com.datastax.oss.driver.api.core.uuid.Uuids;
-import java.nio.ByteBuffer;
 import java.time.Duration;
 import java.time.Instant;
-import java.util.ArrayList;
-import java.util.Collections;
 import java.util.Comparator;
 import java.util.List;
 import java.util.Optional;
-import java.util.UUID;
+import java.util.function.Predicate;
 import org.jwcarman.substrate.core.journal.AbstractJournalSpi;
+import org.jwcarman.substrate.core.journal.JournalIdOrder;
 import org.jwcarman.substrate.core.journal.JournalRef;
 import org.jwcarman.substrate.core.journal.RawJournalEntry;
+import org.jwcarman.substrate.journal.JournalAlreadyExistsException;
+import org.jwcarman.substrate.journal.JournalCompletedException;
+import org.jwcarman.substrate.journal.JournalExpiredException;
 
+/**
+ * Keeps journals in Cassandra.
+ *
+ * <p>A journal is one partition, with a row for its state and one for each entry. Whatever happens
+ * to a journal is one lightweight transaction in that partition, which goes through only if nobody
+ * else has changed the journal since. So changes of one journal take turns.
+ *
+ * <p>Cassandra's own TTLs remove most of what is stored. Only entries without a TTL wait for the
+ * sweep.
+ */
 public class CassandraJournalSpi extends AbstractJournalSpi {
 
-  private static final String FIELD_KEY = "key";
-  private static final String FIELD_ENTRY_ID = "entry_id";
-  private static final String FIELD_DATA = "data";
-  private static final String FIELD_TIMESTAMP = "timestamp";
-  private static final String SELECT = "SELECT ";
-  private static final String FROM = " FROM ";
-  private static final String WHERE = " WHERE ";
-  private static final ByteBuffer COMPLETED_DATA = ByteBuffer.wrap("__COMPLETED__".getBytes());
+  private static final Duration PATIENCE = Duration.ofSeconds(10);
 
-  private final CqlSession session;
-  private final String tableName;
-  private final Duration defaultTtl;
+  private final JournalWriter writer;
+  private final JournalReader reader;
 
-  private final PreparedStatement insertStatement;
-  private final PreparedStatement insertWithTtlStatement;
-  private final PreparedStatement readAfterStatement;
-  private final PreparedStatement readLastStatement;
-  private final PreparedStatement deleteStatement;
-  private final PreparedStatement existsStatement;
-
+  /**
+   * Creates the backend, and its tables if asked to.
+   *
+   * @param session talks to Cassandra, and has a keyspace unless the table name contains one
+   * @param prefix what the keys of journals begin with
+   * @param tableName the table for journals; the one for cleaning up has {@code _cleanup} added
+   * @param createTables whether to create the tables if they aren't there
+   * @throws IllegalStateException if a table is missing or has another layout
+   */
   public CassandraJournalSpi(
-      CqlSession session, String prefix, String tableName, Duration defaultTtl) {
+      CqlSession session, String prefix, String tableName, boolean createTables) {
+    this(session, prefix, tableName, createTables, PATIENCE);
+  }
+
+  CassandraJournalSpi(
+      CqlSession session,
+      String prefix,
+      String tableName,
+      boolean createTables,
+      Duration patience) {
     super(prefix);
-    this.session = session;
-    this.tableName = tableName;
-    this.defaultTtl = defaultTtl;
-
-    this.insertStatement =
-        session.prepare(
-            "INSERT INTO "
-                + tableName
-                + " ("
-                + FIELD_KEY
-                + ", "
-                + FIELD_ENTRY_ID
-                + ", "
-                + FIELD_DATA
-                + ", "
-                + FIELD_TIMESTAMP
-                + ") VALUES (?, ?, ?, ?)");
-
-    this.insertWithTtlStatement =
-        session.prepare(
-            "INSERT INTO "
-                + tableName
-                + " ("
-                + FIELD_KEY
-                + ", "
-                + FIELD_ENTRY_ID
-                + ", "
-                + FIELD_DATA
-                + ", "
-                + FIELD_TIMESTAMP
-                + ") VALUES (?, ?, ?, ?) USING TTL ?");
-
-    this.readAfterStatement =
-        session.prepare(
-            SELECT
-                + FIELD_ENTRY_ID
-                + ", "
-                + FIELD_DATA
-                + ", "
-                + FIELD_TIMESTAMP
-                + FROM
-                + tableName
-                + WHERE
-                + FIELD_KEY
-                + " = ? AND "
-                + FIELD_ENTRY_ID
-                + " > ? ORDER BY "
-                + FIELD_ENTRY_ID
-                + " ASC");
-
-    this.readLastStatement =
-        session.prepare(
-            SELECT
-                + FIELD_ENTRY_ID
-                + ", "
-                + FIELD_DATA
-                + ", "
-                + FIELD_TIMESTAMP
-                + FROM
-                + tableName
-                + WHERE
-                + FIELD_KEY
-                + " = ? ORDER BY "
-                + FIELD_ENTRY_ID
-                + " DESC LIMIT ?");
-
-    this.deleteStatement = session.prepare("DELETE FROM " + tableName + WHERE + FIELD_KEY + " = ?");
-
-    this.existsStatement =
-        session.prepare(SELECT + FIELD_KEY + FROM + tableName + WHERE + FIELD_KEY + " = ? LIMIT 1");
+    JournalTables tables = new JournalTables(session, tableName, createTables);
+    this.writer = new JournalWriter(tables, patience);
+    this.reader = new JournalReader(tables);
   }
 
-  public void createSchema() {
-    session.execute(
-        "CREATE TABLE IF NOT EXISTS "
-            + tableName
-            + " ("
-            + FIELD_KEY
-            + " TEXT, "
-            + FIELD_ENTRY_ID
-            + " TIMEUUID, "
-            + FIELD_DATA
-            + " BLOB, "
-            + FIELD_TIMESTAMP
-            + " TIMESTAMP, "
-            + "PRIMARY KEY ("
-            + FIELD_KEY
-            + ", "
-            + FIELD_ENTRY_ID
-            + ")"
-            + ") WITH CLUSTERING ORDER BY ("
-            + FIELD_ENTRY_ID
-            + " ASC)");
-  }
-
-  /** Does nothing: a journal exists from its first entry. */
   @Override
   public JournalRef create(String key, Duration inactivityTtl) {
-    return JournalRef.untold(key);
+    return writer
+        .change(
+            key,
+            JournalState.NONE,
+            state -> !state.isLive(),
+            state -> JournalChange.to(state.thenCreated(inactivityTtl)))
+        .map(created -> ref(key, created))
+        .orElseThrow(() -> new JournalAlreadyExistsException(key));
   }
 
-  @Override
-  public String append(JournalRef journal, byte[] data, Duration ttl) {
-    String key = journal.key();
-    UUID entryId = Uuids.timeBased();
-    Instant now = Instant.now();
-    ByteBuffer dataBuffer = ByteBuffer.wrap(data);
-
-    Duration effectiveTtl = ttl != null ? ttl : defaultTtl;
-    if (effectiveTtl != null && !effectiveTtl.isZero()) {
-      session.execute(
-          insertWithTtlStatement.bind(
-              key, entryId, dataBuffer, now, (int) effectiveTtl.toSeconds()));
-    } else {
-      session.execute(insertStatement.bind(key, entryId, dataBuffer, now));
-    }
-
-    return entryId.toString();
+  private static JournalRef ref(String key, JournalState state) {
+    return new JournalRef(key, Long.toString(state.start()));
   }
 
-  @Override
-  public Comparator<String> idOrder() {
-    return TimeUuidOrder.INSTANCE;
+  /** The reference's journal. One that names none finds none. */
+  private static long journal(JournalRef journal) {
+    return journal.token().isEmpty() ? 0 : Long.parseLong(journal.token());
   }
 
-  @Override
-  public List<RawJournalEntry> readAfter(JournalRef journal, String afterId) {
-    String key = journal.key();
-    UUID afterUuid = UUID.fromString(afterId);
-    ResultSet rs = session.execute(readAfterStatement.bind(key, afterUuid));
-
-    List<RawJournalEntry> entries = new ArrayList<>();
-    for (Row row : rs) {
-      if (!COMPLETED_DATA.equals(row.getByteBuffer(FIELD_DATA))) {
-        entries.add(mapRow(key, row));
-      }
-    }
-    return entries;
-  }
-
-  @Override
-  public List<RawJournalEntry> readLast(JournalRef journal, int count) {
-    String key = journal.key();
-    // Request extra to account for possible completion marker
-    ResultSet rs = session.execute(readLastStatement.bind(key, withRoomForMarker(count)));
-
-    List<RawJournalEntry> entries = new ArrayList<>();
-    for (Row row : rs) {
-      if (!COMPLETED_DATA.equals(row.getByteBuffer(FIELD_DATA))) {
-        entries.add(mapRow(key, row));
-      }
-    }
-
-    if (entries.size() > count) {
-      entries = entries.subList(0, count);
-    }
-    Collections.reverse(entries);
-    return entries;
-  }
-
-  @Override
-  public void complete(JournalRef journal, Duration retentionTtl) {
-    String key = journal.key();
-    UUID entryId = Uuids.timeBased();
-    Instant now = Instant.now();
-    ByteBuffer completedMarker = COMPLETED_DATA.duplicate();
-
-    Duration effectiveTtl = retentionTtl != null ? retentionTtl : defaultTtl;
-    if (effectiveTtl != null && !effectiveTtl.isZero()) {
-      session.execute(
-          insertWithTtlStatement.bind(
-              key, entryId, completedMarker, now, (int) effectiveTtl.toSeconds()));
-    } else {
-      session.execute(insertStatement.bind(key, entryId, completedMarker, now));
-    }
-  }
-
-  @Override
-  public boolean isComplete(JournalRef journal) {
-    String key = journal.key();
-    ResultSet rs =
-        session.execute(SELECT + FIELD_DATA + FROM + tableName + WHERE + FIELD_KEY + " = ?", key);
-    for (Row row : rs) {
-      if (COMPLETED_DATA.equals(row.getByteBuffer(FIELD_DATA))) {
-        return true;
-      }
-    }
-    return false;
-  }
-
-  @Override
-  public boolean delete(JournalRef journal) {
-    String key = journal.key();
-    session.execute(deleteStatement.bind(key));
-    return true;
+  private static Predicate<JournalState> lives(JournalRef journal) {
+    long start = journal(journal);
+    return state -> state.isOf(start) && state.isLive();
   }
 
   @Override
   public Optional<JournalRef> find(String key) {
-    return exists(key) ? Optional.of(JournalRef.untold(key)) : Optional.empty();
+    return reader.find(key).map(state -> ref(key, state));
   }
 
-  private boolean exists(String key) {
-    return session.execute(existsStatement.bind(key)).one() != null;
+  @Override
+  public String append(JournalRef journal, byte[] data, Duration entryTtl) {
+    return writer
+        .change(
+            journal.key(),
+            lives(journal).and(state -> !state.isCompleted()),
+            state -> {
+              JournalState next = state.thenEntry(data.length, entryTtl);
+              return new JournalChange(next, JournalEntry.of(next.last(), data, entryTtl));
+            })
+        .map(state -> Long.toString(state.last()))
+        .orElseThrow(() -> whyNot(journal));
   }
 
-  /** One more than {@code count}, for the completion marker, without overflowing. */
-  private static int withRoomForMarker(int count) {
-    return count == Integer.MAX_VALUE ? count : count + 1;
+  private RuntimeException whyNot(JournalRef journal) {
+    return reader
+            .live(journal.key(), journal(journal))
+            .filter(JournalState::isCompleted)
+            .isPresent()
+        ? new JournalCompletedException(journal.key())
+        : new JournalExpiredException(journal.key());
   }
 
-  private RawJournalEntry mapRow(String key, Row row) {
-    UUID entryId = row.getUuid(FIELD_ENTRY_ID);
-    ByteBuffer buffer = row.getByteBuffer(FIELD_DATA);
-    byte[] data = buffer != null ? toByteArray(buffer) : new byte[0];
-    Instant timestamp = row.getInstant(FIELD_TIMESTAMP);
-    return new RawJournalEntry(entryId.toString(), key, data, timestamp);
+  @Override
+  public Comparator<String> idOrder() {
+    return JournalIdOrder.byNumber();
   }
 
-  private static byte[] toByteArray(ByteBuffer buffer) {
-    byte[] bytes = new byte[buffer.remaining()];
-    buffer.get(bytes);
-    return bytes;
+  @Override
+  public List<RawJournalEntry> readAfter(JournalRef journal, String afterId) {
+    return raw(journal, reader.after(journal.key(), journal(journal), Long.parseLong(afterId)));
+  }
+
+  @Override
+  public List<RawJournalEntry> readLast(JournalRef journal, int count) {
+    return raw(journal, reader.last(journal.key(), journal(journal), count));
+  }
+
+  private static List<RawJournalEntry> raw(
+      JournalRef journal, Optional<List<JournalEntry>> entries) {
+    return entries.orElseThrow(() -> new JournalExpiredException(journal.key())).stream()
+        .map(entry ->
+            new RawJournalEntry(
+                Long.toString(entry.id()),
+                journal.key(),
+                entry.bytes(),
+                Instant.ofEpochMilli(entry.time())))
+        .toList();
+  }
+
+  @Override
+  public void complete(JournalRef journal, Duration retentionTtl) {
+    writer
+        .change(
+            journal.key(),
+            lives(journal),
+            state -> JournalChange.to(state.thenCompleted(retentionTtl)))
+        .orElseThrow(() -> new JournalExpiredException(journal.key()));
+  }
+
+  @Override
+  public boolean isComplete(JournalRef journal) {
+    return reader
+        .live(journal.key(), journal(journal))
+        .orElseThrow(() -> new JournalExpiredException(journal.key()))
+        .isCompleted();
+  }
+
+  @Override
+  public boolean delete(JournalRef journal) {
+    return writer
+        .change(journal.key(), lives(journal), state -> JournalChange.to(state.thenGone()))
+        .isPresent();
   }
 }
