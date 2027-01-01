@@ -112,7 +112,7 @@ Every append checks the record, renews the deadline and adds the entry in one at
 | MongoDB | one document per journal | a transaction, so MongoDB must run as a replica set | not tried |
 | DynamoDB | one item per journal | `TransactWriteItems` with a condition on the record, retried when another node won | not tried |
 | Cassandra | static columns in the journal's partition | one conditional batch in that partition | tried on 4.1: a second create and a late append are refused |
-| Hazelcast | an entry in a map | under the map's lock for that key | not tried |
+| Hazelcast | an entry in a map, which also holds the journal's entries | an entry processor, which runs alone on the key's owner. The lock planned first takes four times as long | tried on 5.7.0: nothing lost in six runs with a member lost |
 | NATS | the last message on the journal's subject | publish only if the last message is still the one just read, retried otherwise | tried on 2.15.3: same refusals; 8 concurrent writers lost nothing |
 
 Notes for the builder:

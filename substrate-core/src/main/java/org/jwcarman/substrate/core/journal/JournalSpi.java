@@ -60,8 +60,8 @@ import org.jwcarman.substrate.journal.JournalExpiredException;
  * </ol>
  *
  * <p>{@code JournalSpiContract} in {@code substrate-contract-tests} checks them. PostgreSQL, Redis,
- * NATS and the in-memory backend keep them all. The other backends don't yet; the documentation of
- * journals says where they differ.
+ * NATS, Hazelcast and the in-memory backend keep them all. The other backends don't yet; the
+ * documentation of journals says where they differ.
  */
 public interface JournalSpi extends Sweepable {
 

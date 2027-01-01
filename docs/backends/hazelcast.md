@@ -15,39 +15,61 @@ to a Hazelcast cluster.
 
 - **A `HazelcastInstance` bean** — a member or a client. Spring Boot creates one when Hazelcast
   is on the classpath and configured; or define your own.
-- **A Jackson 3 `ObjectMapper` bean**, which the Journal uses to store entries. Spring Boot
-  provides one when Jackson is on the classpath.
+- **`substrate-hazelcast` on the class path of every member.** Members that run inside your
+  application have it. If your application is a client of a separate cluster, add the
+  `substrate-hazelcast` and `substrate-core` jars, in the same version, to the members. Atom and
+  Journal run their operations there.
 
 ## How it stores each primitive
 
 | Primitive | Storage |
 |---|---|
 | Atom | Entries in the `IMap` `substrate-atoms`, each with its own TTL. |
-| Journal | A `Ringbuffer` per journal; completion is recorded in the `IMap` `substrate-journal-completed`. |
+| Journal | One entry per journal in the `IMap` `substrate-journals`, which holds the journal with all its entries. |
 | Mailbox | Entries in the `IMap` `substrate-mailbox`, each with its own TTL. |
 | Notifier | The `ITopic` `substrate-notify`. |
 
 Data lives in the cluster's memory, so it is as durable as your Hazelcast backup configuration
 makes it. Hazelcast expires map entries itself.
 
-## Journals and ring buffers
+## Journals
 
-Each journal is a ring buffer with a fixed capacity. Substrate registers a ring-buffer
-configuration for `substrate:journal:*` with:
+Journals keep the whole [lifecycle](../primitives/journal.md#lifecycle-at-a-glance). Every operation
+runs on the member that owns the journal, one after the other, and then on its backups. An append
+that Hazelcast sends again because a member died is stored once, unless 256 others came in between.
 
-- capacity `substrate.hazelcast.journal.ringbuffer-capacity` (100,000) — when full, the oldest
-  entries are overwritten;
-- time-to-live `substrate.hazelcast.journal.ringbuffer-ttl` (1 hour) — entries expire this long
-  after they are written.
+A journal lives on one member, and as many others as there are backups, and has to fit in their
+memory. When it has more than `substrate.hazelcast.journal.max-entries` entries, the oldest go, in
+groups, so there can be up to 255 more. Entries whose TTL has run out are never read. They leave
+the memory in such groups too, when something is appended, or with the journal.
 
-These replace the per-entry TTL, which this backend ignores. The configuration matches the default
-journal prefix only; if you change `substrate.hazelcast.journal.prefix`, configure ring buffers
-for your prefix in Hazelcast yourself.
+### Configuring the map
 
-The rest of the Journal lifecycle is partly enforced: `create` does not detect an existing
-journal, the inactivity TTL is not enforced, `append` after `complete` is accepted, and the
-retention TTL only clears the completed flag — the entries stay until the ring buffer's own TTL
-removes them. See [How backends differ](../primitives/journal.md#how-backends-differ).
+Substrate configures the map at startup, with one backup. To change that, configure it yourself
+under its name, on all members:
+
+```yaml
+hazelcast:
+  map:
+    substrate-journals:
+      in-memory-format: OBJECT
+      backup-count: 2
+```
+
+It needs the in-memory format `OBJECT`, because with any other, each append reads and writes the
+whole journal. Eviction, a time to live or an idle time would lose journals. An application that is
+a member doesn't start if the map's configuration has one of these problems. A client can't see the
+configuration, and only logs a warning that there is one.
+
+### Clocks and network splits
+
+Journals expire by the clock of the member that owns them, so the members' clocks should agree to
+within a second.
+
+If the network splits the cluster, both sides go on, and both can append to the same journal. When
+they join again, Hazelcast keeps one version of it, and what was appended to the other is lost. If
+you can't accept that, set up Hazelcast's split-brain protection for the map: the smaller side then
+refuses to use journals.
 
 ## Configuration
 
@@ -57,9 +79,9 @@ removes them. See [How backends differ](../primitives/journal.md#how-backends-di
 | `substrate.hazelcast.atom.prefix` | `substrate:atom:` | Key prefix for atoms. |
 | `substrate.hazelcast.atom.map-name` | `substrate-atoms` | The map holding atoms. |
 | `substrate.hazelcast.journal.enabled` | `true` | Serve Journal from Hazelcast. |
-| `substrate.hazelcast.journal.prefix` | `substrate:journal:` | Ring-buffer name prefix. |
-| `substrate.hazelcast.journal.ringbuffer-capacity` | `100000` | Entries kept per journal. |
-| `substrate.hazelcast.journal.ringbuffer-ttl` | `1h` | How long each entry is kept. |
+| `substrate.hazelcast.journal.prefix` | `substrate:journal:` | Key prefix for journals. |
+| `substrate.hazelcast.journal.map-name` | `substrate-journals` | The map holding journals. |
+| `substrate.hazelcast.journal.max-entries` | `100000` | How many entries to keep of each journal; the oldest go first. |
 | `substrate.hazelcast.mailbox.enabled` | `true` | Serve Mailbox from Hazelcast. |
 | `substrate.hazelcast.mailbox.prefix` | `substrate:mailbox:` | Key prefix for mailboxes. |
 | `substrate.hazelcast.mailbox.map-name` | `substrate-mailbox` | The map holding mailboxes. |
@@ -72,4 +94,4 @@ removes them. See [How backends differ](../primitives/journal.md#how-backends-di
 The simplest setup is an embedded member in each application instance, which Spring Boot
 creates from a `hazelcast.yaml` on the classpath. Instances on the same network find each other
 and form a cluster. To use a separate cluster, run a member in Docker and configure your
-application as a Hazelcast client.
+application as a Hazelcast client. The member needs the jars named above.

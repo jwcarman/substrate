@@ -23,9 +23,8 @@ missing exactly this.
 
 The hints were worked out against an application using the in-memory and Redis backends. Other
 backends have not been exercised in a native image. One known gap: the Hazelcast backend sends
-three classes between cluster members with Java serialization (`SetProcessor`,
-`CompareAndSetProcessor` and `AtomEntry`), and no serialization hints are registered for them, so
-the Hazelcast Atom does not work in a native image without adding them.
+the classes of its Atom and Journal between cluster members with Java serialization, and no
+serialization hints are registered for them, so neither works in a native image without adding them.
 
 ## Checking a build
 

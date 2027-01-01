@@ -127,13 +127,35 @@ occur between minor versions. The 1.0.0 release will mark API stability.
   2 seconds by default instead of 50 milliseconds. `NatsJournalSpi`'s constructor
   no longer takes a maximum age. Threads that append to the same journal now wait
   for each other, so together they are no faster than one.
+- `substrate-hazelcast` stores journals in a new way and keeps the whole journal
+  contract, as `substrate-redis` does. A journal is now one entry of a map instead
+  of a ring buffer. To upgrade:
+  1. If your application is a client of a separate Hazelcast cluster, **add the
+     `substrate-hazelcast` and `substrate-core` jars to the cluster's members**.
+     Members inside your application have them.
+  2. Remove `substrate.hazelcast.journal.ringbuffer-ttl`: journals have the TTLs
+     that the application gives. Replace
+     `substrate.hazelcast.journal.ringbuffer-capacity` with
+     `substrate.hazelcast.journal.max-entries`. The application doesn't start
+     while one of the old properties is set.
+  3. Let journals finish first. **Journals written by an earlier version can't be
+     read**, and instances of both versions must not run side by side: they don't
+     see each other's journals.
+  4. In a cluster that keeps running, destroy the old ring buffers, whose names
+     begin with `substrate:journal:`, and the map `substrate-journal-completed`.
+
+  If you configured Hazelcast for the journals yourself, configure the map
+  `substrate-journals` instead. The application doesn't start if that map evicts
+  entries or isn't in the `OBJECT` format. `HazelcastJournalSpi`'s constructor
+  takes the map's name and no `ObjectMapper`, and the module no longer brings
+  Jackson.
 - A handle from `JournalFactory.connect` throws `JournalNotFoundException` until it
-  finds the journal, not only the first time. On Hazelcast, MongoDB, DynamoDB
-  and Cassandra a journal can't be found before its first entry, so
+  finds the journal, not only the first time. On MongoDB, DynamoDB and
+  Cassandra a journal can't be found before its first entry, so
   append that one through the handle from `create`, and let consumers that wait
   for the journal use `subscribeLast`; `subscribe` would skip the entry.
-- On `substrate-postgresql`, `substrate-redis`, `substrate-nats` and the in-memory
-  backend, a journal's handles and subscriptions belong to that journal, not to its name. When it has expired or
+- On `substrate-postgresql`, `substrate-redis`, `substrate-nats`,
+  `substrate-hazelcast` and the in-memory backend, a journal's handles and subscriptions belong to that journal, not to its name. When it has expired or
   been deleted and the name is used again, they throw `JournalExpiredException`
   or end; before, they went on with the new journal. Call `connect` again.
 - On the same backends, a journal that was deleted or has expired throws
