@@ -730,8 +730,9 @@ files:
         org.jwcarman.substrate.core.journal.JournalSubscriptionTest, org.jwcarman.substrate.core.journal.SharedJournalSubscriptionTest,
         org.jwcarman.substrate.core.lifecycle.ShutdownCoordinatorTest, org.jwcarman.substrate.core.mailbox.DefaultMailboxFactoryTest,
         org.jwcarman.substrate.core.mailbox.DefaultMailboxTest, org.jwcarman.substrate.core.mailbox.MailboxFactoryTest,
-        org.jwcarman.substrate.core.subscription.BoundedQueueHandoffTest, org.jwcarman.substrate.core.subscription.CallbackPumpSubscriptionTest,
-        org.jwcarman.substrate.core.subscription.DecodingHandoffTest, org.jwcarman.substrate.core.subscription.DefaultBlockingSubscriptionTest,
+        org.jwcarman.substrate.core.mailbox.MailboxStrictConnectEndToEndTest, org.jwcarman.substrate.core.subscription.BoundedQueueHandoffTest,
+        org.jwcarman.substrate.core.subscription.CallbackPumpSubscriptionTest, org.jwcarman.substrate.core.subscription.DecodingHandoffTest,
+        org.jwcarman.substrate.core.subscription.DefaultBlockingSubscriptionTest,
         org.jwcarman.substrate.core.subscription.SharedStateSubscriptionTest, org.jwcarman.substrate.core.subscription.SingleSlotHandoffTest,
         org.jwcarman.substrate.core.subscription.StateReaderTest, org.jwcarman.substrate.core.transform.PayloadTransformerRoundTripTest]
     - line: 114
@@ -793,11 +794,11 @@ files:
       killingTestClass: org.jwcarman.substrate.core.journal.JournalSubscriptionTest
       coveringTestClasses: [org.jwcarman.substrate.core.autoconfigure.PollIntervalAutoConfigurationTest,
         org.jwcarman.substrate.core.journal.ConsumerEscapeHatchTest, org.jwcarman.substrate.core.journal.DefaultJournalTest,
-        org.jwcarman.substrate.core.journal.JournalFactoryTest, org.jwcarman.substrate.core.journal.JournalStrictConnectEndToEndTest,
-        org.jwcarman.substrate.core.journal.JournalSubscriptionTest, org.jwcarman.substrate.core.journal.RawJournalEntryTest,
-        org.jwcarman.substrate.core.journal.SharedJournalSubscriptionTest, org.jwcarman.substrate.core.subscription.DecodingHandoffTest,
-        org.jwcarman.substrate.core.subscription.DeletionNoticeTest, org.jwcarman.substrate.core.transform.PayloadTransformerRoundTripTest,
-        org.jwcarman.substrate.core.transform.PayloadTransformerTest]
+        org.jwcarman.substrate.core.journal.JournalFactoryTest, org.jwcarman.substrate.core.journal.JournalReaderTest,
+        org.jwcarman.substrate.core.journal.JournalStrictConnectEndToEndTest, org.jwcarman.substrate.core.journal.JournalSubscriptionTest,
+        org.jwcarman.substrate.core.journal.RawJournalEntryTest, org.jwcarman.substrate.core.journal.SharedJournalSubscriptionTest,
+        org.jwcarman.substrate.core.subscription.DecodingHandoffTest, org.jwcarman.substrate.core.subscription.DeletionNoticeTest,
+        org.jwcarman.substrate.core.transform.PayloadTransformerRoundTripTest, org.jwcarman.substrate.core.transform.PayloadTransformerTest]
     - line: 136
       method: isTerminated
       methodDesc: ()Z
@@ -806,11 +807,11 @@ files:
       status: TIMED_OUT
       coveringTestClasses: [org.jwcarman.substrate.core.autoconfigure.PollIntervalAutoConfigurationTest,
         org.jwcarman.substrate.core.journal.ConsumerEscapeHatchTest, org.jwcarman.substrate.core.journal.DefaultJournalTest,
-        org.jwcarman.substrate.core.journal.JournalFactoryTest, org.jwcarman.substrate.core.journal.JournalStrictConnectEndToEndTest,
-        org.jwcarman.substrate.core.journal.JournalSubscriptionTest, org.jwcarman.substrate.core.journal.RawJournalEntryTest,
-        org.jwcarman.substrate.core.journal.SharedJournalSubscriptionTest, org.jwcarman.substrate.core.subscription.DecodingHandoffTest,
-        org.jwcarman.substrate.core.subscription.DeletionNoticeTest, org.jwcarman.substrate.core.transform.PayloadTransformerRoundTripTest,
-        org.jwcarman.substrate.core.transform.PayloadTransformerTest]
+        org.jwcarman.substrate.core.journal.JournalFactoryTest, org.jwcarman.substrate.core.journal.JournalReaderTest,
+        org.jwcarman.substrate.core.journal.JournalStrictConnectEndToEndTest, org.jwcarman.substrate.core.journal.JournalSubscriptionTest,
+        org.jwcarman.substrate.core.journal.RawJournalEntryTest, org.jwcarman.substrate.core.journal.SharedJournalSubscriptionTest,
+        org.jwcarman.substrate.core.subscription.DecodingHandoffTest, org.jwcarman.substrate.core.subscription.DeletionNoticeTest,
+        org.jwcarman.substrate.core.transform.PayloadTransformerRoundTripTest, org.jwcarman.substrate.core.transform.PayloadTransformerTest]
     - line: 136
       method: isTerminated
       methodDesc: ()Z
@@ -819,11 +820,11 @@ files:
       status: TIMED_OUT
       coveringTestClasses: [org.jwcarman.substrate.core.autoconfigure.PollIntervalAutoConfigurationTest,
         org.jwcarman.substrate.core.journal.ConsumerEscapeHatchTest, org.jwcarman.substrate.core.journal.DefaultJournalTest,
-        org.jwcarman.substrate.core.journal.JournalFactoryTest, org.jwcarman.substrate.core.journal.JournalStrictConnectEndToEndTest,
-        org.jwcarman.substrate.core.journal.JournalSubscriptionTest, org.jwcarman.substrate.core.journal.RawJournalEntryTest,
-        org.jwcarman.substrate.core.journal.SharedJournalSubscriptionTest, org.jwcarman.substrate.core.subscription.DecodingHandoffTest,
-        org.jwcarman.substrate.core.subscription.DeletionNoticeTest, org.jwcarman.substrate.core.transform.PayloadTransformerRoundTripTest,
-        org.jwcarman.substrate.core.transform.PayloadTransformerTest]
+        org.jwcarman.substrate.core.journal.JournalFactoryTest, org.jwcarman.substrate.core.journal.JournalReaderTest,
+        org.jwcarman.substrate.core.journal.JournalStrictConnectEndToEndTest, org.jwcarman.substrate.core.journal.JournalSubscriptionTest,
+        org.jwcarman.substrate.core.journal.RawJournalEntryTest, org.jwcarman.substrate.core.journal.SharedJournalSubscriptionTest,
+        org.jwcarman.substrate.core.subscription.DecodingHandoffTest, org.jwcarman.substrate.core.subscription.DeletionNoticeTest,
+        org.jwcarman.substrate.core.transform.PayloadTransformerRoundTripTest, org.jwcarman.substrate.core.transform.PayloadTransformerTest]
     - line: 136
       method: isTerminated
       methodDesc: ()Z
@@ -834,11 +835,11 @@ files:
       killingTestClass: org.jwcarman.substrate.core.journal.JournalSubscriptionTest
       coveringTestClasses: [org.jwcarman.substrate.core.autoconfigure.PollIntervalAutoConfigurationTest,
         org.jwcarman.substrate.core.journal.ConsumerEscapeHatchTest, org.jwcarman.substrate.core.journal.DefaultJournalTest,
-        org.jwcarman.substrate.core.journal.JournalFactoryTest, org.jwcarman.substrate.core.journal.JournalStrictConnectEndToEndTest,
-        org.jwcarman.substrate.core.journal.JournalSubscriptionTest, org.jwcarman.substrate.core.journal.RawJournalEntryTest,
-        org.jwcarman.substrate.core.journal.SharedJournalSubscriptionTest, org.jwcarman.substrate.core.subscription.DecodingHandoffTest,
-        org.jwcarman.substrate.core.subscription.DeletionNoticeTest, org.jwcarman.substrate.core.transform.PayloadTransformerRoundTripTest,
-        org.jwcarman.substrate.core.transform.PayloadTransformerTest]
+        org.jwcarman.substrate.core.journal.JournalFactoryTest, org.jwcarman.substrate.core.journal.JournalReaderTest,
+        org.jwcarman.substrate.core.journal.JournalStrictConnectEndToEndTest, org.jwcarman.substrate.core.journal.JournalSubscriptionTest,
+        org.jwcarman.substrate.core.journal.RawJournalEntryTest, org.jwcarman.substrate.core.journal.SharedJournalSubscriptionTest,
+        org.jwcarman.substrate.core.subscription.DecodingHandoffTest, org.jwcarman.substrate.core.subscription.DeletionNoticeTest,
+        org.jwcarman.substrate.core.transform.PayloadTransformerRoundTripTest, org.jwcarman.substrate.core.transform.PayloadTransformerTest]
     - line: 138
       method: isTerminated
       methodDesc: ()Z
@@ -847,11 +848,11 @@ files:
       status: TIMED_OUT
       coveringTestClasses: [org.jwcarman.substrate.core.autoconfigure.PollIntervalAutoConfigurationTest,
         org.jwcarman.substrate.core.journal.ConsumerEscapeHatchTest, org.jwcarman.substrate.core.journal.DefaultJournalTest,
-        org.jwcarman.substrate.core.journal.JournalFactoryTest, org.jwcarman.substrate.core.journal.JournalStrictConnectEndToEndTest,
-        org.jwcarman.substrate.core.journal.JournalSubscriptionTest, org.jwcarman.substrate.core.journal.RawJournalEntryTest,
-        org.jwcarman.substrate.core.journal.SharedJournalSubscriptionTest, org.jwcarman.substrate.core.subscription.DecodingHandoffTest,
-        org.jwcarman.substrate.core.subscription.DeletionNoticeTest, org.jwcarman.substrate.core.transform.PayloadTransformerRoundTripTest,
-        org.jwcarman.substrate.core.transform.PayloadTransformerTest]
+        org.jwcarman.substrate.core.journal.JournalFactoryTest, org.jwcarman.substrate.core.journal.JournalReaderTest,
+        org.jwcarman.substrate.core.journal.JournalStrictConnectEndToEndTest, org.jwcarman.substrate.core.journal.JournalSubscriptionTest,
+        org.jwcarman.substrate.core.journal.RawJournalEntryTest, org.jwcarman.substrate.core.journal.SharedJournalSubscriptionTest,
+        org.jwcarman.substrate.core.subscription.DecodingHandoffTest, org.jwcarman.substrate.core.subscription.DeletionNoticeTest,
+        org.jwcarman.substrate.core.transform.PayloadTransformerRoundTripTest, org.jwcarman.substrate.core.transform.PayloadTransformerTest]
     - line: 143
       method: mark
       methodDesc: (Lorg/jwcarman/substrate/NextResult;)V
@@ -4933,8 +4934,9 @@ files:
         org.jwcarman.substrate.core.lifecycle.ShutdownCoordinatorTest, org.jwcarman.substrate.core.mailbox.DefaultMailboxFactoryTest,
         org.jwcarman.substrate.core.mailbox.DefaultMailboxTest, org.jwcarman.substrate.core.memory.atom.InMemoryAtomSpiTest,
         org.jwcarman.substrate.core.memory.journal.InMemoryJournalSpiTest, org.jwcarman.substrate.core.memory.mailbox.InMemoryMailboxSpiTest,
-        org.jwcarman.substrate.core.notifier.DefaultNotifierTest, org.jwcarman.substrate.core.subscription.BoundedQueueHandoffTest,
-        org.jwcarman.substrate.core.subscription.CallbackPumpSubscriptionTest, org.jwcarman.substrate.core.subscription.DecodingHandoffTest,
+        org.jwcarman.substrate.core.notifier.DefaultNotifierTest, org.jwcarman.substrate.core.notifier.SubstrateRuntimeHintsTest,
+        org.jwcarman.substrate.core.subscription.BoundedQueueHandoffTest, org.jwcarman.substrate.core.subscription.CallbackPumpSubscriptionTest,
+        org.jwcarman.substrate.core.subscription.ConfiguredSubscriberTest, org.jwcarman.substrate.core.subscription.DecodingHandoffTest,
         org.jwcarman.substrate.core.subscription.DefaultBlockingSubscriptionTest,
         org.jwcarman.substrate.core.subscription.DeletionNoticeTest, org.jwcarman.substrate.core.subscription.SharedStateSubscriptionTest,
         org.jwcarman.substrate.core.subscription.SingleSlotHandoffTest, org.jwcarman.substrate.core.subscription.StateReaderTest,
@@ -4954,8 +4956,9 @@ files:
         org.jwcarman.substrate.core.lifecycle.ShutdownCoordinatorTest, org.jwcarman.substrate.core.mailbox.DefaultMailboxFactoryTest,
         org.jwcarman.substrate.core.mailbox.DefaultMailboxTest, org.jwcarman.substrate.core.memory.atom.InMemoryAtomSpiTest,
         org.jwcarman.substrate.core.memory.journal.InMemoryJournalSpiTest, org.jwcarman.substrate.core.memory.mailbox.InMemoryMailboxSpiTest,
-        org.jwcarman.substrate.core.notifier.DefaultNotifierTest, org.jwcarman.substrate.core.subscription.BoundedQueueHandoffTest,
-        org.jwcarman.substrate.core.subscription.CallbackPumpSubscriptionTest, org.jwcarman.substrate.core.subscription.DecodingHandoffTest,
+        org.jwcarman.substrate.core.notifier.DefaultNotifierTest, org.jwcarman.substrate.core.notifier.SubstrateRuntimeHintsTest,
+        org.jwcarman.substrate.core.subscription.BoundedQueueHandoffTest, org.jwcarman.substrate.core.subscription.CallbackPumpSubscriptionTest,
+        org.jwcarman.substrate.core.subscription.ConfiguredSubscriberTest, org.jwcarman.substrate.core.subscription.DecodingHandoffTest,
         org.jwcarman.substrate.core.subscription.DefaultBlockingSubscriptionTest,
         org.jwcarman.substrate.core.subscription.DeletionNoticeTest, org.jwcarman.substrate.core.subscription.SharedStateSubscriptionTest,
         org.jwcarman.substrate.core.subscription.SingleSlotHandoffTest, org.jwcarman.substrate.core.subscription.StateReaderTest,
@@ -11316,9 +11319,9 @@ files:
         org.jwcarman.substrate.core.journal.JournalReaderTest, org.jwcarman.substrate.core.journal.JournalStrictConnectEndToEndTest,
         org.jwcarman.substrate.core.journal.JournalSubscriptionTest, org.jwcarman.substrate.core.journal.RawJournalEntryTest,
         org.jwcarman.substrate.core.journal.SharedJournalSubscriptionTest, org.jwcarman.substrate.core.mailbox.DefaultMailboxTest,
-        org.jwcarman.substrate.core.mailbox.MailboxStrictConnectEndToEndTest, org.jwcarman.substrate.core.subscription.DeletionNoticeTest,
-        org.jwcarman.substrate.core.subscription.SharedStateSubscriptionTest, org.jwcarman.substrate.core.subscription.StateReaderTest,
-        org.jwcarman.substrate.core.transform.PayloadTransformerRoundTripTest]
+        org.jwcarman.substrate.core.mailbox.MailboxStrictConnectEndToEndTest, org.jwcarman.substrate.core.memory.atom.InMemoryAtomSpiTest,
+        org.jwcarman.substrate.core.subscription.DeletionNoticeTest, org.jwcarman.substrate.core.subscription.SharedStateSubscriptionTest,
+        org.jwcarman.substrate.core.subscription.StateReaderTest, org.jwcarman.substrate.core.transform.PayloadTransformerRoundTripTest]
     - line: 410
       method: awaitWork
       methodDesc: ()Z
@@ -11330,9 +11333,9 @@ files:
         org.jwcarman.substrate.core.journal.JournalReaderTest, org.jwcarman.substrate.core.journal.JournalStrictConnectEndToEndTest,
         org.jwcarman.substrate.core.journal.JournalSubscriptionTest, org.jwcarman.substrate.core.journal.RawJournalEntryTest,
         org.jwcarman.substrate.core.journal.SharedJournalSubscriptionTest, org.jwcarman.substrate.core.mailbox.DefaultMailboxTest,
-        org.jwcarman.substrate.core.mailbox.MailboxStrictConnectEndToEndTest, org.jwcarman.substrate.core.subscription.DeletionNoticeTest,
-        org.jwcarman.substrate.core.subscription.SharedStateSubscriptionTest, org.jwcarman.substrate.core.subscription.StateReaderTest,
-        org.jwcarman.substrate.core.transform.PayloadTransformerRoundTripTest]
+        org.jwcarman.substrate.core.mailbox.MailboxStrictConnectEndToEndTest, org.jwcarman.substrate.core.memory.atom.InMemoryAtomSpiTest,
+        org.jwcarman.substrate.core.subscription.DeletionNoticeTest, org.jwcarman.substrate.core.subscription.SharedStateSubscriptionTest,
+        org.jwcarman.substrate.core.subscription.StateReaderTest, org.jwcarman.substrate.core.transform.PayloadTransformerRoundTripTest]
     - line: 412
       method: awaitWork
       methodDesc: ()Z
@@ -11648,9 +11651,9 @@ files:
         org.jwcarman.substrate.core.journal.DefaultJournalTest, org.jwcarman.substrate.core.journal.JournalReaderTest,
         org.jwcarman.substrate.core.journal.JournalSubscriptionTest, org.jwcarman.substrate.core.journal.SharedJournalSubscriptionTest,
         org.jwcarman.substrate.core.mailbox.DefaultMailboxFactoryTest, org.jwcarman.substrate.core.mailbox.DefaultMailboxTest,
-        org.jwcarman.substrate.core.mailbox.MailboxFactoryTest, org.jwcarman.substrate.core.subscription.DeletionNoticeTest,
-        org.jwcarman.substrate.core.subscription.SharedStateSubscriptionTest, org.jwcarman.substrate.core.subscription.StateReaderTest,
-        org.jwcarman.substrate.core.transform.PayloadTransformerRoundTripTest]
+        org.jwcarman.substrate.core.mailbox.MailboxFactoryTest, org.jwcarman.substrate.core.mailbox.MailboxStrictConnectEndToEndTest,
+        org.jwcarman.substrate.core.subscription.DeletionNoticeTest, org.jwcarman.substrate.core.subscription.SharedStateSubscriptionTest,
+        org.jwcarman.substrate.core.subscription.StateReaderTest, org.jwcarman.substrate.core.transform.PayloadTransformerRoundTripTest]
     - line: 426
       method: tryToRead
       methodDesc: (J)Z
@@ -12593,9 +12596,10 @@ files:
         org.jwcarman.substrate.core.journal.JournalReaderTest, org.jwcarman.substrate.core.journal.JournalSubscriptionTest,
         org.jwcarman.substrate.core.journal.SharedJournalSubscriptionTest, org.jwcarman.substrate.core.mailbox.DefaultMailboxFactoryTest,
         org.jwcarman.substrate.core.mailbox.DefaultMailboxTest, org.jwcarman.substrate.core.mailbox.MailboxFactoryTest,
-        org.jwcarman.substrate.core.subscription.DeletionNoticeTest, org.jwcarman.substrate.core.subscription.SharedStateSubscriptionTest,
-        org.jwcarman.substrate.core.subscription.SingleSlotHandoffTest, org.jwcarman.substrate.core.subscription.StateReaderTest,
-        org.jwcarman.substrate.core.sweep.SweeperTest, org.jwcarman.substrate.core.transform.PayloadTransformerRoundTripTest]
+        org.jwcarman.substrate.core.mailbox.MailboxStrictConnectEndToEndTest, org.jwcarman.substrate.core.subscription.DeletionNoticeTest,
+        org.jwcarman.substrate.core.subscription.SharedStateSubscriptionTest, org.jwcarman.substrate.core.subscription.SingleSlotHandoffTest,
+        org.jwcarman.substrate.core.subscription.StateReaderTest, org.jwcarman.substrate.core.sweep.SweeperTest,
+        org.jwcarman.substrate.core.transform.PayloadTransformerRoundTripTest]
     - line: 558
       method: lambda$everybody$0
       methodDesc: ()Ljava/util/List;
@@ -12607,9 +12611,10 @@ files:
         org.jwcarman.substrate.core.journal.JournalReaderTest, org.jwcarman.substrate.core.journal.JournalSubscriptionTest,
         org.jwcarman.substrate.core.journal.SharedJournalSubscriptionTest, org.jwcarman.substrate.core.mailbox.DefaultMailboxFactoryTest,
         org.jwcarman.substrate.core.mailbox.DefaultMailboxTest, org.jwcarman.substrate.core.mailbox.MailboxFactoryTest,
-        org.jwcarman.substrate.core.subscription.DeletionNoticeTest, org.jwcarman.substrate.core.subscription.SharedStateSubscriptionTest,
-        org.jwcarman.substrate.core.subscription.SingleSlotHandoffTest, org.jwcarman.substrate.core.subscription.StateReaderTest,
-        org.jwcarman.substrate.core.sweep.SweeperTest, org.jwcarman.substrate.core.transform.PayloadTransformerRoundTripTest]
+        org.jwcarman.substrate.core.mailbox.MailboxStrictConnectEndToEndTest, org.jwcarman.substrate.core.subscription.DeletionNoticeTest,
+        org.jwcarman.substrate.core.subscription.SharedStateSubscriptionTest, org.jwcarman.substrate.core.subscription.SingleSlotHandoffTest,
+        org.jwcarman.substrate.core.subscription.StateReaderTest, org.jwcarman.substrate.core.sweep.SweeperTest,
+        org.jwcarman.substrate.core.transform.PayloadTransformerRoundTripTest]
     - line: 568
       method: early
       methodDesc: (J)Ljava/util/List;
@@ -12677,9 +12682,9 @@ files:
         org.jwcarman.substrate.core.journal.DefaultJournalTest, org.jwcarman.substrate.core.journal.JournalReaderTest,
         org.jwcarman.substrate.core.journal.JournalSubscriptionTest, org.jwcarman.substrate.core.journal.SharedJournalSubscriptionTest,
         org.jwcarman.substrate.core.mailbox.DefaultMailboxFactoryTest, org.jwcarman.substrate.core.mailbox.DefaultMailboxTest,
-        org.jwcarman.substrate.core.mailbox.MailboxFactoryTest, org.jwcarman.substrate.core.subscription.DeletionNoticeTest,
-        org.jwcarman.substrate.core.subscription.SharedStateSubscriptionTest, org.jwcarman.substrate.core.subscription.StateReaderTest,
-        org.jwcarman.substrate.core.transform.PayloadTransformerRoundTripTest]
+        org.jwcarman.substrate.core.mailbox.MailboxFactoryTest, org.jwcarman.substrate.core.mailbox.MailboxStrictConnectEndToEndTest,
+        org.jwcarman.substrate.core.subscription.DeletionNoticeTest, org.jwcarman.substrate.core.subscription.SharedStateSubscriptionTest,
+        org.jwcarman.substrate.core.subscription.StateReaderTest, org.jwcarman.substrate.core.transform.PayloadTransformerRoundTripTest]
     - line: 577
       method: lambda$giveUpOnLate$0
       methodDesc: (JLorg/jwcarman/substrate/core/subscription/SharedReader$Member;)Z
@@ -12768,8 +12773,9 @@ files:
         org.jwcarman.substrate.core.journal.JournalReaderTest, org.jwcarman.substrate.core.journal.JournalSubscriptionTest,
         org.jwcarman.substrate.core.journal.SharedJournalSubscriptionTest, org.jwcarman.substrate.core.mailbox.DefaultMailboxFactoryTest,
         org.jwcarman.substrate.core.mailbox.DefaultMailboxTest, org.jwcarman.substrate.core.mailbox.MailboxFactoryTest,
-        org.jwcarman.substrate.core.subscription.DeletionNoticeTest, org.jwcarman.substrate.core.subscription.SharedStateSubscriptionTest,
-        org.jwcarman.substrate.core.subscription.StateReaderTest, org.jwcarman.substrate.core.transform.PayloadTransformerRoundTripTest]
+        org.jwcarman.substrate.core.mailbox.MailboxStrictConnectEndToEndTest, org.jwcarman.substrate.core.subscription.DeletionNoticeTest,
+        org.jwcarman.substrate.core.subscription.SharedStateSubscriptionTest, org.jwcarman.substrate.core.subscription.StateReaderTest,
+        org.jwcarman.substrate.core.transform.PayloadTransformerRoundTripTest]
     - line: 154
       method: end
       methodDesc: (Ljava/util/function/Consumer;)V
@@ -12781,8 +12787,9 @@ files:
         org.jwcarman.substrate.core.journal.JournalReaderTest, org.jwcarman.substrate.core.journal.JournalSubscriptionTest,
         org.jwcarman.substrate.core.journal.SharedJournalSubscriptionTest, org.jwcarman.substrate.core.mailbox.DefaultMailboxFactoryTest,
         org.jwcarman.substrate.core.mailbox.DefaultMailboxTest, org.jwcarman.substrate.core.mailbox.MailboxFactoryTest,
-        org.jwcarman.substrate.core.subscription.DeletionNoticeTest, org.jwcarman.substrate.core.subscription.SharedStateSubscriptionTest,
-        org.jwcarman.substrate.core.subscription.StateReaderTest, org.jwcarman.substrate.core.transform.PayloadTransformerRoundTripTest]
+        org.jwcarman.substrate.core.mailbox.MailboxStrictConnectEndToEndTest, org.jwcarman.substrate.core.subscription.DeletionNoticeTest,
+        org.jwcarman.substrate.core.subscription.SharedStateSubscriptionTest, org.jwcarman.substrate.core.subscription.StateReaderTest,
+        org.jwcarman.substrate.core.transform.PayloadTransformerRoundTripTest]
     - line: 155
       method: end
       methodDesc: (Ljava/util/function/Consumer;)V
@@ -12794,8 +12801,9 @@ files:
         org.jwcarman.substrate.core.journal.JournalReaderTest, org.jwcarman.substrate.core.journal.JournalSubscriptionTest,
         org.jwcarman.substrate.core.journal.SharedJournalSubscriptionTest, org.jwcarman.substrate.core.mailbox.DefaultMailboxFactoryTest,
         org.jwcarman.substrate.core.mailbox.DefaultMailboxTest, org.jwcarman.substrate.core.mailbox.MailboxFactoryTest,
-        org.jwcarman.substrate.core.subscription.DeletionNoticeTest, org.jwcarman.substrate.core.subscription.SharedStateSubscriptionTest,
-        org.jwcarman.substrate.core.subscription.StateReaderTest, org.jwcarman.substrate.core.transform.PayloadTransformerRoundTripTest]
+        org.jwcarman.substrate.core.mailbox.MailboxStrictConnectEndToEndTest, org.jwcarman.substrate.core.subscription.DeletionNoticeTest,
+        org.jwcarman.substrate.core.subscription.SharedStateSubscriptionTest, org.jwcarman.substrate.core.subscription.StateReaderTest,
+        org.jwcarman.substrate.core.transform.PayloadTransformerRoundTripTest]
 - name: SharedReaders.java
   classes:
   - name: org.jwcarman.substrate.core.subscription.SharedReaders
@@ -13389,8 +13397,8 @@ files:
       status: TIMED_OUT
       coveringTestClasses: [org.jwcarman.substrate.core.mailbox.DefaultMailboxFactoryTest,
         org.jwcarman.substrate.core.mailbox.DefaultMailboxTest, org.jwcarman.substrate.core.mailbox.MailboxFactoryTest,
-        org.jwcarman.substrate.core.subscription.SharedStateSubscriptionTest, org.jwcarman.substrate.core.subscription.StateReaderTest,
-        org.jwcarman.substrate.core.transform.PayloadTransformerRoundTripTest]
+        org.jwcarman.substrate.core.mailbox.MailboxStrictConnectEndToEndTest, org.jwcarman.substrate.core.subscription.SharedStateSubscriptionTest,
+        org.jwcarman.substrate.core.subscription.StateReaderTest, org.jwcarman.substrate.core.transform.PayloadTransformerRoundTripTest]
     - line: 97
       method: read
       methodDesc: (J)Z
@@ -13399,8 +13407,8 @@ files:
       status: TIMED_OUT
       coveringTestClasses: [org.jwcarman.substrate.core.mailbox.DefaultMailboxFactoryTest,
         org.jwcarman.substrate.core.mailbox.DefaultMailboxTest, org.jwcarman.substrate.core.mailbox.MailboxFactoryTest,
-        org.jwcarman.substrate.core.subscription.SharedStateSubscriptionTest, org.jwcarman.substrate.core.subscription.StateReaderTest,
-        org.jwcarman.substrate.core.transform.PayloadTransformerRoundTripTest]
+        org.jwcarman.substrate.core.mailbox.MailboxStrictConnectEndToEndTest, org.jwcarman.substrate.core.subscription.SharedStateSubscriptionTest,
+        org.jwcarman.substrate.core.subscription.StateReaderTest, org.jwcarman.substrate.core.transform.PayloadTransformerRoundTripTest]
     - line: 101
       method: read
       methodDesc: (J)Z
@@ -13427,9 +13435,9 @@ files:
       status: TIMED_OUT
       coveringTestClasses: [org.jwcarman.substrate.core.atom.DefaultAtomTest, org.jwcarman.substrate.core.autoconfigure.PollIntervalAutoConfigurationTest,
         org.jwcarman.substrate.core.mailbox.DefaultMailboxFactoryTest, org.jwcarman.substrate.core.mailbox.DefaultMailboxTest,
-        org.jwcarman.substrate.core.mailbox.MailboxFactoryTest, org.jwcarman.substrate.core.subscription.DeletionNoticeTest,
-        org.jwcarman.substrate.core.subscription.SharedStateSubscriptionTest, org.jwcarman.substrate.core.subscription.StateReaderTest,
-        org.jwcarman.substrate.core.transform.PayloadTransformerRoundTripTest]
+        org.jwcarman.substrate.core.mailbox.MailboxFactoryTest, org.jwcarman.substrate.core.mailbox.MailboxStrictConnectEndToEndTest,
+        org.jwcarman.substrate.core.subscription.DeletionNoticeTest, org.jwcarman.substrate.core.subscription.SharedStateSubscriptionTest,
+        org.jwcarman.substrate.core.subscription.StateReaderTest, org.jwcarman.substrate.core.transform.PayloadTransformerRoundTripTest]
 - name: StateReaders.java
   classes:
   - name: org.jwcarman.substrate.core.subscription.StateReaders

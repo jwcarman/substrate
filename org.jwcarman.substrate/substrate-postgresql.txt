@@ -18,29 +18,29 @@ classPath:
 - {name: org.jwcarman.substrate.atom.AtomNotFoundException, hash: 662309781, hierarchicalHash: 277a0b95}
 - {name: org.jwcarman.substrate.atom.Snapshot, hash: 3757809175, hierarchicalHash: dffb9e17}
 - {name: org.jwcarman.substrate.atom.package-info, hash: 692134921, hierarchicalHash: '29412409'}
-- {name: org.jwcarman.substrate.contract.JournalSpiContract, hash: 45051352, hierarchicalHash: 2af6dd8}
-- {name: org.jwcarman.substrate.contract.JournalSpiContract$Contents, hash: 1871201440,
-  hierarchicalHash: 7237b278}
+- {name: org.jwcarman.substrate.contract.JournalSpiContract, hash: 141913978, hierarchicalHash: 8756f7a}
+- {name: org.jwcarman.substrate.contract.JournalSpiContract$Contents, hash: 2125153880,
+  hierarchicalHash: 8720b5d2}
 - {name: org.jwcarman.substrate.contract.JournalSpiContract$Rule_1_create, hash: 2690702631,
-  hierarchicalHash: a3104aff}
+  hierarchicalHash: a8d64ca1}
 - {name: org.jwcarman.substrate.contract.JournalSpiContract$Rule_2_inactivity, hash: 609588249,
-  hierarchicalHash: 270501f1}
+  hierarchicalHash: 2ccb0393}
 - {name: org.jwcarman.substrate.contract.JournalSpiContract$Rule_3_entry_ttl, hash: 2776537226,
-  hierarchicalHash: a82e0662}
+  hierarchicalHash: adf40804}
 - {name: org.jwcarman.substrate.contract.JournalSpiContract$Rule_4_complete, hash: 1030558023,
-  hierarchicalHash: 401c7f1f}
+  hierarchicalHash: 45e280c1}
 - {name: org.jwcarman.substrate.contract.JournalSpiContract$Rule_5_append_or_complete,
-  hash: 598833804, hierarchicalHash: '2660e864'}
+  hash: 598833804, hierarchicalHash: 2c26ea06}
 - {name: org.jwcarman.substrate.contract.JournalSpiContract$Rule_6_expired_or_gone,
-  hash: 2803243620, hierarchicalHash: a9c5883c}
-- {name: org.jwcarman.substrate.contract.JournalSpiContract$Rule_7_order, hash: 4289160519,
-  hierarchicalHash: 10256d31f}
-- {name: org.jwcarman.substrate.contract.JournalSpiContract$Rule_8_ids, hash: 2807951325,
-  hierarchicalHash: aa0d5db5}
+  hash: 1738112081, hierarchicalHash: 700eebcb}
+- {name: org.jwcarman.substrate.contract.JournalSpiContract$Rule_7_order, hash: 1944610460,
+  hierarchicalHash: 7c5dd616}
+- {name: org.jwcarman.substrate.contract.JournalSpiContract$Rule_8_ids, hash: 1102770438,
+  hierarchicalHash: 4a306080}
 - {name: org.jwcarman.substrate.contract.JournalSpiContract$Work, hash: 2757914764,
-  hierarchicalHash: a711de64}
-- {name: org.jwcarman.substrate.contract.JournalSubscriberContract, hash: 1595314860,
-  hierarchicalHash: 5f1692ac}
+  hierarchicalHash: acd7e006}
+- {name: org.jwcarman.substrate.contract.JournalSubscriberContract, hash: 2950660994,
+  hierarchicalHash: afdf8382}
 - {name: org.jwcarman.substrate.core.atom.AbstractAtomSpi, hash: 1004090731, hierarchicalHash: 3bd9356b}
 - {name: org.jwcarman.substrate.core.atom.AtomContext, hash: 2220021899, hierarchicalHash: 8452d88b}
 - {name: org.jwcarman.substrate.core.atom.AtomSpi, hash: 3232176789, hierarchicalHash: c0a71a95}
@@ -262,13 +262,13 @@ classPath:
 - {name: org.jwcarman.substrate.postgresql.journal.PostgresJournalSpi, hash: 1282100849,
   hierarchicalHash: a3540a79}
 - {name: org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiContractIT, hash: 2216859300,
-  hierarchicalHash: 86d2047c}
+  hierarchicalHash: 8c98061e}
 - {name: org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiIT, hash: 3759666496,
   hierarchicalHash: e017f540}
 - {name: org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiIT$Id_order, hash: 4253219899,
   hierarchicalHash: 1dd9af17b}
 - {name: org.jwcarman.substrate.postgresql.journal.PostgresJournalSubscriberContractIT,
-  hash: 975921569, hierarchicalHash: 9941f44d}
+  hash: 975921569, hierarchicalHash: ea0ae523}
 - {name: org.jwcarman.substrate.postgresql.journal.PostgresJournalTransactionIT, hash: 479238243,
   hierarchicalHash: 1c909863}
 - {name: org.jwcarman.substrate.postgresql.journal.PostgresJournalTransactionIT$In_a_transaction_of_the_caller,
@@ -1459,7 +1459,8 @@ files:
       status: KILLED
       killingTest: org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiContractIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiContractIT]/[nested-class:Rule_6_expired_or_gone]/[method:after_a_delete()]
       killingTestClass: org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiContractIT
-      coveringTestClasses: [org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiContractIT]
+      coveringTestClasses: [org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiContractIT,
+        org.jwcarman.substrate.postgresql.journal.PostgresJournalSubscriberContractIT]
     - line: 280
       method: lambda$delete$0
       methodDesc: (Lorg/jwcarman/substrate/core/journal/JournalRef;Lorg/jwcarman/substrate/postgresql/OwnTransactions$Statements;)Ljava/lang/Boolean;
