@@ -76,9 +76,7 @@ class MongoDbJournalNodesIT {
 
   @BeforeAll
   static void start() {
-    members =
-        new GenericContainer<>(IMAGE)
-            .withCreateContainerCmdModifier(command -> command.withEntrypoint("sleep", "infinity"));
+    members = new GenericContainer<>(IMAGE).withCommand("sleep", "infinity");
     members.setPortBindings(ports.stream().map(port -> port + ":" + port).toList());
     members.start();
     ports.forEach(MongoDbJournalNodesIT::startMember);
