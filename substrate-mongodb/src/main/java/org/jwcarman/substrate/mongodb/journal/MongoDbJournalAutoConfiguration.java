@@ -40,8 +40,7 @@ public class MongoDbJournalAutoConfiguration {
       MongoTemplate mongoTemplate, MongoDbProperties properties) {
     MongoDbProperties.JournalProperties journal = properties.journal();
     MongoDbJournalSpi spi =
-        new MongoDbJournalSpi(
-            mongoTemplate, journal.prefix(), journal.collectionName(), journal.ttl());
+        new MongoDbJournalSpi(mongoTemplate, journal.prefix(), journal.collectionName());
 
     spi.ensureIndexes();
 
