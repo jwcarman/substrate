@@ -56,6 +56,10 @@ already did.
 ## Waiting for the value
 
 ```java
+import java.time.Duration;
+import org.jwcarman.substrate.BlockingSubscription;
+import org.jwcarman.substrate.NextResult;
+
 try (BlockingSubscription<Answer> sub = mailbox.subscribe()) {
   switch (sub.next(Duration.ofMinutes(5))) {
     case NextResult.Value<Answer>(var answer) -> proceed(answer);
@@ -80,6 +84,7 @@ same node share their reads; see
 With callbacks, `onNext` runs once with the value, then `onCompleted`:
 
 ```java
+// Since 0.13.0. In 0.12.0: mailbox.subscribe((SubscriberConfig<Answer> cfg) -> cfg...)
 mailbox.subscribeWith(cfg -> cfg
     .onNext(this::proceed)
     .onExpired(() -> giveUp("mailbox expired"))

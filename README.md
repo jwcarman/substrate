@@ -38,7 +38,8 @@ over a callback, and handle every outcome as a case of a sealed `NextResult`.
 
 - Java 25+
 - Spring Boot 4.x for auto-configuration (the primitives also work without Spring)
-- [Codec](https://jwcarman.org/codec/) 0.10.0+
+- [Codec](https://jwcarman.org/codec/) 0.10.0 for Substrate 0.12.0, the newest release; 0.12.0 or later for
+  `main`. See [which version to use](https://jwcarman.org/substrate/guides/getting-started/#which-version-to-use)
 
 ## Quick start
 

@@ -9,6 +9,22 @@ backend; a few should run against the real one.
 Build a factory over the in-memory backend directly. It needs only a codec:
 
 ```java
+import static org.assertj.core.api.Assertions.assertThat;
+
+import java.time.Duration;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.Test;
+import org.jwcarman.codec.CodecFactory;
+import org.jwcarman.codec.jackson.JacksonCodecFactory;
+import org.jwcarman.substrate.atom.AtomFactory;
+import org.jwcarman.substrate.core.atom.DefaultAtomFactory;
+import org.jwcarman.substrate.core.lifecycle.ShutdownCoordinator;
+import org.jwcarman.substrate.core.memory.atom.InMemoryAtomSpi;
+import org.jwcarman.substrate.core.memory.notifier.InMemoryNotifier;
+import org.jwcarman.substrate.core.notifier.DefaultNotifier;
+import org.jwcarman.substrate.core.transform.PayloadTransformer;
+import tools.jackson.databind.json.JsonMapper;
+
 class PresenceServiceTest {
 
   private final CodecFactory codecs = new JacksonCodecFactory(JsonMapper.builder().build());
@@ -31,7 +47,8 @@ class PresenceServiceTest {
   void joiningMarksTheUserOnline() {
     new PresenceService(atoms).join("ada");
 
-    assertThat(atoms.connect("presence:ada", Presence.class).get().value().online()).isTrue();
+    assertThat(atoms.connect("presence:ada", Presence.class).get().value())
+        .isEqualTo(Presence.online());
   }
 }
 ```

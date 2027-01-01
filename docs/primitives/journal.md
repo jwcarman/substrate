@@ -16,6 +16,10 @@ When only the latest value matters, use an [Atom](atom.md).
 ## Creating and connecting
 
 ```java
+import java.time.Duration;
+import org.jwcarman.substrate.journal.Journal;
+import org.jwcarman.substrate.journal.JournalFactory;
+
 @Autowired JournalFactory journals;
 
 Journal<OrderEvent> events =
@@ -71,6 +75,11 @@ onward, in ID order, then keep delivering new entries as they are appended — s
 | `subscribeAfter(String afterId)` | Every retained entry after `afterId`, then new ones. |
 
 ```java
+import java.time.Duration;
+import org.jwcarman.substrate.BlockingSubscription;
+import org.jwcarman.substrate.NextResult;
+import org.jwcarman.substrate.journal.JournalEntry;
+
 try (BlockingSubscription<JournalEntry<OrderEvent>> sub = events.subscribeLast(20)) {
   while (sub.isActive()) {
     switch (sub.next(Duration.ofSeconds(15))) {
@@ -92,6 +101,8 @@ forms: the same name with a `Subscriber`, or the name ending in `With` and a
 `SubscriberConfig` customizer:
 
 ```java
+// Since 0.13.0. In 0.12.0:
+// events.subscribeAfter(lastEventId, (SubscriberConfig<JournalEntry<OrderEvent>> cfg) -> cfg...)
 Subscription sub = events.subscribeAfterWith(lastEventId, cfg -> cfg
     .onNext(entry -> send(entry.id(), entry.data()))
     .onCompleted(this::sendDone)
@@ -127,6 +138,14 @@ calling `next` altogether holds its thread until the subscription is cancelled o
 Subscribers to the same journal on one node share its reads, so an announcement channel with
 thousands of listeners costs the backend no more than one with a single listener. See
 [What each subscription costs](../guides/operating.md#what-each-subscription-costs).
+
+### No consumer groups
+
+Every subscriber gets every entry. A Journal doesn't share entries out among workers: it has no
+consumer groups, no acknowledgements and no redelivery, and it doesn't remember how far a
+subscriber has read. Each consumer saves its own position and resumes with `subscribeAfter`.
+
+To have each entry handled by one worker, use a queue made for it, such as Kafka, RabbitMQ or SQS.
 
 ## Completing
 
@@ -185,6 +204,9 @@ On the other backends, a handle goes by the name alone and reaches whichever jou
     PostgreSQL, Redis, NATS, Hazelcast and the in-memory backend implement all of it. The other backends
     store and replay entries in order and support `complete` and `delete`, but enforce less of the lifecycle. If
     your code relies on one of these behaviours, check this table for your backend.
+
+    Redis, NATS and Hazelcast do so since 0.13.0. In 0.12.0 only PostgreSQL and the in-memory
+    backend do.
 
 | Backend | `create` on a taken name | Inactivity TTL | `append` after `complete` | Entry TTL | Retention TTL | Expired or deleted journal |
 |---|---|---|---|---|---|---|
