@@ -524,6 +524,21 @@ class CassandraJournalStorageIT {
               assertThat(change.getSerialConsistencyLevel()).isEqualTo(ConsistencyLevel.SERIAL));
     }
 
+    /** The driver can repeat a read or a removal on another node. Only we can repeat a change. */
+    @Test
+    void the_driver_repeats_everything_but_changes() {
+      useEverything(spi);
+
+      assertThat(tampering.statements())
+          .filteredOn(BatchStatement.class::isInstance)
+          .hasSize(4)
+          .allSatisfy(change -> assertThat(change.isIdempotent()).isFalse());
+      assertThat(tampering.statements())
+          .filteredOn(statement -> !(statement instanceof BatchStatement))
+          .hasSizeGreaterThan(4)
+          .allSatisfy(other -> assertThat(other.isIdempotent()).isTrue());
+    }
+
     @Test
     void one_data_center_is_enough_if_the_driver_says_so() {
       try (CqlSession local = CassandraTestContainer.session("LOCAL_SERIAL")) {

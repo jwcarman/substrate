@@ -148,7 +148,8 @@ final class JournalTables {
     return session.prepare(
         SimpleStatement.newInstance(cql)
             .setConsistencyLevel(quorum)
-            .setSerialConsistencyLevel(serial));
+            .setSerialConsistencyLevel(serial)
+            .setIdempotent(true)); // So the driver asks another node when one fails.
   }
 
   /** Reads a journal's state, which is {@link JournalState#NONE} if there is none. */
@@ -208,8 +209,14 @@ final class JournalTables {
     if (next.kind() == JournalState.Kind.GONE) {
       batch.addStatement(removeRange.bind(key, next.start(), next.last()));
     }
+    // If the driver repeated a change that was made, the answer would be that it wasn't.
     return session
-        .execute(batch.setConsistencyLevel(quorum).setSerialConsistencyLevel(serial).build())
+        .execute(
+            batch
+                .setConsistencyLevel(quorum)
+                .setSerialConsistencyLevel(serial)
+                .setIdempotence(false)
+                .build())
         .wasApplied();
   }
 
