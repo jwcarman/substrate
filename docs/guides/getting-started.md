@@ -152,7 +152,7 @@ String id = journal.append(new OrderEvent("created"), Duration.ofDays(1));
 ```
 
 The first `Duration` is the journal's inactivity TTL: if nothing is appended for an hour, it
-expires — on PostgreSQL, Redis, NATS, Hazelcast, MongoDB and the in-memory backend. The other backends don't enforce it yet;
+expires — on every backend but Cassandra, which doesn't enforce it yet;
 see [How backends differ](../primitives/journal.md#how-backends-differ). The second is how long this entry is kept. A consumer, on any node, tails it from a
 virtual thread:
 

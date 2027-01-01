@@ -90,7 +90,7 @@ the lease. An atom lives as long as something keeps renewing it.
 - The *inactivity TTL*, given to `create`, ends the journal if nothing is appended for that long.
   Every `append` resets it.
 - The *entry TTL*, given to each `append`, is how long that entry is kept. `Duration.ZERO` means
-  no TTL. DynamoDB doesn't enforce it yet.
+  no TTL.
 - The *retention TTL*, given to `complete`, is how long a completed journal stays readable.
   `Duration.ZERO` means no TTL.
 
@@ -117,9 +117,9 @@ greater than zero; the entry and retention TTLs accept `Duration.ZERO`, meaning 
 An expired primitive is treated as gone from the moment its TTL runs out: operations throw the
 matching `*ExpiredException` and subscriptions end with `Expired`. Removing the data from storage
 is the backend's job. Backends with native expiry — Redis, Cassandra and others — do it
-themselves. For PostgreSQL and the in-memory backend, and for journals on MongoDB and NATS, a
-background sweeper deletes expired data on a schedule; see [Operating in Production](../guides/operating.md#sweeping). DynamoDB needs its
-table TTL enabled by you.
+themselves. For PostgreSQL and the in-memory backend, and for journals on MongoDB, NATS and DynamoDB, a
+background sweeper deletes expired data on a schedule; see [Operating in Production](../guides/operating.md#sweeping). For atoms and
+mailboxes on DynamoDB, you have to enable TTL on the tables.
 
 Some backends treat expired data as gone only once it is actually deleted, not the moment its TTL
 passes; each backend's page says where. The [Journal](../primitives/journal.md#how-backends-differ)

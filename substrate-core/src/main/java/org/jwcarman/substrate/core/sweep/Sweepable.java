@@ -26,10 +26,11 @@ package org.jwcarman.substrate.core.sweep;
  * returned count to decide whether to keep draining in this tick or wait until the next scheduled
  * call.
  *
- * <p>Backends with native TTL (Redis EXPIRE, DynamoDB TTL, Mongo TTL indexes, etc.) inherit a no-op
+ * <p>Backends that remove expired records themselves (Redis, Hazelcast, etcd, etc.) inherit a no-op
  * default from their corresponding {@code AbstractXSpi} base class and need not override this
- * method. Backends without native TTL (e.g., PostgreSQL) must override with a batched conditional
- * delete — see the SPI javadoc on the specific primitive's interface for the full contract.
+ * method. Others (e.g., PostgreSQL, and the journals of MongoDB, NATS and DynamoDB) must override
+ * with a batched conditional delete — see the SPI javadoc on the specific primitive's interface for
+ * the full contract.
  *
  * @see Sweeper
  */

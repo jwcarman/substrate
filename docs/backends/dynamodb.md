@@ -21,28 +21,45 @@ own; on AWS, pair it with [`substrate-sns`](sns.md).
     }
     ```
 
-- **IAM permissions** to read and write the tables below — and to create them, unless you create
-  them yourself.
+- **IAM permissions** for the tables below:
+    - `GetItem`, `PutItem`, `UpdateItem`, `DeleteItem`, `BatchWriteItem` and `Query` on the tables,
+      and `Query` on the journal table's index (`table/substrate_journals/index/due`);
+    - `CreateTable` and `DescribeTable`, unless you create the tables yourself. Without
+      `DescribeTable`, the journal table isn't checked at startup, and a warning says so.
 
 ## Tables
 
 | Primitive | Table | Key |
 |---|---|---|
 | Atom | `substrate_atoms` | partition key `pk` |
-| Journal | `substrate_journal` | partition key `key`, sort key `entry_id` |
+| Journal | `substrate_journals` | partition key `p`, sort key `n` (number), and the index `due` |
 | Mailbox | `substrate_mailbox` | partition key `key` |
 
-With `auto-create-table` (the default), each table is created at startup if it doesn't exist,
-with provisioned throughput of 5 read and 5 write capacity units. For production, create the
-tables yourself with the capacity mode you want, and set `auto-create-table` to `false`.
+With `auto-create-table` (the default), each table is created at startup if it doesn't exist. The
+journal table gets on-demand capacity: you pay for each request, and there is no upper limit on the
+bill. The other two get 5 read and 5 write capacity units, which are soon used up. For
+production, create the tables yourself with the capacity mode you want, and set `auto-create-table` to
+`false`. This creates the journal table:
 
-## Enable TTL on every table
+```bash
+aws dynamodb create-table --table-name substrate_journals \
+    --billing-mode PAY_PER_REQUEST \
+    --attribute-definitions AttributeName=p,AttributeType=S AttributeName=n,AttributeType=N \
+        AttributeName=shard,AttributeType=N AttributeName=due,AttributeType=N \
+    --key-schema AttributeName=p,KeyType=HASH AttributeName=n,KeyType=RANGE \
+    --global-secondary-indexes \
+        'IndexName=due,KeySchema=[{AttributeName=shard,KeyType=HASH},{AttributeName=due,KeyType=RANGE}],Projection={ProjectionType=KEYS_ONLY}'
+```
+
+The application doesn't start if the journal table has other keys or no such index.
+
+## Enable TTL on the atom and mailbox tables { #enable-ttl-on-every-table }
 
 !!! warning "Substrate does not turn on DynamoDB's TTL"
-    Each item stores its expiry, in epoch seconds, in an attribute named `ttl`, but the module does
-    not enable DynamoDB's Time to Live feature on the tables, and there is no sweeper for this
-    backend. Enable TTL on the `ttl` attribute of all three tables yourself; otherwise nothing is
-    ever deleted:
+    Each atom and mailbox stores its expiry, in epoch seconds, in an attribute named `ttl`, but the
+    module does not enable DynamoDB's Time to Live feature on the tables, and the sweeper doesn't
+    remove atoms and mailboxes. Enable TTL on the `ttl` attribute of these two tables yourself;
+    otherwise expired atoms and mailboxes are never deleted:
 
     ```bash
     aws dynamodb update-time-to-live --table-name substrate_atoms \
@@ -55,15 +72,47 @@ days. Until then:
 - atoms are already treated as expired, because reads compare `ttl` with the current time, but
   an expired atom's name stays taken: `create` on it throws `AtomAlreadyExistsException`;
 - mailboxes are already treated as expired too. Their lifetime is rounded up to a whole second, so
-  one can last up to a second longer than you asked for;
-- journal entries are not checked on read, so an expired entry can still be replayed by
-  `subscribeLast` or `subscribeAfter`.
+  one can last up to a second longer than you asked for.
 
-Journal entry IDs are generated on the appending node, so concurrent appenders can make
-subscribers skip entries; see
-[Ordering with concurrent appenders](../primitives/journal.md#ordering-with-concurrent-appenders).
-The Journal lifecycle is partly enforced; the retention TTL applies only to the completion marker.
-See [How backends differ](../primitives/journal.md#how-backends-differ).
+Journals don't need it: [the sweeper](../guides/operating.md#sweeping) removes them. You can enable
+it on the journal table too. Then DynamoDB deletes the entries whose TTL has run out, free of charge,
+also in journals that go on. Without it, an entry whose TTL has run out is no longer returned, but it
+is stored until its journal ends.
+
+## Journals
+
+Journals keep the whole [lifecycle](../primitives/journal.md#lifecycle-at-a-glance). Each entry is an
+item with a number, one higher than the one before, and is stored only if that number is still free.
+So an append is a single write. An append that the AWS client sends again after a lost answer is
+stored once.
+
+- **Appends to one journal take turns**, each as long as a request to DynamoDB. At 4 to 8 ms that
+  makes some 120 to 250 a second for each journal, however many threads or nodes append. Journals
+  don't wait for each other. To append more, use more journals or [another backend](index.md).
+- **An entry can have up to about 400 kB**, DynamoDB's limit for an item. `append` throws the client's
+  `DynamoDbException` for a larger one, and the journal can still be used.
+- **Journals expire by the clocks of your application's nodes**, since DynamoDB has none to ask. The
+  clocks should agree to within a second.
+- **Journals don't take part in DynamoDB transactions** of your own.
+
+### What it costs
+
+| Operation | Requests |
+|---|---|
+| `append` | One write: 1 write unit for each kB. Each time that another node is faster, one more. |
+| Waiting for entries | One strongly consistent query each time that the journal is read, at least one read unit. Subscribers on one node share it. |
+| `create` | Two writes, and one for the index. |
+| `complete` | Two writes. |
+| `delete`, or the end of a journal | One write for each kB of each item, and a few more. |
+
+How often a journal is read while nothing happens depends on the notifier; see
+[what each subscription costs](../guides/operating.md#what-each-subscription-costs).
+
+### Deleting
+
+A journal is gone for everybody as soon as `delete` returns. `delete` also removes the entries that are
+older than a minute. The newer ones and a last item that says that the journal is gone stay stored,
+but can't be read, until the sweeper removes them an hour later.
 
 ## Configuration
 
@@ -75,9 +124,8 @@ See [How backends differ](../primitives/journal.md#how-backends-differ).
 | `substrate.dynamodb.atom.auto-create-table` | `true` | Create the table at startup. |
 | `substrate.dynamodb.journal.enabled` | `true` | Serve Journal from DynamoDB. |
 | `substrate.dynamodb.journal.prefix` | `substrate:journal:` | Key prefix for journals. |
-| `substrate.dynamodb.journal.table-name` | `substrate_journal` | The journal table. |
-| `substrate.dynamodb.journal.auto-create-table` | `true` | Create the table at startup. |
-| `substrate.dynamodb.journal.ttl` | `24h` | Not used. |
+| `substrate.dynamodb.journal.table-name` | `substrate_journals` | The journal table. |
+| `substrate.dynamodb.journal.auto-create-table` | `true` | Create the table and its index at startup, and wait until they are ready. |
 | `substrate.dynamodb.mailbox.enabled` | `true` | Serve Mailbox from DynamoDB. |
 | `substrate.dynamodb.mailbox.prefix` | `substrate:mailbox:` | Key prefix for mailboxes. |
 | `substrate.dynamodb.mailbox.table-name` | `substrate_mailbox` | The mailbox table. |
