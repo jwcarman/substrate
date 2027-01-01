@@ -11,6 +11,25 @@ explains what happens when no backend is configured.
 - A [Codec](https://jwcarman.org/codec/) backend. Substrate stores bytes, and Codec turns
   your values into those bytes.
 
+## Which version to use
+
+| Substrate | Status | Codec | Spring Boot | Java |
+|---|---|---|---|---|
+| 0.12.0 | the newest release | 0.10.0 | 4.1 | 25 |
+| 0.13.0 | not released yet; these pages describe it | 0.12.0 | 4.2 | 25 |
+
+With 0.12.0, these are the differences you are most likely to meet:
+
+- `subscribeWith`, `subscribeAfterWith` and `subscribeLastWith` don't exist. Call `subscribe`,
+  `subscribeAfter` or `subscribeLast`, and give the lambda's parameter its type:
+  `atom.subscribe((SubscriberConfig<Snapshot<Session>> cfg) -> cfg.onNext(...))`.
+- `TypeRef` is `org.jwcarman.codec.TypeRef`, not `org.jwcarman.specular.TypeRef`.
+- Only PostgreSQL and the in-memory backend keep the whole
+  [Journal lifecycle](../primitives/journal.md#how-backends-differ).
+
+The [changelog](https://github.com/jwcarman/substrate/blob/main/CHANGELOG.md) lists the rest under
+Unreleased.
+
 ## Dependencies
 
 Import the Substrate BOM, then add three things: `substrate-core`, a codec, and a backend
@@ -81,6 +100,11 @@ An Atom holds one current value under a name, shared by every node. Inject the f
 create one:
 
 ```java
+import java.time.Duration;
+import org.jwcarman.substrate.atom.Atom;
+import org.jwcarman.substrate.atom.AtomFactory;
+import org.springframework.stereotype.Service;
+
 @Service
 class PresenceService {
 
@@ -116,6 +140,11 @@ A Journal is an ordered stream. Producers append; consumers read from the tail, 
 *N* entries, or after an entry ID they saved.
 
 ```java
+import java.time.Duration;
+import org.jwcarman.substrate.journal.Journal;
+import org.jwcarman.substrate.journal.JournalFactory;
+
+// journals is the injected JournalFactory.
 Journal<OrderEvent> journal =
     journals.create("orders:" + orderId, OrderEvent.class, Duration.ofHours(1));
 
@@ -128,6 +157,11 @@ see [How backends differ](../primitives/journal.md#how-backends-differ). The sec
 virtual thread:
 
 ```java
+import java.time.Duration;
+import org.jwcarman.substrate.BlockingSubscription;
+import org.jwcarman.substrate.NextResult;
+import org.jwcarman.substrate.journal.JournalEntry;
+
 try (BlockingSubscription<JournalEntry<OrderEvent>> sub = journal.subscribe()) {
   while (sub.isActive()) {
     switch (sub.next(Duration.ofSeconds(30))) {
@@ -151,7 +185,14 @@ The `switch` names all seven outcomes, so the compiler checks that none is forgo
 A Mailbox carries one value, from whichever node has it to whichever node is waiting.
 
 ```java
+import java.time.Duration;
+import org.jwcarman.substrate.BlockingSubscription;
+import org.jwcarman.substrate.NextResult;
+import org.jwcarman.substrate.mailbox.Mailbox;
+import org.jwcarman.substrate.mailbox.MailboxFactory;
+
 // The node handling the request creates the mailbox and waits.
+// mailboxes is the injected MailboxFactory.
 Mailbox<Approval> mailbox =
     mailboxes.create("approval:" + requestId, Approval.class, Duration.ofMinutes(5));
 
@@ -191,6 +232,19 @@ auto-configuration would: a backend SPI, a codec, a notifier and a shutdown coor
 with the in-memory backend:
 
 ```java
+import java.time.Duration;
+import org.jwcarman.codec.CodecFactory;
+import org.jwcarman.codec.jackson.JacksonCodecFactory;
+import org.jwcarman.substrate.atom.AtomFactory;
+import org.jwcarman.substrate.core.atom.DefaultAtomFactory;
+import org.jwcarman.substrate.core.lifecycle.ShutdownCoordinator;
+import org.jwcarman.substrate.core.memory.atom.InMemoryAtomSpi;
+import org.jwcarman.substrate.core.memory.notifier.InMemoryNotifier;
+import org.jwcarman.substrate.core.notifier.DefaultNotifier;
+import org.jwcarman.substrate.core.notifier.Notifier;
+import org.jwcarman.substrate.core.transform.PayloadTransformer;
+import tools.jackson.databind.json.JsonMapper;
+
 CodecFactory codecs = new JacksonCodecFactory(JsonMapper.builder().build());
 Notifier notifier = new DefaultNotifier(new InMemoryNotifier(), codecs);
 ShutdownCoordinator shutdown = new ShutdownCoordinator();

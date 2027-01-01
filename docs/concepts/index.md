@@ -32,6 +32,11 @@ under a key made of a configurable prefix and the name; each backend page lists 
 Names are not checked against each other across primitive types: an Atom and a Journal may share
 a name without colliding, because their prefixes differ.
 
+There is no way to list atoms, journals or mailboxes, or to find them by prefix: every operation
+needs the full name. If you need a list, keep one yourself, for example in your database, and
+expect some of its names to have expired. Reading the backend's keys directly ties your code to a
+storage layout that can change with any release.
+
 ## Creating and connecting
 
 Each factory has two ways to get a handle.
@@ -191,6 +196,9 @@ sub.cancel();
 without writing a class, configure them with `subscribeWith`:
 
 ```java
+import org.jwcarman.substrate.Subscription;
+
+// Since 0.13.0. In 0.12.0: atom.subscribe((SubscriberConfig<Snapshot<Session>> cfg) -> cfg...)
 Subscription sub = atom.subscribeWith(cfg -> cfg
     .onNext(snapshot -> render(snapshot.value()))
     .onExpired(() -> log.info("session expired"))
@@ -268,7 +276,10 @@ own, such as `List<Order>`, a `Class` cannot describe it; pass a [Specular](http
 `TypeRef` instead:
 
 ```java
-import org.jwcarman.specular.TypeRef;
+import java.time.Duration;
+import java.util.List;
+import org.jwcarman.specular.TypeRef; // before 0.13.0: org.jwcarman.codec.TypeRef
+import org.jwcarman.substrate.atom.Atom;
 
 Atom<List<Order>> cart =
     atoms.create("cart:42", new TypeRef<List<Order>>() {}, List.of(), Duration.ofHours(1));

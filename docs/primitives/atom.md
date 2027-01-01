@@ -71,6 +71,11 @@ and one update is lost. When the new value depends on the old one, use compare-a
 `compareAndSet` writes only if nobody has written since the snapshot you read:
 
 ```java
+import java.time.Duration;
+import org.jwcarman.substrate.atom.Atom;
+import org.jwcarman.substrate.atom.Snapshot;
+
+// session is an Atom<Session>.
 Snapshot<Session> current = session.get();
 Session next = current.value().withVisit();
 
@@ -139,6 +144,7 @@ try (BlockingSubscription<Snapshot<Session>> sub = session.subscribe()) {
 Or with callbacks:
 
 ```java
+// Since 0.13.0. In 0.12.0: session.subscribe((SubscriberConfig<Snapshot<Session>> cfg) -> cfg...)
 Subscription sub = session.subscribeWith(cfg -> cfg
     .onNext(snapshot -> push(snapshot.value()))
     .onExpired(() -> closeStream("session expired"))
@@ -198,6 +204,10 @@ A worker claims a job by creating an atom named after it, then keeps the claim a
 worker dies, the lease runs out and another worker can claim the job.
 
 ```java
+import java.time.Duration;
+import org.jwcarman.substrate.atom.Atom;
+import org.jwcarman.substrate.atom.AtomAlreadyExistsException;
+
 boolean claim(String jobId, String workerId) {
   try {
     atoms.create("job-owner:" + jobId, String.class, workerId, Duration.ofSeconds(30));
@@ -218,6 +228,15 @@ A lapsed lease is noticed on the next read or write, not the instant it expires.
 and MongoDB the name stays claimed until the expired data is deleted, so another worker may wait
 up to a sweep interval or a minute longer to take over. Don't use this pattern on DynamoDB: there
 the name can stay claimed for days. Choose a TTL
-comfortably longer than the heartbeat interval, and do not treat an atom lease as a strict
-mutual-exclusion lock: clocks, pauses and network delays can leave two workers briefly believing
-they hold it.
+comfortably longer than the heartbeat interval.
+
+## Not a distributed lock
+
+Substrate has no distributed lock, and an Atom isn't one. The heartbeat lease above keeps two
+workers from starting the same job, most of the time. It can't promise that only one of them is
+working: a holder that pauses for longer than its lease, or can't reach the backend, goes on
+working while another worker creates the atom and starts.
+
+Use the lease when doing the work twice is only wasteful. When it would do harm, let the system
+that is changed refuse the late worker, for example with a version column or a unique constraint,
+or use a lock made for it, such as a PostgreSQL advisory lock held by the same transaction.

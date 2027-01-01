@@ -12,7 +12,7 @@ break the API, and the changelog says how. The rules an agent needs:
 - `create(name, type, ..., ttl)` starts a primitive and `connect(name, type)` returns a handle to an
   existing one. `connect` checks nothing: the first operation throws `AtomNotFoundException`,
   `JournalNotFoundException` or `MailboxNotFoundException`. For a generic type, pass a
-  `org.jwcarman.specular.TypeRef` instead of a `Class`.
+  `org.jwcarman.specular.TypeRef` instead of a `Class` (`org.jwcarman.codec.TypeRef` before 0.13.0).
 - `AtomFactory.create` throws when the name is taken, and so does `JournalFactory.create` on most
   backends. `MailboxFactory.create` replaces the existing mailbox, so use a unique name per exchange.
 - Everything expires. TTLs above a ceiling throw `IllegalArgumentException`: atoms 24 hours, mailboxes
@@ -36,7 +36,9 @@ break the API, and the changelog says how. The rules an agent needs:
   `subscribeWith(c -> c.onNext(...).onExpired(...))`, `subscribeAfterWith` and `subscribeLastWith`.
 - Backends differ. Not all support every primitive, and a primitive with no backend falls back to
   memory with a logged warning, which does not work across nodes. Only PostgreSQL, Redis, NATS, Hazelcast and the
-  in-memory backend enforce the whole journal lifecycle. Read the backend's page before relying on expiry.
+  in-memory backend enforce the whole journal lifecycle, and in 0.12.0 only PostgreSQL and in-memory. Read the backend's page before relying on expiry.
+- Not supported: consumer groups (every journal subscriber gets every entry), listing or searching by
+  name or prefix, strict locks (an atom's lease can lapse while its holder still works), and Reactor types.
 - Tests need no infrastructure: with no backend on the classpath, Spring Boot uses the in-memory one.
 
 ## Setup
