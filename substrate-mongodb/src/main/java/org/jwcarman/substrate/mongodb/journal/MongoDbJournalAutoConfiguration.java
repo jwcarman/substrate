@@ -21,7 +21,10 @@ import org.jwcarman.substrate.mongodb.MongoDbProperties;
 import org.springframework.boot.autoconfigure.AutoConfiguration;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnMissingBean;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
+import org.springframework.boot.context.properties.bind.Binder;
+import org.springframework.boot.context.properties.source.InvalidConfigurationPropertyValueException;
 import org.springframework.context.annotation.Bean;
+import org.springframework.core.env.Environment;
 import org.springframework.data.mongodb.core.MongoTemplate;
 
 @AutoConfiguration(
@@ -33,6 +36,21 @@ import org.springframework.data.mongodb.core.MongoTemplate;
     havingValue = "true",
     matchIfMissing = true)
 public class MongoDbJournalAutoConfiguration {
+
+  private static final String TTL = "substrate.mongodb.journal.ttl";
+
+  /** Without this, somebody who relied on the property would not notice that it does nothing. */
+  MongoDbJournalAutoConfiguration(Environment environment) {
+    Binder.get(environment)
+        .bind(TTL, String.class)
+        .ifBound(value -> {
+          throw new InvalidConfigurationPropertyValueException(
+              TTL,
+              value,
+              "Journals on MongoDB keep the TTLs that the application gives them."
+                  + " Remove the property.");
+        });
+  }
 
   @Bean
   @ConditionalOnMissingBean

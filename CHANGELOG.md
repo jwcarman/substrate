@@ -149,13 +149,31 @@ occur between minor versions. The 1.0.0 release will mark API stability.
   entries or isn't in the `OBJECT` format. `HazelcastJournalSpi`'s constructor
   takes the map's name and no `ObjectMapper`, and the module no longer brings
   Jackson.
+- `substrate-mongodb` stores journals in a new way and keeps the whole journal
+  contract, as `substrate-redis` does. It needs no replica set. To upgrade:
+  1. Remove `substrate.mongodb.journal.ttl`: journals have the TTLs that the
+     application gives. The application doesn't start while it is set.
+  2. Let journals finish first. **Journals written by an earlier version can't be
+     read**, and instances of both versions must not run side by side: they don't
+     see each other's journals.
+  3. Allow the application to create indexes on the new collections,
+     `substrate_journals` and `substrate_journals_entries`. If you set
+     `substrate.mongodb.journal.collection-name`, choose another name, so that the
+     old entries aren't mixed with the new journals.
+  4. Drop the old collection, `substrate_journal`, once no old instance runs.
+  5. Keep `substrate.journal.sweep.enabled` on. MongoDB no longer removes ended
+     journals by itself.
+
+  Journals no longer take part in a MongoDB transaction of the caller. Entries
+  have to be smaller than 14 MB. `MongoDbJournalSpi`'s constructor no longer takes
+  a TTL.
 - A handle from `JournalFactory.connect` throws `JournalNotFoundException` until it
-  finds the journal, not only the first time. On MongoDB, DynamoDB and
+  finds the journal, not only the first time. On DynamoDB and
   Cassandra a journal can't be found before its first entry, so
   append that one through the handle from `create`, and let consumers that wait
   for the journal use `subscribeLast`; `subscribe` would skip the entry.
 - On `substrate-postgresql`, `substrate-redis`, `substrate-nats`,
-  `substrate-hazelcast` and the in-memory backend, a journal's handles and subscriptions belong to that journal, not to its name. When it has expired or
+  `substrate-hazelcast`, `substrate-mongodb` and the in-memory backend, a journal's handles and subscriptions belong to that journal, not to its name. When it has expired or
   been deleted and the name is used again, they throw `JournalExpiredException`
   or end; before, they went on with the new journal. Call `connect` again.
 - On the same backends, a journal that was deleted or has expired throws
