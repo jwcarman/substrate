@@ -193,6 +193,24 @@ class CassandraJournalSweepIT {
     assertThat(entries(key)).isEqualTo(2);
   }
 
+  @Test
+  void the_old_entries_go_even_if_the_name_is_used_again_during_the_sweep() {
+    JournalRef old = spi.create(key, SHORT);
+    append(spi, old, Duration.ZERO);
+    await().until(() -> spi.find(key).isEmpty());
+    CassandraJournalSpi other = create(session);
+    tampering.onChanges((statement, cassandra) -> {
+      append(other, other.create(key, LONG), LONG);
+      return cassandra.apply(statement);
+    });
+
+    spi.sweep(10);
+    spi.sweep(10);
+
+    assertThat(entries(key)).isEqualTo(1);
+    assertThat(listed()).isEmpty();
+  }
+
   /** It is put on the list just before it is stored. */
   @Test
   void a_journal_that_is_about_to_be_created_stays_on_the_list() {

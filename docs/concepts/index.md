@@ -261,7 +261,7 @@ public record JournalEntry<T>(String id, String key, T data, Instant timestamp) 
 ```
 
 - `id` — the entry's ID, unique within the journal and increasing with each append. Its format
-  depends on the backend: a Redis stream ID, a sequence number, a time-based UUID. Treat it as an
+  depends on the backend: a Redis stream ID or a number, for example. Treat it as an
   opaque string, and pass it to `subscribeAfter` to resume after that entry.
 - `key` — the journal's backend key.
 - `data` — the payload, decoded.

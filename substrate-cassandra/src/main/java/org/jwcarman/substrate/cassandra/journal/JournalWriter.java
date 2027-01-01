@@ -138,7 +138,7 @@ final class JournalWriter {
       Predicate<JournalState> allowed,
       Function<JournalState, JournalChange> change) {
     // What was remembered is only good for a yes.
-    JournalState state = remembered(key).filter(allowed).orElse(otherwise);
+    JournalState state = remembered(key).orElse(otherwise);
     if (!allowed.test(state)) {
       state = tables.read(key);
     }

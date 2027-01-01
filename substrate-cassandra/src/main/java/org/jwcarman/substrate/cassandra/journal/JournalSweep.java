@@ -97,18 +97,23 @@ final class JournalSweep {
       if (state.isLive()) {
         return false;
       }
-      writer.change(
-          journal.key(),
-          old -> old.isOf(journal.start()) && old.kind() != Kind.GONE && !old.isLive(),
-          old -> JournalChange.to(old.thenGone()));
-    } else {
-      long now = System.currentTimeMillis() * JournalState.IDS_PER_MILLI;
-      long old = now - YOUNG.toMillis() * JournalState.IDS_PER_MILLI;
-      if (journal.start() > old) {
-        return false;
+      if (state.kind() != Kind.GONE
+          && writer
+              .change(
+                  journal.key(),
+                  old -> old.isOf(journal.start()) && old.kind() != Kind.GONE && !old.isLive(),
+                  old -> JournalChange.to(old.thenGone()))
+              .isEmpty()) {
+        return false; // Somebody else was faster, maybe with a new journal. The next sweep looks.
       }
-      tables.removeEntries(
-          journal.key(), journal.start(), state.mark() == null ? old : state.start() - 1);
+    } else if (state.start() > journal.start()) {
+      tables.removeEntries(journal.key(), journal.start(), state.start() - 1);
+    } else {
+      long old = (System.currentTimeMillis() - YOUNG.toMillis()) * JournalState.IDS_PER_MILLI;
+      if (journal.start() > old) {
+        return false; // It is listed just before it is created.
+      }
+      tables.removeEntries(journal.key(), journal.start(), old);
     }
     tables.unlist(journal);
     return true;

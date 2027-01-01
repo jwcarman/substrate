@@ -17,8 +17,8 @@ notifier; add another module for those (see [Combining modules](index.md#combini
   `spring.cassandra.keyspace-name`; the tables are created in that keyspace.
 - **Permission to create tables**, unless you [create them yourself](#creating-the-journal-tables-yourself).
   Cassandra 4.1 is what Substrate's tests run against.
-- **For journals, clocks that agree** to within a second on the application's nodes: a journal ends by the
-  clock of the node that looks at it.
+- **For journals, clocks that agree** to within a second on the application's nodes and Cassandra's: a journal ends
+  by the clock of the node that looks at it, and Cassandra removes rows by its own.
 
 ## How it stores each primitive
 
@@ -31,7 +31,8 @@ With `auto-create-schema` (the default) the tables are created at startup if the
 
 ## Behaviour to know
 
-- **Expiry is native.** Cassandra drops expired rows itself. Only entries
+- **Expiry is native.** Cassandra drops expired rows itself. After a journal has expired, its entries
+  can't be read, but stay stored until their own TTL runs out. Only entries
   [without a TTL](#entries-without-a-ttl) need Substrate's sweeper.
 - **TTLs are whole seconds.** Atom TTLs are rounded down to whole seconds, with a minimum of one.
 - **Lightweight transactions cost more.** Every atom write is a Paxos round, several times the
@@ -63,7 +64,7 @@ if it isn't there. After 10 seconds without an answer, `append` throws, and the 
 - **Give the entries of one journal similar TTLs.** Cassandra keeps expired rows for the table's
   `gc_grace_seconds` (10 days), and gives up on a read that passes more than 100,000 of them. Substrate starts reading
   where entries can still be alive, which it knows from the journal's longest entry TTL. If one entry lives for a
-  week and 100,000 others for a minute, reading from the start can fail.
+  week, or has no TTL, and 100,000 others live for a minute, reading from the start can fail.
 
 ### Entries without a TTL
 
@@ -103,7 +104,8 @@ CREATE TABLE substrate_journals_cleanup (
   WITH gc_grace_seconds = 3600;
 ```
 
-The application doesn't start if a table is missing or has other columns.
+The application doesn't start if a table or a column is missing. It doesn't check the rest, so keep the types
+and the grace period as they are here.
 
 ## Configuration
 

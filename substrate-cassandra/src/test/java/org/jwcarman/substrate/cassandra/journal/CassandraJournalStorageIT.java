@@ -280,6 +280,19 @@ class CassandraJournalStorageIT {
     }
 
     @Test
+    void that_remember_an_old_deadline_ask_again() {
+      JournalRef journal = spi.create(key, Duration.ofSeconds(2));
+      for (int i = 0; i < 3; i++) {
+        LockSupport.parkNanos(Duration.ofSeconds(1).toNanos());
+        append(other, journal);
+      }
+
+      String id = append(spi, journal);
+
+      assertThat(ids(journal)).hasSize(4).endsWith(id);
+    }
+
+    @Test
     void find_out_that_a_journal_has_ended() {
       JournalRef journal = spi.create(key, LONG);
       append(spi, journal);
