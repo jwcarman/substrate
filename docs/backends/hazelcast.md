@@ -17,8 +17,8 @@ to a Hazelcast cluster.
   is on the classpath and configured; or define your own.
 - **`substrate-hazelcast` on the class path of every member.** Members that run inside your
   application have it. If your application is a client of a separate cluster, add the
-  `substrate-hazelcast` and `substrate-core` jars, in the same version, to the members. Atom and
-  Journal run their operations there.
+  `substrate-hazelcast` and `substrate-core` jars, in the same version, to the members. Atom,
+  Journal and Mailbox run their operations there.
 
 ## How it stores each primitive
 
@@ -30,7 +30,8 @@ to a Hazelcast cluster.
 | Notifier | The `ITopic` `substrate-notify`. |
 
 Data lives in the cluster's memory, so it is as durable as your Hazelcast backup configuration
-makes it. Hazelcast expires map entries itself.
+makes it. Hazelcast expires map entries itself. It counts in whole seconds, so an atom or a mailbox
+can last up to two seconds longer than its TTL, but never ends early.
 
 ## Journals
 
