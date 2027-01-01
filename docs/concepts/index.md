@@ -61,7 +61,7 @@ What `create` does when the name is taken depends on the primitive:
 | `JournalFactory.create` | throws `JournalAlreadyExistsException` |
 | `MailboxFactory.create` | replaces the existing mailbox, with the new TTL |
 
-A handle belongs to the primitive it was created for or first found. On PostgreSQL, Redis, NATS, Hazelcast and the in-memory
+A handle belongs to the primitive it was created for or first found. On PostgreSQL, Redis, NATS, Hazelcast, MongoDB and the in-memory
 backend, a journal's handles and subscriptions never move on to another journal that uses the name
 later; see [Using a name again](../primitives/journal.md#using-a-name-again).
 
@@ -116,9 +116,9 @@ greater than zero; the entry and retention TTLs accept `Duration.ZERO`, meaning 
 
 An expired primitive is treated as gone from the moment its TTL runs out: operations throw the
 matching `*ExpiredException` and subscriptions end with `Expired`. Removing the data from storage
-is the backend's job. Backends with native expiry — Redis, MongoDB, Cassandra and others — do it
-themselves. For PostgreSQL and the in-memory backend, a background sweeper deletes expired rows on
-a schedule; see [Operating in Production](../guides/operating.md#sweeping). DynamoDB needs its
+is the backend's job. Backends with native expiry — Redis, Cassandra and others — do it
+themselves. For PostgreSQL and the in-memory backend, and for journals on MongoDB and NATS, a
+background sweeper deletes expired data on a schedule; see [Operating in Production](../guides/operating.md#sweeping). DynamoDB needs its
 table TTL enabled by you.
 
 Some backends treat expired data as gone only once it is actually deleted, not the moment its TTL
@@ -142,7 +142,7 @@ Each primitive has a small state machine, and subscriptions report its end state
 
 `delete()` ends a journal in any state.
 
-PostgreSQL, Redis, NATS, Hazelcast and the in-memory backend enforce this whole lifecycle; most other backends enforce
+PostgreSQL, Redis, NATS, Hazelcast, MongoDB and the in-memory backend enforce this whole lifecycle; most other backends enforce
 only part of it. [How backends differ](../primitives/journal.md#how-backends-differ) has the
 details.
 

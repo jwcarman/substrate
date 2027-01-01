@@ -17,7 +17,6 @@ package org.jwcarman.substrate.mongodb.journal;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
-import java.time.Duration;
 import org.junit.jupiter.api.Test;
 import org.jwcarman.substrate.mongodb.MongoDbProperties;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -35,8 +34,7 @@ class MongoDbJournalPropertiesTest {
     MongoDbProperties.JournalProperties journal = properties.journal();
     assertThat(journal.enabled()).isTrue();
     assertThat(journal.prefix()).isEqualTo("substrate:journal:");
-    assertThat(journal.collectionName()).isEqualTo("substrate_journal");
-    assertThat(journal.ttl()).isEqualTo(Duration.ofHours(24));
+    assertThat(journal.collectionName()).isEqualTo("substrate_journals");
   }
 
   @EnableConfigurationProperties(MongoDbProperties.class)

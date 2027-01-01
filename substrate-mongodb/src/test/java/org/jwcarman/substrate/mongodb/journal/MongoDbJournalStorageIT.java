@@ -136,13 +136,33 @@ class MongoDbJournalStorageIT {
     @Test
     void that_cannot_be_moved_and_is_full_fails_the_append() {
       refuseEntries("error");
-      byte[] large = new byte[1 << 20];
+      byte[] large = new byte[(1 << 20) - 150];
       spi.append(journal, large, LONG);
       spi.append(journal, new byte[1], LONG);
 
       assertThatExceptionOfType(DataAccessException.class)
           .isThrownBy(() -> spi.append(journal, large, LONG));
       assertThat(readAll(journal)).hasSize(2);
+    }
+
+    /** MongoDB refuses documents of 16 MB, so the tail has to know how large it is. */
+    @Test
+    void counts_what_its_entries_take_besides_their_data() {
+      for (int i = 0; i < 20; i++) {
+        spi.append(journal, new byte[0], LONG);
+      }
+
+      Document measured =
+          records
+              .aggregate(
+                  List.of(
+                      new Document("$match", new Document("_id", journal.key())),
+                      new Document(
+                          "$project",
+                          new Document("bytes", 1)
+                              .append("size", new Document("$bsonSize", "$$ROOT")))))
+              .first();
+      assertThat(measured.getLong("bytes")).isGreaterThan(measured.getInteger("size") - 300L);
     }
 
     private void refuseEntries(String action) {

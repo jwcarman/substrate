@@ -23,8 +23,7 @@ public record MongoDbProperties(
     AtomProperties atom, JournalProperties journal, MailboxProperties mailbox) {
   public record AtomProperties(boolean enabled, String prefix, String collectionName) {}
 
-  public record JournalProperties(
-      boolean enabled, String prefix, String collectionName, Duration ttl) {}
+  public record JournalProperties(boolean enabled, String prefix, String collectionName) {}
 
   public record MailboxProperties(
       boolean enabled, String prefix, String collectionName, Duration defaultTtl) {}

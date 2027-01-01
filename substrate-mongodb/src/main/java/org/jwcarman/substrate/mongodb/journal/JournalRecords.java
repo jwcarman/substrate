@@ -73,6 +73,9 @@ final class JournalRecords {
   /** How many IDs each millisecond has room for. */
   private static final long IDS_PER_MILLISECOND = 1_000_000;
 
+  /** What an entry of a tail takes besides its data, and a little more. */
+  private static final long BYTES_PER_ENTRY = 100;
+
   /** With more than this in the tail, an append has to move it first. */
   private static final int MOST_BYTES = 1 << 20;
 
@@ -205,7 +208,7 @@ final class JournalRecords {
                         new Document("$eq", List.of("$" + INACTIVITY, 0L)),
                         null,
                         new Document(ADD, List.of(NOW, "$" + INACTIVITY)))))
-            .append(BYTES, new Document(ADD, List.of("$" + BYTES, (long) data.length)))
+            .append(BYTES, new Document(ADD, List.of("$" + BYTES, data.length + BYTES_PER_ENTRY)))
             .append(TAIL, new Document("$concatArrays", List.of("$" + TAIL, List.of(entry))));
     return Optional.ofNullable(
         collection.findOneAndUpdate(

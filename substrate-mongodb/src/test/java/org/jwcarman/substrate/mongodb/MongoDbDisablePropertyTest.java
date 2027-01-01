@@ -17,6 +17,7 @@ package org.jwcarman.substrate.mongodb;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.mockito.ArgumentMatchers.anyString;
+import static org.mockito.Mockito.RETURNS_DEEP_STUBS;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.when;
 
@@ -87,7 +88,7 @@ class MongoDbDisablePropertyTest {
 
     @Bean
     MongoTemplate mongoTemplate() {
-      MongoTemplate template = mock(MongoTemplate.class);
+      MongoTemplate template = mock(MongoTemplate.class, RETURNS_DEEP_STUBS);
       IndexOperations indexOps = mock(IndexOperations.class);
       when(template.indexOps(anyString())).thenReturn(indexOps);
       return template;

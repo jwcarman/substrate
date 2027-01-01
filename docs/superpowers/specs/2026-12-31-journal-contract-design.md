@@ -109,7 +109,7 @@ Every append checks the record, renews the deadline and adds the entry in one at
 | In-memory | the map entry it has today | the map's `compute`, with the ID taken inside it | needs the fixes above |
 | PostgreSQL | `substrate_journal`, as today | one transaction: the update locks the row, then the insert takes its ID | needs a test with concurrent appends |
 | Redis | a hash beside the stream | one Lua script. Entries carry their own expiry; the key's expiry is the journal's. Record and stream share a hash tag so Redis Cluster keeps them together | not tried |
-| MongoDB | one document per journal | a transaction, so MongoDB must run as a replica set | not tried |
+| MongoDB | one document per journal, which also holds its newest entries | one update of that document. Older entries move to a collection of their own, so there is no transaction and no replica set is needed | tried on 7: nothing lost or skipped in ten failovers of three members. Three quarters of today's speed with three members, and up to half in others |
 | DynamoDB | one item per journal | `TransactWriteItems` with a condition on the record, retried when another node won | not tried |
 | Cassandra | static columns in the journal's partition | one conditional batch in that partition | tried on 4.1: a second create and a late append are refused |
 | Hazelcast | an entry in a map, which also holds the journal's entries | an entry processor, which runs alone on the key's owner. The lock planned first takes four times as long | tried on 5.7.0: nothing lost in six runs with a member lost |
@@ -201,8 +201,8 @@ between the steps can change how a backend stores journals, so nobody should kee
 
 1. **Release.** The contract is part of 0.13.0, which isn't released before all backends keep it. Until
    then there are snapshots. James prefers few releases, to go easy on Maven Central's storage.
-2. **MongoDB** needs a replica set for journals. A single-node one is enough. Without it, an entry appended
-   while another node completes the journal could be missed.
+2. **MongoDB** needs no replica set, as first thought here: an append and a completion change the same
+   document, so they can't pass each other.
 3. **PostgreSQL** writes to a journal in transactions of its own (rule 11), so an ID that was returned is
    always readable, and a slow caller can't block a journal's other appenders. An append no longer rolls
    back with the caller, and needs a second database connection for a moment when the caller holds one.
