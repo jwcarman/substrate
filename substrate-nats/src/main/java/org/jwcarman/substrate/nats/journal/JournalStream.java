@@ -65,6 +65,9 @@ final class JournalStream {
 
   private static final String ALL = ">";
 
+  /** What failed, for the message of an error. */
+  private static final String READ_FROM = "read from";
+
   private final JetStream jetStream;
   private final JetStreamManagement management;
   private final String name;
@@ -156,14 +159,14 @@ final class JournalStream {
   Optional<StoredMessage> last(String key) {
     String subject = subjectOf(key);
     return call(
-        "read from",
+        READ_FROM,
         () -> unless(NO_MESSAGE_FOUND, () -> stored(management.getLastMessage(name, subject))));
   }
 
   /** The message with a sequence, if NATS still has it. */
   Optional<StoredMessage> get(long sequence) {
     return call(
-        "read from",
+        READ_FROM,
         () -> unless(NO_MESSAGE_FOUND, () -> stored(management.getMessage(name, sequence))));
   }
 
@@ -275,7 +278,7 @@ final class JournalStream {
     ConsumerConfiguration configuration =
         consumer.filterSubject(subject).ackPolicy(AckPolicy.None).memStorage(true).build();
     call(
-        "read from",
+        READ_FROM,
         () -> {
           JetStreamSubscription subscription =
               jetStream.subscribe(

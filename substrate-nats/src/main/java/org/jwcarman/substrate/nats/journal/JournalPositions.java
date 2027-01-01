@@ -21,6 +21,7 @@ import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.Optional;
 import java.util.concurrent.TimeUnit;
+import java.util.concurrent.atomic.AtomicReference;
 import java.util.concurrent.locks.ReentrantLock;
 import java.util.function.LongSupplier;
 import java.util.function.Supplier;
@@ -86,11 +87,11 @@ final class JournalPositions {
   /** Remembers a message of a journal that isn't completed. */
   void remember(
       JournalRef journal, long sequence, Duration inactivity, long sent, Instant deadline) {
-    placeOf(journal).position = new Position(sequence, inactivity, sent, deadline);
+    placeOf(journal).position.set(new Position(sequence, inactivity, sent, deadline));
   }
 
   void forget(JournalRef journal) {
-    placeOf(journal).position = null;
+    placeOf(journal).position.set(null);
   }
 
   /**
@@ -98,7 +99,7 @@ final class JournalPositions {
    * can't tell that: it keeps messages for up to a second longer, and entries for their own TTL.
    */
   Optional<Position> of(JournalRef journal) {
-    return Optional.ofNullable(placeOf(journal).position)
+    return Optional.ofNullable(placeOf(journal).position.get())
         .filter(position ->
             position.inactivity().isZero()
                 || nanos.getAsLong() - position.sent() < position.inactivity().toNanos() / 2);
@@ -122,6 +123,6 @@ final class JournalPositions {
 
   private static final class Place {
     private final ReentrantLock turn = new ReentrantLock(true); // Whoever waits longest is next.
-    private volatile Position position;
+    private final AtomicReference<Position> position = new AtomicReference<>();
   }
 }

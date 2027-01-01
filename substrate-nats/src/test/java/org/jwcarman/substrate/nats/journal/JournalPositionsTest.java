@@ -93,7 +93,7 @@ class JournalPositionsTest {
   }
 
   @Test
-  void threads_take_turns() throws Exception {
+  void threads_take_turns() {
     AtomicInteger inside = new AtomicInteger();
     AtomicInteger most = new AtomicInteger();
 
@@ -172,7 +172,7 @@ class JournalPositionsTest {
   private static boolean await(CountDownLatch latch) {
     try {
       return latch.await(10, TimeUnit.SECONDS);
-    } catch (InterruptedException e) {
+    } catch (InterruptedException _) {
       Thread.currentThread().interrupt();
       return false;
     }

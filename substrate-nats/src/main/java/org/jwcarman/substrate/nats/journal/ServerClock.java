@@ -17,6 +17,7 @@ package org.jwcarman.substrate.nats.journal;
 
 import java.time.Duration;
 import java.time.Instant;
+import java.util.concurrent.atomic.AtomicReference;
 import java.util.function.LongSupplier;
 import java.util.function.Supplier;
 
@@ -35,7 +36,7 @@ final class ServerClock {
 
   private final Supplier<Instant> server;
   private final LongSupplier nanos;
-  private volatile Answer answer;
+  private final AtomicReference<Answer> answer = new AtomicReference<>();
 
   /**
    * Creates the clock.
@@ -49,14 +50,14 @@ final class ServerClock {
   }
 
   Instant now() {
-    Answer latest = answer;
+    Answer latest = answer.get();
     if (latest == null || nanos.getAsLong() - latest.nanos() > ASK_AGAIN_AFTER.toNanos()) {
       latest = ask();
       for (int tried = 1; tried < TRIES && latest.took() > SLOW.toNanos(); tried++) {
         Answer another = ask();
         latest = another.took() < latest.took() ? another : latest;
       }
-      answer = latest;
+      answer.set(latest);
     }
     return latest.time().plusNanos(nanos.getAsLong() - latest.nanos());
   }
