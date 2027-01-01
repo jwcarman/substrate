@@ -15,16 +15,41 @@
  */
 package org.jwcarman.substrate.cassandra;
 
+import com.datastax.oss.driver.api.core.CqlIdentifier;
+import com.datastax.oss.driver.api.core.CqlSession;
+import com.datastax.oss.driver.api.core.config.DefaultDriverOption;
+import com.datastax.oss.driver.api.core.config.DriverConfigLoader;
+import java.net.InetSocketAddress;
 import org.testcontainers.cassandra.CassandraContainer;
 
 public final class CassandraTestContainer {
 
   public static final CassandraContainer INSTANCE =
-      new CassandraContainer("cassandra:4.1").withInitScript("cassandra-init.cql");
+      new CassandraContainer("cassandra:4.1")
+          .withInitScript("cassandra-init.cql")
+          .withStartupAttempts(3);
 
   static {
     INSTANCE.start();
   }
 
   private CassandraTestContainer() {}
+
+  /** Opens a session in the keyspace of the tests, with the driver's defaults. */
+  public static CqlSession session() {
+    return session("SERIAL");
+  }
+
+  /** Opens a session with this consistency for lightweight transactions. */
+  public static CqlSession session(String serialConsistency) {
+    return CqlSession.builder()
+        .addContactPoint(new InetSocketAddress(INSTANCE.getHost(), INSTANCE.getMappedPort(9042)))
+        .withLocalDatacenter("datacenter1")
+        .withKeyspace(CqlIdentifier.fromCql("substrate_test"))
+        .withConfigLoader(
+            DriverConfigLoader.programmaticBuilder()
+                .withString(DefaultDriverOption.REQUEST_SERIAL_CONSISTENCY, serialConsistency)
+                .build())
+        .build();
+  }
 }
