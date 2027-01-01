@@ -15,22 +15,11 @@
  */
 package org.jwcarman.substrate.dynamodb;
 
-import software.amazon.awssdk.auth.credentials.AwsBasicCredentials;
-import software.amazon.awssdk.auth.credentials.StaticCredentialsProvider;
-import software.amazon.awssdk.regions.Region;
 import software.amazon.awssdk.services.dynamodb.DynamoDbClient;
 
 public abstract class AbstractDynamoDbIT {
 
   protected static DynamoDbClient createClient() {
-    return DynamoDbClient.builder()
-        .endpointOverride(DynamoDbTestContainer.INSTANCE.getEndpoint())
-        .credentialsProvider(
-            StaticCredentialsProvider.create(
-                AwsBasicCredentials.create(
-                    DynamoDbTestContainer.INSTANCE.getAccessKey(),
-                    DynamoDbTestContainer.INSTANCE.getSecretKey())))
-        .region(Region.of(DynamoDbTestContainer.INSTANCE.getRegion()))
-        .build();
+    return DynamoDbTestContainer.client();
   }
 }

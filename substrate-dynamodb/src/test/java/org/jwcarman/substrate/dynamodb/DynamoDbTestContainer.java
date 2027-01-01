@@ -15,18 +15,37 @@
  */
 package org.jwcarman.substrate.dynamodb;
 
+import java.util.List;
 import org.testcontainers.localstack.LocalStackContainer;
 import org.testcontainers.utility.DockerImageName;
+import software.amazon.awssdk.auth.credentials.AwsBasicCredentials;
+import software.amazon.awssdk.auth.credentials.StaticCredentialsProvider;
+import software.amazon.awssdk.core.interceptor.ExecutionInterceptor;
+import software.amazon.awssdk.regions.Region;
+import software.amazon.awssdk.services.dynamodb.DynamoDbClient;
 
 public final class DynamoDbTestContainer {
 
   public static final LocalStackContainer INSTANCE =
       new LocalStackContainer(DockerImageName.parse("localstack/localstack:3.8"))
-          .withServices("dynamodb");
+          .withServices("dynamodb")
+          // LocalStack sometimes fails to start on a busy machine.
+          .withStartupAttempts(3);
 
   static {
     INSTANCE.start();
   }
 
   private DynamoDbTestContainer() {}
+
+  public static DynamoDbClient client(ExecutionInterceptor... interceptors) {
+    return DynamoDbClient.builder()
+        .endpointOverride(INSTANCE.getEndpoint())
+        .credentialsProvider(
+            StaticCredentialsProvider.create(
+                AwsBasicCredentials.create(INSTANCE.getAccessKey(), INSTANCE.getSecretKey())))
+        .region(Region.of(INSTANCE.getRegion()))
+        .overrideConfiguration(override -> override.executionInterceptors(List.of(interceptors)))
+        .build();
+  }
 }

@@ -498,8 +498,11 @@ public abstract class JournalSpiContract {
 
     @Test
     void a_journal_created_during_a_sweep_survives_it() {
-      List<JournalRef> expired = IntStream.range(0, 200).mapToObj(_ -> create(SHORT)).toList();
-      expired.forEach(journal -> append(journal, "old", LONG));
+      List<JournalRef> expired = new ArrayList<>();
+      for (int i = 0; i < 200; i++) {
+        expired.add(create(SHORT));
+        append(expired.getLast(), "old", LONG);
+      }
       awaitEnd(expired.getLast());
 
       List<List<String>> appended =
