@@ -15,7 +15,7 @@ own; see [Notifiers](index.md#notifiers).
 - **A `MongoTemplate` bean**, which Spring Boot creates from `spring.data.mongodb.*`
   (`substrate-mongodb` brings `spring-boot-starter-data-mongodb`).
 - **Permission to create indexes** on its collections.
-- **MongoDB 4.2 or later**, by the features that journals use. Substrate's tests run against
+- **MongoDB 4.4 or later**, by the features that journals use. Substrate's tests run against
   MongoDB 7.
 
 A standalone server is enough. Only a replica set keeps your data when a server is lost.
@@ -51,13 +51,18 @@ your connection string says. So what `append` returned an ID for survives the lo
 a new one is elected, the driver tries again; if that takes longer than its timeouts, the call
 throws. An append that throws may or may not have been stored.
 
+If there is a primary but too few members to make a majority, for example because one of two members
+with an arbiter is down, a write waits until the others are back. Set `wtimeoutMS` in the connection
+string to limit that: the call then throws.
+
 Journals expire by the primary's clock, so the clocks of the members should agree to within a second.
 If the network cuts off a primary, those who still reach only that one can, for a few seconds, miss
 what the others do: for example, they may see an active journal as expired.
 
 ### Transactions
 
-Journals don't take part in a `@MongoTransactional` or other transaction of yours. What is appended
+Journals don't take part in your transactions, such as those of `@Transactional` methods with a
+`MongoTransactionManager`. What is appended
 in one stays when it rolls back.
 
 ## Expiry

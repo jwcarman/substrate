@@ -49,9 +49,15 @@ public final class MongoDbTestContainer {
 
   /** Returns a template for the replica set whose commands a listener hears of, before they go. */
   public static MongoTemplate replicaSet(CommandListener listener) {
+    return replicaSet(listener, "");
+  }
+
+  /** Does the same with options for the connection string, such as {@code ?w=1}. */
+  public static MongoTemplate replicaSet(CommandListener listener, String options) {
     MongoClientSettings settings =
         MongoClientSettings.builder()
-            .applyConnectionString(new ConnectionString(ReplicaSet.CONTAINER.getReplicaSetUrl()))
+            .applyConnectionString(
+                new ConnectionString(ReplicaSet.CONTAINER.getReplicaSetUrl() + options))
             .addCommandListener(listener)
             .build();
     return new MongoTemplate(MongoClients.create(settings), DATABASE);

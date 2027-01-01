@@ -21,6 +21,7 @@ import static org.mockito.Mockito.RETURNS_SELF;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.when;
 
+import com.mongodb.WriteConcern;
 import com.mongodb.client.MongoCollection;
 import com.mongodb.client.MongoDatabase;
 import org.bson.Document;
@@ -76,6 +77,7 @@ class MongoDbJournalAutoConfigurationTest {
       MongoDatabase database = mock(MongoDatabase.class, RETURNS_SELF);
       MongoCollection<Document> collection = mock();
       when(database.getCollection(anyString())).thenReturn(collection);
+      when(database.getWriteConcern()).thenReturn(WriteConcern.ACKNOWLEDGED);
       MongoDatabaseFactory factory = mock(MongoDatabaseFactory.class);
       when(factory.getMongoDatabase()).thenReturn(database);
       MongoTemplate template = mock(MongoTemplate.class);
