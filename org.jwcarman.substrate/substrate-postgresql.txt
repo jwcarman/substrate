@@ -1368,7 +1368,8 @@ files:
       killingTest: org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiContractIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiContractIT]/[nested-class:Rule_1_create]/[method:a_completed_journal_keeps_its_name()]
       killingTestClass: org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiContractIT
       coveringTestClasses: [org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiContractIT,
-        org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiIT, org.jwcarman.substrate.postgresql.journal.PostgresJournalSubscriberContractIT]
+        org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiIT, org.jwcarman.substrate.postgresql.journal.PostgresJournalSubscriberContractIT,
+        org.jwcarman.substrate.postgresql.journal.PostgresJournalTransactionIT]
     - line: 256
       method: isComplete
       methodDesc: (Lorg/jwcarman/substrate/core/journal/JournalRef;)Z
@@ -1378,7 +1379,8 @@ files:
       killingTest: org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiContractIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiContractIT]/[nested-class:Rule_1_create]/[method:a_new_journal_is_found_by_its_key()]
       killingTestClass: org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiContractIT
       coveringTestClasses: [org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiContractIT,
-        org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiIT, org.jwcarman.substrate.postgresql.journal.PostgresJournalSubscriberContractIT]
+        org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiIT, org.jwcarman.substrate.postgresql.journal.PostgresJournalSubscriberContractIT,
+        org.jwcarman.substrate.postgresql.journal.PostgresJournalTransactionIT]
     - line: 259
       method: lambda$isComplete$0
       methodDesc: (Ljava/sql/ResultSet;I)Ljava/lang/Boolean;
@@ -1388,7 +1390,8 @@ files:
       killingTest: org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiContractIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiContractIT]/[nested-class:Rule_1_create]/[method:a_completed_journal_keeps_its_name()]
       killingTestClass: org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiContractIT
       coveringTestClasses: [org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiContractIT,
-        org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiIT, org.jwcarman.substrate.postgresql.journal.PostgresJournalSubscriberContractIT]
+        org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiIT, org.jwcarman.substrate.postgresql.journal.PostgresJournalSubscriberContractIT,
+        org.jwcarman.substrate.postgresql.journal.PostgresJournalTransactionIT]
     - line: 259
       method: lambda$isComplete$0
       methodDesc: (Ljava/sql/ResultSet;I)Ljava/lang/Boolean;
@@ -1398,7 +1401,8 @@ files:
       killingTest: org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiContractIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiContractIT]/[nested-class:Rule_1_create]/[method:a_new_journal_is_found_by_its_key()]
       killingTestClass: org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiContractIT
       coveringTestClasses: [org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiContractIT,
-        org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiIT, org.jwcarman.substrate.postgresql.journal.PostgresJournalSubscriberContractIT]
+        org.jwcarman.substrate.postgresql.journal.PostgresJournalSpiIT, org.jwcarman.substrate.postgresql.journal.PostgresJournalSubscriberContractIT,
+        org.jwcarman.substrate.postgresql.journal.PostgresJournalTransactionIT]
     - line: 264
       method: lambda$isComplete$1
       methodDesc: (Lorg/jwcarman/substrate/core/journal/JournalRef;)Lorg/jwcarman/substrate/journal/JournalExpiredException;
