@@ -17,6 +17,8 @@ package org.jwcarman.substrate.hazelcast.mailbox;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
@@ -27,6 +29,7 @@ import java.util.Optional;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
+import org.jwcarman.substrate.hazelcast.mailbox.DeliverProcessor.Result;
 import org.jwcarman.substrate.mailbox.MailboxExpiredException;
 import org.jwcarman.substrate.mailbox.MailboxFullException;
 import org.mockito.Mock;
@@ -47,20 +50,17 @@ class HazelcastMailboxTest {
   }
 
   @Test
-  void deliverReplacesEmptyMarkerInMap() {
-    when(map.replace("test-key", new byte[0], "test-value".getBytes(StandardCharsets.UTF_8)))
-        .thenReturn(true);
+  void deliverRunsOnTheMember() {
+    when(map.<Result>executeOnKey(eq("test-key"), any())).thenReturn(Result.DELIVERED);
 
     mailbox.deliver("test-key", "test-value".getBytes(StandardCharsets.UTF_8));
 
-    verify(map).replace("test-key", new byte[0], "test-value".getBytes(StandardCharsets.UTF_8));
+    verify(map).executeOnKey(eq("test-key"), any(DeliverProcessor.class));
   }
 
   @Test
   void deliverThrowsExpiredWhenKeyMissing() {
-    when(map.replace("test-key", new byte[0], "v".getBytes(StandardCharsets.UTF_8)))
-        .thenReturn(false);
-    when(map.containsKey("test-key")).thenReturn(false);
+    when(map.<Result>executeOnKey(eq("test-key"), any())).thenReturn(Result.EXPIRED);
 
     byte[] data = "v".getBytes(StandardCharsets.UTF_8);
     assertThrows(MailboxExpiredException.class, () -> mailbox.deliver("test-key", data));
@@ -68,9 +68,7 @@ class HazelcastMailboxTest {
 
   @Test
   void deliverThrowsFullWhenAlreadyDelivered() {
-    when(map.replace("test-key", new byte[0], "v".getBytes(StandardCharsets.UTF_8)))
-        .thenReturn(false);
-    when(map.containsKey("test-key")).thenReturn(true);
+    when(map.<Result>executeOnKey(eq("test-key"), any())).thenReturn(Result.FULL);
 
     byte[] data = "v".getBytes(StandardCharsets.UTF_8);
     assertThrows(MailboxFullException.class, () -> mailbox.deliver("test-key", data));

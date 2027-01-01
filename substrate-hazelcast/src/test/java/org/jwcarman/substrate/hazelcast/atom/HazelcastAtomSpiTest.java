@@ -62,7 +62,7 @@ class HazelcastAtomSpiTest {
     spi.create("test-key", value, "token-1", Duration.ofMinutes(5));
 
     verify(map)
-        .putIfAbsent(eq("test-key"), any(AtomEntry.class), eq(300000L), eq(TimeUnit.MILLISECONDS));
+        .putIfAbsent(eq("test-key"), any(AtomEntry.class), eq(301000L), eq(TimeUnit.MILLISECONDS));
   }
 
   @Test
@@ -132,7 +132,7 @@ class HazelcastAtomSpiTest {
 
   @Test
   void touchReturnsTrueWhenKeyExists() {
-    when(map.setTtl("test-key", 60000L, TimeUnit.MILLISECONDS)).thenReturn(true);
+    when(map.setTtl("test-key", 61000L, TimeUnit.MILLISECONDS)).thenReturn(true);
 
     boolean result = spi.touch("test-key", Duration.ofSeconds(60));
 
@@ -141,7 +141,7 @@ class HazelcastAtomSpiTest {
 
   @Test
   void touchReturnsFalseWhenKeyAbsent() {
-    when(map.setTtl("test-key", 60000L, TimeUnit.MILLISECONDS)).thenReturn(false);
+    when(map.setTtl("test-key", 61000L, TimeUnit.MILLISECONDS)).thenReturn(false);
 
     boolean result = spi.touch("test-key", Duration.ofSeconds(60));
 

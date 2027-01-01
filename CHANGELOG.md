@@ -132,7 +132,7 @@ occur between minor versions. The 1.0.0 release will mark API stability.
   of a ring buffer. To upgrade:
   1. If your application is a client of a separate Hazelcast cluster, **add the
      `substrate-hazelcast` and `substrate-core` jars to the cluster's members**.
-     Members inside your application have them.
+     Mailboxes now need them there too. Members inside your application have them.
   2. Remove `substrate.hazelcast.journal.ringbuffer-ttl`: journals have the TTLs
      that the application gives. Replace
      `substrate.hazelcast.journal.ringbuffer-capacity` with
@@ -264,6 +264,14 @@ occur between minor versions. The 1.0.0 release will mark API stability.
   longer than asked for, because DynamoDB counts in whole seconds. Reads of a
   mailbox are now strongly consistent, which DynamoDB charges at twice the read
   capacity; one that has just been created could otherwise look expired.
+- On Hazelcast, a mailbox whose value was delivered never expired, and stayed in
+  memory until it was deleted. It now ends when it was going to before the
+  delivery. Mailboxes delivered by an earlier version still have to be deleted,
+  or the map `substrate-mailbox` cleared.
+- Atoms and mailboxes on Hazelcast no longer expire early. They used to end up to
+  a second before their time, so one with a TTL of less than a second could be
+  gone at once. They can now last up to two seconds longer than asked for,
+  because Hazelcast counts in whole seconds.
 - Subscribing to an empty journal on DynamoDB or Cassandra ended the subscription
   with `Errored`. The read behind it asked the database for a negative number of
   entries, which both reject.

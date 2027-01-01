@@ -24,6 +24,7 @@ import org.jwcarman.substrate.atom.AtomAlreadyExistsException;
 import org.jwcarman.substrate.core.atom.AbstractAtomSpi;
 import org.jwcarman.substrate.core.atom.CasResult;
 import org.jwcarman.substrate.core.atom.RawAtom;
+import org.jwcarman.substrate.hazelcast.HazelcastTtl;
 
 /**
  * Atom storage backed by a Hazelcast {@code IMap}.
@@ -52,7 +53,8 @@ public class HazelcastAtomSpi extends AbstractAtomSpi {
   @Override
   public void create(String key, byte[] value, String token, Duration ttl) {
     AtomEntry previous =
-        map.putIfAbsent(key, new AtomEntry(value, token), ttl.toMillis(), TimeUnit.MILLISECONDS);
+        map.putIfAbsent(
+            key, new AtomEntry(value, token), HazelcastTtl.toMillis(ttl), TimeUnit.MILLISECONDS);
     if (previous != null) {
       throw new AtomAlreadyExistsException(key);
     }
@@ -70,19 +72,20 @@ public class HazelcastAtomSpi extends AbstractAtomSpi {
   @Override
   public boolean set(String key, byte[] value, String token, Duration ttl) {
     return Boolean.TRUE.equals(
-        map.executeOnKey(key, new SetProcessor(value, token, ttl.toMillis())));
+        map.executeOnKey(key, new SetProcessor(value, token, HazelcastTtl.toMillis(ttl))));
   }
 
   @Override
   public CasResult compareAndSet(
       String key, String expectedToken, byte[] value, String newToken, Duration ttl) {
     return map.executeOnKey(
-        key, new CompareAndSetProcessor(expectedToken, value, newToken, ttl.toMillis()));
+        key,
+        new CompareAndSetProcessor(expectedToken, value, newToken, HazelcastTtl.toMillis(ttl)));
   }
 
   @Override
   public boolean touch(String key, Duration ttl) {
-    return map.setTtl(key, ttl.toMillis(), TimeUnit.MILLISECONDS);
+    return map.setTtl(key, HazelcastTtl.toMillis(ttl), TimeUnit.MILLISECONDS);
   }
 
   @Override

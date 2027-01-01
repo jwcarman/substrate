@@ -21,9 +21,15 @@ import java.time.Duration;
 import java.util.Optional;
 import java.util.concurrent.TimeUnit;
 import org.jwcarman.substrate.core.mailbox.AbstractMailboxSpi;
+import org.jwcarman.substrate.hazelcast.HazelcastTtl;
 import org.jwcarman.substrate.mailbox.MailboxExpiredException;
 import org.jwcarman.substrate.mailbox.MailboxFullException;
 
+/**
+ * Mailbox storage backed by a Hazelcast {@code IMap}.
+ *
+ * <p>Deliveries run on cluster members, so the class path of every member needs this module.
+ */
 public class HazelcastMailboxSpi extends AbstractMailboxSpi {
 
   private static final byte[] CREATED_MARKER = new byte[0];
@@ -37,16 +43,17 @@ public class HazelcastMailboxSpi extends AbstractMailboxSpi {
 
   @Override
   public void create(String key, Duration ttl) {
-    map.put(key, CREATED_MARKER, ttl.toMillis(), TimeUnit.MILLISECONDS);
+    map.put(key, CREATED_MARKER, HazelcastTtl.toMillis(ttl), TimeUnit.MILLISECONDS);
   }
 
   @Override
   public void deliver(String key, byte[] value) {
-    if (!map.replace(key, CREATED_MARKER, value)) {
-      if (map.containsKey(key)) {
-        throw new MailboxFullException(key);
+    switch (map.executeOnKey(key, new DeliverProcessor(value))) {
+      case FULL -> throw new MailboxFullException(key);
+      case EXPIRED -> throw new MailboxExpiredException(key);
+      case DELIVERED -> {
+        // Nothing left to do.
       }
-      throw new MailboxExpiredException(key);
     }
   }
 
