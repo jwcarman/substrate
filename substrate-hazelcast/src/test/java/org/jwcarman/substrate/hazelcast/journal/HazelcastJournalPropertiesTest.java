@@ -17,7 +17,6 @@ package org.jwcarman.substrate.hazelcast.journal;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
-import java.time.Duration;
 import org.junit.jupiter.api.Test;
 import org.jwcarman.substrate.hazelcast.HazelcastProperties;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -33,8 +32,8 @@ class HazelcastJournalPropertiesTest {
   @Test
   void defaultsAreLoadedFromPropertiesFile() {
     assertThat(properties.journal().prefix()).isEqualTo("substrate:journal:");
-    assertThat(properties.journal().ringbufferCapacity()).isEqualTo(100000);
-    assertThat(properties.journal().ringbufferTtl()).isEqualTo(Duration.ofHours(1));
+    assertThat(properties.journal().mapName()).isEqualTo("substrate-journals");
+    assertThat(properties.journal().maxEntries()).isEqualTo(100_000);
   }
 
   @EnableConfigurationProperties(HazelcastProperties.class)

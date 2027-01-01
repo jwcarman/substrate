@@ -15,8 +15,6 @@
  */
 package org.jwcarman.substrate.hazelcast.journal;
 
-import com.hazelcast.config.Config;
-import com.hazelcast.config.RingbufferConfig;
 import com.hazelcast.core.HazelcastInstance;
 import org.jwcarman.substrate.core.autoconfigure.SubstrateAutoConfiguration;
 import org.jwcarman.substrate.core.journal.JournalSpi;
@@ -27,7 +25,6 @@ import org.springframework.boot.autoconfigure.condition.ConditionalOnClass;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnMissingBean;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.context.annotation.Bean;
-import tools.jackson.databind.ObjectMapper;
 
 @AutoConfiguration(
     after = HazelcastAutoConfiguration.class,
@@ -43,23 +40,10 @@ public class HazelcastJournalAutoConfiguration {
   @Bean
   @ConditionalOnMissingBean(JournalSpi.class)
   public HazelcastJournalSpi hazelcastJournal(
-      HazelcastInstance hazelcastInstance,
-      ObjectMapper objectMapper,
-      HazelcastProperties properties) {
-    configureRingbufferDefaults(hazelcastInstance, properties);
-    return new HazelcastJournalSpi(
-        hazelcastInstance,
-        objectMapper,
-        properties.journal().prefix(),
-        properties.journal().ringbufferCapacity());
-  }
-
-  private void configureRingbufferDefaults(
       HazelcastInstance hazelcastInstance, HazelcastProperties properties) {
-    Config config = hazelcastInstance.getConfig();
-    RingbufferConfig ringbufferConfig = new RingbufferConfig("substrate:journal:*");
-    ringbufferConfig.setCapacity(properties.journal().ringbufferCapacity());
-    ringbufferConfig.setTimeToLiveSeconds((int) properties.journal().ringbufferTtl().toSeconds());
-    config.addRingBufferConfig(ringbufferConfig);
+    HazelcastProperties.JournalProperties journal = properties.journal();
+    JournalMap.configure(hazelcastInstance, journal.mapName());
+    return new HazelcastJournalSpi(
+        hazelcastInstance, journal.prefix(), journal.mapName(), journal.maxEntries());
   }
 }
