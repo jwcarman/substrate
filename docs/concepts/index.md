@@ -61,7 +61,7 @@ What `create` does when the name is taken depends on the primitive:
 | `JournalFactory.create` | throws `JournalAlreadyExistsException` |
 | `MailboxFactory.create` | replaces the existing mailbox, with the new TTL |
 
-A handle belongs to the primitive it was created for or first found. On every backend but Cassandra, a journal's handles and subscriptions never move on to another journal that uses the name
+A handle belongs to the primitive it was created for or first found. A journal's handles and subscriptions never move on to another journal that uses the name
 later; see [Using a name again](../primitives/journal.md#using-a-name-again).
 
 Only the name is compared: an existing atom with a different value or TTL is still a collision.
@@ -116,13 +116,13 @@ greater than zero; the entry and retention TTLs accept `Duration.ZERO`, meaning 
 An expired primitive is treated as gone from the moment its TTL runs out: operations throw the
 matching `*ExpiredException` and subscriptions end with `Expired`. Removing the data from storage
 is the backend's job. Backends with native expiry — Redis, Cassandra and others — do it
-themselves. For PostgreSQL and the in-memory backend, and for journals on MongoDB, NATS and DynamoDB, a
-background sweeper deletes expired data on a schedule; see [Operating in Production](../guides/operating.md#sweeping). For atoms and
+themselves. For PostgreSQL and the in-memory backend, for journals on MongoDB and DynamoDB, and for journal entries
+without a TTL on NATS and Cassandra, a background sweeper deletes expired data on a schedule; see [Operating in Production](../guides/operating.md#sweeping). For atoms and
 mailboxes on DynamoDB, you have to enable TTL on the tables.
 
 Some backends treat expired data as gone only once it is actually deleted, not the moment its TTL
-passes; each backend's page says where. The [Journal](../primitives/journal.md#how-backends-differ)
-and [Atom](../primitives/atom.md#creating-and-connecting) pages list the visible effects.
+passes; each backend's page says where. That is never so for journals. The
+[Atom](../primitives/atom.md#creating-and-connecting) page lists the visible effects.
 
 ## Lifecycles
 
@@ -141,9 +141,8 @@ Each primitive has a small state machine, and subscriptions report its end state
 
 `delete()` ends a journal in any state.
 
-Every backend but Cassandra enforces this whole lifecycle; Cassandra enforces
-only part of it. [How backends differ](../primitives/journal.md#how-backends-differ) has the
-details.
+Every backend enforces this whole lifecycle. [How backends differ](../primitives/journal.md#how-backends-differ)
+says what is left to compare.
 
 **Mailbox** — *empty*, then *delivered*, then expired or deleted.
 

@@ -111,7 +111,7 @@ Every append checks the record, renews the deadline and adds the entry in one at
 | Redis | a hash beside the stream | one Lua script. Entries carry their own expiry; the key's expiry is the journal's. Record and stream share a hash tag so Redis Cluster keeps them together | not tried |
 | MongoDB | one document per journal, which also holds its newest entries | one update of that document. Older entries move to a collection of their own, so there is no transaction and no replica set is needed | tried on 7: nothing lost or skipped in ten failovers of three members. Three quarters of today's speed with three members, and up to half in others |
 | DynamoDB | the last item of the journal. Each item carries the state as of then | one conditional put that claims the next number, retried when another node won. `TransactWriteItems`, planned first, takes four times the write units | tried on LocalStack 3.8: no number given out twice, and one write unit an append as before |
-| Cassandra | static columns in the journal's partition | one conditional batch in that partition | tried on 4.1: a second create and a late append are refused |
+| Cassandra | a row in the journal's partition. Static columns, planned first, can't be read once many entries have expired | one conditional batch in that partition | tried on 4.1 with three nodes: nothing lost in ten runs with competing writers, one with a node killed. Some hundreds of appends a second for each journal instead of thousands |
 | Hazelcast | an entry in a map, which also holds the journal's entries | an entry processor, which runs alone on the key's owner. The lock planned first takes four times as long | tried on 5.7.0: nothing lost in six runs with a member lost |
 | NATS | the last message on the journal's subject | publish only if the last message is still the one just read, retried otherwise | tried on 2.15.3: same refusals; 8 concurrent writers lost nothing |
 
@@ -123,8 +123,8 @@ Notes for the builder:
   having removed something: DynamoDB can take days, MongoDB about a minute.
 - **Cleaning up** happens in the background, and the contract promises no time for it. The store's own
   expiry covers entries with a TTL. It can't cover entries without one on DynamoDB and Cassandra, whose
-  lifetime follows the journal's moving deadline, so those two need an index of deadlines and a real
-  `sweep`.
+  lifetime follows the journal's moving deadline. So DynamoDB needs an index of deadlines, Cassandra a list of
+  the journals with such entries, and both a real `sweep`.
 - **NATS limits.** `max-messages` covers the whole stream today, so busy journals could push out a quiet
   one's last message, which is its record. It becomes a limit for each subject, which always keeps the
   newest message.

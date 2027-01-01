@@ -52,8 +52,7 @@ The `Duration` is the *entry TTL*: how long this entry is kept. `Duration.ZERO` 
 its own. It may not be negative or exceed `substrate.journal.max-entry-ttl` (7 days by default).
 
 Any number of nodes may append to the same journal at once. Entries become visible in the
-order of their IDs, except on Cassandra, as [Ordering with concurrent
-appenders](#ordering-with-concurrent-appenders) explains.
+order of their IDs, so a subscriber never misses one.
 
 `append` throws:
 
@@ -63,8 +62,7 @@ appenders](#ordering-with-concurrent-appenders) explains.
 ## Reading
 
 There are three ways to subscribe. All of them deliver the entries from their starting point
-onward, in ID order, then keep delivering new entries as they are appended — subject to the
-[limits below](#ordering-with-concurrent-appenders).
+onward, in ID order, then keep delivering new entries as they are appended.
 
 | Method | Starts with |
 |---|---|
@@ -196,47 +194,25 @@ On the other backends, a handle goes by the name alone and reaches whichever jou
 
 ## How backends differ
 
-!!! warning "Cassandra doesn't enforce the full lifecycle"
-    The behaviour described above — name collisions on `create`, the inactivity TTL, rejecting
-    `append` after `complete`, and ending subscriptions with `Expired` — is the Journal contract.
-    PostgreSQL, Redis, NATS, Hazelcast, MongoDB, DynamoDB and the in-memory backend implement all of it.
-    Cassandra stores and replays entries in order and supports `complete` and `delete`, but enforces less of
-    the lifecycle.
+Every backend keeps everything on this page, whichever nodes and threads use a journal.
 
-    Redis, NATS, Hazelcast, MongoDB and DynamoDB do so since 0.13.0. In 0.12.0 only PostgreSQL and the
-    in-memory backend do.
+!!! note "Since 0.13.0"
+    In 0.12.0 only PostgreSQL and the in-memory backend enforce the whole lifecycle.
 
-| Backend | `create` on a taken name | Inactivity TTL | `append` after `complete` | Entry TTL | Retention TTL | Expired or deleted journal |
-|---|---|---|---|---|---|---|
-| In-memory, [PostgreSQL](../backends/postgresql.md), [Redis](../backends/redis.md), [NATS](../backends/nats.md), [Hazelcast](../backends/hazelcast.md), [MongoDB](../backends/mongodb.md), [DynamoDB](../backends/dynamodb.md) | throws | enforced | throws | per entry | enforced | throws, and ends subscriptions |
-| [Cassandra](../backends/cassandra.md) | not checked | not enforced | accepted | per entry | completion marker only | reads as empty |
+What differs is how fast one journal takes entries, how large an entry can be, and who deletes what has ended:
 
-What the differences mean in practice on Cassandra:
+| Backend | Appends to one journal | Who deletes ended journals |
+|---|---|---|
+| In-memory | as fast as memory; lost with the process | Substrate's sweeper |
+| [PostgreSQL](../backends/postgresql.md) | take turns on the journal's row | Substrate's sweeper |
+| [Redis](../backends/redis.md) | one script each | Redis |
+| [NATS](../backends/nats.md) | take turns; repeated when another node was faster | NATS, and the sweeper for entries without a TTL |
+| [Hazelcast](../backends/hazelcast.md) | run on the member that owns the journal | Hazelcast |
+| [MongoDB](../backends/mongodb.md) | change one document | Substrate's sweeper |
+| [DynamoDB](../backends/dynamodb.md) | take turns, one call to DynamoDB each | Substrate's sweeper |
+| [Cassandra](../backends/cassandra.md) | take turns, one lightweight transaction each | Cassandra, and the sweeper for entries without a TTL |
 
-- A journal exists in storage only once something has been appended. Until then every operation on a
-  `connect` handle but `delete` throws `JournalNotFoundException`, so append the first entry through the
-  handle from `create`. A consumer that waits for the journal should use `subscribeLast` once it is
-  there: `subscribe` would skip that first entry.
-- A journal never times out for inactivity. Producers that may die should `complete` or `delete`
-  explicitly, and consumers should bound how long they wait.
-- A subscriber on a deleted or expired journal keeps receiving `Timeout` rather than `Expired`,
-  unless the deletion notification reaches it (`Deleted`). Bound such loops by time or by your
-  own end-of-stream entry.
-- Calling `complete` once is the producer's responsibility; nothing stops a late `append`, but
-  subscribers that have already drained and completed will not see it.
-
-## Ordering with concurrent appenders
-
-Subscribers read entries in ID order and remember the last ID they delivered. That is exact when
-entries become visible in the order of their IDs, which holds on every backend but Cassandra.
-
-**Cassandra** generates the ID, a time-based UUID, on the appending node from its clock. So an ID can be
-lower than one already visible.
-
-With one appender per journal, which is the usual shape (one job, one producer), none of this
-matters. With several nodes appending to the same journal at the same moment, a subscriber can
-move past an entry that becomes visible a moment later with a lower ID, and never receive it. If you
-need concurrent appenders with no gaps, use another backend.
+The pages of the backends have the numbers and limits. Different journals don't wait for each other.
 
 ## Methods
 
@@ -279,7 +255,6 @@ try (var sub = lastSeen == null ? progress.subscribeLast(100) : progress.subscri
 }
 ```
 
-On PostgreSQL, Redis, NATS and the in-memory backend, the inactivity TTL also catches a worker that dies
+The inactivity TTL also catches a worker that dies
 mid-job: if no progress is appended for 15 minutes, the journal expires and every client sees
-`Expired` instead of waiting forever. The other backends don't enforce the inactivity TTL (see
-[How backends differ](#how-backends-differ)); there, give the client its own deadline.
+`Expired` instead of waiting forever.

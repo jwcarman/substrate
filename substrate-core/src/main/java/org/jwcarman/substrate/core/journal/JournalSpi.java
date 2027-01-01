@@ -60,7 +60,7 @@ import org.jwcarman.substrate.journal.JournalExpiredException;
  * </ol>
  *
  * <p>{@code JournalSpiContract} in {@code substrate-contract-tests} checks them. All backends keep
- * them but Cassandra, which doesn't yet; the documentation of journals says where it differs.
+ * them.
  */
 public interface JournalSpi extends Sweepable {
 
