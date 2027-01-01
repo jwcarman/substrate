@@ -60,11 +60,27 @@ final class StoredJournal implements Serializable {
   }
 
   /** Some entries, and from when on none of them is read any more. */
-  private record Chunk(StoredEntry[] entries, long expires) implements Serializable {
+  private static final class Chunk implements Serializable {
 
     private static final long serialVersionUID = 1L;
 
     private static final Chunk EMPTY = new Chunk(new StoredEntry[0], 0);
+
+    private final StoredEntry[] entries;
+    private final long expires;
+
+    Chunk(StoredEntry[] entries, long expires) {
+      this.entries = entries;
+      this.expires = expires;
+    }
+
+    StoredEntry[] entries() {
+      return entries;
+    }
+
+    long expires() {
+      return expires;
+    }
 
     Chunk with(StoredEntry entry) {
       StoredEntry[] more = Arrays.copyOf(entries, entries.length + 1);

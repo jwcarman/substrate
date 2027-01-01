@@ -237,8 +237,9 @@ class HazelcastJournalStorageIT extends AbstractHazelcastIT {
     List<String> ids = appendMany(small, journal, 3_000, new byte[] {1}, LONG);
 
     List<String> left = readAll(journal);
-    assertThat(left).hasSizeBetween(1_000, 1_255);
-    assertThat(left).isEqualTo(ids.subList(3_000 - left.size(), 3_000));
+    assertThat(left)
+        .hasSizeBetween(1_000, 1_255)
+        .isEqualTo(ids.subList(3_000 - left.size(), 3_000));
   }
 
   @Test

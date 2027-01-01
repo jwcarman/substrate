@@ -63,10 +63,10 @@ public class HazelcastJournalSpi extends AbstractJournalSpi {
    */
   public HazelcastJournalSpi(
       HazelcastInstance hazelcast, String prefix, String mapName, int maxEntries) {
-    super(prefix);
     if (maxEntries < 1) {
       throw new IllegalArgumentException("maxEntries must be at least 1, not " + maxEntries);
     }
+    super(prefix);
     this.journals = hazelcast.getMap(mapName);
     this.maxEntries = maxEntries;
   }
