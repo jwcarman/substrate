@@ -33,10 +33,13 @@ import java.util.Comparator;
 import java.util.Date;
 import java.util.List;
 import java.util.UUID;
+import java.util.concurrent.CopyOnWriteArrayList;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.Future;
 import java.util.stream.IntStream;
+import org.bson.BsonDocument;
+import org.bson.BsonInt32;
 import org.bson.BsonString;
 import org.bson.BsonValue;
 import org.bson.Document;
@@ -429,6 +432,29 @@ class MongoDbJournalStorageIT {
       assertThatCode(spi::ensureIndexes).doesNotThrowAnyException();
       assertThat(indexesOf(records)).contains(new Document("swept", 1).append("deadline", 1));
       assertThat(indexesOf(entries)).contains(new Document("expires", 1));
+    }
+
+    /** Without a limit, a write waits for ever while too few members are there to confirm it. */
+    @Test
+    void writes_wait_for_a_majority_as_long_as_the_application_allows() {
+      List<BsonValue> concerns = new CopyOnWriteArrayList<>();
+      CommandListener listener =
+          new CommandListener() {
+            @Override
+            public void commandStarted(CommandStartedEvent event) {
+              if (event.getCommandName().equals("findAndModify")) {
+                concerns.add(event.getCommand().getDocument("writeConcern").clone());
+              }
+            }
+          };
+      MongoTemplate limited = MongoDbTestContainer.replicaSet(listener, "?w=1&wtimeoutMS=4321");
+
+      new MongoDbJournalSpi(limited, "storage:", name).append(journal, bytes("a"), LONG);
+
+      assertThat(concerns)
+          .containsExactly(
+              new BsonDocument("w", new BsonString("majority"))
+                  .append("wtimeout", new BsonInt32(4321)));
     }
 
     @Test

@@ -136,7 +136,7 @@ The three members run in one container on ports that are the same inside and out
 | `ttl` | gone; startup fails if it is set, and says why |
 | `collection-name` | the default becomes `substrate_journals`; the entries go to the same name with `_entries` |
 
-- [ ] **Step 2:** The MongoDB page: how journals are stored; that a standalone server works, and that only a replica set keeps journals when a server is lost; MongoDB 4.2 as the oldest version by its features, 7 as the tested one; the largest entry; that journals have no length limit; that the sweeper must run, or dead journals stay in the database; that during a network split a reader on the old primary can briefly see a journal as expired. The other pages: MongoDB moves to the backends that keep everything.
+- [ ] **Step 2:** The MongoDB page: how journals are stored; that a standalone server works, and that only a replica set keeps journals when a server is lost; MongoDB 4.4 as the oldest version by its features, 7 as the tested one; the largest entry; that journals have no length limit; that the sweeper must run, or dead journals stay in the database; that during a network split a reader on the old primary can briefly see a journal as expired. The other pages: MongoDB moves to the backends that keep everything.
 - [ ] **Step 3:** Changelog, breaking: journals of earlier versions can't be read, and old and new nodes must not run side by side; the collection `substrate_journal` can be dropped; the settings and the constructor; permission to create indexes on two collections.
 - [ ] **Step 4:** In the spec, correct MongoDB's row and close open question 2: no replica set needed.
 - [ ] **Step 5:** Full build, Javadoc release build, strict docs build. Commit: `docs: journals on MongoDB`.

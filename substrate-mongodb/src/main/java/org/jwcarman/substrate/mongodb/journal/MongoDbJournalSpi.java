@@ -79,10 +79,12 @@ public class MongoDbJournalSpi extends AbstractJournalSpi {
     super(prefix);
     this.factory = mongoTemplate.getMongoDatabaseFactory();
     // Not the template's own methods: they join the caller's transaction.
+    MongoDatabase configured = factory.getMongoDatabase();
+    // The application's write concern can have a time limit. It stays.
+    WriteConcern majority = configured.getWriteConcern().withW(WriteConcern.MAJORITY.getWString());
     MongoDatabase database =
-        factory
-            .getMongoDatabase()
-            .withWriteConcern(WriteConcern.MAJORITY)
+        configured
+            .withWriteConcern(majority)
             .withReadConcern(ReadConcern.MAJORITY)
             .withReadPreference(ReadPreference.primary());
     this.records = new JournalRecords(database.getCollection(collectionName));
