@@ -188,7 +188,7 @@ record JournalLink(
   }
 
   /** Returns a time from now in milliseconds, or 0, which is none, for a TTL of zero. */
-  private static long after(long now, Duration ttl) {
+  static long after(long now, Duration ttl) {
     return ttl.isZero() ? 0 : now + millisOf(ttl);
   }
 

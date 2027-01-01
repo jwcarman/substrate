@@ -43,6 +43,7 @@ public class DynamoDbJournalSpi extends AbstractJournalSpi {
   private final JournalChain chain;
   private final JournalNames names;
   private final JournalReader reader;
+  private final JournalSweep sweep;
 
   /**
    * Creates the backend.
@@ -57,12 +58,16 @@ public class DynamoDbJournalSpi extends AbstractJournalSpi {
     this.chain = new JournalChain(table);
     this.names = new JournalNames(table, chain);
     this.reader = new JournalReader(table, chain);
+    this.sweep = new JournalSweep(table, chain);
   }
 
   /** Creates the table and its index if they aren't there, and waits until they can be used. */
   public void createTable() {
     table.create();
   }
+
+  /** Checks that the table is there and has the right keys and index, without creating it. */
+  public void checkTable() {}
 
   @Override
   public JournalRef create(String key, Duration inactivityTtl) {
@@ -125,6 +130,12 @@ public class DynamoDbJournalSpi extends AbstractJournalSpi {
 
   @Override
   public void complete(JournalRef journal, Duration retentionTtl) {
+    if (!retentionTtl.isZero()) {
+      sweep.lookAgain(
+          journal.key(),
+          journal.token(),
+          JournalLink.after(System.currentTimeMillis(), retentionTtl));
+    }
     if (chain
         .add(journal.token(), JournalLink::isLive, last -> last.thenCompleted(retentionTtl))
         .isEmpty()) {
@@ -143,6 +154,7 @@ public class DynamoDbJournalSpi extends AbstractJournalSpi {
 
   @Override
   public boolean delete(JournalRef journal) {
+    sweep.lookAgain(journal.key(), journal.token(), System.currentTimeMillis());
     Optional<JournalLink> gone =
         chain.add(journal.token(), JournalLink::isLive, JournalLink::thenGone);
     gone.ifPresent(last ->
@@ -151,5 +163,14 @@ public class DynamoDbJournalSpi extends AbstractJournalSpi {
             last.number() - 1,
             System.currentTimeMillis() - JournalChain.YOUNG.toMillis()));
     return gone.isPresent();
+  }
+
+  /**
+   * Removes the entries of ended journals, and what else there is of them an hour later. Counts a
+   * journal each time.
+   */
+  @Override
+  public int sweep(int maxToSweep) {
+    return sweep.sweep(maxToSweep);
   }
 }

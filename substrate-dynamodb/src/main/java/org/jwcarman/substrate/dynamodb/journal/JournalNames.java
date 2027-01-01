@@ -39,7 +39,7 @@ final class JournalNames {
   static final String START = "start";
 
   private static final String LEFTOVER = "leftover:";
-  private static final int SHARDS = 4;
+  static final int SHARDS = 4;
 
   private final JournalTable table;
   private final JournalChain chain;

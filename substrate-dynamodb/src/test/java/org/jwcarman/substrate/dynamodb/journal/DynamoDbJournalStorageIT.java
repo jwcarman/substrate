@@ -191,6 +191,35 @@ class DynamoDbJournalStorageIT {
     }
 
     @Test
+    void ask_again_if_the_deadline_they_remember_has_passed() throws Exception {
+      JournalRef journal = spi.create(key, SHORT);
+      append(spi, journal);
+      Thread.sleep(600);
+      append(other, journal);
+      Thread.sleep(600);
+
+      assertThat(append(spi, journal)).isNotEmpty();
+    }
+
+    /** A journal without its first link looks dead, so its name can be taken. */
+    @Test
+    void take_the_name_of_a_journal_that_is_not_finished() {
+      AtomicInteger puts = new AtomicInteger();
+      List<JournalRef> created = new ArrayList<>();
+      tampering.beforeEach(request -> {
+        if (request instanceof PutItemRequest && puts.incrementAndGet() == 2) {
+          created.add(other.create(key, LONG));
+        }
+      });
+
+      assertThatExceptionOfType(JournalAlreadyExistsException.class)
+          .isThrownBy(() -> spi.create(key, LONG));
+
+      assertThat(created).hasSize(1);
+      assertThat(spi.find(key)).contains(created.getFirst());
+    }
+
+    @Test
     void that_create_a_dead_journal_again_agree_on_one() throws Exception {
       for (int round = 0; round < 20; round++) {
         String name = key + round;
@@ -311,6 +340,22 @@ class DynamoDbJournalStorageIT {
 
       String last = page.getLast().id();
       assertExpired(() -> spi.readAfter(journal, last));
+    }
+
+    @Test
+    void ends_it_if_there_are_more_pages() {
+      for (int i = 0; i < 4; i++) {
+        spi.append(journal, new byte[400_000], LONG);
+      }
+      AtomicBoolean done = new AtomicBoolean();
+      tampering.changeAnswers(answer -> {
+        if (answer instanceof QueryResponse && done.compareAndSet(false, true)) {
+          other.delete(journal);
+        }
+        return answer;
+      });
+
+      assertExpired(() -> spi.readAfter(journal, "0"));
     }
 
     /** The answer is from before the delete, but lacks an entry as if it had been removed. */
