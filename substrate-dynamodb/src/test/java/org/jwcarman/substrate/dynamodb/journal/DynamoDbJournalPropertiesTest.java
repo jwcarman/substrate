@@ -17,7 +17,6 @@ package org.jwcarman.substrate.dynamodb.journal;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
-import java.time.Duration;
 import org.junit.jupiter.api.Test;
 import org.jwcarman.substrate.dynamodb.DynamoDbProperties;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -33,9 +32,8 @@ class DynamoDbJournalPropertiesTest {
   @Test
   void defaultsAreLoadedFromPropertiesFile() {
     assertThat(properties.journal().prefix()).isEqualTo("substrate:journal:");
-    assertThat(properties.journal().tableName()).isEqualTo("substrate_journal");
+    assertThat(properties.journal().tableName()).isEqualTo("substrate_journals");
     assertThat(properties.journal().autoCreateTable()).isTrue();
-    assertThat(properties.journal().ttl()).isEqualTo(Duration.ofHours(24));
   }
 
   @EnableConfigurationProperties(DynamoDbProperties.class)

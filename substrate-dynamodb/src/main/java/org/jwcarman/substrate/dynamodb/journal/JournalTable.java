@@ -23,26 +23,14 @@ import java.util.Map;
 import java.util.Optional;
 import java.util.concurrent.locks.LockSupport;
 import software.amazon.awssdk.services.dynamodb.DynamoDbClient;
-import software.amazon.awssdk.services.dynamodb.model.AttributeDefinition;
 import software.amazon.awssdk.services.dynamodb.model.AttributeValue;
 import software.amazon.awssdk.services.dynamodb.model.BatchWriteItemRequest;
-import software.amazon.awssdk.services.dynamodb.model.BillingMode;
 import software.amazon.awssdk.services.dynamodb.model.ConditionalCheckFailedException;
-import software.amazon.awssdk.services.dynamodb.model.CreateTableRequest;
 import software.amazon.awssdk.services.dynamodb.model.DeleteRequest;
-import software.amazon.awssdk.services.dynamodb.model.DescribeTableRequest;
-import software.amazon.awssdk.services.dynamodb.model.GlobalSecondaryIndex;
-import software.amazon.awssdk.services.dynamodb.model.KeySchemaElement;
-import software.amazon.awssdk.services.dynamodb.model.KeyType;
-import software.amazon.awssdk.services.dynamodb.model.Projection;
-import software.amazon.awssdk.services.dynamodb.model.ProjectionType;
 import software.amazon.awssdk.services.dynamodb.model.PutItemRequest;
 import software.amazon.awssdk.services.dynamodb.model.QueryRequest;
 import software.amazon.awssdk.services.dynamodb.model.QueryResponse;
-import software.amazon.awssdk.services.dynamodb.model.ResourceInUseException;
 import software.amazon.awssdk.services.dynamodb.model.ReturnValuesOnConditionCheckFailure;
-import software.amazon.awssdk.services.dynamodb.model.ScalarAttributeType;
-import software.amazon.awssdk.services.dynamodb.model.TableStatus;
 import software.amazon.awssdk.services.dynamodb.model.WriteRequest;
 
 /** The table that holds all journals, and the requests that go to it. */
@@ -66,8 +54,6 @@ final class JournalTable {
   private static final int MOST_TRIES = 10;
   private static final Duration FIRST_PAUSE = Duration.ofMillis(50);
   private static final Duration LONGEST_PAUSE = Duration.ofSeconds(1);
-  private static final Duration STARTUP_PAUSE = Duration.ofMillis(200);
-  private static final int STARTUP_TRIES = 600;
 
   private final DynamoDbClient client;
   private final String name;
@@ -97,48 +83,6 @@ final class JournalTable {
 
   String name() {
     return name;
-  }
-
-  /** Creates the table if it isn't there, and waits until it can be used. */
-  void create() {
-    try {
-      client.createTable(
-          CreateTableRequest.builder()
-              .tableName(name)
-              .billingMode(BillingMode.PAY_PER_REQUEST)
-              .attributeDefinitions(
-                  attribute(PARTITION, ScalarAttributeType.S),
-                  attribute(NUMBER, ScalarAttributeType.N),
-                  attribute(SHARD, ScalarAttributeType.N),
-                  attribute(DUE, ScalarAttributeType.N))
-              .keySchema(part(PARTITION, KeyType.HASH), part(NUMBER, KeyType.RANGE))
-              .globalSecondaryIndexes(
-                  GlobalSecondaryIndex.builder()
-                      .indexName(DUE_INDEX)
-                      .keySchema(part(SHARD, KeyType.HASH), part(DUE, KeyType.RANGE))
-                      .projection(
-                          Projection.builder().projectionType(ProjectionType.KEYS_ONLY).build())
-                      .build())
-              .build());
-    } catch (ResourceInUseException _) {
-      // It is there already, or another node is creating it.
-    }
-    DescribeTableRequest describe = DescribeTableRequest.builder().tableName(name).build();
-    for (int i = 0; i < STARTUP_TRIES; i++) {
-      if (client.describeTable(describe).table().tableStatus() == TableStatus.ACTIVE) {
-        return;
-      }
-      pause(STARTUP_PAUSE);
-    }
-    throw new IllegalStateException("DynamoDB table '" + name + "' isn't ready");
-  }
-
-  private static AttributeDefinition attribute(String attribute, ScalarAttributeType type) {
-    return AttributeDefinition.builder().attributeName(attribute).attributeType(type).build();
-  }
-
-  private static KeySchemaElement part(String attribute, KeyType type) {
-    return KeySchemaElement.builder().attributeName(attribute).keyType(type).build();
   }
 
   /** Stores an item if its key is free. If it isn't, returns the item that is there. */
@@ -265,7 +209,7 @@ final class JournalTable {
             .formatted(left.size(), name, MOST_TRIES));
   }
 
-  private static void pause(Duration duration) {
+  static void pause(Duration duration) {
     LockSupport.parkNanos(duration.toNanos());
     if (Thread.currentThread().isInterrupted()) {
       throw new IllegalStateException("Interrupted while waiting for DynamoDB");

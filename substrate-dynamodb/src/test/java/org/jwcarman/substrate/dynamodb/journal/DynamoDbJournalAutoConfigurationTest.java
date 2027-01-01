@@ -16,13 +16,13 @@
 package org.jwcarman.substrate.dynamodb.journal;
 
 import static org.assertj.core.api.Assertions.assertThat;
-import static org.mockito.Mockito.mock;
 
 import org.junit.jupiter.api.Test;
 import org.jwcarman.substrate.core.autoconfigure.SubstrateAutoConfiguration;
 import org.jwcarman.substrate.core.journal.JournalSpi;
 import org.jwcarman.substrate.core.memory.journal.InMemoryJournalSpi;
 import org.jwcarman.substrate.dynamodb.DynamoDbAutoConfiguration;
+import org.jwcarman.substrate.dynamodb.JournalTableMocks;
 import org.springframework.boot.autoconfigure.AutoConfigurations;
 import org.springframework.boot.test.context.runner.ApplicationContextRunner;
 import org.springframework.context.annotation.Bean;
@@ -76,7 +76,7 @@ class DynamoDbJournalAutoConfigurationTest {
 
     @Bean
     DynamoDbClient dynamoDbClient() {
-      return mock(DynamoDbClient.class);
+      return JournalTableMocks.clientWithTable();
     }
   }
 }

@@ -23,7 +23,7 @@ public record DynamoDbProperties(
     JournalProperties journal, MailboxProperties mailbox, AtomProperties atom) {
 
   public record JournalProperties(
-      boolean enabled, String prefix, String tableName, boolean autoCreateTable, Duration ttl) {}
+      boolean enabled, String prefix, String tableName, boolean autoCreateTable) {}
 
   public record MailboxProperties(
       boolean enabled,
