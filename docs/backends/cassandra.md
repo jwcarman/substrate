@@ -15,27 +15,95 @@ notifier; add another module for those (see [Combining modules](index.md#combini
 - **A `CqlSession` bean connected to a keyspace.** Spring Boot creates one from
   `spring.cassandra.*` (`substrate-cassandra` brings `spring-boot-starter-data-cassandra`). Set
   `spring.cassandra.keyspace-name`; the tables are created in that keyspace.
-- **Permission to create tables**, unless you create them yourself. Cassandra 4.1 is what
-  Substrate's tests run against.
+- **Permission to create tables**, unless you [create them yourself](#creating-the-journal-tables-yourself).
+  Cassandra 4.1 is what Substrate's tests run against.
+- **For journals, clocks that agree** to within a second on the application's nodes: a journal ends by the
+  clock of the node that looks at it.
 
 ## How it stores each primitive
 
 | Primitive | Storage |
 |---|---|
 | Atom | One row per atom in `substrate_atoms`, written `USING TTL`. Every write is a lightweight transaction: `IF NOT EXISTS` for create, `IF EXISTS` for set, a token condition for touch and compare-and-set. |
-| Journal | One row per entry in `substrate_journal`, partitioned by journal key, written `USING TTL`; a marker row once completed. |
+| Journal | One partition per journal in `substrate_journals`, with a row for its state and one for each entry, written `USING TTL`. Every change is a lightweight transaction. Journals with entries that have no TTL are also listed in `substrate_journals_cleanup`. |
 
 With `auto-create-schema` (the default) the tables are created at startup if they don't exist.
 
 ## Behaviour to know
 
-- **Expiry is native.** Cassandra drops expired rows itself.
+- **Expiry is native.** Cassandra drops expired rows itself. Only entries
+  [without a TTL](#entries-without-a-ttl) need Substrate's sweeper.
 - **TTLs are whole seconds.** Atom TTLs are rounded down to whole seconds, with a minimum of one.
 - **Lightweight transactions cost more.** Every atom write is a Paxos round, several times the
   latency of a plain write. Plan for that if atoms are written often.
-- **The Journal lifecycle is partly enforced.** Entry TTLs apply per row; the retention TTL
-  applies only to the completion marker. See
-  [How backends differ](../primitives/journal.md#how-backends-differ).
+- **Journals use a quorum**, whatever consistency your session has by default: `QUORUM` with `SERIAL`. See
+  [Several data centers](#several-data-centers) for a cheaper setting. Atoms use your session's default.
+
+## Journals
+
+Journals on Cassandra keep [the whole lifecycle](../primitives/journal.md#lifecycle). This is what it costs.
+
+### Appending
+
+Each append is one lightweight transaction, which takes four exchanges between Cassandra's nodes instead
+of one. With `paxos_variant: v2` in `cassandra.yaml` (Cassandra 4.1 and later) it takes two.
+
+**Appends to one journal take turns.** With three nodes on one computer, one journal took some 300 to 900
+appends a second, however many threads and application nodes appended. Different journals don't wait for
+each other. When several application nodes append to the same journal, single appends can take a second
+or two.
+
+If Cassandra can't say in time whether an append went through, Substrate finds out and appends the entry only
+if it isn't there. After 10 seconds without an answer, `append` throws, and the entry may or may not be there.
+
+### Large and long journals
+
+- **A journal is one partition**, so the usual advice for partitions applies: keep it below some 100 MB.
+- **An entry can have up to some 16 MB**, by Cassandra's default limits. Small ones are faster.
+- **Give the entries of one journal similar TTLs.** Cassandra keeps expired rows for the table's
+  `gc_grace_seconds` (10 days), and gives up on a read that passes more than 100,000 of them. Substrate starts reading
+  where entries can still be alive, which it knows from the journal's longest entry TTL. If one entry lives for a
+  week and 100,000 others for a minute, reading from the start can fail.
+
+### Entries without a TTL
+
+Entries appended with `Duration.ZERO` live as long as their journal, and Cassandra can't know how
+long that is. Substrate's [sweeper](../guides/operating.md#sweeping) deletes them once the journal has
+ended. Keep it enabled if you have such entries. If all your entries have a TTL, it finds nothing to do.
+
+`delete` removes the journal and all its entries at once.
+
+### Several data centers
+
+By default a change needs a quorum of all data centers. If all application nodes that use a journal work
+with the same data center, a quorum there is enough, and much faster:
+
+```yaml
+spring:
+  cassandra:
+    request:
+      serial-consistency: local-serial
+```
+
+Journals then use `LOCAL_SERIAL` and `LOCAL_QUORUM`. Don't set this if nodes in different data centers
+append to one journal: entries could be lost. The setting also applies to atoms.
+
+### Creating the journal tables yourself
+
+Set `substrate.cassandra.journal.auto-create-schema=false`, and create both tables:
+
+```sql
+CREATE TABLE substrate_journals (
+  key text, n bigint, kind text, mark uuid, start bigint, last bigint, deadline bigint,
+  inactivity bigint, longest bigint, largest int, listed boolean, time bigint, expires bigint,
+  data blob, PRIMARY KEY (key, n));
+
+CREATE TABLE substrate_journals_cleanup (
+  shard int, key text, start bigint, PRIMARY KEY (shard, key, start))
+  WITH gc_grace_seconds = 3600;
+```
+
+The application doesn't start if a table is missing or has other columns.
 
 ## Configuration
 
@@ -47,9 +115,8 @@ With `auto-create-schema` (the default) the tables are created at startup if the
 | `substrate.cassandra.atom.auto-create-schema` | `true` | Create the table at startup. |
 | `substrate.cassandra.journal.enabled` | `true` | Serve Journal from Cassandra. |
 | `substrate.cassandra.journal.prefix` | `substrate:journal:` | Key prefix for journals. |
-| `substrate.cassandra.journal.table-name` | `substrate_journal` | The journal table. |
-| `substrate.cassandra.journal.auto-create-schema` | `true` | Create the table at startup. |
-| `substrate.cassandra.journal.default-ttl` | `24h` | Used only if an entry or retention TTL is `null`, which the Journal API never passes. |
+| `substrate.cassandra.journal.table-name` | `substrate_journals` | The journal table. The clean-up table has `_cleanup` added. |
+| `substrate.cassandra.journal.auto-create-schema` | `true` | Create both journal tables at startup. |
 
 ## Local development
 

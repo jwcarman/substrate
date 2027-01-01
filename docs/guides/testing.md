@@ -110,9 +110,8 @@ round TTLs to whole seconds.
 
 ## Integration tests against the real backend
 
-Backends differ in ways the in-memory backend can't show you — the
-[Journal lifecycle](../primitives/journal.md#how-backends-differ), TTL precision, setup such as
-tables and buckets. Run at least the tests that depend on those behaviours against the backend you
+Backends differ in ways the in-memory backend can't show you — TTL precision, the largest entry, speed, setup
+such as tables and buckets. Run at least the tests that depend on those behaviours against the backend you
 deploy, using Testcontainers. Spring Boot's `@ServiceConnection` wires the container into the
 connection properties the backend module uses:
 

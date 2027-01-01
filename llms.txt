@@ -35,8 +35,8 @@ break the API, and the changelog says how. The rules an agent needs:
   `subscribeLast`. To set the other callbacks too, use the builder forms, new in 0.13.0:
   `subscribeWith(c -> c.onNext(...).onExpired(...))`, `subscribeAfterWith` and `subscribeLastWith`.
 - Backends differ. Not all support every primitive, and a primitive with no backend falls back to
-  memory with a logged warning, which does not work across nodes. Every backend but Cassandra enforces
-  the whole journal lifecycle, and in 0.12.0 only PostgreSQL and in-memory. Read the backend's page before relying on expiry.
+  memory with a logged warning, which does not work across nodes. Every backend enforces
+  the whole journal lifecycle; in 0.12.0 only PostgreSQL and in-memory do. Read the backend's page before relying on expiry.
 - Not supported: consumer groups (every journal subscriber gets every entry), listing or searching by
   name or prefix, strict locks (an atom's lease can lapse while its holder still works), and Reactor types.
 - Tests need no infrastructure: with no backend on the classpath, Spring Boot uses the in-memory one.

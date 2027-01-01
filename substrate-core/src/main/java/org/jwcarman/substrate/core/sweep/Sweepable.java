@@ -28,9 +28,9 @@ package org.jwcarman.substrate.core.sweep;
  *
  * <p>Backends that remove expired records themselves (Redis, Hazelcast, etcd, etc.) inherit a no-op
  * default from their corresponding {@code AbstractXSpi} base class and need not override this
- * method. Others (e.g., PostgreSQL, and the journals of MongoDB, NATS and DynamoDB) must override
- * with a batched conditional delete — see the SPI javadoc on the specific primitive's interface for
- * the full contract.
+ * method. Others (e.g., PostgreSQL, and the journals of MongoDB, NATS, DynamoDB and Cassandra) must
+ * override with a batched conditional delete — see the SPI javadoc on the specific primitive's
+ * interface for the full contract.
  *
  * @see Sweeper
  */

@@ -36,7 +36,8 @@ Then weigh what matters to the application:
 - **Fast change notification across nodes.** Pick a module with a notifier, or add one (below).
   Without one, other nodes notice changes only through their once-a-second re-read.
 - **Expired data cleaned up by the store itself.** Redis, Hazelcast, NATS, MongoDB, Cassandra
-  and etcd expire data natively, though MongoDB and NATS leave ended journals to Substrate. PostgreSQL, the in-memory backend and journals on DynamoDB rely on
+  and etcd expire data natively, though MongoDB leaves ended journals to Substrate,
+  and NATS and Cassandra leave it journal entries without a TTL. PostgreSQL, the in-memory backend and journals on DynamoDB rely on
   Substrate's [sweeper](../guides/operating.md#sweeping), a scheduled delete that runs on every
   node. DynamoDB deletes expired atoms and mailboxes only once you
   [enable TTL on their tables](dynamodb.md#enable-ttl-on-every-table), and then within days.

@@ -188,18 +188,36 @@ occur between minor versions. The 1.0.0 release will mark API stability.
   Appends to the same journal now wait for each other, so together they are no
   faster than one: some 120 to 250 a second. `DynamoDbJournalSpi` keeps its
   constructor.
+- `substrate-cassandra` stores journals in a new way and keeps the whole journal
+  contract. To upgrade:
+  1. Remove `substrate.cassandra.journal.default-ttl`. It was never used. The
+     application doesn't start while it is set.
+  2. Let journals finish first. **Journals written by an earlier version can't be
+     read**, and instances of both versions must not run side by side: they don't
+     see each other's journals.
+  3. There are two new tables, `substrate_journals` and
+     `substrate_journals_cleanup`. If you create tables yourself,
+     [the docs](docs/backends/cassandra.md#creating-the-journal-tables-yourself) have the
+     statements. If you set `substrate.cassandra.journal.table-name`, choose another
+     name: the application doesn't start with a table of an earlier version.
+  4. Delete the old table, `substrate_journal`, once no old instance runs.
+  5. Keep `substrate.journal.sweep.enabled` on if you append entries with
+     `Duration.ZERO`. It removes them once their journal has ended.
+
+  Each append is now a lightweight transaction, and appends to the same journal
+  wait for each other: some 300 to 900 a second for one journal, where it used to
+  be thousands. Journals use `QUORUM` whatever the session's default is.
+  `CassandraJournalSpi`'s constructor takes whether to create the tables instead of
+  a TTL, and `createSchema()` is gone.
 - A handle from `JournalFactory.connect` throws `JournalNotFoundException` until it
-  finds the journal, not only the first time. On Cassandra a journal can't be found before its first entry, so
-  append that one through the handle from `create`, and let consumers that wait
-  for the journal use `subscribeLast`; `subscribe` would skip the entry.
-- On `substrate-postgresql`, `substrate-redis`, `substrate-nats`,
-  `substrate-hazelcast`, `substrate-mongodb`, `substrate-dynamodb` and the in-memory
-  backend, a journal's handles and subscriptions belong to that journal, not to its name. When it has expired or
-  been deleted and the name is used again, they throw `JournalExpiredException`
-  or end; before, they went on with the new journal. Call `connect` again.
-- On the same backends, a journal that was deleted or has expired throws
-  `JournalExpiredException` when it is read, and its subscriptions end. It used
-  to read as empty, so a subscriber could wait for ever.
+  finds the journal, not only the first time.
+- A journal's handles and subscriptions belong to that journal, not to its name.
+  When it has expired or been deleted and the name is used again, they throw
+  `JournalExpiredException` or end; before, they went on with the new journal. Call
+  `connect` again.
+- A journal that was deleted or has expired throws `JournalExpiredException` when it
+  is read, and its subscriptions end. On most backends it used to read as empty, so a
+  subscriber could wait for ever.
 - `JournalSpi`, for other journal backends: `create` returns a `JournalRef`, `find`
   replaces `exists`, all other operations take the `JournalRef` instead of the
   key, `delete` returns whether it removed the journal, and `idOrder()` is
