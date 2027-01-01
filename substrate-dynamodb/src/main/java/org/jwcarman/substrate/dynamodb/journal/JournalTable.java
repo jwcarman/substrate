@@ -65,6 +65,7 @@ final class JournalTable {
   private static final int DELETES_AT_ONCE = 25;
   private static final int MOST_TRIES = 10;
   private static final Duration FIRST_PAUSE = Duration.ofMillis(50);
+  private static final Duration LONGEST_PAUSE = Duration.ofSeconds(1);
   private static final Duration STARTUP_PAUSE = Duration.ofMillis(200);
   private static final int STARTUP_TRIES = 600;
 
@@ -255,6 +256,9 @@ final class JournalTable {
       }
       pause(pause);
       pause = pause.multipliedBy(2);
+      if (pause.compareTo(LONGEST_PAUSE) > 0) {
+        pause = LONGEST_PAUSE;
+      }
     }
     throw new IllegalStateException(
         "DynamoDB didn't delete %d items of table '%s' in %d tries"
