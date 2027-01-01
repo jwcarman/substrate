@@ -2126,7 +2126,8 @@ files:
       status: TIMED_OUT
       coveringTestClasses: [org.jwcarman.substrate.postgresql.PostgresWithoutAutoCommitIT,
         org.jwcarman.substrate.postgresql.journal.PostgresJournalSubscriberContractIT,
-        org.jwcarman.substrate.postgresql.notifier.PostgresNotifierSpiIT, org.jwcarman.substrate.postgresql.notifier.PostgresNotifierSpiPooledConnectionIT]
+        org.jwcarman.substrate.postgresql.journal.PostgresJournalTransactionIT, org.jwcarman.substrate.postgresql.notifier.PostgresNotifierSpiIT,
+        org.jwcarman.substrate.postgresql.notifier.PostgresNotifierSpiPooledConnectionIT]
     - line: 183
       method: pollNotifications
       methodDesc: (Lorg/postgresql/PGConnection;)V
@@ -2135,7 +2136,8 @@ files:
       status: SURVIVED
       coveringTestClasses: [org.jwcarman.substrate.postgresql.PostgresWithoutAutoCommitIT,
         org.jwcarman.substrate.postgresql.journal.PostgresJournalSubscriberContractIT,
-        org.jwcarman.substrate.postgresql.notifier.PostgresNotifierSpiIT, org.jwcarman.substrate.postgresql.notifier.PostgresNotifierSpiPooledConnectionIT]
+        org.jwcarman.substrate.postgresql.journal.PostgresJournalTransactionIT, org.jwcarman.substrate.postgresql.notifier.PostgresNotifierSpiIT,
+        org.jwcarman.substrate.postgresql.notifier.PostgresNotifierSpiPooledConnectionIT]
     - line: 185
       method: pollNotifications
       methodDesc: (Lorg/postgresql/PGConnection;)V
