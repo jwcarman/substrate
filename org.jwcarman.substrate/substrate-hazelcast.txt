@@ -18,27 +18,27 @@ classPath:
 - {name: org.jwcarman.substrate.atom.AtomNotFoundException, hash: 662309781, hierarchicalHash: 277a0b95}
 - {name: org.jwcarman.substrate.atom.Snapshot, hash: 3757809175, hierarchicalHash: dffb9e17}
 - {name: org.jwcarman.substrate.atom.package-info, hash: 692134921, hierarchicalHash: '29412409'}
-- {name: org.jwcarman.substrate.contract.JournalSpiContract, hash: 141913978, hierarchicalHash: 8756f7a}
-- {name: org.jwcarman.substrate.contract.JournalSpiContract$Contents, hash: 2125153880,
-  hierarchicalHash: 8720b5d2}
+- {name: org.jwcarman.substrate.contract.JournalSpiContract, hash: 949055468, hierarchicalHash: 38916fec}
+- {name: org.jwcarman.substrate.contract.JournalSpiContract$Contents, hash: 632964816,
+  hierarchicalHash: 5e4bb6bc}
 - {name: org.jwcarman.substrate.contract.JournalSpiContract$Rule_1_create, hash: 2690702631,
-  hierarchicalHash: a8d64ca1}
+  hierarchicalHash: d8f24d13}
 - {name: org.jwcarman.substrate.contract.JournalSpiContract$Rule_2_inactivity, hash: 609588249,
-  hierarchicalHash: 2ccb0393}
+  hierarchicalHash: 5ce70405}
 - {name: org.jwcarman.substrate.contract.JournalSpiContract$Rule_3_entry_ttl, hash: 2776537226,
-  hierarchicalHash: adf40804}
+  hierarchicalHash: de100876}
 - {name: org.jwcarman.substrate.contract.JournalSpiContract$Rule_4_complete, hash: 1030558023,
-  hierarchicalHash: 45e280c1}
+  hierarchicalHash: 75fe8133}
 - {name: org.jwcarman.substrate.contract.JournalSpiContract$Rule_5_append_or_complete,
-  hash: 598833804, hierarchicalHash: 2c26ea06}
+  hash: 598833804, hierarchicalHash: 5c42ea78}
 - {name: org.jwcarman.substrate.contract.JournalSpiContract$Rule_6_expired_or_gone,
-  hash: 1738112081, hierarchicalHash: 700eebcb}
-- {name: org.jwcarman.substrate.contract.JournalSpiContract$Rule_7_order, hash: 1944610460,
-  hierarchicalHash: 7c5dd616}
-- {name: org.jwcarman.substrate.contract.JournalSpiContract$Rule_8_ids, hash: 1102770438,
-  hierarchicalHash: 4a306080}
+  hash: 3853176837, hierarchicalHash: 11e3c3ff1}
+- {name: org.jwcarman.substrate.contract.JournalSpiContract$Rule_7_order, hash: 2866636537,
+  hierarchicalHash: e36ed6e5}
+- {name: org.jwcarman.substrate.contract.JournalSpiContract$Rule_8_ids, hash: 4150980951,
+  hierarchicalHash: 12ffc6143}
 - {name: org.jwcarman.substrate.contract.JournalSpiContract$Work, hash: 2757914764,
-  hierarchicalHash: acd7e006}
+  hierarchicalHash: dcf3e078}
 - {name: org.jwcarman.substrate.contract.JournalSubscriberContract, hash: 2950660994,
   hierarchicalHash: afdf8382}
 - {name: org.jwcarman.substrate.core.atom.AbstractAtomSpi, hash: 1004090731, hierarchicalHash: 3bd9356b}
@@ -239,7 +239,7 @@ classPath:
 - {name: org.jwcarman.substrate.hazelcast.journal.HazelcastJournalSpi, hash: 4061173987,
   hierarchicalHash: 148f954eb}
 - {name: org.jwcarman.substrate.hazelcast.journal.HazelcastJournalSpiContractIT, hash: 593557929,
-  hierarchicalHash: 2bd66923}
+  hierarchicalHash: 5bf26995}
 - {name: org.jwcarman.substrate.hazelcast.journal.HazelcastJournalStorageIT, hash: 3160537673,
   hierarchicalHash: 1047f3acc}
 - {name: org.jwcarman.substrate.hazelcast.journal.HazelcastJournalSubscriberContractIT,
