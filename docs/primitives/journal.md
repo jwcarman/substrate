@@ -167,22 +167,19 @@ events.delete();
 ```
 
 `delete` removes the journal and all its entries at once, in any state, and notifies subscribers,
-which end with `Deleted`. A subscriber that misses the notification ends with `Expired` on
-PostgreSQL, Redis, NATS and the in-memory backend; on the others it keeps waiting, because its next read finds
-nothing. Deleting a journal that doesn't exist does nothing.
+which end with `Deleted`. A subscriber that misses the notification ends with `Expired`. Deleting a
+journal that doesn't exist does nothing.
 
 ## Using a name again
 
-Once a journal has expired or been deleted, `create` can use its name for a new one. On PostgreSQL, Redis, NATS and
-the in-memory backend, whoever held the old journal still holds the old one:
+Once a journal has expired or been deleted, `create` can use its name for a new one. Whoever held the old
+journal still holds the old one:
 
 - Its handles throw `JournalExpiredException`. They never write to, read, complete or delete the new
   journal. Call `connect` again to reach it.
 - Its subscriptions end with `Expired` or `Deleted`, and never deliver an entry of the new journal.
 - The new journal's IDs are greater than those of the old one, so a client that resumes with an old ID
   gets every entry of the new journal.
-
-On the other backends, a handle goes by the name alone and reaches whichever journal has it.
 
 ## Lifecycle at a glance
 
