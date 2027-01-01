@@ -16,6 +16,7 @@
 package org.jwcarman.substrate.contract;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatCode;
 import static org.awaitility.Awaitility.await;
 
 import java.time.Duration;
@@ -116,6 +117,18 @@ public abstract class JournalSubscriberContract {
     journal.delete();
 
     assertThat(subscription.next(SOON)).isInstanceOf(NextResult.Deleted.class);
+  }
+
+  @Test
+  void deleting_a_journal_that_is_not_there_does_nothing() {
+    var neverCreated = connect(LONG);
+    assertThatCode(neverCreated::delete).doesNotThrowAnyException();
+
+    var journal = node(LONG).create(name, String.class, LONG);
+    journal.delete();
+    assertThatCode(journal::delete).doesNotThrowAnyException();
+    var deleted = connect(LONG);
+    assertThatCode(deleted::delete).doesNotThrowAnyException();
   }
 
   @Test

@@ -443,6 +443,17 @@ public abstract class JournalSpiContract {
     }
 
     @Test
+    void a_reference_that_names_no_journal_deletes_nothing() {
+      JournalRef journal = create(LONG);
+      String id = append(journal, "one", LONG);
+
+      assertThat(spi().delete(JournalRef.untold(journal.key()))).isFalse();
+      assertThat(spi().delete(JournalRef.untold(newKey()))).isFalse();
+
+      assertThat(ids(all(journal))).containsExactly(id);
+    }
+
+    @Test
     void after_a_completed_journal_is_deleted() {
       JournalRef journal = create(LONG);
       String id = append(journal, "one", LONG);

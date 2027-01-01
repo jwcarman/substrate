@@ -132,18 +132,19 @@ class HazelcastJournalNodesIT {
     HazelcastInstance survivor = cluster.member();
     HazelcastJournalSpi node = node(survivor);
     HazelcastInstance owner = cluster.member();
-    cluster.member();
+    List<HazelcastJournalSpi> nodes = List.of(node, node(cluster.member()), node(cluster.member()));
     awaitBackups(survivor);
     JournalRef journal = node.create(keyOwnedBy(owner), LONG);
     AtomicBoolean stop = new AtomicBoolean();
     Map<String, String> confirmed = new HashMap<>();
 
-    try (ExecutorService threads = Executors.newFixedThreadPool(8)) {
+    try (ExecutorService threads = Executors.newFixedThreadPool(36)) {
       List<CompletableFuture<Map<String, String>>> writers =
-          IntStream.range(0, 8)
+          IntStream.range(0, 36)
               .mapToObj(writer ->
                   CompletableFuture.supplyAsync(
-                      () -> appendUntil(stop, node, journal, "writer-" + writer), threads))
+                      () -> appendUntil(stop, nodes.get(writer % 3), journal, "writer-" + writer),
+                      threads))
               .toList();
       Thread.sleep(500);
       owner.getLifecycleService().terminate();

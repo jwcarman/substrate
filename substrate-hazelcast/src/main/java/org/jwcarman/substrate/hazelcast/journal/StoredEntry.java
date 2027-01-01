@@ -22,13 +22,11 @@ import java.util.Arrays;
  * An entry as a {@link StoredJournal} holds it.
  *
  * @param id its ID
- * @param request tells the append that stored it from all others
  * @param time when it was stored, in milliseconds
  * @param expires from when on it isn't read any more, in milliseconds
  * @param data what the application appended
  */
-record StoredEntry(long id, long request, long time, long expires, byte[] data)
-    implements Serializable {
+record StoredEntry(long id, long time, long expires, byte[] data) implements Serializable {
 
   private static final long serialVersionUID = 1L;
 
@@ -40,7 +38,6 @@ record StoredEntry(long id, long request, long time, long expires, byte[] data)
   public boolean equals(Object other) {
     return other instanceof StoredEntry that
         && id == that.id
-        && request == that.request
         && time == that.time
         && expires == that.expires
         && Arrays.equals(data, that.data);
@@ -54,7 +51,7 @@ record StoredEntry(long id, long request, long time, long expires, byte[] data)
   /** Says how long the entry is, not what is in it. */
   @Override
   public String toString() {
-    return "StoredEntry[id=%d, request=%d, time=%d, expires=%d, data=%d bytes]"
-        .formatted(id, request, time, expires, data.length);
+    return "StoredEntry[id=%d, time=%d, expires=%d, data=%d bytes]"
+        .formatted(id, time, expires, data.length);
   }
 }

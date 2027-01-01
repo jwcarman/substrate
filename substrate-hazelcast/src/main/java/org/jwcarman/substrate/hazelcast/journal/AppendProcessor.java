@@ -25,14 +25,14 @@ final class AppendProcessor extends JournalProcessor<JournalProcessor.Outcome> {
   private static final long serialVersionUID = 1L;
 
   private final long start;
-  private final long request;
+  private final AppendId append;
   private final byte[] data;
   private final Duration ttl;
   private final int maxEntries;
 
-  AppendProcessor(long start, long request, byte[] data, Duration ttl, int maxEntries) {
+  AppendProcessor(long start, AppendId append, byte[] data, Duration ttl, int maxEntries) {
     this.start = start;
-    this.request = request;
+    this.append = append;
     this.data = data;
     this.ttl = ttl;
     this.maxEntries = maxEntries;
@@ -44,14 +44,14 @@ final class AppendProcessor extends JournalProcessor<JournalProcessor.Outcome> {
     if (!isLive(journal, start, now)) {
       return Outcome.failed(Status.GONE);
     }
-    OptionalLong done = journal.idOf(request);
+    OptionalLong done = journal.idOf(append);
     if (done.isPresent()) {
       return Outcome.done(done.getAsLong());
     }
     if (journal.isCompleted()) {
       return Outcome.failed(Status.COMPLETED);
     }
-    StoredJournal longer = journal.withEntry(request, data, ttl, now, maxEntries);
+    StoredJournal longer = journal.withEntry(append, data, ttl, now, maxEntries);
     store(entry, longer, now);
     return Outcome.done(longer.last());
   }
