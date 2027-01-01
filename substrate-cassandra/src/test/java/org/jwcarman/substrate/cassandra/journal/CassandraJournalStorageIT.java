@@ -26,6 +26,7 @@ import com.datastax.oss.driver.api.core.DriverException;
 import com.datastax.oss.driver.api.core.DriverTimeoutException;
 import com.datastax.oss.driver.api.core.NoNodeAvailableException;
 import com.datastax.oss.driver.api.core.cql.BatchStatement;
+import com.datastax.oss.driver.api.core.cql.BoundStatement;
 import com.datastax.oss.driver.api.core.cql.PreparedStatement;
 import com.datastax.oss.driver.api.core.cql.Statement;
 import com.datastax.oss.driver.api.core.servererrors.ReadFailureException;
@@ -287,6 +288,23 @@ class CassandraJournalStorageIT {
 
       assertThatExceptionOfType(JournalExpiredException.class)
           .isThrownBy(() -> append(spi, journal));
+      assertThatExceptionOfType(JournalExpiredException.class)
+          .isThrownBy(() -> spi.readAfter(journal, START));
+    }
+
+    @Test
+    void find_out_that_a_journal_was_deleted_during_a_read() {
+      JournalRef journal = spi.create(key, LONG);
+      append(spi, journal);
+      tampering.always(
+          statement ->
+              statement instanceof BoundStatement bound
+                  && bound.getPreparedStatement().getQuery().contains("ORDER BY"),
+          (statement, cassandra) -> {
+            other.delete(journal);
+            return cassandra.apply(statement);
+          });
+
       assertThatExceptionOfType(JournalExpiredException.class)
           .isThrownBy(() -> spi.readAfter(journal, START));
     }

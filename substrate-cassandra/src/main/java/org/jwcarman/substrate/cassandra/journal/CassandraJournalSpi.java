@@ -46,6 +46,7 @@ public class CassandraJournalSpi extends AbstractJournalSpi {
 
   private final JournalWriter writer;
   private final JournalReader reader;
+  private final JournalSweep sweep;
 
   /**
    * Creates the backend, and its tables if asked to.
@@ -71,6 +72,7 @@ public class CassandraJournalSpi extends AbstractJournalSpi {
     JournalTables tables = new JournalTables(session, tableName, createTables);
     this.writer = new JournalWriter(tables, patience);
     this.reader = new JournalReader(tables);
+    this.sweep = new JournalSweep(tables, writer);
   }
 
   @Override
@@ -177,5 +179,11 @@ public class CassandraJournalSpi extends AbstractJournalSpi {
     return writer
         .change(journal.key(), lives(journal), state -> JournalChange.to(state.thenGone()))
         .isPresent();
+  }
+
+  /** Removes what Cassandra doesn't remove itself: entries without a TTL in ended journals. */
+  @Override
+  public int sweep(int maxToSweep) {
+    return sweep.sweep(maxToSweep);
   }
 }
