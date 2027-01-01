@@ -1827,7 +1827,8 @@ files:
       coveringTestClasses: [org.jwcarman.substrate.nats.journal.NatsJournalLateWriteIT,
         org.jwcarman.substrate.nats.journal.NatsJournalNodesIT, org.jwcarman.substrate.nats.journal.NatsJournalPositionsIT,
         org.jwcarman.substrate.nats.journal.NatsJournalSpiContractIT, org.jwcarman.substrate.nats.journal.NatsJournalSpiIT,
-        org.jwcarman.substrate.nats.journal.NatsJournalStorageIT, org.jwcarman.substrate.nats.journal.NatsJournalSubscriberContractIT]
+        org.jwcarman.substrate.nats.journal.NatsJournalStorageIT, org.jwcarman.substrate.nats.journal.NatsJournalSubscriberContractIT,
+        org.jwcarman.substrate.nats.journal.RemovedMaxAgeTest]
     - line: 378
       method: subjectOf
       methodDesc: (Ljava/lang/String;)Ljava/lang/String;
@@ -1839,7 +1840,8 @@ files:
       coveringTestClasses: [org.jwcarman.substrate.nats.journal.NatsJournalLateWriteIT,
         org.jwcarman.substrate.nats.journal.NatsJournalNodesIT, org.jwcarman.substrate.nats.journal.NatsJournalPositionsIT,
         org.jwcarman.substrate.nats.journal.NatsJournalSpiContractIT, org.jwcarman.substrate.nats.journal.NatsJournalSpiIT,
-        org.jwcarman.substrate.nats.journal.NatsJournalStorageIT, org.jwcarman.substrate.nats.journal.NatsJournalSubscriberContractIT]
+        org.jwcarman.substrate.nats.journal.NatsJournalStorageIT, org.jwcarman.substrate.nats.journal.NatsJournalSubscriberContractIT,
+        org.jwcarman.substrate.nats.journal.RemovedMaxAgeTest]
     - line: 378
       method: subjectOf
       methodDesc: (Ljava/lang/String;)Ljava/lang/String;
@@ -1851,7 +1853,8 @@ files:
       coveringTestClasses: [org.jwcarman.substrate.nats.journal.NatsJournalLateWriteIT,
         org.jwcarman.substrate.nats.journal.NatsJournalNodesIT, org.jwcarman.substrate.nats.journal.NatsJournalPositionsIT,
         org.jwcarman.substrate.nats.journal.NatsJournalSpiContractIT, org.jwcarman.substrate.nats.journal.NatsJournalSpiIT,
-        org.jwcarman.substrate.nats.journal.NatsJournalStorageIT, org.jwcarman.substrate.nats.journal.NatsJournalSubscriberContractIT]
+        org.jwcarman.substrate.nats.journal.NatsJournalStorageIT, org.jwcarman.substrate.nats.journal.NatsJournalSubscriberContractIT,
+        org.jwcarman.substrate.nats.journal.RemovedMaxAgeTest]
     - line: 378
       method: subjectOf
       methodDesc: (Ljava/lang/String;)Ljava/lang/String;
@@ -1861,7 +1864,8 @@ files:
       coveringTestClasses: [org.jwcarman.substrate.nats.journal.NatsJournalLateWriteIT,
         org.jwcarman.substrate.nats.journal.NatsJournalNodesIT, org.jwcarman.substrate.nats.journal.NatsJournalPositionsIT,
         org.jwcarman.substrate.nats.journal.NatsJournalSpiContractIT, org.jwcarman.substrate.nats.journal.NatsJournalSpiIT,
-        org.jwcarman.substrate.nats.journal.NatsJournalStorageIT, org.jwcarman.substrate.nats.journal.NatsJournalSubscriberContractIT]
+        org.jwcarman.substrate.nats.journal.NatsJournalStorageIT, org.jwcarman.substrate.nats.journal.NatsJournalSubscriberContractIT,
+        org.jwcarman.substrate.nats.journal.RemovedMaxAgeTest]
     - line: 378
       method: subjectOf
       methodDesc: (Ljava/lang/String;)Ljava/lang/String;
@@ -1871,7 +1875,8 @@ files:
       coveringTestClasses: [org.jwcarman.substrate.nats.journal.NatsJournalLateWriteIT,
         org.jwcarman.substrate.nats.journal.NatsJournalNodesIT, org.jwcarman.substrate.nats.journal.NatsJournalPositionsIT,
         org.jwcarman.substrate.nats.journal.NatsJournalSpiContractIT, org.jwcarman.substrate.nats.journal.NatsJournalSpiIT,
-        org.jwcarman.substrate.nats.journal.NatsJournalStorageIT, org.jwcarman.substrate.nats.journal.NatsJournalSubscriberContractIT]
+        org.jwcarman.substrate.nats.journal.NatsJournalStorageIT, org.jwcarman.substrate.nats.journal.NatsJournalSubscriberContractIT,
+        org.jwcarman.substrate.nats.journal.RemovedMaxAgeTest]
     - line: 378
       method: subjectOf
       methodDesc: (Ljava/lang/String;)Ljava/lang/String;
@@ -1881,7 +1886,8 @@ files:
       coveringTestClasses: [org.jwcarman.substrate.nats.journal.NatsJournalLateWriteIT,
         org.jwcarman.substrate.nats.journal.NatsJournalNodesIT, org.jwcarman.substrate.nats.journal.NatsJournalPositionsIT,
         org.jwcarman.substrate.nats.journal.NatsJournalSpiContractIT, org.jwcarman.substrate.nats.journal.NatsJournalSpiIT,
-        org.jwcarman.substrate.nats.journal.NatsJournalStorageIT, org.jwcarman.substrate.nats.journal.NatsJournalSubscriberContractIT]
+        org.jwcarman.substrate.nats.journal.NatsJournalStorageIT, org.jwcarman.substrate.nats.journal.NatsJournalSubscriberContractIT,
+        org.jwcarman.substrate.nats.journal.RemovedMaxAgeTest]
     - line: 378
       method: subjectOf
       methodDesc: (Ljava/lang/String;)Ljava/lang/String;
@@ -1893,7 +1899,8 @@ files:
       coveringTestClasses: [org.jwcarman.substrate.nats.journal.NatsJournalLateWriteIT,
         org.jwcarman.substrate.nats.journal.NatsJournalNodesIT, org.jwcarman.substrate.nats.journal.NatsJournalPositionsIT,
         org.jwcarman.substrate.nats.journal.NatsJournalSpiContractIT, org.jwcarman.substrate.nats.journal.NatsJournalSpiIT,
-        org.jwcarman.substrate.nats.journal.NatsJournalStorageIT, org.jwcarman.substrate.nats.journal.NatsJournalSubscriberContractIT]
+        org.jwcarman.substrate.nats.journal.NatsJournalStorageIT, org.jwcarman.substrate.nats.journal.NatsJournalSubscriberContractIT,
+        org.jwcarman.substrate.nats.journal.RemovedMaxAgeTest]
     - line: 378
       method: subjectOf
       methodDesc: (Ljava/lang/String;)Ljava/lang/String;
@@ -1917,7 +1924,8 @@ files:
       coveringTestClasses: [org.jwcarman.substrate.nats.journal.NatsJournalLateWriteIT,
         org.jwcarman.substrate.nats.journal.NatsJournalNodesIT, org.jwcarman.substrate.nats.journal.NatsJournalPositionsIT,
         org.jwcarman.substrate.nats.journal.NatsJournalSpiContractIT, org.jwcarman.substrate.nats.journal.NatsJournalSpiIT,
-        org.jwcarman.substrate.nats.journal.NatsJournalStorageIT, org.jwcarman.substrate.nats.journal.NatsJournalSubscriberContractIT]
+        org.jwcarman.substrate.nats.journal.NatsJournalStorageIT, org.jwcarman.substrate.nats.journal.NatsJournalSubscriberContractIT,
+        org.jwcarman.substrate.nats.journal.RemovedMaxAgeTest]
     - line: 378
       method: subjectOf
       methodDesc: (Ljava/lang/String;)Ljava/lang/String;
@@ -1929,7 +1937,8 @@ files:
       coveringTestClasses: [org.jwcarman.substrate.nats.journal.NatsJournalLateWriteIT,
         org.jwcarman.substrate.nats.journal.NatsJournalNodesIT, org.jwcarman.substrate.nats.journal.NatsJournalPositionsIT,
         org.jwcarman.substrate.nats.journal.NatsJournalSpiContractIT, org.jwcarman.substrate.nats.journal.NatsJournalSpiIT,
-        org.jwcarman.substrate.nats.journal.NatsJournalStorageIT, org.jwcarman.substrate.nats.journal.NatsJournalSubscriberContractIT]
+        org.jwcarman.substrate.nats.journal.NatsJournalStorageIT, org.jwcarman.substrate.nats.journal.NatsJournalSubscriberContractIT,
+        org.jwcarman.substrate.nats.journal.RemovedMaxAgeTest]
     - line: 378
       method: subjectOf
       methodDesc: (Ljava/lang/String;)Ljava/lang/String;
@@ -1939,7 +1948,8 @@ files:
       coveringTestClasses: [org.jwcarman.substrate.nats.journal.NatsJournalLateWriteIT,
         org.jwcarman.substrate.nats.journal.NatsJournalNodesIT, org.jwcarman.substrate.nats.journal.NatsJournalPositionsIT,
         org.jwcarman.substrate.nats.journal.NatsJournalSpiContractIT, org.jwcarman.substrate.nats.journal.NatsJournalSpiIT,
-        org.jwcarman.substrate.nats.journal.NatsJournalStorageIT, org.jwcarman.substrate.nats.journal.NatsJournalSubscriberContractIT]
+        org.jwcarman.substrate.nats.journal.NatsJournalStorageIT, org.jwcarman.substrate.nats.journal.NatsJournalSubscriberContractIT,
+        org.jwcarman.substrate.nats.journal.RemovedMaxAgeTest]
     - line: 378
       method: subjectOf
       methodDesc: (Ljava/lang/String;)Ljava/lang/String;
@@ -1951,7 +1961,8 @@ files:
       coveringTestClasses: [org.jwcarman.substrate.nats.journal.NatsJournalLateWriteIT,
         org.jwcarman.substrate.nats.journal.NatsJournalNodesIT, org.jwcarman.substrate.nats.journal.NatsJournalPositionsIT,
         org.jwcarman.substrate.nats.journal.NatsJournalSpiContractIT, org.jwcarman.substrate.nats.journal.NatsJournalSpiIT,
-        org.jwcarman.substrate.nats.journal.NatsJournalStorageIT, org.jwcarman.substrate.nats.journal.NatsJournalSubscriberContractIT]
+        org.jwcarman.substrate.nats.journal.NatsJournalStorageIT, org.jwcarman.substrate.nats.journal.NatsJournalSubscriberContractIT,
+        org.jwcarman.substrate.nats.journal.RemovedMaxAgeTest]
     - line: 378
       method: subjectOf
       methodDesc: (Ljava/lang/String;)Ljava/lang/String;
@@ -1963,7 +1974,8 @@ files:
       coveringTestClasses: [org.jwcarman.substrate.nats.journal.NatsJournalLateWriteIT,
         org.jwcarman.substrate.nats.journal.NatsJournalNodesIT, org.jwcarman.substrate.nats.journal.NatsJournalPositionsIT,
         org.jwcarman.substrate.nats.journal.NatsJournalSpiContractIT, org.jwcarman.substrate.nats.journal.NatsJournalSpiIT,
-        org.jwcarman.substrate.nats.journal.NatsJournalStorageIT, org.jwcarman.substrate.nats.journal.NatsJournalSubscriberContractIT]
+        org.jwcarman.substrate.nats.journal.NatsJournalStorageIT, org.jwcarman.substrate.nats.journal.NatsJournalSubscriberContractIT,
+        org.jwcarman.substrate.nats.journal.RemovedMaxAgeTest]
     - line: 378
       method: subjectOf
       methodDesc: (Ljava/lang/String;)Ljava/lang/String;
@@ -1972,7 +1984,7 @@ files:
       status: SURVIVED
       coveringTestClasses: [org.jwcarman.substrate.nats.journal.NatsJournalSpiContractIT,
         org.jwcarman.substrate.nats.journal.NatsJournalSpiIT, org.jwcarman.substrate.nats.journal.NatsJournalStorageIT,
-        org.jwcarman.substrate.nats.journal.NatsJournalSubscriberContractIT]
+        org.jwcarman.substrate.nats.journal.NatsJournalSubscriberContractIT, org.jwcarman.substrate.nats.journal.RemovedMaxAgeTest]
     - line: 388
       method: subjectOf
       methodDesc: (Ljava/lang/String;)Ljava/lang/String;
@@ -1984,7 +1996,8 @@ files:
       coveringTestClasses: [org.jwcarman.substrate.nats.journal.NatsJournalLateWriteIT,
         org.jwcarman.substrate.nats.journal.NatsJournalNodesIT, org.jwcarman.substrate.nats.journal.NatsJournalPositionsIT,
         org.jwcarman.substrate.nats.journal.NatsJournalSpiContractIT, org.jwcarman.substrate.nats.journal.NatsJournalSpiIT,
-        org.jwcarman.substrate.nats.journal.NatsJournalStorageIT, org.jwcarman.substrate.nats.journal.NatsJournalSubscriberContractIT]
+        org.jwcarman.substrate.nats.journal.NatsJournalStorageIT, org.jwcarman.substrate.nats.journal.NatsJournalSubscriberContractIT,
+        org.jwcarman.substrate.nats.journal.RemovedMaxAgeTest]
     - line: 398
       method: unless
       methodDesc: (ILorg/jwcarman/substrate/nats/journal/JournalStream$Request;)Ljava/util/Optional;
@@ -2890,7 +2903,7 @@ files:
       status: TIMED_OUT
       coveringTestClasses: [org.jwcarman.substrate.nats.journal.NatsJournalNodesIT,
         org.jwcarman.substrate.nats.journal.NatsJournalSpiContractIT, org.jwcarman.substrate.nats.journal.NatsJournalStorageIT,
-        org.jwcarman.substrate.nats.journal.NatsJournalSubscriberContractIT]
+        org.jwcarman.substrate.nats.journal.NatsJournalSubscriberContractIT, org.jwcarman.substrate.nats.journal.RemovedMaxAgeTest]
     - line: 182
       method: readAfter
       methodDesc: (Lorg/jwcarman/substrate/core/journal/JournalRef;Ljava/lang/String;)Ljava/util/List;
@@ -2901,7 +2914,7 @@ files:
       killingTestClass: org.jwcarman.substrate.nats.journal.NatsJournalStorageIT
       coveringTestClasses: [org.jwcarman.substrate.nats.journal.NatsJournalNodesIT,
         org.jwcarman.substrate.nats.journal.NatsJournalSpiContractIT, org.jwcarman.substrate.nats.journal.NatsJournalStorageIT,
-        org.jwcarman.substrate.nats.journal.NatsJournalSubscriberContractIT]
+        org.jwcarman.substrate.nats.journal.NatsJournalSubscriberContractIT, org.jwcarman.substrate.nats.journal.RemovedMaxAgeTest]
     - line: 186
       method: readAfter
       methodDesc: (Lorg/jwcarman/substrate/core/journal/JournalRef;Ljava/lang/String;)Ljava/util/List;

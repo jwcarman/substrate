@@ -18,6 +18,29 @@ classPath:
 - {name: org.jwcarman.substrate.atom.AtomNotFoundException, hash: 662309781, hierarchicalHash: 277a0b95}
 - {name: org.jwcarman.substrate.atom.Snapshot, hash: 3757809175, hierarchicalHash: dffb9e17}
 - {name: org.jwcarman.substrate.atom.package-info, hash: 692134921, hierarchicalHash: '29412409'}
+- {name: org.jwcarman.substrate.contract.JournalSpiContract, hash: 141913978, hierarchicalHash: 8756f7a}
+- {name: org.jwcarman.substrate.contract.JournalSpiContract$Contents, hash: 2125153880,
+  hierarchicalHash: 8720b5d2}
+- {name: org.jwcarman.substrate.contract.JournalSpiContract$Rule_1_create, hash: 2690702631,
+  hierarchicalHash: a8d64ca1}
+- {name: org.jwcarman.substrate.contract.JournalSpiContract$Rule_2_inactivity, hash: 609588249,
+  hierarchicalHash: 2ccb0393}
+- {name: org.jwcarman.substrate.contract.JournalSpiContract$Rule_3_entry_ttl, hash: 2776537226,
+  hierarchicalHash: adf40804}
+- {name: org.jwcarman.substrate.contract.JournalSpiContract$Rule_4_complete, hash: 1030558023,
+  hierarchicalHash: 45e280c1}
+- {name: org.jwcarman.substrate.contract.JournalSpiContract$Rule_5_append_or_complete,
+  hash: 598833804, hierarchicalHash: 2c26ea06}
+- {name: org.jwcarman.substrate.contract.JournalSpiContract$Rule_6_expired_or_gone,
+  hash: 1738112081, hierarchicalHash: 700eebcb}
+- {name: org.jwcarman.substrate.contract.JournalSpiContract$Rule_7_order, hash: 1944610460,
+  hierarchicalHash: 7c5dd616}
+- {name: org.jwcarman.substrate.contract.JournalSpiContract$Rule_8_ids, hash: 1102770438,
+  hierarchicalHash: 4a306080}
+- {name: org.jwcarman.substrate.contract.JournalSpiContract$Work, hash: 2757914764,
+  hierarchicalHash: acd7e006}
+- {name: org.jwcarman.substrate.contract.JournalSubscriberContract, hash: 2950660994,
+  hierarchicalHash: afdf8382}
 - {name: org.jwcarman.substrate.core.atom.AbstractAtomSpi, hash: 1004090731, hierarchicalHash: 3bd9356b}
 - {name: org.jwcarman.substrate.core.atom.AtomContext, hash: 2220021899, hierarchicalHash: 8452d88b}
 - {name: org.jwcarman.substrate.core.atom.AtomSpi, hash: 3232176789, hierarchicalHash: c0a71a95}
@@ -176,41 +199,73 @@ classPath:
 - {name: org.jwcarman.substrate.mongodb.AbstractMongoDbIT, hash: 188817442, hierarchicalHash: b412022}
 - {name: org.jwcarman.substrate.mongodb.MongoDbAutoConfiguration, hash: 1295451519,
   hierarchicalHash: 4d37057f}
-- {name: org.jwcarman.substrate.mongodb.MongoDbDisablePropertyTest, hash: 2698612435,
-  hierarchicalHash: a0d98ed3}
+- {name: org.jwcarman.substrate.mongodb.MongoDbDisablePropertyTest, hash: 59281137,
+  hierarchicalHash: 3888ef1}
 - {name: org.jwcarman.substrate.mongodb.MongoDbDisablePropertyTest$MockMongoConfiguration,
-  hash: 712037288, hierarchicalHash: cb4a627b}
+  hash: 327155739, hierarchicalHash: 17088f0c}
 - {name: org.jwcarman.substrate.mongodb.MongoDbProperties, hash: 39779359, hierarchicalHash: 25efc1f}
 - {name: org.jwcarman.substrate.mongodb.MongoDbProperties$AtomProperties, hash: 789170246,
   hierarchicalHash: 3168c465}
-- {name: org.jwcarman.substrate.mongodb.MongoDbProperties$JournalProperties, hash: 4265079207,
-  hierarchicalHash: 10096edc6}
-- {name: org.jwcarman.substrate.mongodb.MongoDbProperties$MailboxProperties, hash: 1882650365,
-  hierarchicalHash: 7295f31c}
-- {name: org.jwcarman.substrate.mongodb.MongoDbTestContainer, hash: 2738342443, hierarchicalHash: a337ca2b}
+- {name: org.jwcarman.substrate.mongodb.MongoDbProperties$JournalProperties, hash: 4280143906,
+  hierarchicalHash: 1017ccc41}
+- {name: org.jwcarman.substrate.mongodb.MongoDbProperties$MailboxProperties, hash: 1698756341,
+  hierarchicalHash: 679ff314}
+- {name: org.jwcarman.substrate.mongodb.MongoDbTestContainer, hash: 1703453749, hierarchicalHash: 6588a435}
+- {name: org.jwcarman.substrate.mongodb.MongoDbTestContainer$ReplicaSet, hash: 1190549911,
+  hierarchicalHash: ac7efdcc}
 - {name: org.jwcarman.substrate.mongodb.atom.MongoDbAtomAutoConfiguration, hash: 772117628,
   hierarchicalHash: 2e05947c}
 - {name: org.jwcarman.substrate.mongodb.atom.MongoDbAtomSpi, hash: 2574789279, hierarchicalHash: d551600a}
 - {name: org.jwcarman.substrate.mongodb.atom.MongoDbAtomSpiIT, hash: 3357932559, hierarchicalHash: d3671c31}
 - {name: org.jwcarman.substrate.mongodb.atom.MongoDbAtomSpiTest, hash: 1427036920, hierarchicalHash: 550edaf8}
-- {name: org.jwcarman.substrate.mongodb.journal.MongoDbJournalAutoConfiguration, hash: 1968352188,
-  hierarchicalHash: 7552abbc}
+- {name: org.jwcarman.substrate.mongodb.journal.JournalEntries, hash: 330099002, hierarchicalHash: 13ace93a}
+- {name: org.jwcarman.substrate.mongodb.journal.JournalEntries$Page, hash: 3250277248,
+  hierarchicalHash: d56834ba}
+- {name: org.jwcarman.substrate.mongodb.journal.JournalRecords, hash: 22429393, hierarchicalHash: 1563ed1}
+- {name: org.jwcarman.substrate.mongodb.journal.MongoDbJournalAutoConfiguration, hash: 2001309329,
+  hierarchicalHash: '77498e91'}
 - {name: org.jwcarman.substrate.mongodb.journal.MongoDbJournalAutoConfigurationTest,
-  hash: 1123533376, hierarchicalHash: 42f7c240}
+  hash: 3322593956, hierarchicalHash: c60ac2a4}
 - {name: org.jwcarman.substrate.mongodb.journal.MongoDbJournalAutoConfigurationTest$MockMongoConfiguration,
-  hash: 2137451471, hierarchicalHash: c25eae0f}
-- {name: org.jwcarman.substrate.mongodb.journal.MongoDbJournalPropertiesTest, hash: 964337051,
-  hierarchicalHash: 397a9d9b}
+  hash: 4111266055, hierarchicalHash: 1bb17b3ab}
+- {name: org.jwcarman.substrate.mongodb.journal.MongoDbJournalNodesIT, hash: 186274951,
+  hierarchicalHash: b1a5487}
+- {name: org.jwcarman.substrate.mongodb.journal.MongoDbJournalPropertiesTest, hash: 2944415439,
+  hierarchicalHash: af8036cf}
 - {name: org.jwcarman.substrate.mongodb.journal.MongoDbJournalPropertiesTest$Config,
-  hash: 3722116078, hierarchicalHash: '117559989'}
-- {name: org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpi, hash: 2791042382,
-  hierarchicalHash: fd44a956}
-- {name: org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiIT, hash: 780235182,
-  hierarchicalHash: 39c291d0}
-- {name: org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiIT$Id_order, hash: 79756068,
-  hierarchicalHash: 33426cd2}
-- {name: org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiTest, hash: 1065985482,
-  hierarchicalHash: 3f89a5ca}
+  hash: 3710974956, hierarchicalHash: 18cb132bb}
+- {name: org.jwcarman.substrate.mongodb.journal.MongoDbJournalReplicaSetContractIT,
+  hash: 3467133996, hierarchicalHash: d71db3a6}
+- {name: org.jwcarman.substrate.mongodb.journal.MongoDbJournalSettingsTest, hash: 4210020442,
+  hierarchicalHash: faefd05a}
+- {name: org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpi, hash: 3754941411,
+  hierarchicalHash: 136b897eb}
+- {name: org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT, hash: 3904912401,
+  hierarchicalHash: f135ab8b}
+- {name: org.jwcarman.substrate.mongodb.journal.MongoDbJournalStoppedIT, hash: 519065269,
+  hierarchicalHash: 1ef04eb5}
+- {name: org.jwcarman.substrate.mongodb.journal.MongoDbJournalStoppedIT$Stopped, hash: 3671705062,
+  hierarchicalHash: f9ca149b}
+- {name: org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT, hash: 3622558961,
+  hierarchicalHash: d7ebdcf1}
+- {name: org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT$Ended_journals,
+  hash: 2846565869, hierarchicalHash: 1819702de}
+- {name: org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT$Ended_journals$1,
+  hash: 3515617013, hierarchicalHash: 17b3734e2}
+- {name: org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT$Everything_else,
+  hash: 327684280, hierarchicalHash: eb73eda9}
+- {name: org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT$Everything_else$1,
+  hash: 3237415378, hierarchicalHash: d47f1a8a}
+- {name: org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT$Large_entries,
+  hash: 4243358356, hierarchicalHash: 1d4d85f85}
+- {name: org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT$The_tail, hash: 2657258683,
+  hierarchicalHash: 1764e69ac}
+- {name: org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT$Transactions_and_retries,
+  hash: 476120320, hierarchicalHash: f44ce1f1}
+- {name: org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT$Ttls, hash: 3168787676,
+  hierarchicalHash: 194cbb9cd}
+- {name: org.jwcarman.substrate.mongodb.journal.MongoDbJournalSubscriberContractIT,
+  hash: 1662293622, hierarchicalHash: 112f419f8}
 - {name: org.jwcarman.substrate.mongodb.mailbox.MongoDbMailboxAutoConfiguration, hash: 2328991611,
   hierarchicalHash: 8ad1977b}
 - {name: org.jwcarman.substrate.mongodb.mailbox.MongoDbMailboxAutoConfigurationTest,
@@ -229,6 +284,950 @@ classPath:
   hierarchicalHash: 1f2cfa10}
 - {name: org.jwcarman.substrate.package-info, hash: 884744740, hierarchicalHash: 34bc2224}
 files:
+- name: JournalEntries.java
+  classes:
+  - name: org.jwcarman.substrate.mongodb.journal.JournalEntries
+    mutants:
+    - line: 66
+      method: lambda$addAll$0
+      methodDesc: (Ljava/lang/String;Lorg/bson/Document;)Lorg/bson/Document;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
+      indexes: [35]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT]/[nested-class:The_tail]/[method:that_cannot_be_moved_and_is_full_fails_the_append()]
+      killingTestClass: org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT
+      coveringTestClasses: [org.jwcarman.substrate.mongodb.journal.MongoDbJournalNodesIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalReplicaSetContractIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT, org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT]
+    - line: 74
+      method: addAll
+      methodDesc: (Ljava/lang/String;Ljava/util/List;)V
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [39]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT]/[nested-class:The_tail]/[method:moved_halfway_is_read_once()]
+      killingTestClass: org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT
+      coveringTestClasses: [org.jwcarman.substrate.mongodb.journal.MongoDbJournalNodesIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalReplicaSetContractIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT, org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT]
+    - line: 74
+      method: addAll
+      methodDesc: (Ljava/lang/String;Ljava/util/List;)V
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
+      indexes: [39]
+      status: TIMED_OUT
+      coveringTestClasses: [org.jwcarman.substrate.mongodb.journal.MongoDbJournalNodesIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalReplicaSetContractIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT, org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT]
+    - line: 76
+      method: addAll
+      methodDesc: (Ljava/lang/String;Ljava/util/List;)V
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [49]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT]/[nested-class:The_tail]/[method:that_cannot_be_moved_and_is_full_fails_the_append()]
+      killingTestClass: org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT
+      coveringTestClasses: [org.jwcarman.substrate.mongodb.journal.MongoDbJournalNodesIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalReplicaSetContractIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT, org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT]
+    - line: 76
+      method: addAll
+      methodDesc: (Ljava/lang/String;Ljava/util/List;)V
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
+      indexes: [49]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT]/[nested-class:The_tail]/[method:moved_halfway_is_read_once()]
+      killingTestClass: org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT
+      coveringTestClasses: [org.jwcarman.substrate.mongodb.journal.MongoDbJournalNodesIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalReplicaSetContractIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT, org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT]
+    - line: 76
+      method: lambda$addAll$1
+      methodDesc: (Lcom/mongodb/bulk/BulkWriteError;)Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [6]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT]/[nested-class:The_tail]/[method:that_cannot_be_moved_and_is_full_fails_the_append()]
+      killingTestClass: org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT
+      coveringTestClasses: [org.jwcarman.substrate.mongodb.journal.MongoDbJournalNodesIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalReplicaSetContractIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT, org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT]
+    - line: 76
+      method: lambda$addAll$1
+      methodDesc: (Lcom/mongodb/bulk/BulkWriteError;)Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
+      indexes: [6]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT]/[nested-class:The_tail]/[method:moved_halfway_is_read_once()]
+      killingTestClass: org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT
+      coveringTestClasses: [org.jwcarman.substrate.mongodb.journal.MongoDbJournalNodesIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalReplicaSetContractIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT, org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT]
+    - line: 76
+      method: lambda$addAll$1
+      methodDesc: (Lcom/mongodb/bulk/BulkWriteError;)Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanTrueReturnValsMutator
+      indexes: [14]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT]/[nested-class:The_tail]/[method:moved_halfway_is_read_once()]
+      killingTestClass: org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT
+      coveringTestClasses: [org.jwcarman.substrate.mongodb.journal.MongoDbJournalNodesIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalReplicaSetContractIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT, org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT]
+    - line: 87
+      method: readInto
+      methodDesc: (Lorg/jwcarman/substrate/mongodb/journal/JournalEntries$Page;Ljava/lang/String;JJ)V
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [33]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT]/[nested-class:Contents]/[method:more_than_a_megabyte()]
+      killingTestClass: org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT
+      coveringTestClasses: [org.jwcarman.substrate.mongodb.journal.MongoDbJournalNodesIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalReplicaSetContractIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT, org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT]
+    - line: 87
+      method: readInto
+      methodDesc: (Lorg/jwcarman/substrate/mongodb/journal/JournalEntries$Page;Ljava/lang/String;JJ)V
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [40]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT]/[nested-class:Contents]/[method:more_than_a_megabyte()]
+      killingTestClass: org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT
+      coveringTestClasses: [org.jwcarman.substrate.mongodb.journal.MongoDbJournalNodesIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalReplicaSetContractIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT, org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT]
+    - line: 96
+      method: last
+      methodDesc: (Ljava/lang/String;JI)Ljava/util/List;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [29]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT]/[nested-class:Contents]/[method:more_than_a_megabyte()]
+      killingTestClass: org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT
+      coveringTestClasses: [org.jwcarman.substrate.mongodb.journal.MongoDbJournalReplicaSetContractIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT, org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalSubscriberContractIT]
+    - line: 96
+      method: last
+      methodDesc: (Ljava/lang/String;JI)Ljava/util/List;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
+      indexes: [29]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT]/[nested-class:Rule_1_create]/[method:a_new_journal_is_found_by_its_key()]
+      killingTestClass: org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT
+      coveringTestClasses: [org.jwcarman.substrate.mongodb.journal.MongoDbJournalReplicaSetContractIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT, org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalSubscriberContractIT]
+    - line: 99
+      method: last
+      methodDesc: (Ljava/lang/String;JI)Ljava/util/List;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator
+      indexes: [48]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT]/[nested-class:Contents]/[method:more_than_a_megabyte()]
+      killingTestClass: org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT
+      coveringTestClasses: [org.jwcarman.substrate.mongodb.journal.MongoDbJournalReplicaSetContractIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT, org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalSubscriberContractIT]
+    - line: 103
+      method: readable
+      methodDesc: (Ljava/lang/String;JJ)Lcom/mongodb/client/FindIterable;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
+      indexes: [53]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT]/[nested-class:Rule_1_create]/[method:a_new_journal_is_found_by_its_key()]
+      killingTestClass: org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT
+      coveringTestClasses: [org.jwcarman.substrate.mongodb.journal.MongoDbJournalNodesIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalReplicaSetContractIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT, org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalSubscriberContractIT]
+    - line: 121
+      method: idOf
+      methodDesc: (Ljava/lang/String;Ljava/lang/Object;)Lorg/bson/Document;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
+      indexes: [11]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT]/[nested-class:Ended_journals]/[method:lose_entries_that_were_moved_too_late()]
+      killingTestClass: org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT
+      coveringTestClasses: [org.jwcarman.substrate.mongodb.journal.MongoDbJournalNodesIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalReplicaSetContractIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT, org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalSubscriberContractIT]
+    - line: 126
+      method: numbered
+      methodDesc: (Lorg/bson/Document;)Lorg/bson/Document;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
+      indexes: [13]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT]/[nested-class:Contents]/[method:more_than_a_megabyte()]
+      killingTestClass: org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT
+      coveringTestClasses: [org.jwcarman.substrate.mongodb.journal.MongoDbJournalNodesIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalReplicaSetContractIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT, org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT]
+  - name: org.jwcarman.substrate.mongodb.journal.JournalEntries$Page
+    mutants:
+    - line: 139
+      method: entries
+      methodDesc: ()Ljava/util/List;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator
+      indexes: [5]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT]/[nested-class:Ttls]/[method:of_any_length_are_taken()]
+      killingTestClass: org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT
+      coveringTestClasses: [org.jwcarman.substrate.mongodb.journal.MongoDbJournalNodesIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalReplicaSetContractIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT, org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalSubscriberContractIT]
+    - line: 143
+      method: room
+      methodDesc: ()I
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.MathMutator
+      indexes: [7]
+      status: TIMED_OUT
+      coveringTestClasses: [org.jwcarman.substrate.mongodb.journal.MongoDbJournalNodesIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalReplicaSetContractIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT, org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT]
+    - line: 143
+      method: room
+      methodDesc: ()I
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.PrimitiveReturnsMutator
+      indexes: [8]
+      status: TIMED_OUT
+      coveringTestClasses: [org.jwcarman.substrate.mongodb.journal.MongoDbJournalNodesIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalReplicaSetContractIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT, org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT]
+    - line: 147
+      method: isFull
+      methodDesc: ()Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.ConditionalsBoundaryMutator
+      indexes: [7]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT]/[nested-class:The_tail]/[method:can_be_moved_by_several_at_once()]
+      killingTestClass: org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT
+      coveringTestClasses: [org.jwcarman.substrate.mongodb.journal.MongoDbJournalNodesIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalReplicaSetContractIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT, org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalSubscriberContractIT]
+    - line: 147
+      method: isFull
+      methodDesc: ()Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_ORDER_ELSE
+      indexes: [7]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT]/[nested-class:Ttls]/[method:of_any_length_are_taken()]
+      killingTestClass: org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT
+      coveringTestClasses: [org.jwcarman.substrate.mongodb.journal.MongoDbJournalNodesIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalReplicaSetContractIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT, org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalSubscriberContractIT]
+    - line: 147
+      method: isFull
+      methodDesc: ()Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.ConditionalsBoundaryMutator
+      indexes: [11]
+      status: TIMED_OUT
+      coveringTestClasses: [org.jwcarman.substrate.mongodb.journal.MongoDbJournalNodesIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalReplicaSetContractIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT, org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalSubscriberContractIT]
+    - line: 147
+      method: isFull
+      methodDesc: ()Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_ORDER_IF
+      indexes: [11]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT]/[nested-class:Ttls]/[method:of_any_length_are_taken()]
+      killingTestClass: org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT
+      coveringTestClasses: [org.jwcarman.substrate.mongodb.journal.MongoDbJournalNodesIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalReplicaSetContractIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT, org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalSubscriberContractIT]
+    - line: 147
+      method: isFull
+      methodDesc: ()Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanTrueReturnValsMutator
+      indexes: [21]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT]/[nested-class:Ttls]/[method:of_any_length_are_taken()]
+      killingTestClass: org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT
+      coveringTestClasses: [org.jwcarman.substrate.mongodb.journal.MongoDbJournalNodesIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalReplicaSetContractIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT, org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalSubscriberContractIT]
+    - line: 153
+      method: add
+      methodDesc: (Lorg/bson/Document;)Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.MathMutator
+      indexes: [19]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT]/[nested-class:Large_entries]/[method:come_in_pages_of_about_a_megabyte()]
+      killingTestClass: org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT
+      coveringTestClasses: [org.jwcarman.substrate.mongodb.journal.MongoDbJournalNodesIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalReplicaSetContractIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT, org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalSubscriberContractIT]
+    - line: 154
+      method: add
+      methodDesc: (Lorg/bson/Document;)Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [25]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT]/[nested-class:Contents]/[method:more_than_a_megabyte()]
+      killingTestClass: org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT
+      coveringTestClasses: [org.jwcarman.substrate.mongodb.journal.MongoDbJournalNodesIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalReplicaSetContractIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT, org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalSubscriberContractIT]
+    - line: 154
+      method: add
+      methodDesc: (Lorg/bson/Document;)Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanTrueReturnValsMutator
+      indexes: [33]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT]/[nested-class:Large_entries]/[method:come_in_pages_of_about_a_megabyte()]
+      killingTestClass: org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT
+      coveringTestClasses: [org.jwcarman.substrate.mongodb.journal.MongoDbJournalNodesIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalReplicaSetContractIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT, org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalSubscriberContractIT]
+- name: JournalRecords.java
+  classes:
+  - name: org.jwcarman.substrate.mongodb.journal.JournalRecords
+    mutants:
+    - line: 96
+      method: create
+      methodDesc: (Ljava/lang/String;Ljava/time/Duration;)Ljava/util/Optional;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [24]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT]/[nested-class:Rule_1_create]/[method:a_completed_journal_keeps_its_name()]
+      killingTestClass: org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT
+      coveringTestClasses: [org.jwcarman.substrate.mongodb.journal.MongoDbJournalNodesIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalReplicaSetContractIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT, org.jwcarman.substrate.mongodb.journal.MongoDbJournalStoppedIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT, org.jwcarman.substrate.mongodb.journal.MongoDbJournalSubscriberContractIT]
+    - line: 96
+      method: create
+      methodDesc: (Ljava/lang/String;Ljava/time/Duration;)Ljava/util/Optional;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
+      indexes: [24]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT]/[nested-class:Rule_1_create]/[method:a_completed_journal_keeps_its_name()]
+      killingTestClass: org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT
+      coveringTestClasses: [org.jwcarman.substrate.mongodb.journal.MongoDbJournalNodesIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalReplicaSetContractIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT, org.jwcarman.substrate.mongodb.journal.MongoDbJournalStoppedIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT, org.jwcarman.substrate.mongodb.journal.MongoDbJournalSubscriberContractIT]
+    - line: 98
+      method: create
+      methodDesc: (Ljava/lang/String;Ljava/time/Duration;)Ljava/util/Optional;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [35]
+      status: TIMED_OUT
+      coveringTestClasses: [org.jwcarman.substrate.mongodb.journal.MongoDbJournalReplicaSetContractIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT, org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalSubscriberContractIT]
+    - line: 98
+      method: create
+      methodDesc: (Ljava/lang/String;Ljava/time/Duration;)Ljava/util/Optional;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [40]
+      status: TIMED_OUT
+      coveringTestClasses: [org.jwcarman.substrate.mongodb.journal.MongoDbJournalReplicaSetContractIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT]
+    - line: 101
+      method: create
+      methodDesc: (Ljava/lang/String;Ljava/time/Duration;)Ljava/util/Optional;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [50]
+      status: TIMED_OUT
+      coveringTestClasses: [org.jwcarman.substrate.mongodb.journal.MongoDbJournalReplicaSetContractIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT, org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalSubscriberContractIT]
+    - line: 101
+      method: create
+      methodDesc: (Ljava/lang/String;Ljava/time/Duration;)Ljava/util/Optional;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [61]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT]/[nested-class:Rule_1_create]/[method:a_deleted_journal_frees_its_name()]
+      killingTestClass: org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT
+      coveringTestClasses: [org.jwcarman.substrate.mongodb.journal.MongoDbJournalReplicaSetContractIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT, org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalSubscriberContractIT]
+    - line: 106
+      method: create
+      methodDesc: (Ljava/lang/String;Ljava/time/Duration;)Ljava/util/Optional;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator
+      indexes: [74]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT]/[nested-class:Rule_1_create]/[method:a_completed_journal_keeps_its_name()]
+      killingTestClass: org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT
+      coveringTestClasses: [org.jwcarman.substrate.mongodb.journal.MongoDbJournalNodesIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalReplicaSetContractIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT, org.jwcarman.substrate.mongodb.journal.MongoDbJournalStoppedIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT, org.jwcarman.substrate.mongodb.journal.MongoDbJournalSubscriberContractIT]
+    - line: 118
+      method: asNew
+      methodDesc: (Ljava/lang/String;Ljava/time/Duration;)Ljava/util/List;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator
+      indexes: [101]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT]/[nested-class:Rule_1_create]/[method:a_completed_journal_keeps_its_name()]
+      killingTestClass: org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT
+      coveringTestClasses: [org.jwcarman.substrate.mongodb.journal.MongoDbJournalNodesIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalReplicaSetContractIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT, org.jwcarman.substrate.mongodb.journal.MongoDbJournalStoppedIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT, org.jwcarman.substrate.mongodb.journal.MongoDbJournalSubscriberContractIT]
+    - line: 139
+      method: insert
+      methodDesc: (Ljava/lang/String;Ljava/util/List;)Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanFalseReturnValsMutator
+      indexes: [36]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT]/[nested-class:Rule_1_create]/[method:a_completed_journal_keeps_its_name()]
+      killingTestClass: org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT
+      coveringTestClasses: [org.jwcarman.substrate.mongodb.journal.MongoDbJournalNodesIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalReplicaSetContractIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT, org.jwcarman.substrate.mongodb.journal.MongoDbJournalStoppedIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT, org.jwcarman.substrate.mongodb.journal.MongoDbJournalSubscriberContractIT]
+    - line: 141
+      method: insert
+      methodDesc: (Ljava/lang/String;Ljava/util/List;)Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanFalseReturnValsMutator
+      indexes: [45]
+      status: SURVIVED
+      coveringTestClasses: [org.jwcarman.substrate.mongodb.journal.MongoDbJournalReplicaSetContractIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT, org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalSubscriberContractIT]
+    - line: 141
+      method: insert
+      methodDesc: (Ljava/lang/String;Ljava/util/List;)Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanTrueReturnValsMutator
+      indexes: [45]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT]/[nested-class:Rule_1_create]/[method:a_completed_journal_keeps_its_name()]
+      killingTestClass: org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT
+      coveringTestClasses: [org.jwcarman.substrate.mongodb.journal.MongoDbJournalReplicaSetContractIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT, org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalSubscriberContractIT]
+    - line: 147
+      method: ifDuplicate
+      methodDesc: (Lcom/mongodb/MongoWriteException;)Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [7]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT]/[nested-class:Rule_1_create]/[method:a_completed_journal_keeps_its_name()]
+      killingTestClass: org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT
+      coveringTestClasses: [org.jwcarman.substrate.mongodb.journal.MongoDbJournalReplicaSetContractIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT, org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalSubscriberContractIT]
+    - line: 147
+      method: ifDuplicate
+      methodDesc: (Lcom/mongodb/MongoWriteException;)Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
+      indexes: [7]
+      status: SURVIVED
+      coveringTestClasses: [org.jwcarman.substrate.mongodb.journal.MongoDbJournalReplicaSetContractIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT, org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalSubscriberContractIT]
+    - line: 148
+      method: ifDuplicate
+      methodDesc: (Lcom/mongodb/MongoWriteException;)Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanTrueReturnValsMutator
+      indexes: [11]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT]/[nested-class:Rule_1_create]/[method:a_completed_journal_keeps_its_name()]
+      killingTestClass: org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT
+      coveringTestClasses: [org.jwcarman.substrate.mongodb.journal.MongoDbJournalReplicaSetContractIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT, org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalSubscriberContractIT]
+    - line: 155
+      method: bury
+      methodDesc: (Ljava/lang/Object;)Ljava/util/Optional;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator
+      indexes: [43]
+      status: TIMED_OUT
+      coveringTestClasses: [org.jwcarman.substrate.mongodb.journal.MongoDbJournalReplicaSetContractIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT, org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalSubscriberContractIT]
+    - line: 160
+      method: lambda$bury$0
+      methodDesc: (Lorg/bson/Document;)Ljava/lang/String;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator
+      indexes: [6]
+      status: TIMED_OUT
+      coveringTestClasses: [org.jwcarman.substrate.mongodb.journal.MongoDbJournalReplicaSetContractIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT, org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalSubscriberContractIT]
+    - line: 164
+      method: buried
+      methodDesc: ()Lorg/bson/Document;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
+      indexes: [15]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT]/[nested-class:Rule_1_create]/[method:a_completed_journal_keeps_its_name()]
+      killingTestClass: org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT
+      coveringTestClasses: [org.jwcarman.substrate.mongodb.journal.MongoDbJournalReplicaSetContractIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT, org.jwcarman.substrate.mongodb.journal.MongoDbJournalStoppedIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT, org.jwcarman.substrate.mongodb.journal.MongoDbJournalSubscriberContractIT]
+    - line: 175
+      method: replace
+      methodDesc: (Lorg/jwcarman/substrate/core/journal/JournalRef;Ljava/util/List;)Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanTrueReturnValsMutator
+      indexes: [73]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT]/[nested-class:Rule_1_create]/[method:one_of_many_creators_gets_the_name_of_an_expired_journal()]
+      killingTestClass: org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT
+      coveringTestClasses: [org.jwcarman.substrate.mongodb.journal.MongoDbJournalReplicaSetContractIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT, org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalSubscriberContractIT]
+    - line: 177
+      method: replace
+      methodDesc: (Lorg/jwcarman/substrate/core/journal/JournalRef;Ljava/util/List;)Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.ConditionalsBoundaryMutator
+      indexes: [64]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT]/[nested-class:Rule_1_create]/[method:one_of_many_creators_gets_the_name_of_an_expired_journal()]
+      killingTestClass: org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT
+      coveringTestClasses: [org.jwcarman.substrate.mongodb.journal.MongoDbJournalReplicaSetContractIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT, org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalSubscriberContractIT]
+    - line: 177
+      method: replace
+      methodDesc: (Lorg/jwcarman/substrate/core/journal/JournalRef;Ljava/util/List;)Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_ORDER_ELSE
+      indexes: [64]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT]/[nested-class:Rule_1_create]/[method:a_deleted_journal_frees_its_name()]
+      killingTestClass: org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT
+      coveringTestClasses: [org.jwcarman.substrate.mongodb.journal.MongoDbJournalReplicaSetContractIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT, org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalSubscriberContractIT]
+    - line: 182
+      method: find
+      methodDesc: (Ljava/lang/String;)Ljava/util/Optional;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator
+      indexes: [31]
+      status: TIMED_OUT
+      coveringTestClasses: [org.jwcarman.substrate.mongodb.journal.MongoDbJournalReplicaSetContractIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT, org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalSubscriberContractIT]
+    - line: 184
+      method: lambda$find$0
+      methodDesc: (Ljava/lang/String;Lorg/bson/Document;)Lorg/jwcarman/substrate/core/journal/JournalRef;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
+      indexes: [10]
+      status: TIMED_OUT
+      coveringTestClasses: [org.jwcarman.substrate.mongodb.journal.MongoDbJournalReplicaSetContractIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT, org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalSubscriberContractIT]
+    - line: 203
+      method: append
+      methodDesc: (Lorg/jwcarman/substrate/core/journal/JournalRef;[BLjava/time/Duration;)Ljava/util/Optional;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.MathMutator
+      indexes: [98]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT]/[nested-class:The_tail]/[method:counts_what_its_entries_take_besides_their_data()]
+      killingTestClass: org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT
+      coveringTestClasses: [org.jwcarman.substrate.mongodb.journal.MongoDbJournalNodesIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalReplicaSetContractIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT, org.jwcarman.substrate.mongodb.journal.MongoDbJournalStoppedIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT, org.jwcarman.substrate.mongodb.journal.MongoDbJournalSubscriberContractIT]
+    - line: 213
+      method: append
+      methodDesc: (Lorg/jwcarman/substrate/core/journal/JournalRef;[BLjava/time/Duration;)Ljava/util/Optional;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator
+      indexes: [173]
+      status: TIMED_OUT
+      coveringTestClasses: [org.jwcarman.substrate.mongodb.journal.MongoDbJournalNodesIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalReplicaSetContractIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT, org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalSubscriberContractIT]
+    - line: 224
+      method: read
+      methodDesc: (Lorg/jwcarman/substrate/core/journal/JournalRef;)Ljava/util/Optional;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator
+      indexes: [11]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT]/[nested-class:Rule_4_complete]/[method:a_completed_journal_can_be_read_but_not_appended_to()]
+      killingTestClass: org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT
+      coveringTestClasses: [org.jwcarman.substrate.mongodb.journal.MongoDbJournalNodesIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalReplicaSetContractIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT, org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT]
+    - line: 241
+      method: read
+      methodDesc: (Lorg/jwcarman/substrate/core/journal/JournalRef;J)Ljava/util/Optional;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator
+      indexes: [105]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT]/[nested-class:Rule_1_create]/[method:a_new_journal_is_found_by_its_key()]
+      killingTestClass: org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT
+      coveringTestClasses: [org.jwcarman.substrate.mongodb.journal.MongoDbJournalNodesIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalReplicaSetContractIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT, org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalSubscriberContractIT]
+    - line: 249
+      method: isLive
+      methodDesc: (Lorg/jwcarman/substrate/core/journal/JournalRef;)Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanFalseReturnValsMutator
+      indexes: [7]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT]/[nested-class:Rule_1_create]/[method:a_new_journal_is_found_by_its_key()]
+      killingTestClass: org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT
+      coveringTestClasses: [org.jwcarman.substrate.mongodb.journal.MongoDbJournalNodesIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalReplicaSetContractIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT, org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalSubscriberContractIT]
+    - line: 249
+      method: isLive
+      methodDesc: (Lorg/jwcarman/substrate/core/journal/JournalRef;)Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanTrueReturnValsMutator
+      indexes: [7]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT]/[nested-class:Ended_journals]/[method:are_not_read_while_their_entries_go()]
+      killingTestClass: org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT
+      coveringTestClasses: [org.jwcarman.substrate.mongodb.journal.MongoDbJournalNodesIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalReplicaSetContractIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT, org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalSubscriberContractIT]
+    - line: 254
+      method: completion
+      methodDesc: (Lorg/jwcarman/substrate/core/journal/JournalRef;)Ljava/util/Optional;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator
+      indexes: [28]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT]/[nested-class:Rule_1_create]/[method:a_completed_journal_keeps_its_name()]
+      killingTestClass: org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT
+      coveringTestClasses: [org.jwcarman.substrate.mongodb.journal.MongoDbJournalNodesIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalReplicaSetContractIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT, org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalSubscriberContractIT]
+    - line: 256
+      method: lambda$completion$0
+      methodDesc: (Lorg/bson/Document;)Ljava/lang/Boolean;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanFalseReturnValsMutator
+      indexes: [6]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT]/[nested-class:Rule_1_create]/[method:a_completed_journal_keeps_its_name()]
+      killingTestClass: org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT
+      coveringTestClasses: [org.jwcarman.substrate.mongodb.journal.MongoDbJournalNodesIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalReplicaSetContractIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT, org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalSubscriberContractIT]
+    - line: 256
+      method: lambda$completion$0
+      methodDesc: (Lorg/bson/Document;)Ljava/lang/Boolean;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanTrueReturnValsMutator
+      indexes: [6]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT]/[nested-class:Rule_1_create]/[method:a_new_journal_is_found_by_its_key()]
+      killingTestClass: org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT
+      coveringTestClasses: [org.jwcarman.substrate.mongodb.journal.MongoDbJournalNodesIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalReplicaSetContractIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT, org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalSubscriberContractIT]
+    - line: 288
+      method: complete
+      methodDesc: (Lorg/jwcarman/substrate/core/journal/JournalRef;Ljava/time/Duration;)Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.ConditionalsBoundaryMutator
+      indexes: [33]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT]/[nested-class:Rule_6_expired_or_gone]/[method:after_a_completed_journal_is_deleted()]
+      killingTestClass: org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT
+      coveringTestClasses: [org.jwcarman.substrate.mongodb.journal.MongoDbJournalNodesIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalReplicaSetContractIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT, org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalSubscriberContractIT]
+    - line: 288
+      method: complete
+      methodDesc: (Lorg/jwcarman/substrate/core/journal/JournalRef;Ljava/time/Duration;)Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_ORDER_ELSE
+      indexes: [33]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT]/[nested-class:Rule_1_create]/[method:a_completed_journal_keeps_its_name()]
+      killingTestClass: org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT
+      coveringTestClasses: [org.jwcarman.substrate.mongodb.journal.MongoDbJournalNodesIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalReplicaSetContractIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT, org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalSubscriberContractIT]
+    - line: 288
+      method: complete
+      methodDesc: (Lorg/jwcarman/substrate/core/journal/JournalRef;Ljava/time/Duration;)Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanTrueReturnValsMutator
+      indexes: [41]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT]/[nested-class:Rule_6_expired_or_gone]/[method:after_a_completed_journal_is_deleted()]
+      killingTestClass: org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT
+      coveringTestClasses: [org.jwcarman.substrate.mongodb.journal.MongoDbJournalNodesIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalReplicaSetContractIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT, org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalSubscriberContractIT]
+    - line: 293
+      method: delete
+      methodDesc: (Lorg/jwcarman/substrate/core/journal/JournalRef;)Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.ConditionalsBoundaryMutator
+      indexes: [16]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT]/[nested-class:Rule_6_expired_or_gone]/[method:a_reference_that_names_no_journal_deletes_nothing()]
+      killingTestClass: org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT
+      coveringTestClasses: [org.jwcarman.substrate.mongodb.journal.MongoDbJournalReplicaSetContractIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT, org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalSubscriberContractIT]
+    - line: 293
+      method: delete
+      methodDesc: (Lorg/jwcarman/substrate/core/journal/JournalRef;)Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_ORDER_ELSE
+      indexes: [16]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT]/[nested-class:Rule_6_expired_or_gone]/[method:after_a_completed_journal_is_deleted()]
+      killingTestClass: org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT
+      coveringTestClasses: [org.jwcarman.substrate.mongodb.journal.MongoDbJournalReplicaSetContractIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT, org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalSubscriberContractIT]
+    - line: 293
+      method: delete
+      methodDesc: (Lorg/jwcarman/substrate/core/journal/JournalRef;)Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanTrueReturnValsMutator
+      indexes: [24]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT]/[nested-class:Rule_6_expired_or_gone]/[method:a_reference_that_names_no_journal_deletes_nothing()]
+      killingTestClass: org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT
+      coveringTestClasses: [org.jwcarman.substrate.mongodb.journal.MongoDbJournalReplicaSetContractIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT, org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalSubscriberContractIT]
+    - line: 301
+      method: buryDead
+      methodDesc: (I)Ljava/util/List;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [35]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT]/[nested-class:Ended_journals]/[method:are_swept_no_more_at_a_time_than_asked_for()]
+      killingTestClass: org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT
+      coveringTestClasses: [org.jwcarman.substrate.mongodb.journal.MongoDbJournalReplicaSetContractIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT, org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT]
+    - line: 301
+      method: buryDead
+      methodDesc: (I)Ljava/util/List;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
+      indexes: [35]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT]/[nested-class:Everything_else]/[method:documents_of_an_earlier_version_are_ignored()]
+      killingTestClass: org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT
+      coveringTestClasses: [org.jwcarman.substrate.mongodb.journal.MongoDbJournalReplicaSetContractIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT, org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT]
+    - line: 303
+      method: buryDead
+      methodDesc: (I)Ljava/util/List;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [56]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT]/[nested-class:Ended_journals]/[method:are_swept_no_more_at_a_time_than_asked_for()]
+      killingTestClass: org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT
+      coveringTestClasses: [org.jwcarman.substrate.mongodb.journal.MongoDbJournalReplicaSetContractIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT, org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT]
+    - line: 303
+      method: buryDead
+      methodDesc: (I)Ljava/util/List;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
+      indexes: [56]
+      status: SURVIVED
+      coveringTestClasses: [org.jwcarman.substrate.mongodb.journal.MongoDbJournalReplicaSetContractIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT, org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT]
+    - line: 307
+      method: buryDead
+      methodDesc: (I)Ljava/util/List;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator
+      indexes: [71]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT]/[nested-class:Ended_journals]/[method:are_swept_no_more_at_a_time_than_asked_for()]
+      killingTestClass: org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT
+      coveringTestClasses: [org.jwcarman.substrate.mongodb.journal.MongoDbJournalReplicaSetContractIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT, org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT]
+    - line: 312
+      method: markSwept
+      methodDesc: (Lorg/bson/Document;)Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanTrueReturnValsMutator
+      indexes: [41]
+      status: SURVIVED
+      coveringTestClasses: [org.jwcarman.substrate.mongodb.journal.MongoDbJournalReplicaSetContractIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT, org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT]
+    - line: 316
+      method: markSwept
+      methodDesc: (Lorg/bson/Document;)Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.ConditionalsBoundaryMutator
+      indexes: [32]
+      status: SURVIVED
+      coveringTestClasses: [org.jwcarman.substrate.mongodb.journal.MongoDbJournalReplicaSetContractIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT, org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT]
+    - line: 316
+      method: markSwept
+      methodDesc: (Lorg/bson/Document;)Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_ORDER_ELSE
+      indexes: [32]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT]/[nested-class:Ended_journals]/[method:are_swept_no_more_at_a_time_than_asked_for()]
+      killingTestClass: org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT
+      coveringTestClasses: [org.jwcarman.substrate.mongodb.journal.MongoDbJournalReplicaSetContractIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT, org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT]
+    - line: 325
+      method: sweptBefore
+      methodDesc: (Ljava/time/Duration;I)Ljava/util/List;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator
+      indexes: [62]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT]/[nested-class:Ended_journals]/[method:lose_entries_that_were_moved_too_late()]
+      killingTestClass: org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT
+      coveringTestClasses: [org.jwcarman.substrate.mongodb.journal.MongoDbJournalReplicaSetContractIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT, org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT]
+    - line: 333
+      method: remove
+      methodDesc: (Lorg/bson/Document;)Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.ConditionalsBoundaryMutator
+      indexes: [11]
+      status: SURVIVED
+      coveringTestClasses: [org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT]
+    - line: 333
+      method: remove
+      methodDesc: (Lorg/bson/Document;)Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_ORDER_ELSE
+      indexes: [11]
+      status: SURVIVED
+      coveringTestClasses: [org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT]
+    - line: 333
+      method: remove
+      methodDesc: (Lorg/bson/Document;)Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanTrueReturnValsMutator
+      indexes: [19]
+      status: SURVIVED
+      coveringTestClasses: [org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT]
+    - line: 337
+      method: sameAs
+      methodDesc: (Lorg/bson/Document;)Lorg/bson/Document;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
+      indexes: [15]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT]/[nested-class:Ended_journals]/[method:are_swept_no_more_at_a_time_than_asked_for()]
+      killingTestClass: org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT
+      coveringTestClasses: [org.jwcarman.substrate.mongodb.journal.MongoDbJournalReplicaSetContractIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT, org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT]
+    - line: 341
+      method: live
+      methodDesc: (Lorg/jwcarman/substrate/core/journal/JournalRef;)Lorg/bson/Document;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
+      indexes: [12]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT]/[nested-class:Rule_1_create]/[method:a_completed_journal_keeps_its_name()]
+      killingTestClass: org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT
+      coveringTestClasses: [org.jwcarman.substrate.mongodb.journal.MongoDbJournalNodesIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalReplicaSetContractIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT, org.jwcarman.substrate.mongodb.journal.MongoDbJournalStoppedIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT, org.jwcarman.substrate.mongodb.journal.MongoDbJournalSubscriberContractIT]
+    - line: 345
+      method: live
+      methodDesc: ()Lorg/bson/Document;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
+      indexes: [15]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT]/[nested-class:Rule_1_create]/[method:a_completed_journal_keeps_its_name()]
+      killingTestClass: org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT
+      coveringTestClasses: [org.jwcarman.substrate.mongodb.journal.MongoDbJournalNodesIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalReplicaSetContractIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT, org.jwcarman.substrate.mongodb.journal.MongoDbJournalStoppedIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT, org.jwcarman.substrate.mongodb.journal.MongoDbJournalSubscriberContractIT]
+    - line: 349
+      method: dead
+      methodDesc: ()Lorg/bson/Document;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
+      indexes: [12]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT]/[nested-class:Rule_1_create]/[method:a_completed_journal_keeps_its_name()]
+      killingTestClass: org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT
+      coveringTestClasses: [org.jwcarman.substrate.mongodb.journal.MongoDbJournalReplicaSetContractIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT, org.jwcarman.substrate.mongodb.journal.MongoDbJournalStoppedIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT, org.jwcarman.substrate.mongodb.journal.MongoDbJournalSubscriberContractIT]
+    - line: 353
+      method: ifDeadline
+      methodDesc: (Ljava/lang/String;)Lorg/bson/Document;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
+      indexes: [14]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT]/[nested-class:Rule_1_create]/[method:a_completed_journal_keeps_its_name()]
+      killingTestClass: org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT
+      coveringTestClasses: [org.jwcarman.substrate.mongodb.journal.MongoDbJournalNodesIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalReplicaSetContractIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT, org.jwcarman.substrate.mongodb.journal.MongoDbJournalStoppedIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT, org.jwcarman.substrate.mongodb.journal.MongoDbJournalSubscriberContractIT]
+    - line: 358
+      method: deadlineIn
+      methodDesc: (J)Lorg/bson/Document;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [6]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT]/[nested-class:Ttls]/[method:of_zero_mean_that_a_journal_stays()]
+      killingTestClass: org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT
+      coveringTestClasses: [org.jwcarman.substrate.mongodb.journal.MongoDbJournalNodesIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalReplicaSetContractIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT, org.jwcarman.substrate.mongodb.journal.MongoDbJournalStoppedIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT, org.jwcarman.substrate.mongodb.journal.MongoDbJournalSubscriberContractIT]
+    - line: 358
+      method: deadlineIn
+      methodDesc: (J)Lorg/bson/Document;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
+      indexes: [6]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT]/[nested-class:Ttls]/[method:below_a_millisecond_are_not_none()]
+      killingTestClass: org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT
+      coveringTestClasses: [org.jwcarman.substrate.mongodb.journal.MongoDbJournalNodesIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalReplicaSetContractIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT, org.jwcarman.substrate.mongodb.journal.MongoDbJournalStoppedIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT, org.jwcarman.substrate.mongodb.journal.MongoDbJournalSubscriberContractIT]
+    - line: 358
+      method: deadlineIn
+      methodDesc: (J)Lorg/bson/Document;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
+      indexes: [21]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT]/[nested-class:Ttls]/[method:below_a_millisecond_are_not_none()]
+      killingTestClass: org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT
+      coveringTestClasses: [org.jwcarman.substrate.mongodb.journal.MongoDbJournalNodesIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalReplicaSetContractIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT, org.jwcarman.substrate.mongodb.journal.MongoDbJournalStoppedIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT, org.jwcarman.substrate.mongodb.journal.MongoDbJournalSubscriberContractIT]
+    - line: 363
+      method: millisOf
+      methodDesc: (Ljava/time/Duration;)J
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.ConditionalsBoundaryMutator
+      indexes: [6]
+      status: TIMED_OUT
+      coveringTestClasses: [org.jwcarman.substrate.mongodb.journal.MongoDbJournalNodesIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalReplicaSetContractIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT, org.jwcarman.substrate.mongodb.journal.MongoDbJournalStoppedIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT, org.jwcarman.substrate.mongodb.journal.MongoDbJournalSubscriberContractIT]
+    - line: 363
+      method: millisOf
+      methodDesc: (Ljava/time/Duration;)J
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_ORDER_ELSE
+      indexes: [6]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT]/[nested-class:Ttls]/[method:of_any_length_are_taken()]
+      killingTestClass: org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT
+      coveringTestClasses: [org.jwcarman.substrate.mongodb.journal.MongoDbJournalNodesIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalReplicaSetContractIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT, org.jwcarman.substrate.mongodb.journal.MongoDbJournalStoppedIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT, org.jwcarman.substrate.mongodb.journal.MongoDbJournalSubscriberContractIT]
+    - line: 363
+      method: millisOf
+      methodDesc: (Ljava/time/Duration;)J
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.PrimitiveReturnsMutator
+      indexes: [18]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT]/[nested-class:Ttls]/[method:below_a_millisecond_are_not_none()]
+      killingTestClass: org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT
+      coveringTestClasses: [org.jwcarman.substrate.mongodb.journal.MongoDbJournalNodesIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalReplicaSetContractIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT, org.jwcarman.substrate.mongodb.journal.MongoDbJournalStoppedIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT, org.jwcarman.substrate.mongodb.journal.MongoDbJournalSubscriberContractIT]
 - name: MongoDbAtomAutoConfiguration.java
   classes:
   - name: org.jwcarman.substrate.mongodb.atom.MongoDbAtomAutoConfiguration
@@ -418,18 +1417,29 @@ files:
   - name: org.jwcarman.substrate.mongodb.journal.MongoDbJournalAutoConfiguration
     mutants:
     - line: 46
+      method: <init>
+      methodDesc: (Lorg/springframework/core/env/Environment;)V
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
+      indexes: [17]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.mongodb.journal.MongoDbJournalSettingsTest.[engine:junit-jupiter]/[class:org.jwcarman.substrate.mongodb.journal.MongoDbJournalSettingsTest]/[test-template:an_application_that_sets_the_removed_ttl_does_not_start(java.lang.String)]/[test-template-invocation:#2]
+      killingTestClass: org.jwcarman.substrate.mongodb.journal.MongoDbJournalSettingsTest
+      coveringTestClasses: [org.jwcarman.substrate.mongodb.MongoDbDisablePropertyTest,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalAutoConfigurationTest,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalSettingsTest]
+    - line: 63
       method: mongoDbJournal
       methodDesc: (Lorg/springframework/data/mongodb/core/MongoTemplate;Lorg/jwcarman/substrate/mongodb/MongoDbProperties;)Lorg/jwcarman/substrate/mongodb/journal/MongoDbJournalSpi;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
-      indexes: [24]
+      indexes: [22]
       status: SURVIVED
       coveringTestClasses: [org.jwcarman.substrate.mongodb.MongoDbDisablePropertyTest,
         org.jwcarman.substrate.mongodb.journal.MongoDbJournalAutoConfigurationTest]
-    - line: 48
+    - line: 65
       method: mongoDbJournal
       methodDesc: (Lorg/springframework/data/mongodb/core/MongoTemplate;Lorg/jwcarman/substrate/mongodb/MongoDbProperties;)Lorg/jwcarman/substrate/mongodb/journal/MongoDbJournalSpi;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
-      indexes: [28]
+      indexes: [26]
       status: KILLED
       killingTest: org.jwcarman.substrate.mongodb.journal.MongoDbJournalAutoConfigurationTest.[engine:junit-jupiter]/[class:org.jwcarman.substrate.mongodb.journal.MongoDbJournalAutoConfigurationTest]/[method:mongoDbJournalSuppressesInMemoryFallback()]
       killingTestClass: org.jwcarman.substrate.mongodb.journal.MongoDbJournalAutoConfigurationTest
@@ -439,308 +1449,902 @@ files:
   classes:
   - name: org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpi
     mutants:
-    - line: 65
-      method: ensureIndexes
-      methodDesc: ()V
-      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
-      indexes: [36]
-      status: SURVIVED
+    - line: 97
+      method: lambda$ensureIndexes$0
+      methodDesc: ()Ljava/lang/Boolean;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
+      indexes: [5]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT]/[nested-class:Everything_else]/[method:indexes_can_be_ensured_again()]
+      killingTestClass: org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT
       coveringTestClasses: [org.jwcarman.substrate.mongodb.MongoDbDisablePropertyTest,
         org.jwcarman.substrate.mongodb.journal.MongoDbJournalAutoConfigurationTest,
-        org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiIT]
-    - line: 65
-      method: ensureIndexes
-      methodDesc: ()V
-      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
-      indexes: [36]
-      status: SURVIVED
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalNodesIT, org.jwcarman.substrate.mongodb.journal.MongoDbJournalReplicaSetContractIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT, org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalSubscriberContractIT]
+    - line: 98
+      method: lambda$ensureIndexes$0
+      methodDesc: ()Ljava/lang/Boolean;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
+      indexes: [10]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT]/[nested-class:Everything_else]/[method:indexes_can_be_ensured_again()]
+      killingTestClass: org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT
       coveringTestClasses: [org.jwcarman.substrate.mongodb.MongoDbDisablePropertyTest,
         org.jwcarman.substrate.mongodb.journal.MongoDbJournalAutoConfigurationTest,
-        org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiIT]
-    - line: 73
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalNodesIT, org.jwcarman.substrate.mongodb.journal.MongoDbJournalReplicaSetContractIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT, org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalSubscriberContractIT]
+    - line: 99
+      method: lambda$ensureIndexes$0
+      methodDesc: ()Ljava/lang/Boolean;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanFalseReturnValsMutator
+      indexes: [15]
+      status: TIMED_OUT
+      coveringTestClasses: [org.jwcarman.substrate.mongodb.MongoDbDisablePropertyTest,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalAutoConfigurationTest,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalNodesIT, org.jwcarman.substrate.mongodb.journal.MongoDbJournalReplicaSetContractIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT, org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalSubscriberContractIT]
+    - line: 105
       method: create
       methodDesc: (Ljava/lang/String;Ljava/time/Duration;)Lorg/jwcarman/substrate/core/journal/JournalRef;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
-      indexes: [5]
-      status: SURVIVED
-      coveringTestClasses: [org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiIT]
-    - line: 87
-      method: append
-      methodDesc: (Lorg/jwcarman/substrate/core/journal/JournalRef;[BLjava/time/Duration;)Ljava/lang/String;
-      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
-      indexes: [51]
+      indexes: [18]
       status: KILLED
-      killingTest: org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiTest.[engine:junit-jupiter]/[class:org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiTest]/[method:appendInsertsDocumentWithCorrectFields()]
-      killingTestClass: org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiTest
-      coveringTestClasses: [org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiIT,
-        org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiTest]
-    - line: 87
-      method: append
-      methodDesc: (Lorg/jwcarman/substrate/core/journal/JournalRef;[BLjava/time/Duration;)Ljava/lang/String;
-      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
-      indexes: [54]
+      killingTest: org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT]/[nested-class:Rule_1_create]/[method:a_completed_journal_keeps_its_name()]
+      killingTestClass: org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT
+      coveringTestClasses: [org.jwcarman.substrate.mongodb.journal.MongoDbJournalNodesIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalReplicaSetContractIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT, org.jwcarman.substrate.mongodb.journal.MongoDbJournalStoppedIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT, org.jwcarman.substrate.mongodb.journal.MongoDbJournalSubscriberContractIT]
+    - line: 105
+      method: lambda$create$0
+      methodDesc: (Ljava/lang/String;Ljava/time/Duration;)Ljava/util/Optional;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator
+      indexes: [8]
       status: KILLED
-      killingTest: org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiTest.[engine:junit-jupiter]/[class:org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiTest]/[method:appendInsertsDocumentWithCorrectFields()]
-      killingTestClass: org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiTest
-      coveringTestClasses: [org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiIT,
-        org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiTest]
-    - line: 92
+      killingTest: org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT]/[nested-class:Rule_1_create]/[method:a_completed_journal_keeps_its_name()]
+      killingTestClass: org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT
+      coveringTestClasses: [org.jwcarman.substrate.mongodb.journal.MongoDbJournalNodesIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalReplicaSetContractIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT, org.jwcarman.substrate.mongodb.journal.MongoDbJournalStoppedIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT, org.jwcarman.substrate.mongodb.journal.MongoDbJournalSubscriberContractIT]
+    - line: 106
+      method: lambda$create$1
+      methodDesc: (Ljava/lang/String;)Lorg/jwcarman/substrate/journal/JournalAlreadyExistsException;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
+      indexes: [7]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT]/[nested-class:Rule_1_create]/[method:a_completed_journal_keeps_its_name()]
+      killingTestClass: org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT
+      coveringTestClasses: [org.jwcarman.substrate.mongodb.journal.MongoDbJournalReplicaSetContractIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT]
+    - line: 111
+      method: find
+      methodDesc: (Ljava/lang/String;)Ljava/util/Optional;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator
+      indexes: [9]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT]/[nested-class:Rule_1_create]/[method:a_completed_journal_keeps_its_name()]
+      killingTestClass: org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT
+      coveringTestClasses: [org.jwcarman.substrate.mongodb.journal.MongoDbJournalReplicaSetContractIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT, org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalSubscriberContractIT]
+    - line: 111
+      method: lambda$find$0
+      methodDesc: (Ljava/lang/String;)Ljava/util/Optional;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator
+      indexes: [7]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT]/[nested-class:Rule_1_create]/[method:a_completed_journal_keeps_its_name()]
+      killingTestClass: org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT
+      coveringTestClasses: [org.jwcarman.substrate.mongodb.journal.MongoDbJournalReplicaSetContractIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT, org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalSubscriberContractIT]
+    - line: 116
       method: append
       methodDesc: (Lorg/jwcarman/substrate/core/journal/JournalRef;[BLjava/time/Duration;)Ljava/lang/String;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator
-      indexes: [77]
+      indexes: [11]
       status: KILLED
-      killingTest: org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiTest.[engine:junit-jupiter]/[class:org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiTest]/[method:appendReturnsUuidV7Id()]
-      killingTestClass: org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiTest
-      coveringTestClasses: [org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiIT,
-        org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiTest]
-    - line: 97
+      killingTest: org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT]/[nested-class:Contents]/[method:an_entry_comes_back_as_it_was()]
+      killingTestClass: org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT
+      coveringTestClasses: [org.jwcarman.substrate.mongodb.journal.MongoDbJournalNodesIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalReplicaSetContractIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT, org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalSubscriberContractIT]
+    - line: 118
+      method: lambda$append$0
+      methodDesc: (Lorg/jwcarman/substrate/core/journal/JournalRef;[BLjava/time/Duration;)Ljava/lang/String;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [15]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT]/[nested-class:Rule_6_expired_or_gone]/[method:after_a_completed_journal_is_deleted()]
+      killingTestClass: org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT
+      coveringTestClasses: [org.jwcarman.substrate.mongodb.journal.MongoDbJournalNodesIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalReplicaSetContractIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT, org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalSubscriberContractIT]
+    - line: 118
+      method: lambda$append$0
+      methodDesc: (Lorg/jwcarman/substrate/core/journal/JournalRef;[BLjava/time/Duration;)Ljava/lang/String;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
+      indexes: [15]
+      status: TIMED_OUT
+      coveringTestClasses: [org.jwcarman.substrate.mongodb.journal.MongoDbJournalNodesIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalReplicaSetContractIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT, org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalSubscriberContractIT]
+    - line: 119
+      method: lambda$append$0
+      methodDesc: (Lorg/jwcarman/substrate/core/journal/JournalRef;[BLjava/time/Duration;)Ljava/lang/String;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
+      indexes: [20]
+      status: TIMED_OUT
+      coveringTestClasses: [org.jwcarman.substrate.mongodb.journal.MongoDbJournalNodesIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalReplicaSetContractIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT, org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT]
+    - line: 123
+      method: lambda$append$0
+      methodDesc: (Lorg/jwcarman/substrate/core/journal/JournalRef;[BLjava/time/Duration;)Ljava/lang/String;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.MathMutator
+      indexes: [50]
+      status: TIMED_OUT
+      coveringTestClasses: [org.jwcarman.substrate.mongodb.journal.MongoDbJournalNodesIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalReplicaSetContractIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT, org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalSubscriberContractIT]
+    - line: 124
+      method: lambda$append$0
+      methodDesc: (Lorg/jwcarman/substrate/core/journal/JournalRef;[BLjava/time/Duration;)Ljava/lang/String;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.ConditionalsBoundaryMutator
+      indexes: [57]
+      status: TIMED_OUT
+      coveringTestClasses: [org.jwcarman.substrate.mongodb.journal.MongoDbJournalNodesIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalReplicaSetContractIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT, org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalSubscriberContractIT]
+    - line: 124
+      method: lambda$append$0
+      methodDesc: (Lorg/jwcarman/substrate/core/journal/JournalRef;[BLjava/time/Duration;)Ljava/lang/String;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_ORDER_IF
+      indexes: [57]
+      status: TIMED_OUT
+      coveringTestClasses: [org.jwcarman.substrate.mongodb.journal.MongoDbJournalNodesIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalReplicaSetContractIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT, org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalSubscriberContractIT]
+    - line: 124
+      method: lambda$append$0
+      methodDesc: (Lorg/jwcarman/substrate/core/journal/JournalRef;[BLjava/time/Duration;)Ljava/lang/String;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.MathMutator
+      indexes: [60]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT]/[nested-class:The_tail]/[method:moved_halfway_is_read_once()]
+      killingTestClass: org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT
+      coveringTestClasses: [org.jwcarman.substrate.mongodb.journal.MongoDbJournalNodesIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalReplicaSetContractIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT, org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT]
+    - line: 124
+      method: lambda$append$0
+      methodDesc: (Lorg/jwcarman/substrate/core/journal/JournalRef;[BLjava/time/Duration;)Ljava/lang/String;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [63]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT]/[nested-class:The_tail]/[method:moved_halfway_is_read_once()]
+      killingTestClass: org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT
+      coveringTestClasses: [org.jwcarman.substrate.mongodb.journal.MongoDbJournalNodesIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalReplicaSetContractIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT, org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT]
+    - line: 124
+      method: lambda$append$0
+      methodDesc: (Lorg/jwcarman/substrate/core/journal/JournalRef;[BLjava/time/Duration;)Ljava/lang/String;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
+      indexes: [63]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT]/[nested-class:The_tail]/[method:can_be_moved_by_several_at_once()]
+      killingTestClass: org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT
+      coveringTestClasses: [org.jwcarman.substrate.mongodb.journal.MongoDbJournalNodesIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalReplicaSetContractIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT, org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT]
+    - line: 125
+      method: lambda$append$0
+      methodDesc: (Lorg/jwcarman/substrate/core/journal/JournalRef;[BLjava/time/Duration;)Ljava/lang/String;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
+      indexes: [68]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT]/[nested-class:The_tail]/[method:moved_halfway_is_read_once()]
+      killingTestClass: org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT
+      coveringTestClasses: [org.jwcarman.substrate.mongodb.journal.MongoDbJournalNodesIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalReplicaSetContractIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT, org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT]
+    - line: 127
+      method: lambda$append$0
+      methodDesc: (Lorg/jwcarman/substrate/core/journal/JournalRef;[BLjava/time/Duration;)Ljava/lang/String;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator
+      indexes: [74]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT]/[nested-class:Contents]/[method:an_entry_comes_back_as_it_was()]
+      killingTestClass: org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT
+      coveringTestClasses: [org.jwcarman.substrate.mongodb.journal.MongoDbJournalNodesIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalReplicaSetContractIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT, org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalSubscriberContractIT]
+    - line: 134
+      method: lambda$makeRoom$0
+      methodDesc: (Lorg/jwcarman/substrate/core/journal/JournalRef;)Lorg/jwcarman/substrate/journal/JournalExpiredException;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
+      indexes: [8]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT]/[nested-class:Rule_6_expired_or_gone]/[method:after_a_completed_journal_is_deleted()]
+      killingTestClass: org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT
+      coveringTestClasses: [org.jwcarman.substrate.mongodb.journal.MongoDbJournalReplicaSetContractIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT]
+    - line: 135
+      method: makeRoom
+      methodDesc: (Lorg/jwcarman/substrate/core/journal/JournalRef;)V
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [20]
+      status: TIMED_OUT
+      coveringTestClasses: [org.jwcarman.substrate.mongodb.journal.MongoDbJournalNodesIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalReplicaSetContractIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT, org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT]
+    - line: 135
+      method: makeRoom
+      methodDesc: (Lorg/jwcarman/substrate/core/journal/JournalRef;)V
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
+      indexes: [20]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT]/[nested-class:The_tail]/[method:that_cannot_be_moved_and_is_full_fails_the_append()]
+      killingTestClass: org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT
+      coveringTestClasses: [org.jwcarman.substrate.mongodb.journal.MongoDbJournalNodesIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalReplicaSetContractIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT, org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT]
+    - line: 138
+      method: makeRoom
+      methodDesc: (Lorg/jwcarman/substrate/core/journal/JournalRef;)V
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
+      indexes: [35]
+      status: TIMED_OUT
+      coveringTestClasses: [org.jwcarman.substrate.mongodb.journal.MongoDbJournalReplicaSetContractIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT, org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT]
+    - line: 144
+      method: lambda$tryToMoveTail$0
+      methodDesc: (Lorg/jwcarman/substrate/core/journal/JournalRef;Lorg/bson/Document;)V
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
+      indexes: [6]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT]/[nested-class:The_tail]/[method:moved_halfway_is_read_once()]
+      killingTestClass: org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT
+      coveringTestClasses: [org.jwcarman.substrate.mongodb.journal.MongoDbJournalNodesIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalReplicaSetContractIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT, org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT]
+    - line: 144
+      method: tryToMoveTail
+      methodDesc: (Lorg/jwcarman/substrate/core/journal/JournalRef;)V
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
+      indexes: [10]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT]/[nested-class:The_tail]/[method:moved_halfway_is_read_once()]
+      killingTestClass: org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT
+      coveringTestClasses: [org.jwcarman.substrate.mongodb.journal.MongoDbJournalNodesIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalReplicaSetContractIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT, org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT]
+    - line: 155
+      method: moveTail
+      methodDesc: (Lorg/jwcarman/substrate/core/journal/JournalRef;Lorg/bson/Document;)V
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [10]
+      status: TIMED_OUT
+      coveringTestClasses: [org.jwcarman.substrate.mongodb.journal.MongoDbJournalNodesIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalReplicaSetContractIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT, org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT]
+    - line: 155
+      method: moveTail
+      methodDesc: (Lorg/jwcarman/substrate/core/journal/JournalRef;Lorg/bson/Document;)V
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
+      indexes: [10]
+      status: TIMED_OUT
+      coveringTestClasses: [org.jwcarman.substrate.mongodb.journal.MongoDbJournalNodesIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalReplicaSetContractIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT, org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT]
+    - line: 156
+      method: moveTail
+      methodDesc: (Lorg/jwcarman/substrate/core/journal/JournalRef;Lorg/bson/Document;)V
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
+      indexes: [18]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT]/[nested-class:The_tail]/[method:that_cannot_be_moved_and_is_full_fails_the_append()]
+      killingTestClass: org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT
+      coveringTestClasses: [org.jwcarman.substrate.mongodb.journal.MongoDbJournalNodesIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalReplicaSetContractIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT, org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT]
+    - line: 157
+      method: moveTail
+      methodDesc: (Lorg/jwcarman/substrate/core/journal/JournalRef;Lorg/bson/Document;)V
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
+      indexes: [25]
+      status: TIMED_OUT
+      coveringTestClasses: [org.jwcarman.substrate.mongodb.journal.MongoDbJournalNodesIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalReplicaSetContractIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT, org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT]
+    - line: 163
       method: idOrder
       methodDesc: ()Ljava/util/Comparator;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
       indexes: [4]
       status: KILLED
-      killingTest: org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiIT]/[nested-class:Id_order]/[method:an_id_in_another_format_is_rejected()]
-      killingTestClass: org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiIT
-      coveringTestClasses: [org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiIT]
-    - line: 108
+      killingTest: org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT]/[nested-class:Rule_8_ids]/[method:malformed_ids_are_refused()]
+      killingTestClass: org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT
+      coveringTestClasses: [org.jwcarman.substrate.mongodb.journal.MongoDbJournalNodesIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalReplicaSetContractIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT, org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalSubscriberContractIT]
+    - line: 169
       method: readAfter
       methodDesc: (Lorg/jwcarman/substrate/core/journal/JournalRef;Ljava/lang/String;)Ljava/util/List;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator
-      indexes: [61]
+      indexes: [15]
       status: KILLED
-      killingTest: org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiTest.[engine:junit-jupiter]/[class:org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiTest]/[method:mapDocumentWithNullDataFieldReturnsEmptyByteArray()]
-      killingTestClass: org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiTest
-      coveringTestClasses: [org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiIT,
-        org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiTest]
-    - line: 109
+      killingTest: org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT]/[nested-class:Ttls]/[method:of_any_length_are_taken()]
+      killingTestClass: org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT
+      coveringTestClasses: [org.jwcarman.substrate.mongodb.journal.MongoDbJournalNodesIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalReplicaSetContractIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT, org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalSubscriberContractIT]
+    - line: 173
       method: lambda$readAfter$0
-      methodDesc: (Lorg/bson/Document;)Z
-      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
-      indexes: [8]
-      status: KILLED
-      killingTest: org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiTest.[engine:junit-jupiter]/[class:org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiTest]/[method:mapDocumentWithNullDataFieldReturnsEmptyByteArray()]
-      killingTestClass: org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiTest
-      coveringTestClasses: [org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiIT,
-        org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiTest]
-    - line: 109
-      method: lambda$readAfter$0
-      methodDesc: (Lorg/bson/Document;)Z
-      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanTrueReturnValsMutator
-      indexes: [16]
-      status: KILLED
-      killingTest: org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiIT]/[method:readAfterExcludesCompletionMarker()]
-      killingTestClass: org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiIT
-      coveringTestClasses: [org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiIT,
-        org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiTest]
-    - line: 126
-      method: readLast
-      methodDesc: (Lorg/jwcarman/substrate/core/journal/JournalRef;I)Ljava/util/List;
-      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
-      indexes: [71]
-      status: KILLED
-      killingTest: org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiIT]/[method:deleteDoesNotAffectOtherJournals()]
-      killingTestClass: org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiIT
-      coveringTestClasses: [org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiIT]
-    - line: 126
-      method: readLast
-      methodDesc: (Lorg/jwcarman/substrate/core/journal/JournalRef;I)Ljava/util/List;
-      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
-      indexes: [71]
-      status: KILLED
-      killingTest: org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiIT]/[method:completeMarksJournalAsDone()]
-      killingTestClass: org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiIT
-      coveringTestClasses: [org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiIT]
-    - line: 131
-      method: readLast
-      methodDesc: (Lorg/jwcarman/substrate/core/journal/JournalRef;I)Ljava/util/List;
+      methodDesc: (Lorg/jwcarman/substrate/core/journal/JournalRef;J)Ljava/util/List;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.ConditionalsBoundaryMutator
-      indexes: [90]
-      status: SURVIVED
-      coveringTestClasses: [org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiIT,
-        org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiTest]
-    - line: 131
-      method: readLast
-      methodDesc: (Lorg/jwcarman/substrate/core/journal/JournalRef;I)Ljava/util/List;
+      indexes: [26]
+      status: TIMED_OUT
+      coveringTestClasses: [org.jwcarman.substrate.mongodb.journal.MongoDbJournalNodesIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalReplicaSetContractIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT, org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalSubscriberContractIT]
+    - line: 173
+      method: lambda$readAfter$0
+      methodDesc: (Lorg/jwcarman/substrate/core/journal/JournalRef;J)Ljava/util/List;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_ORDER_ELSE
-      indexes: [90]
+      indexes: [26]
       status: KILLED
-      killingTest: org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiIT]/[method:readLastReturnsLastNInChronologicalOrder()]
-      killingTestClass: org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiIT
-      coveringTestClasses: [org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiIT,
-        org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiTest]
-    - line: 134
+      killingTest: org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT]/[nested-class:Contents]/[method:more_than_a_megabyte()]
+      killingTestClass: org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT
+      coveringTestClasses: [org.jwcarman.substrate.mongodb.journal.MongoDbJournalNodesIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalReplicaSetContractIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT, org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalSubscriberContractIT]
+    - line: 174
+      method: lambda$readAfter$0
+      methodDesc: (Lorg/jwcarman/substrate/core/journal/JournalRef;J)Ljava/util/List;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
+      indexes: [36]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT]/[nested-class:Contents]/[method:more_than_a_megabyte()]
+      killingTestClass: org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT
+      coveringTestClasses: [org.jwcarman.substrate.mongodb.journal.MongoDbJournalNodesIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalReplicaSetContractIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT, org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT]
+    - line: 175
+      method: lambda$readAfter$0
+      methodDesc: (Lorg/jwcarman/substrate/core/journal/JournalRef;J)Ljava/util/List;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
+      indexes: [41]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT]/[nested-class:Ended_journals]/[method:are_not_read_while_their_entries_go()]
+      killingTestClass: org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT
+      coveringTestClasses: [org.jwcarman.substrate.mongodb.journal.MongoDbJournalNodesIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalReplicaSetContractIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT, org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT]
+    - line: 178
+      method: lambda$readAfter$0
+      methodDesc: (Lorg/jwcarman/substrate/core/journal/JournalRef;J)Ljava/util/List;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [62]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT]/[nested-class:Large_entries]/[method:come_in_pages_of_about_a_megabyte()]
+      killingTestClass: org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT
+      coveringTestClasses: [org.jwcarman.substrate.mongodb.journal.MongoDbJournalNodesIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalReplicaSetContractIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT, org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalSubscriberContractIT]
+    - line: 178
+      method: lambda$readAfter$0
+      methodDesc: (Lorg/jwcarman/substrate/core/journal/JournalRef;J)Ljava/util/List;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
+      indexes: [62]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT]/[nested-class:Ttls]/[method:of_any_length_are_taken()]
+      killingTestClass: org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT
+      coveringTestClasses: [org.jwcarman.substrate.mongodb.journal.MongoDbJournalNodesIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalReplicaSetContractIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT, org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalSubscriberContractIT]
+    - line: 183
+      method: lambda$readAfter$0
+      methodDesc: (Lorg/jwcarman/substrate/core/journal/JournalRef;J)Ljava/util/List;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator
+      indexes: [83]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT]/[nested-class:Ttls]/[method:of_any_length_are_taken()]
+      killingTestClass: org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT
+      coveringTestClasses: [org.jwcarman.substrate.mongodb.journal.MongoDbJournalNodesIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalReplicaSetContractIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT, org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalSubscriberContractIT]
+    - line: 189
       method: readLast
       methodDesc: (Lorg/jwcarman/substrate/core/journal/JournalRef;I)Ljava/util/List;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator
-      indexes: [103]
+      indexes: [10]
       status: KILLED
-      killingTest: org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiIT]/[method:deleteDoesNotAffectOtherJournals()]
-      killingTestClass: org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiIT
-      coveringTestClasses: [org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiIT,
-        org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiTest]
-    - line: 145
+      killingTest: org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT]/[nested-class:Contents]/[method:an_entry_comes_back_as_it_was()]
+      killingTestClass: org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT
+      coveringTestClasses: [org.jwcarman.substrate.mongodb.journal.MongoDbJournalReplicaSetContractIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT, org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalSubscriberContractIT]
+    - line: 193
+      method: lambda$readLast$0
+      methodDesc: (Lorg/jwcarman/substrate/core/journal/JournalRef;I)Ljava/util/List;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.ConditionalsBoundaryMutator
+      indexes: [24]
+      status: SURVIVED
+      coveringTestClasses: [org.jwcarman.substrate.mongodb.journal.MongoDbJournalReplicaSetContractIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT, org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalSubscriberContractIT]
+    - line: 193
+      method: lambda$readLast$0
+      methodDesc: (Lorg/jwcarman/substrate/core/journal/JournalRef;I)Ljava/util/List;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_ORDER_IF
+      indexes: [24]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT]/[nested-class:Rule_1_create]/[method:a_new_journal_is_found_by_its_key()]
+      killingTestClass: org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT
+      coveringTestClasses: [org.jwcarman.substrate.mongodb.journal.MongoDbJournalReplicaSetContractIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT, org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalSubscriberContractIT]
+    - line: 194
+      method: lambda$readLast$0
+      methodDesc: (Lorg/jwcarman/substrate/core/journal/JournalRef;I)Ljava/util/List;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.MathMutator
+      indexes: [32]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT]/[nested-class:The_tail]/[method:stays_short()]
+      killingTestClass: org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT
+      coveringTestClasses: [org.jwcarman.substrate.mongodb.journal.MongoDbJournalReplicaSetContractIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT, org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalSubscriberContractIT]
+    - line: 194
+      method: lambda$readLast$0
+      methodDesc: (Lorg/jwcarman/substrate/core/journal/JournalRef;I)Ljava/util/List;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator
+      indexes: [37]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT]/[nested-class:The_tail]/[method:stays_short()]
+      killingTestClass: org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT
+      coveringTestClasses: [org.jwcarman.substrate.mongodb.journal.MongoDbJournalReplicaSetContractIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT, org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalSubscriberContractIT]
+    - line: 202
+      method: lambda$readLast$0
+      methodDesc: (Lorg/jwcarman/substrate/core/journal/JournalRef;I)Ljava/util/List;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.MathMutator
+      indexes: [60]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT]/[nested-class:Rule_6_expired_or_gone]/[method:a_reference_that_names_no_journal_deletes_nothing()]
+      killingTestClass: org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT
+      coveringTestClasses: [org.jwcarman.substrate.mongodb.journal.MongoDbJournalReplicaSetContractIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT, org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalSubscriberContractIT]
+    - line: 204
+      method: lambda$readLast$0
+      methodDesc: (Lorg/jwcarman/substrate/core/journal/JournalRef;I)Ljava/util/List;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
+      indexes: [73]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT]/[nested-class:Ended_journals]/[method:are_not_read_backwards_while_their_entries_go()]
+      killingTestClass: org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT
+      coveringTestClasses: [org.jwcarman.substrate.mongodb.journal.MongoDbJournalReplicaSetContractIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT, org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalSubscriberContractIT]
+    - line: 206
+      method: lambda$readLast$0
+      methodDesc: (Lorg/jwcarman/substrate/core/journal/JournalRef;I)Ljava/util/List;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator
+      indexes: [85]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT]/[nested-class:Contents]/[method:an_entry_comes_back_as_it_was()]
+      killingTestClass: org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT
+      coveringTestClasses: [org.jwcarman.substrate.mongodb.journal.MongoDbJournalReplicaSetContractIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT, org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalSubscriberContractIT]
+    - line: 211
+      method: readRecord
+      methodDesc: (Lorg/jwcarman/substrate/core/journal/JournalRef;J)Lorg/bson/Document;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
+      indexes: [18]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT]/[nested-class:Rule_1_create]/[method:a_new_journal_is_found_by_its_key()]
+      killingTestClass: org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT
+      coveringTestClasses: [org.jwcarman.substrate.mongodb.journal.MongoDbJournalNodesIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalReplicaSetContractIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT, org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalSubscriberContractIT]
+    - line: 213
+      method: lambda$readRecord$0
+      methodDesc: (Lorg/jwcarman/substrate/core/journal/JournalRef;)Lorg/jwcarman/substrate/journal/JournalExpiredException;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
+      indexes: [8]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT]/[nested-class:Rule_6_expired_or_gone]/[method:after_a_completed_journal_is_deleted()]
+      killingTestClass: org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT
+      coveringTestClasses: [org.jwcarman.substrate.mongodb.journal.MongoDbJournalReplicaSetContractIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT, org.jwcarman.substrate.mongodb.journal.MongoDbJournalSubscriberContractIT]
+    - line: 220
+      method: requireStillLive
+      methodDesc: (Lorg/jwcarman/substrate/core/journal/JournalRef;)V
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [7]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT]/[nested-class:Ended_journals]/[method:are_not_read_while_their_entries_go()]
+      killingTestClass: org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT
+      coveringTestClasses: [org.jwcarman.substrate.mongodb.journal.MongoDbJournalNodesIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalReplicaSetContractIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT, org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalSubscriberContractIT]
+    - line: 220
+      method: requireStillLive
+      methodDesc: (Lorg/jwcarman/substrate/core/journal/JournalRef;)V
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
+      indexes: [7]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT]/[nested-class:Rule_1_create]/[method:a_new_journal_is_found_by_its_key()]
+      killingTestClass: org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT
+      coveringTestClasses: [org.jwcarman.substrate.mongodb.journal.MongoDbJournalNodesIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalReplicaSetContractIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT, org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalSubscriberContractIT]
+    - line: 227
       method: complete
       methodDesc: (Lorg/jwcarman/substrate/core/journal/JournalRef;Ljava/time/Duration;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
-      indexes: [36]
-      status: SURVIVED
-      coveringTestClasses: [org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiIT,
-        org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiTest]
-    - line: 145
-      method: complete
-      methodDesc: (Lorg/jwcarman/substrate/core/journal/JournalRef;Ljava/time/Duration;)V
-      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
-      indexes: [39]
-      status: SURVIVED
-      coveringTestClasses: [org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiIT,
-        org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiTest]
-    - line: 162
+      indexes: [11]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT]/[nested-class:Rule_6_expired_or_gone]/[method:after_a_completed_journal_is_deleted()]
+      killingTestClass: org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT
+      coveringTestClasses: [org.jwcarman.substrate.mongodb.journal.MongoDbJournalNodesIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalReplicaSetContractIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT, org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalSubscriberContractIT]
+    - line: 227
+      method: lambda$complete$0
+      methodDesc: (Lorg/jwcarman/substrate/core/journal/JournalRef;Ljava/time/Duration;)Ljava/lang/Boolean;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanFalseReturnValsMutator
+      indexes: [9]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT]/[nested-class:Rule_1_create]/[method:a_completed_journal_keeps_its_name()]
+      killingTestClass: org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT
+      coveringTestClasses: [org.jwcarman.substrate.mongodb.journal.MongoDbJournalNodesIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalReplicaSetContractIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT, org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalSubscriberContractIT]
+    - line: 227
+      method: lambda$complete$0
+      methodDesc: (Lorg/jwcarman/substrate/core/journal/JournalRef;Ljava/time/Duration;)Ljava/lang/Boolean;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanTrueReturnValsMutator
+      indexes: [9]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT]/[nested-class:Rule_6_expired_or_gone]/[method:after_a_completed_journal_is_deleted()]
+      killingTestClass: org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT
+      coveringTestClasses: [org.jwcarman.substrate.mongodb.journal.MongoDbJournalNodesIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalReplicaSetContractIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT, org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalSubscriberContractIT]
+    - line: 234
       method: isComplete
       methodDesc: (Lorg/jwcarman/substrate/core/journal/JournalRef;)Z
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanFalseReturnValsMutator
-      indexes: [30]
+      indexes: [18]
       status: KILLED
-      killingTest: org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiIT]/[method:isCompleteReturnsTrueAfterComplete()]
-      killingTestClass: org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiIT
-      coveringTestClasses: [org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiIT]
-    - line: 162
+      killingTest: org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT]/[nested-class:Rule_1_create]/[method:a_completed_journal_keeps_its_name()]
+      killingTestClass: org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT
+      coveringTestClasses: [org.jwcarman.substrate.mongodb.journal.MongoDbJournalNodesIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalReplicaSetContractIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT, org.jwcarman.substrate.mongodb.journal.MongoDbJournalSubscriberContractIT]
+    - line: 234
       method: isComplete
       methodDesc: (Lorg/jwcarman/substrate/core/journal/JournalRef;)Z
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanTrueReturnValsMutator
-      indexes: [30]
+      indexes: [18]
       status: KILLED
-      killingTest: org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiIT]/[method:isCompleteReturnsFalseForNonCompletedJournal()]
-      killingTestClass: org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiIT
-      coveringTestClasses: [org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiIT]
-    - line: 170
+      killingTest: org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT]/[nested-class:Rule_1_create]/[method:a_new_journal_is_found_by_its_key()]
+      killingTestClass: org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT
+      coveringTestClasses: [org.jwcarman.substrate.mongodb.journal.MongoDbJournalNodesIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalReplicaSetContractIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT, org.jwcarman.substrate.mongodb.journal.MongoDbJournalSubscriberContractIT]
+    - line: 234
+      method: lambda$isComplete$0
+      methodDesc: (Lorg/jwcarman/substrate/core/journal/JournalRef;)Ljava/util/Optional;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator
+      indexes: [7]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT]/[nested-class:Rule_1_create]/[method:a_completed_journal_keeps_its_name()]
+      killingTestClass: org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT
+      coveringTestClasses: [org.jwcarman.substrate.mongodb.journal.MongoDbJournalNodesIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalReplicaSetContractIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT, org.jwcarman.substrate.mongodb.journal.MongoDbJournalSubscriberContractIT]
+    - line: 235
+      method: lambda$isComplete$1
+      methodDesc: (Lorg/jwcarman/substrate/core/journal/JournalRef;)Lorg/jwcarman/substrate/journal/JournalExpiredException;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
+      indexes: [8]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT]/[nested-class:Rule_6_expired_or_gone]/[method:after_a_completed_journal_is_deleted()]
+      killingTestClass: org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT
+      coveringTestClasses: [org.jwcarman.substrate.mongodb.journal.MongoDbJournalReplicaSetContractIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT]
+    - line: 240
       method: delete
       methodDesc: (Lorg/jwcarman/substrate/core/journal/JournalRef;)Z
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanFalseReturnValsMutator
-      indexes: [28]
-      status: SURVIVED
-      coveringTestClasses: [org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiIT,
-        org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiTest]
-    - line: 175
-      method: find
-      methodDesc: (Ljava/lang/String;)Ljava/util/Optional;
-      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
-      indexes: [6]
+      indexes: [10]
       status: KILLED
-      killingTest: org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiIT]/[method:existsReturnsTrueAfterAppend()]
-      killingTestClass: org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiIT
-      coveringTestClasses: [org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiIT]
-    - line: 175
-      method: find
-      methodDesc: (Ljava/lang/String;)Ljava/util/Optional;
-      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
-      indexes: [6]
-      status: KILLED
-      killingTest: org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiIT]/[method:existsReturnsFalseForNeverCreatedKey()]
-      killingTestClass: org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiIT
-      coveringTestClasses: [org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiIT]
-    - line: 180
-      method: exists
-      methodDesc: (Ljava/lang/String;)Z
-      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanFalseReturnValsMutator
-      indexes: [19]
-      status: KILLED
-      killingTest: org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiIT]/[method:existsReturnsTrueAfterAppend()]
-      killingTestClass: org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiIT
-      coveringTestClasses: [org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiIT]
-    - line: 180
-      method: exists
-      methodDesc: (Ljava/lang/String;)Z
+      killingTest: org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT]/[nested-class:Rule_6_expired_or_gone]/[method:after_a_completed_journal_is_deleted()]
+      killingTestClass: org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT
+      coveringTestClasses: [org.jwcarman.substrate.mongodb.journal.MongoDbJournalReplicaSetContractIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT, org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalSubscriberContractIT]
+    - line: 240
+      method: delete
+      methodDesc: (Lorg/jwcarman/substrate/core/journal/JournalRef;)Z
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanTrueReturnValsMutator
-      indexes: [19]
+      indexes: [10]
       status: KILLED
-      killingTest: org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiIT]/[method:existsReturnsFalseForNeverCreatedKey()]
-      killingTestClass: org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiIT
-      coveringTestClasses: [org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiIT]
-    - line: 185
-      method: withRoomForMarker
-      methodDesc: (I)I
+      killingTest: org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT]/[nested-class:Rule_6_expired_or_gone]/[method:a_reference_that_names_no_journal_deletes_nothing()]
+      killingTestClass: org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT
+      coveringTestClasses: [org.jwcarman.substrate.mongodb.journal.MongoDbJournalReplicaSetContractIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT, org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalSubscriberContractIT]
+    - line: 241
+      method: lambda$delete$0
+      methodDesc: (Lorg/jwcarman/substrate/core/journal/JournalRef;)Ljava/lang/Boolean;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
-      indexes: [5]
-      status: SURVIVED
-      coveringTestClasses: [org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiIT,
-        org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiTest]
-    - line: 185
-      method: withRoomForMarker
-      methodDesc: (I)I
+      indexes: [7]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT]/[nested-class:Rule_6_expired_or_gone]/[method:a_reference_that_names_no_journal_deletes_nothing()]
+      killingTestClass: org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT
+      coveringTestClasses: [org.jwcarman.substrate.mongodb.journal.MongoDbJournalReplicaSetContractIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT, org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalSubscriberContractIT]
+    - line: 241
+      method: lambda$delete$0
+      methodDesc: (Lorg/jwcarman/substrate/core/journal/JournalRef;)Ljava/lang/Boolean;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
-      indexes: [5]
-      status: SURVIVED
-      coveringTestClasses: [org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiIT,
-        org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiTest]
-    - line: 185
-      method: withRoomForMarker
-      methodDesc: (I)I
-      mutator: org.pitest.mutationtest.engine.gregor.mutators.MathMutator
+      indexes: [7]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT]/[nested-class:Rule_6_expired_or_gone]/[method:after_a_completed_journal_is_deleted()]
+      killingTestClass: org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT
+      coveringTestClasses: [org.jwcarman.substrate.mongodb.journal.MongoDbJournalReplicaSetContractIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT, org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalSubscriberContractIT]
+    - line: 242
+      method: lambda$delete$0
+      methodDesc: (Lorg/jwcarman/substrate/core/journal/JournalRef;)Ljava/lang/Boolean;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanTrueReturnValsMutator
       indexes: [12]
       status: KILLED
-      killingTest: org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiIT]/[method:readLastReturnsLastNInChronologicalOrder()]
-      killingTestClass: org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiIT
-      coveringTestClasses: [org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiIT,
-        org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiTest]
-    - line: 185
-      method: withRoomForMarker
+      killingTest: org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT]/[nested-class:Rule_6_expired_or_gone]/[method:a_reference_that_names_no_journal_deletes_nothing()]
+      killingTestClass: org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT
+      coveringTestClasses: [org.jwcarman.substrate.mongodb.journal.MongoDbJournalReplicaSetContractIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT, org.jwcarman.substrate.mongodb.journal.MongoDbJournalSubscriberContractIT]
+    - line: 244
+      method: lambda$delete$0
+      methodDesc: (Lorg/jwcarman/substrate/core/journal/JournalRef;)Ljava/lang/Boolean;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
+      indexes: [20]
+      status: SURVIVED
+      coveringTestClasses: [org.jwcarman.substrate.mongodb.journal.MongoDbJournalReplicaSetContractIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT, org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalSubscriberContractIT]
+    - line: 245
+      method: lambda$delete$0
+      methodDesc: (Lorg/jwcarman/substrate/core/journal/JournalRef;)Ljava/lang/Boolean;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanFalseReturnValsMutator
+      indexes: [25]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT]/[nested-class:Rule_6_expired_or_gone]/[method:after_a_completed_journal_is_deleted()]
+      killingTestClass: org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT
+      coveringTestClasses: [org.jwcarman.substrate.mongodb.journal.MongoDbJournalReplicaSetContractIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT, org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalSubscriberContractIT]
+    - line: 255
+      method: sweep
       methodDesc: (I)I
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.PrimitiveReturnsMutator
-      indexes: [15]
+      indexes: [10]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT]/[nested-class:Ended_journals]/[method:are_swept_no_more_at_a_time_than_asked_for()]
+      killingTestClass: org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT
+      coveringTestClasses: [org.jwcarman.substrate.mongodb.journal.MongoDbJournalReplicaSetContractIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT, org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT]
+    - line: 258
+      method: lambda$sweep$0
+      methodDesc: (I)Ljava/lang/Integer;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
+      indexes: [29]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT]/[nested-class:Ended_journals]/[method:leave_nothing_behind_when_the_name_is_used_again()]
+      killingTestClass: org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT
+      coveringTestClasses: [org.jwcarman.substrate.mongodb.journal.MongoDbJournalReplicaSetContractIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT, org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT]
+    - line: 259
+      method: lambda$sweep$0
+      methodDesc: (I)Ljava/lang/Integer;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [37]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT]/[nested-class:Ended_journals]/[method:are_swept_no_more_at_a_time_than_asked_for()]
+      killingTestClass: org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT
+      coveringTestClasses: [org.jwcarman.substrate.mongodb.journal.MongoDbJournalReplicaSetContractIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT, org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT]
+    - line: 259
+      method: lambda$sweep$0
+      methodDesc: (I)Ljava/lang/Integer;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
+      indexes: [37]
       status: SURVIVED
-      coveringTestClasses: [org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiIT,
-        org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiTest]
-    - line: 190
-      method: mapDocument
-      methodDesc: (Lorg/bson/Document;)Lorg/jwcarman/substrate/core/journal/RawJournalEntry;
+      coveringTestClasses: [org.jwcarman.substrate.mongodb.journal.MongoDbJournalReplicaSetContractIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT, org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT]
+    - line: 259
+      method: lambda$sweep$0
+      methodDesc: (I)Ljava/lang/Integer;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.MathMutator
+      indexes: [45]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT]/[nested-class:Ended_journals]/[method:are_swept_no_more_at_a_time_than_asked_for()]
+      killingTestClass: org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT
+      coveringTestClasses: [org.jwcarman.substrate.mongodb.journal.MongoDbJournalReplicaSetContractIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT, org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT]
+    - line: 261
+      method: lambda$sweep$0
+      methodDesc: (I)Ljava/lang/Integer;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.ConditionalsBoundaryMutator
+      indexes: [55]
+      status: SURVIVED
+      coveringTestClasses: [org.jwcarman.substrate.mongodb.journal.MongoDbJournalReplicaSetContractIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT, org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT]
+    - line: 261
+      method: lambda$sweep$0
+      methodDesc: (I)Ljava/lang/Integer;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_ORDER_ELSE
+      indexes: [55]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT]/[nested-class:Ended_journals]/[method:lose_entries_that_were_moved_too_late()]
+      killingTestClass: org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT
+      coveringTestClasses: [org.jwcarman.substrate.mongodb.journal.MongoDbJournalReplicaSetContractIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT, org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT]
+    - line: 262
+      method: lambda$sweep$0
+      methodDesc: (I)Ljava/lang/Integer;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.MathMutator
+      indexes: [63]
+      status: SURVIVED
+      coveringTestClasses: [org.jwcarman.substrate.mongodb.journal.MongoDbJournalReplicaSetContractIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT, org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT]
+    - line: 263
+      method: lambda$sweep$0
+      methodDesc: (I)Ljava/lang/Integer;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
+      indexes: [83]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT]/[nested-class:Ended_journals]/[method:lose_entries_that_were_moved_too_late()]
+      killingTestClass: org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT
+      coveringTestClasses: [org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT]
+    - line: 264
+      method: lambda$sweep$0
+      methodDesc: (I)Ljava/lang/Integer;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
-      indexes: [12]
-      status: KILLED
-      killingTest: org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiIT]/[method:timestampIsPreserved()]
-      killingTestClass: org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiIT
-      coveringTestClasses: [org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiIT,
-        org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiTest]
-    - line: 190
-      method: mapDocument
-      methodDesc: (Lorg/bson/Document;)Lorg/jwcarman/substrate/core/journal/RawJournalEntry;
+      indexes: [91]
+      status: SURVIVED
+      coveringTestClasses: [org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT]
+    - line: 264
+      method: lambda$sweep$0
+      methodDesc: (I)Ljava/lang/Integer;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
-      indexes: [12]
+      indexes: [91]
+      status: SURVIVED
+      coveringTestClasses: [org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT]
+    - line: 264
+      method: lambda$sweep$0
+      methodDesc: (I)Ljava/lang/Integer;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.MathMutator
+      indexes: [99]
+      status: SURVIVED
+      coveringTestClasses: [org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT]
+    - line: 267
+      method: lambda$sweep$0
+      methodDesc: (I)Ljava/lang/Integer;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator
+      indexes: [109]
       status: KILLED
-      killingTest: org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiTest.[engine:junit-jupiter]/[class:org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiTest]/[method:mapDocumentWithNullTimestampFieldReturnsNullTimestamp()]
-      killingTestClass: org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiTest
-      coveringTestClasses: [org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiIT,
-        org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiTest]
-    - line: 192
-      method: mapDocument
-      methodDesc: (Lorg/bson/Document;)Lorg/jwcarman/substrate/core/journal/RawJournalEntry;
-      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
-      indexes: [33]
+      killingTest: org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT]/[nested-class:Ended_journals]/[method:are_swept_no_more_at_a_time_than_asked_for()]
+      killingTestClass: org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT
+      coveringTestClasses: [org.jwcarman.substrate.mongodb.journal.MongoDbJournalReplicaSetContractIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT, org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT]
+    - line: 272
+      method: tailOf
+      methodDesc: (Lorg/bson/Document;)Ljava/util/List;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator
+      indexes: [7]
       status: KILLED
-      killingTest: org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiIT]/[method:readLastReturnsAllWhenCountExceedsSize()]
-      killingTestClass: org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiIT
-      coveringTestClasses: [org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiIT,
-        org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiTest]
-    - line: 192
-      method: mapDocument
-      methodDesc: (Lorg/bson/Document;)Lorg/jwcarman/substrate/core/journal/RawJournalEntry;
-      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
-      indexes: [33]
+      killingTest: org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT]/[nested-class:Contents]/[method:an_entry_comes_back_as_it_was()]
+      killingTestClass: org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT
+      coveringTestClasses: [org.jwcarman.substrate.mongodb.journal.MongoDbJournalNodesIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalReplicaSetContractIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT, org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalSubscriberContractIT]
+    - line: 276
+      method: raw
+      methodDesc: (Lorg/jwcarman/substrate/core/journal/JournalRef;Ljava/util/List;)Ljava/util/List;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator
+      indexes: [15]
       status: KILLED
-      killingTest: org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiTest.[engine:junit-jupiter]/[class:org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiTest]/[method:mapDocumentWithNullDataFieldReturnsEmptyByteArray()]
-      killingTestClass: org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiTest
-      coveringTestClasses: [org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiIT,
-        org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiTest]
-    - line: 193
-      method: mapDocument
-      methodDesc: (Lorg/bson/Document;)Lorg/jwcarman/substrate/core/journal/RawJournalEntry;
+      killingTest: org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT]/[nested-class:Contents]/[method:an_entry_comes_back_as_it_was()]
+      killingTestClass: org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT
+      coveringTestClasses: [org.jwcarman.substrate.mongodb.journal.MongoDbJournalNodesIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalReplicaSetContractIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT, org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalSubscriberContractIT]
+    - line: 278
+      method: lambda$raw$0
+      methodDesc: (Lorg/jwcarman/substrate/core/journal/JournalRef;Lorg/bson/Document;)Lorg/jwcarman/substrate/core/journal/RawJournalEntry;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
-      indexes: [61]
+      indexes: [33]
       status: KILLED
-      killingTest: org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiTest.[engine:junit-jupiter]/[class:org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiTest]/[method:mapDocumentWithNullDataFieldReturnsEmptyByteArray()]
-      killingTestClass: org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiTest
-      coveringTestClasses: [org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiIT,
-        org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiTest]
+      killingTest: org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT]/[nested-class:Contents]/[method:an_entry_comes_back_as_it_was()]
+      killingTestClass: org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT
+      coveringTestClasses: [org.jwcarman.substrate.mongodb.journal.MongoDbJournalNodesIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalReplicaSetContractIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT, org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalSubscriberContractIT]
+    - line: 289
+      method: translated
+      methodDesc: (Ljava/util/function/Supplier;)Ljava/lang/Object;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
+      indexes: [6]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT]/[nested-class:Rule_1_create]/[method:a_completed_journal_keeps_its_name()]
+      killingTestClass: org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT
+      coveringTestClasses: [org.jwcarman.substrate.mongodb.MongoDbDisablePropertyTest,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalAutoConfigurationTest,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalNodesIT, org.jwcarman.substrate.mongodb.journal.MongoDbJournalReplicaSetContractIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT, org.jwcarman.substrate.mongodb.journal.MongoDbJournalStoppedIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT, org.jwcarman.substrate.mongodb.journal.MongoDbJournalSubscriberContractIT]
+    - line: 293
+      method: translated
+      methodDesc: (Ljava/util/function/Supplier;)Ljava/lang/Object;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [24]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT]/[nested-class:Rule_6_expired_or_gone]/[method:after_a_completed_journal_is_deleted()]
+      killingTestClass: org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT
+      coveringTestClasses: [org.jwcarman.substrate.mongodb.journal.MongoDbJournalNodesIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalReplicaSetContractIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT, org.jwcarman.substrate.mongodb.journal.MongoDbJournalStoppedIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT, org.jwcarman.substrate.mongodb.journal.MongoDbJournalSubscriberContractIT]
+    - line: 293
+      method: translated
+      methodDesc: (Ljava/util/function/Supplier;)Ljava/lang/Object;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
+      indexes: [24]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT]/[nested-class:The_tail]/[method:that_cannot_be_moved_and_is_full_fails_the_append()]
+      killingTestClass: org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT
+      coveringTestClasses: [org.jwcarman.substrate.mongodb.journal.MongoDbJournalNodesIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalReplicaSetContractIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT, org.jwcarman.substrate.mongodb.journal.MongoDbJournalStoppedIT,
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT, org.jwcarman.substrate.mongodb.journal.MongoDbJournalSubscriberContractIT]
 - name: MongoDbMailboxAutoConfiguration.java
   classes:
   - name: org.jwcarman.substrate.mongodb.mailbox.MongoDbMailboxAutoConfiguration
