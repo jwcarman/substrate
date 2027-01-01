@@ -26,8 +26,7 @@ public record HazelcastProperties(
     NotifierProperties notifier) {
   public record AtomProperties(boolean enabled, String prefix, String mapName) {}
 
-  public record JournalProperties(
-      boolean enabled, String prefix, int ringbufferCapacity, Duration ringbufferTtl) {}
+  public record JournalProperties(boolean enabled, String prefix, String mapName, int maxEntries) {}
 
   public record MailboxProperties(
       boolean enabled, String prefix, String mapName, Duration defaultTtl) {}

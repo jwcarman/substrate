@@ -17,52 +17,78 @@ package org.jwcarman.substrate.hazelcast.journal;
 
 import com.hazelcast.core.HazelcastInstance;
 import com.hazelcast.map.IMap;
-import com.hazelcast.ringbuffer.Ringbuffer;
 import java.time.Duration;
 import java.time.Instant;
+import java.util.ArrayDeque;
 import java.util.ArrayList;
-import java.util.Base64;
 import java.util.Comparator;
+import java.util.Deque;
 import java.util.List;
 import java.util.Optional;
+import java.util.concurrent.ThreadLocalRandom;
 import org.jwcarman.substrate.core.journal.AbstractJournalSpi;
 import org.jwcarman.substrate.core.journal.JournalIdOrder;
 import org.jwcarman.substrate.core.journal.JournalRef;
 import org.jwcarman.substrate.core.journal.RawJournalEntry;
-import tools.jackson.databind.ObjectMapper;
+import org.jwcarman.substrate.hazelcast.journal.JournalProcessor.Outcome;
+import org.jwcarman.substrate.hazelcast.journal.JournalProcessor.Page;
+import org.jwcarman.substrate.hazelcast.journal.JournalProcessor.Status;
+import org.jwcarman.substrate.journal.JournalAlreadyExistsException;
+import org.jwcarman.substrate.journal.JournalCompletedException;
+import org.jwcarman.substrate.journal.JournalExpiredException;
 
+/**
+ * Journals in a Hazelcast map, each in one entry of it. Every operation runs on the member that
+ * owns the journal, one after the other. So the members need this class on their class path, which
+ * they have if they run inside the application.
+ */
 public class HazelcastJournalSpi extends AbstractJournalSpi {
 
-  private static final String COMPLETED_MAP_NAME = "substrate-journal-completed";
+  private final IMap<String, StoredJournal> journals;
+  private final int maxEntries;
 
-  /** Hazelcast rejects a single ringbuffer read of more entries than this. */
-  private static final int MAX_RINGBUFFER_READ = 1000;
-
-  private final HazelcastInstance hazelcast;
-  private final ObjectMapper objectMapper;
-  private final int batchSize;
-
+  /**
+   * Creates the backend.
+   *
+   * @param hazelcast a member or a client of the cluster
+   * @param prefix what the keys of journals begin with
+   * @param mapName the map that holds the journals. It should have the in-memory format {@code
+   *     OBJECT}; with another one, appends get slower as their journal gets longer.
+   * @param maxEntries how many entries to keep of each journal; the oldest go first
+   */
   public HazelcastJournalSpi(
-      HazelcastInstance hazelcast, ObjectMapper objectMapper, String prefix, int batchSize) {
+      HazelcastInstance hazelcast, String prefix, String mapName, int maxEntries) {
     super(prefix);
-    this.hazelcast = hazelcast;
-    this.objectMapper = objectMapper;
-    this.batchSize = batchSize;
+    this.journals = hazelcast.getMap(mapName);
+    this.maxEntries = maxEntries;
   }
 
-  /** Does nothing: a journal exists from its first entry. */
   @Override
   public JournalRef create(String key, Duration inactivityTtl) {
-    return JournalRef.untold(key);
+    Outcome created = journals.executeOnKey(key, new CreateProcessor(newRequest(), inactivityTtl));
+    if (created.status() == Status.TAKEN) {
+      throw new JournalAlreadyExistsException(key);
+    }
+    return refer(key, created);
   }
 
   @Override
-  public String append(JournalRef journal, byte[] data, Duration ttl) {
-    String key = journal.key();
-    Ringbuffer<String> ringbuffer = hazelcast.getRingbuffer(key);
-    String json = serialize(data);
-    long sequence = ringbuffer.add(json);
-    return String.valueOf(sequence);
+  public Optional<JournalRef> find(String key) {
+    Outcome found = journals.executeOnKey(key, new LookProcessor());
+    return found.status() == Status.GONE ? Optional.empty() : Optional.of(refer(key, found));
+  }
+
+  @Override
+  public String append(JournalRef journal, byte[] data, Duration entryTtl) {
+    Outcome appended =
+        journals.executeOnKey(
+            journal.key(),
+            new AppendProcessor(startOf(journal), newRequest(), data, entryTtl, maxEntries));
+    requireLive(journal, appended.status());
+    if (appended.status() == Status.COMPLETED) {
+      throw new JournalCompletedException(journal.key());
+    }
+    return Long.toString(appended.value());
   }
 
   @Override
@@ -72,132 +98,74 @@ public class HazelcastJournalSpi extends AbstractJournalSpi {
 
   @Override
   public List<RawJournalEntry> readAfter(JournalRef journal, String afterId) {
-    String key = journal.key();
-    Ringbuffer<String> ringbuffer = hazelcast.getRingbuffer(key);
-    long startSequence = Long.parseLong(afterId) + 1;
-    long tailSequence = ringbuffer.tailSequence();
-
-    if (startSequence > tailSequence || tailSequence == -1) {
-      return List.of();
-    }
-
-    long headSequence = ringbuffer.headSequence();
-    long readFrom = Math.max(startSequence, headSequence);
-    int count = (int) Math.min(tailSequence - readFrom + 1, batchSize);
-    return readRange(ringbuffer, key, readFrom, count);
+    return read(journal, ReadProcessor.after(startOf(journal), Long.parseLong(afterId))).stream()
+        .map(entry -> raw(journal, entry))
+        .toList();
   }
 
   @Override
   public List<RawJournalEntry> readLast(JournalRef journal, int count) {
-    String key = journal.key();
-    Ringbuffer<String> ringbuffer = hazelcast.getRingbuffer(key);
-    long tailSequence = ringbuffer.tailSequence();
-
-    if (tailSequence == -1) {
-      return List.of();
-    }
-
-    long headSequence = ringbuffer.headSequence();
-    long startSequence = Math.max(headSequence, tailSequence - count + 1);
-    int readCount = (int) (tailSequence - startSequence + 1);
-    return readRange(ringbuffer, key, startSequence, readCount);
+    Deque<RawJournalEntry> entries = new ArrayDeque<>();
+    long position = Long.MAX_VALUE;
+    List<StoredEntry> page;
+    do {
+      page =
+          read(journal, ReadProcessor.before(startOf(journal), position, count - entries.size()));
+      for (StoredEntry entry : page.reversed()) {
+        entries.addFirst(raw(journal, entry));
+        position = entry.id();
+      }
+    } while (!page.isEmpty() && entries.size() < count);
+    return new ArrayList<>(entries);
   }
 
-  /**
-   * Reads {@code count} entries from {@code from} on, in as many ringbuffer reads as that takes. If
-   * one fails, returns the entries read before it, and the next read carries on from there. Fails
-   * if there are none: an empty result would say that there is nothing to read.
-   */
-  private List<RawJournalEntry> readRange(
-      Ringbuffer<String> ringbuffer, String key, long from, int count) {
-    List<RawJournalEntry> entries = new ArrayList<>();
-    try {
-      while (entries.size() < count) {
-        long start = from + entries.size();
-        int size = Math.min(count - entries.size(), MAX_RINGBUFFER_READ);
-        var resultSet = ringbuffer.readManyAsync(start, 0, size, null).toCompletableFuture().join();
-        if (resultSet.readCount() == 0) {
-          break;
-        }
-        for (int i = 0; i < resultSet.readCount(); i++) {
-          entries.add(deserialize(resultSet.get(i), key, String.valueOf(start + i)));
-        }
-      }
-    } catch (RuntimeException e) {
-      if (entries.isEmpty()) {
-        throw e;
-      }
-      // Keep what was read before the failure.
-    }
-    return entries;
+  private List<StoredEntry> read(JournalRef journal, ReadProcessor processor) {
+    Page page = journals.executeOnKey(journal.key(), processor);
+    requireLive(journal, page.status());
+    return page.entries();
   }
 
   @Override
   public void complete(JournalRef journal, Duration retentionTtl) {
-    String key = journal.key();
-    IMap<String, Boolean> completedMap = hazelcast.getMap(COMPLETED_MAP_NAME);
-    if (retentionTtl != null && !retentionTtl.isZero()) {
-      completedMap.put(
-          key, Boolean.TRUE, retentionTtl.toMillis(), java.util.concurrent.TimeUnit.MILLISECONDS);
-    } else {
-      completedMap.put(key, Boolean.TRUE);
-    }
+    Outcome completed =
+        journals.executeOnKey(journal.key(), new CompleteProcessor(startOf(journal), retentionTtl));
+    requireLive(journal, completed.status());
   }
 
   @Override
   public boolean isComplete(JournalRef journal) {
-    String key = journal.key();
-    IMap<String, Boolean> completedMap = hazelcast.getMap(COMPLETED_MAP_NAME);
-    return Boolean.TRUE.equals(completedMap.get(key));
-  }
-
-  @Override
-  public Optional<JournalRef> find(String key) {
-    return exists(key) ? Optional.of(JournalRef.untold(key)) : Optional.empty();
-  }
-
-  private boolean exists(String key) {
-    IMap<String, Boolean> completedMap = hazelcast.getMap(COMPLETED_MAP_NAME);
-    if (completedMap.containsKey(key)) {
-      return true;
-    }
-    for (var obj : hazelcast.getDistributedObjects()) {
-      if (obj instanceof Ringbuffer<?> rb && key.equals(rb.getName())) {
-        return rb.tailSequence() >= 0;
-      }
-    }
-    return false;
+    Outcome found = journals.executeOnKey(journal.key(), new LookProcessor());
+    requireLive(journal, found.value() == startOf(journal) ? found.status() : Status.GONE);
+    return found.status() == Status.COMPLETED;
   }
 
   @Override
   public boolean delete(JournalRef journal) {
-    String key = journal.key();
-    Ringbuffer<String> ringbuffer = hazelcast.getRingbuffer(key);
-    ringbuffer.destroy();
-    IMap<String, Boolean> completedMap = hazelcast.getMap(COMPLETED_MAP_NAME);
-    completedMap.remove(key);
-    return true;
+    return journals.executeOnKey(
+        journal.key(), new DeleteProcessor(startOf(journal), newRequest()));
   }
 
-  private String serialize(byte[] data) {
-    try {
-      StoredEntry entry =
-          new StoredEntry(Base64.getEncoder().encodeToString(data), Instant.now().toString());
-      return objectMapper.writeValueAsString(entry);
-    } catch (tools.jackson.core.JacksonException e) {
-      throw new IllegalStateException("Failed to serialize journal entry", e);
+  private static void requireLive(JournalRef journal, Status status) {
+    if (status == Status.GONE) {
+      throw new JournalExpiredException(journal.key());
     }
   }
 
-  private RawJournalEntry deserialize(String json, String key, String id) {
-    try {
-      StoredEntry stored = objectMapper.readValue(json, StoredEntry.class);
-      byte[] data = Base64.getDecoder().decode(stored.data());
-      return new RawJournalEntry(id, key, data, Instant.parse(stored.timestamp()));
-    } catch (tools.jackson.core.JacksonException e) {
-      throw new IllegalStateException("Failed to deserialize journal entry", e);
-    }
+  private static JournalRef refer(String key, Outcome found) {
+    return new JournalRef(key, Long.toString(found.value()));
   }
 
-  record StoredEntry(String data, String timestamp) {}
+  private static long startOf(JournalRef journal) {
+    return Long.parseLong(journal.token());
+  }
+
+  /** Tells one call from all others, in case Hazelcast sends it twice. */
+  private static long newRequest() {
+    return ThreadLocalRandom.current().nextLong();
+  }
+
+  private static RawJournalEntry raw(JournalRef journal, StoredEntry entry) {
+    return new RawJournalEntry(
+        Long.toString(entry.id()), journal.key(), entry.data(), Instant.ofEpochMilli(entry.time()));
+  }
 }
