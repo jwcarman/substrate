@@ -55,7 +55,7 @@ each other. When several application nodes append to the same journal, single ap
 or two.
 
 If Cassandra can't say in time whether an append went through, Substrate finds out and appends the entry only
-if it isn't there. After 10 seconds without an answer, `append` throws, and the entry may or may not be there.
+if it isn't there. So while a node of Cassandra fails, single appends can take several seconds. After 10 seconds without an answer, `append` throws, and the entry may or may not be there.
 
 ### Large and long journals
 
