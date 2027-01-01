@@ -205,7 +205,7 @@ On the other backends, a handle goes by the name alone and reaches whichever jou
     store and replay entries in order and support `complete` and `delete`, but enforce less of the lifecycle. If
     your code relies on one of these behaviours, check this table for your backend.
 
-    Redis, NATS and Hazelcast do so since 0.13.0. In 0.12.0 only PostgreSQL and the in-memory
+    Redis, NATS, Hazelcast and MongoDB do so since 0.13.0. In 0.12.0 only PostgreSQL and the in-memory
     backend do.
 
 | Backend | `create` on a taken name | Inactivity TTL | `append` after `complete` | Entry TTL | Retention TTL | Expired or deleted journal |
