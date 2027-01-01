@@ -186,6 +186,7 @@ classPath:
   hierarchicalHash: ab4fe7ba}
 - {name: org.jwcarman.substrate.hazelcast.HazelcastDisablePropertyTest$MockHazelcastConfiguration,
   hash: 1923052318, hierarchicalHash: 11def5ad8}
+- {name: org.jwcarman.substrate.hazelcast.HazelcastExpiryIT, hash: 871806491, hierarchicalHash: 33f6b61b}
 - {name: org.jwcarman.substrate.hazelcast.HazelcastProperties, hash: 2960631950, hierarchicalHash: b077a88e}
 - {name: org.jwcarman.substrate.hazelcast.HazelcastProperties$AtomProperties, hash: 299748976,
   hierarchicalHash: c25576fe}
@@ -195,6 +196,8 @@ classPath:
   hierarchicalHash: 19297a5b0}
 - {name: org.jwcarman.substrate.hazelcast.HazelcastProperties$NotifierProperties, hash: 804112336,
   hierarchicalHash: e065705e}
+- {name: org.jwcarman.substrate.hazelcast.HazelcastTtl, hash: 4022906675, hierarchicalHash: efc8af33}
+- {name: org.jwcarman.substrate.hazelcast.HazelcastTtlTest, hash: 3855784482, hierarchicalHash: e5d29a22}
 - {name: org.jwcarman.substrate.hazelcast.TestCluster, hash: 117947327, hierarchicalHash: 707bbbf}
 - {name: org.jwcarman.substrate.hazelcast.atom.AtomEntry, hash: 669576647, hierarchicalHash: 27e8edc7}
 - {name: org.jwcarman.substrate.hazelcast.atom.AtomEntryTest, hash: 117663651, hierarchicalHash: 70367a3}
@@ -205,9 +208,9 @@ classPath:
 - {name: org.jwcarman.substrate.hazelcast.atom.HazelcastAtomAutoConfiguration, hash: 3990977293,
   hierarchicalHash: ede17b0d}
 - {name: org.jwcarman.substrate.hazelcast.atom.HazelcastAtomIT, hash: 3788464443, hierarchicalHash: 129eca1be}
-- {name: org.jwcarman.substrate.hazelcast.atom.HazelcastAtomSpi, hash: 2756442856, hierarchicalHash: e0253053}
-- {name: org.jwcarman.substrate.hazelcast.atom.HazelcastAtomSpiTest, hash: 1212250904,
-  hierarchicalHash: 48417b18}
+- {name: org.jwcarman.substrate.hazelcast.atom.HazelcastAtomSpi, hash: 1440222719, hierarchicalHash: 91b1436a}
+- {name: org.jwcarman.substrate.hazelcast.atom.HazelcastAtomSpiTest, hash: 3099163376,
+  hierarchicalHash: b8b97af0}
 - {name: org.jwcarman.substrate.hazelcast.atom.SetProcessor, hash: 2821138479, hierarchicalHash: a827282f}
 - {name: org.jwcarman.substrate.hazelcast.atom.SetProcessorTest, hash: 856834649, hierarchicalHash: '33124259'}
 - {name: org.jwcarman.substrate.hazelcast.journal.AppendId, hash: 2294401557, hierarchicalHash: 88c1ca15}
@@ -275,6 +278,12 @@ classPath:
   hierarchicalHash: 1b4876e6b}
 - {name: org.jwcarman.substrate.hazelcast.journal.StoredJournalTest$Reading, hash: 1832677879,
   hierarchicalHash: 12f89b41b}
+- {name: org.jwcarman.substrate.hazelcast.mailbox.DeliverProcessor, hash: 2744844493,
+  hierarchicalHash: a39b00cd}
+- {name: org.jwcarman.substrate.hazelcast.mailbox.DeliverProcessor$Result, hash: 1575579577,
+  hierarchicalHash: '101847086'}
+- {name: org.jwcarman.substrate.hazelcast.mailbox.DeliverProcessorTest, hash: 3367339311,
+  hierarchicalHash: c8b5852f}
 - {name: org.jwcarman.substrate.hazelcast.mailbox.HazelcastMailboxAutoConfiguration,
   hash: 2169933867, hierarchicalHash: 8156902b}
 - {name: org.jwcarman.substrate.hazelcast.mailbox.HazelcastMailboxAutoConfigurationTest,
@@ -287,10 +296,12 @@ classPath:
   hierarchicalHash: 4424512c}
 - {name: org.jwcarman.substrate.hazelcast.mailbox.HazelcastMailboxPropertiesTest$Config,
   hash: 264570048, hierarchicalHash: 53e955ec}
-- {name: org.jwcarman.substrate.hazelcast.mailbox.HazelcastMailboxSpi, hash: 3204744691,
-  hierarchicalHash: eb7ec548}
-- {name: org.jwcarman.substrate.hazelcast.mailbox.HazelcastMailboxTest, hash: 2933600115,
-  hierarchicalHash: aedb2f73}
+- {name: org.jwcarman.substrate.hazelcast.mailbox.HazelcastMailboxSpi, hash: 2511939932,
+  hierarchicalHash: c23368b1}
+- {name: org.jwcarman.substrate.hazelcast.mailbox.HazelcastMailboxSpi$1, hash: 2681741359,
+  hierarchicalHash: 13591498b}
+- {name: org.jwcarman.substrate.hazelcast.mailbox.HazelcastMailboxTest, hash: 359966766,
+  hierarchicalHash: 1574a82e}
 - {name: org.jwcarman.substrate.hazelcast.notifier.HazelcastNotifierAutoConfiguration,
   hash: 4147416811, hierarchicalHash: f7348eeb}
 - {name: org.jwcarman.substrate.hazelcast.notifier.HazelcastNotifierAutoConfigurationTest,
@@ -427,7 +438,8 @@ files:
       status: KILLED
       killingTest: org.jwcarman.substrate.hazelcast.journal.HazelcastJournalStorageIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.hazelcast.journal.HazelcastJournalStorageIT]/[method:an_append_sent_again_after_the_end_is_still_done()]
       killingTestClass: org.jwcarman.substrate.hazelcast.journal.HazelcastJournalStorageIT
-      coveringTestClasses: [org.jwcarman.substrate.hazelcast.journal.HazelcastJournalStorageIT]
+      coveringTestClasses: [org.jwcarman.substrate.hazelcast.journal.HazelcastJournalNodesIT,
+        org.jwcarman.substrate.hazelcast.journal.HazelcastJournalStorageIT]
     - line: 51
       method: process
       methodDesc: (Ljava/util/Map$Entry;J)Lorg/jwcarman/substrate/hazelcast/journal/JournalProcessor$Outcome;
@@ -563,7 +575,7 @@ files:
       status: KILLED
       killingTest: org.jwcarman.substrate.hazelcast.atom.CompareAndSetProcessorTest.[engine:junit-jupiter]/[class:org.jwcarman.substrate.hazelcast.atom.CompareAndSetProcessorTest]/[method:reportsAbsentWhenEntryHasNoValue()]
       killingTestClass: org.jwcarman.substrate.hazelcast.atom.CompareAndSetProcessorTest
-      coveringTestClasses: [org.jwcarman.substrate.hazelcast.atom.CompareAndSetProcessorTest,
+      coveringTestClasses: [org.jwcarman.substrate.hazelcast.HazelcastExpiryIT, org.jwcarman.substrate.hazelcast.atom.CompareAndSetProcessorTest,
         org.jwcarman.substrate.hazelcast.atom.HazelcastAtomIT]
     - line: 58
       method: process
@@ -573,7 +585,7 @@ files:
       status: KILLED
       killingTest: org.jwcarman.substrate.hazelcast.atom.CompareAndSetProcessorTest.[engine:junit-jupiter]/[class:org.jwcarman.substrate.hazelcast.atom.CompareAndSetProcessorTest]/[method:reportsTokenMismatchWhenTokenDiffers()]
       killingTestClass: org.jwcarman.substrate.hazelcast.atom.CompareAndSetProcessorTest
-      coveringTestClasses: [org.jwcarman.substrate.hazelcast.atom.CompareAndSetProcessorTest,
+      coveringTestClasses: [org.jwcarman.substrate.hazelcast.HazelcastExpiryIT, org.jwcarman.substrate.hazelcast.atom.CompareAndSetProcessorTest,
         org.jwcarman.substrate.hazelcast.atom.HazelcastAtomIT]
     - line: 59
       method: process
@@ -593,7 +605,7 @@ files:
       status: KILLED
       killingTest: org.jwcarman.substrate.hazelcast.atom.CompareAndSetProcessorTest.[engine:junit-jupiter]/[class:org.jwcarman.substrate.hazelcast.atom.CompareAndSetProcessorTest]/[method:reportsTokenMismatchWhenTokenDiffers()]
       killingTestClass: org.jwcarman.substrate.hazelcast.atom.CompareAndSetProcessorTest
-      coveringTestClasses: [org.jwcarman.substrate.hazelcast.atom.CompareAndSetProcessorTest,
+      coveringTestClasses: [org.jwcarman.substrate.hazelcast.HazelcastExpiryIT, org.jwcarman.substrate.hazelcast.atom.CompareAndSetProcessorTest,
         org.jwcarman.substrate.hazelcast.atom.HazelcastAtomIT]
     - line: 61
       method: process
@@ -603,7 +615,7 @@ files:
       status: KILLED
       killingTest: org.jwcarman.substrate.hazelcast.atom.CompareAndSetProcessorTest.[engine:junit-jupiter]/[class:org.jwcarman.substrate.hazelcast.atom.CompareAndSetProcessorTest]/[method:writesValueAndTtlAsASingleOperationOnCommit()]
       killingTestClass: org.jwcarman.substrate.hazelcast.atom.CompareAndSetProcessorTest
-      coveringTestClasses: [org.jwcarman.substrate.hazelcast.atom.CompareAndSetProcessorTest,
+      coveringTestClasses: [org.jwcarman.substrate.hazelcast.HazelcastExpiryIT, org.jwcarman.substrate.hazelcast.atom.CompareAndSetProcessorTest,
         org.jwcarman.substrate.hazelcast.atom.HazelcastAtomIT]
     - line: 62
       method: process
@@ -623,7 +635,7 @@ files:
       status: KILLED
       killingTest: org.jwcarman.substrate.hazelcast.atom.CompareAndSetProcessorTest.[engine:junit-jupiter]/[class:org.jwcarman.substrate.hazelcast.atom.CompareAndSetProcessorTest]/[method:writesValueAndTtlAsASingleOperationOnCommit()]
       killingTestClass: org.jwcarman.substrate.hazelcast.atom.CompareAndSetProcessorTest
-      coveringTestClasses: [org.jwcarman.substrate.hazelcast.atom.CompareAndSetProcessorTest,
+      coveringTestClasses: [org.jwcarman.substrate.hazelcast.HazelcastExpiryIT, org.jwcarman.substrate.hazelcast.atom.CompareAndSetProcessorTest,
         org.jwcarman.substrate.hazelcast.atom.HazelcastAtomIT]
     - line: 64
       method: process
@@ -633,7 +645,7 @@ files:
       status: KILLED
       killingTest: org.jwcarman.substrate.hazelcast.atom.CompareAndSetProcessorTest.[engine:junit-jupiter]/[class:org.jwcarman.substrate.hazelcast.atom.CompareAndSetProcessorTest]/[method:throwsWhenEntryDoesNotSupportPerEntryTtl()]
       killingTestClass: org.jwcarman.substrate.hazelcast.atom.CompareAndSetProcessorTest
-      coveringTestClasses: [org.jwcarman.substrate.hazelcast.atom.CompareAndSetProcessorTest,
+      coveringTestClasses: [org.jwcarman.substrate.hazelcast.HazelcastExpiryIT, org.jwcarman.substrate.hazelcast.atom.CompareAndSetProcessorTest,
         org.jwcarman.substrate.hazelcast.atom.HazelcastAtomIT]
     - line: 66
       method: process
@@ -643,7 +655,7 @@ files:
       status: KILLED
       killingTest: org.jwcarman.substrate.hazelcast.atom.CompareAndSetProcessorTest.[engine:junit-jupiter]/[class:org.jwcarman.substrate.hazelcast.atom.CompareAndSetProcessorTest]/[method:writesValueAndTtlAsASingleOperationOnCommit()]
       killingTestClass: org.jwcarman.substrate.hazelcast.atom.CompareAndSetProcessorTest
-      coveringTestClasses: [org.jwcarman.substrate.hazelcast.atom.CompareAndSetProcessorTest,
+      coveringTestClasses: [org.jwcarman.substrate.hazelcast.HazelcastExpiryIT, org.jwcarman.substrate.hazelcast.atom.CompareAndSetProcessorTest,
         org.jwcarman.substrate.hazelcast.atom.HazelcastAtomIT]
 - name: CompleteProcessor.java
   classes:
@@ -922,6 +934,99 @@ files:
       coveringTestClasses: [org.jwcarman.substrate.hazelcast.journal.HazelcastJournalNodesIT,
         org.jwcarman.substrate.hazelcast.journal.HazelcastJournalSpiContractIT, org.jwcarman.substrate.hazelcast.journal.HazelcastJournalStorageIT,
         org.jwcarman.substrate.hazelcast.journal.HazelcastJournalSubscriberContractIT]
+- name: DeliverProcessor.java
+  classes:
+  - name: org.jwcarman.substrate.hazelcast.mailbox.DeliverProcessor
+    mutants:
+    - line: 50
+      method: process
+      methodDesc: (Ljava/util/Map$Entry;)Lorg/jwcarman/substrate/hazelcast/mailbox/DeliverProcessor$Result;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [10]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.hazelcast.mailbox.DeliverProcessorTest.[engine:junit-jupiter]/[class:org.jwcarman.substrate.hazelcast.mailbox.DeliverProcessorTest]/[method:a_mailbox_that_is_gone_stays_gone()]
+      killingTestClass: org.jwcarman.substrate.hazelcast.mailbox.DeliverProcessorTest
+      coveringTestClasses: [org.jwcarman.substrate.hazelcast.HazelcastExpiryIT, org.jwcarman.substrate.hazelcast.mailbox.DeliverProcessorTest,
+        org.jwcarman.substrate.hazelcast.mailbox.HazelcastMailboxIT]
+    - line: 50
+      method: process
+      methodDesc: (Ljava/util/Map$Entry;)Lorg/jwcarman/substrate/hazelcast/mailbox/DeliverProcessor$Result;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
+      indexes: [10]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.hazelcast.mailbox.DeliverProcessorTest.[engine:junit-jupiter]/[class:org.jwcarman.substrate.hazelcast.mailbox.DeliverProcessorTest]/[method:a_full_mailbox_keeps_its_value()]
+      killingTestClass: org.jwcarman.substrate.hazelcast.mailbox.DeliverProcessorTest
+      coveringTestClasses: [org.jwcarman.substrate.hazelcast.HazelcastExpiryIT, org.jwcarman.substrate.hazelcast.mailbox.DeliverProcessorTest,
+        org.jwcarman.substrate.hazelcast.mailbox.HazelcastMailboxIT]
+    - line: 51
+      method: process
+      methodDesc: (Ljava/util/Map$Entry;)Lorg/jwcarman/substrate/hazelcast/mailbox/DeliverProcessor$Result;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
+      indexes: [14]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.hazelcast.mailbox.DeliverProcessorTest.[engine:junit-jupiter]/[class:org.jwcarman.substrate.hazelcast.mailbox.DeliverProcessorTest]/[method:a_mailbox_that_is_gone_stays_gone()]
+      killingTestClass: org.jwcarman.substrate.hazelcast.mailbox.DeliverProcessorTest
+      coveringTestClasses: [org.jwcarman.substrate.hazelcast.mailbox.DeliverProcessorTest]
+    - line: 53
+      method: process
+      methodDesc: (Ljava/util/Map$Entry;)Lorg/jwcarman/substrate/hazelcast/mailbox/DeliverProcessor$Result;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.ConditionalsBoundaryMutator
+      indexes: [20]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.hazelcast.mailbox.DeliverProcessorTest.[engine:junit-jupiter]/[class:org.jwcarman.substrate.hazelcast.mailbox.DeliverProcessorTest]/[method:an_entry_that_would_lose_its_expiry_time_is_refused()]
+      killingTestClass: org.jwcarman.substrate.hazelcast.mailbox.DeliverProcessorTest
+      coveringTestClasses: [org.jwcarman.substrate.hazelcast.HazelcastExpiryIT, org.jwcarman.substrate.hazelcast.mailbox.DeliverProcessorTest,
+        org.jwcarman.substrate.hazelcast.mailbox.HazelcastMailboxIT]
+    - line: 53
+      method: process
+      methodDesc: (Ljava/util/Map$Entry;)Lorg/jwcarman/substrate/hazelcast/mailbox/DeliverProcessor$Result;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_ORDER_ELSE
+      indexes: [20]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.hazelcast.mailbox.DeliverProcessorTest.[engine:junit-jupiter]/[class:org.jwcarman.substrate.hazelcast.mailbox.DeliverProcessorTest]/[method:a_full_mailbox_keeps_its_value()]
+      killingTestClass: org.jwcarman.substrate.hazelcast.mailbox.DeliverProcessorTest
+      coveringTestClasses: [org.jwcarman.substrate.hazelcast.HazelcastExpiryIT, org.jwcarman.substrate.hazelcast.mailbox.DeliverProcessorTest,
+        org.jwcarman.substrate.hazelcast.mailbox.HazelcastMailboxIT]
+    - line: 54
+      method: process
+      methodDesc: (Ljava/util/Map$Entry;)Lorg/jwcarman/substrate/hazelcast/mailbox/DeliverProcessor$Result;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
+      indexes: [24]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.hazelcast.mailbox.DeliverProcessorTest.[engine:junit-jupiter]/[class:org.jwcarman.substrate.hazelcast.mailbox.DeliverProcessorTest]/[method:a_full_mailbox_keeps_its_value()]
+      killingTestClass: org.jwcarman.substrate.hazelcast.mailbox.DeliverProcessorTest
+      coveringTestClasses: [org.jwcarman.substrate.hazelcast.mailbox.DeliverProcessorTest,
+        org.jwcarman.substrate.hazelcast.mailbox.HazelcastMailboxIT]
+    - line: 56
+      method: process
+      methodDesc: (Ljava/util/Map$Entry;)Lorg/jwcarman/substrate/hazelcast/mailbox/DeliverProcessor$Result;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [30]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.hazelcast.mailbox.DeliverProcessorTest.[engine:junit-jupiter]/[class:org.jwcarman.substrate.hazelcast.mailbox.DeliverProcessorTest]/[method:a_delivery_keeps_the_expiry_time()]
+      killingTestClass: org.jwcarman.substrate.hazelcast.mailbox.DeliverProcessorTest
+      coveringTestClasses: [org.jwcarman.substrate.hazelcast.HazelcastExpiryIT, org.jwcarman.substrate.hazelcast.mailbox.DeliverProcessorTest,
+        org.jwcarman.substrate.hazelcast.mailbox.HazelcastMailboxIT]
+    - line: 56
+      method: process
+      methodDesc: (Ljava/util/Map$Entry;)Lorg/jwcarman/substrate/hazelcast/mailbox/DeliverProcessor$Result;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
+      indexes: [30]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.hazelcast.mailbox.DeliverProcessorTest.[engine:junit-jupiter]/[class:org.jwcarman.substrate.hazelcast.mailbox.DeliverProcessorTest]/[method:an_entry_that_would_lose_its_expiry_time_is_refused()]
+      killingTestClass: org.jwcarman.substrate.hazelcast.mailbox.DeliverProcessorTest
+      coveringTestClasses: [org.jwcarman.substrate.hazelcast.HazelcastExpiryIT, org.jwcarman.substrate.hazelcast.mailbox.DeliverProcessorTest,
+        org.jwcarman.substrate.hazelcast.mailbox.HazelcastMailboxIT]
+    - line: 58
+      method: process
+      methodDesc: (Ljava/util/Map$Entry;)Lorg/jwcarman/substrate/hazelcast/mailbox/DeliverProcessor$Result;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
+      indexes: [44]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.hazelcast.mailbox.DeliverProcessorTest.[engine:junit-jupiter]/[class:org.jwcarman.substrate.hazelcast.mailbox.DeliverProcessorTest]/[method:a_delivery_keeps_the_expiry_time()]
+      killingTestClass: org.jwcarman.substrate.hazelcast.mailbox.DeliverProcessorTest
+      coveringTestClasses: [org.jwcarman.substrate.hazelcast.HazelcastExpiryIT, org.jwcarman.substrate.hazelcast.mailbox.DeliverProcessorTest,
+        org.jwcarman.substrate.hazelcast.mailbox.HazelcastMailboxIT]
 - name: HazelcastAtomAutoConfiguration.java
   classes:
   - name: org.jwcarman.substrate.hazelcast.atom.HazelcastAtomAutoConfiguration
@@ -937,27 +1042,27 @@ files:
   classes:
   - name: org.jwcarman.substrate.hazelcast.atom.HazelcastAtomSpi
     mutants:
-    - line: 56
+    - line: 58
       method: create
       methodDesc: (Ljava/lang/String;[BLjava/lang/String;Ljava/time/Duration;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
-      indexes: [22]
+      indexes: [24]
       status: KILLED
       killingTest: org.jwcarman.substrate.hazelcast.atom.HazelcastAtomSpiTest.[engine:junit-jupiter]/[class:org.jwcarman.substrate.hazelcast.atom.HazelcastAtomSpiTest]/[method:createThrowsWhenKeyExists()]
       killingTestClass: org.jwcarman.substrate.hazelcast.atom.HazelcastAtomSpiTest
-      coveringTestClasses: [org.jwcarman.substrate.hazelcast.atom.HazelcastAtomIT,
+      coveringTestClasses: [org.jwcarman.substrate.hazelcast.HazelcastExpiryIT, org.jwcarman.substrate.hazelcast.atom.HazelcastAtomIT,
         org.jwcarman.substrate.hazelcast.atom.HazelcastAtomSpiTest]
-    - line: 56
+    - line: 58
       method: create
       methodDesc: (Ljava/lang/String;[BLjava/lang/String;Ljava/time/Duration;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
-      indexes: [22]
+      indexes: [24]
       status: KILLED
       killingTest: org.jwcarman.substrate.hazelcast.atom.HazelcastAtomSpiTest.[engine:junit-jupiter]/[class:org.jwcarman.substrate.hazelcast.atom.HazelcastAtomSpiTest]/[method:createSucceedsWhenKeyAbsent()]
       killingTestClass: org.jwcarman.substrate.hazelcast.atom.HazelcastAtomSpiTest
-      coveringTestClasses: [org.jwcarman.substrate.hazelcast.atom.HazelcastAtomIT,
+      coveringTestClasses: [org.jwcarman.substrate.hazelcast.HazelcastExpiryIT, org.jwcarman.substrate.hazelcast.atom.HazelcastAtomIT,
         org.jwcarman.substrate.hazelcast.atom.HazelcastAtomSpiTest]
-    - line: 64
+    - line: 66
       method: read
       methodDesc: (Ljava/lang/String;)Ljava/util/Optional;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
@@ -967,7 +1072,7 @@ files:
       killingTestClass: org.jwcarman.substrate.hazelcast.atom.HazelcastAtomSpiTest
       coveringTestClasses: [org.jwcarman.substrate.hazelcast.atom.HazelcastAtomIT,
         org.jwcarman.substrate.hazelcast.atom.HazelcastAtomSpiTest]
-    - line: 64
+    - line: 66
       method: read
       methodDesc: (Ljava/lang/String;)Ljava/util/Optional;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
@@ -977,7 +1082,7 @@ files:
       killingTestClass: org.jwcarman.substrate.hazelcast.atom.HazelcastAtomSpiTest
       coveringTestClasses: [org.jwcarman.substrate.hazelcast.atom.HazelcastAtomIT,
         org.jwcarman.substrate.hazelcast.atom.HazelcastAtomSpiTest]
-    - line: 67
+    - line: 69
       method: read
       methodDesc: (Ljava/lang/String;)Ljava/util/Optional;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator
@@ -987,7 +1092,7 @@ files:
       killingTestClass: org.jwcarman.substrate.hazelcast.atom.HazelcastAtomSpiTest
       coveringTestClasses: [org.jwcarman.substrate.hazelcast.atom.HazelcastAtomIT,
         org.jwcarman.substrate.hazelcast.atom.HazelcastAtomSpiTest]
-    - line: 72
+    - line: 74
       method: set
       methodDesc: (Ljava/lang/String;[BLjava/lang/String;Ljava/time/Duration;)Z
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanFalseReturnValsMutator
@@ -995,9 +1100,9 @@ files:
       status: KILLED
       killingTest: org.jwcarman.substrate.hazelcast.atom.HazelcastAtomSpiTest.[engine:junit-jupiter]/[class:org.jwcarman.substrate.hazelcast.atom.HazelcastAtomSpiTest]/[method:setReturnsTrueWhenKeyExists()]
       killingTestClass: org.jwcarman.substrate.hazelcast.atom.HazelcastAtomSpiTest
-      coveringTestClasses: [org.jwcarman.substrate.hazelcast.atom.HazelcastAtomIT,
+      coveringTestClasses: [org.jwcarman.substrate.hazelcast.HazelcastExpiryIT, org.jwcarman.substrate.hazelcast.atom.HazelcastAtomIT,
         org.jwcarman.substrate.hazelcast.atom.HazelcastAtomSpiTest]
-    - line: 72
+    - line: 74
       method: set
       methodDesc: (Ljava/lang/String;[BLjava/lang/String;Ljava/time/Duration;)Z
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanTrueReturnValsMutator
@@ -1005,9 +1110,9 @@ files:
       status: KILLED
       killingTest: org.jwcarman.substrate.hazelcast.atom.HazelcastAtomSpiTest.[engine:junit-jupiter]/[class:org.jwcarman.substrate.hazelcast.atom.HazelcastAtomSpiTest]/[method:setReturnsFalseWhenKeyAbsent()]
       killingTestClass: org.jwcarman.substrate.hazelcast.atom.HazelcastAtomSpiTest
-      coveringTestClasses: [org.jwcarman.substrate.hazelcast.atom.HazelcastAtomIT,
+      coveringTestClasses: [org.jwcarman.substrate.hazelcast.HazelcastExpiryIT, org.jwcarman.substrate.hazelcast.atom.HazelcastAtomIT,
         org.jwcarman.substrate.hazelcast.atom.HazelcastAtomSpiTest]
-    - line: 79
+    - line: 81
       method: compareAndSet
       methodDesc: (Ljava/lang/String;Ljava/lang/String;[BLjava/lang/String;Ljava/time/Duration;)Lorg/jwcarman/substrate/core/atom/CasResult;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
@@ -1015,9 +1120,9 @@ files:
       status: KILLED
       killingTest: org.jwcarman.substrate.hazelcast.atom.HazelcastAtomSpiTest.[engine:junit-jupiter]/[class:org.jwcarman.substrate.hazelcast.atom.HazelcastAtomSpiTest]/[method:compareAndSetDelegatesToEntryProcessor()]
       killingTestClass: org.jwcarman.substrate.hazelcast.atom.HazelcastAtomSpiTest
-      coveringTestClasses: [org.jwcarman.substrate.hazelcast.atom.HazelcastAtomIT,
+      coveringTestClasses: [org.jwcarman.substrate.hazelcast.HazelcastExpiryIT, org.jwcarman.substrate.hazelcast.atom.HazelcastAtomIT,
         org.jwcarman.substrate.hazelcast.atom.HazelcastAtomSpiTest]
-    - line: 85
+    - line: 88
       method: touch
       methodDesc: (Ljava/lang/String;Ljava/time/Duration;)Z
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanFalseReturnValsMutator
@@ -1025,9 +1130,9 @@ files:
       status: KILLED
       killingTest: org.jwcarman.substrate.hazelcast.atom.HazelcastAtomSpiTest.[engine:junit-jupiter]/[class:org.jwcarman.substrate.hazelcast.atom.HazelcastAtomSpiTest]/[method:touchReturnsTrueWhenKeyExists()]
       killingTestClass: org.jwcarman.substrate.hazelcast.atom.HazelcastAtomSpiTest
-      coveringTestClasses: [org.jwcarman.substrate.hazelcast.atom.HazelcastAtomIT,
+      coveringTestClasses: [org.jwcarman.substrate.hazelcast.HazelcastExpiryIT, org.jwcarman.substrate.hazelcast.atom.HazelcastAtomIT,
         org.jwcarman.substrate.hazelcast.atom.HazelcastAtomSpiTest]
-    - line: 85
+    - line: 88
       method: touch
       methodDesc: (Ljava/lang/String;Ljava/time/Duration;)Z
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanTrueReturnValsMutator
@@ -1035,9 +1140,9 @@ files:
       status: KILLED
       killingTest: org.jwcarman.substrate.hazelcast.atom.HazelcastAtomSpiTest.[engine:junit-jupiter]/[class:org.jwcarman.substrate.hazelcast.atom.HazelcastAtomSpiTest]/[method:touchReturnsFalseWhenKeyAbsent()]
       killingTestClass: org.jwcarman.substrate.hazelcast.atom.HazelcastAtomSpiTest
-      coveringTestClasses: [org.jwcarman.substrate.hazelcast.atom.HazelcastAtomIT,
+      coveringTestClasses: [org.jwcarman.substrate.hazelcast.HazelcastExpiryIT, org.jwcarman.substrate.hazelcast.atom.HazelcastAtomIT,
         org.jwcarman.substrate.hazelcast.atom.HazelcastAtomSpiTest]
-    - line: 90
+    - line: 93
       method: delete
       methodDesc: (Ljava/lang/String;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
@@ -1047,7 +1152,7 @@ files:
       killingTestClass: org.jwcarman.substrate.hazelcast.atom.HazelcastAtomSpiTest
       coveringTestClasses: [org.jwcarman.substrate.hazelcast.atom.HazelcastAtomIT,
         org.jwcarman.substrate.hazelcast.atom.HazelcastAtomSpiTest]
-    - line: 95
+    - line: 98
       method: exists
       methodDesc: (Ljava/lang/String;)Z
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanFalseReturnValsMutator
@@ -1056,7 +1161,7 @@ files:
       killingTest: org.jwcarman.substrate.hazelcast.atom.HazelcastAtomIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.hazelcast.atom.HazelcastAtomIT]/[method:existsReturnsTrueAfterCreate()]
       killingTestClass: org.jwcarman.substrate.hazelcast.atom.HazelcastAtomIT
       coveringTestClasses: [org.jwcarman.substrate.hazelcast.atom.HazelcastAtomIT]
-    - line: 95
+    - line: 98
       method: exists
       methodDesc: (Ljava/lang/String;)Z
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanTrueReturnValsMutator
@@ -1579,47 +1684,17 @@ files:
   classes:
   - name: org.jwcarman.substrate.hazelcast.mailbox.HazelcastMailboxSpi
     mutants:
-    - line: 45
+    - line: 51
       method: deliver
       methodDesc: (Ljava/lang/String;[B)V
-      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
-      indexes: [9]
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.experimental.SwitchMutator
+      indexes: [15]
       status: KILLED
-      killingTest: org.jwcarman.substrate.hazelcast.mailbox.HazelcastMailboxIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.hazelcast.mailbox.HazelcastMailboxIT]/[method:secondDeliveryThrowsMailboxFullException()]
-      killingTestClass: org.jwcarman.substrate.hazelcast.mailbox.HazelcastMailboxIT
-      coveringTestClasses: [org.jwcarman.substrate.hazelcast.mailbox.HazelcastMailboxIT,
-        org.jwcarman.substrate.hazelcast.mailbox.HazelcastMailboxTest]
-    - line: 45
-      method: deliver
-      methodDesc: (Ljava/lang/String;[B)V
-      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
-      indexes: [9]
-      status: KILLED
-      killingTest: org.jwcarman.substrate.hazelcast.mailbox.HazelcastMailboxTest.[engine:junit-jupiter]/[class:org.jwcarman.substrate.hazelcast.mailbox.HazelcastMailboxTest]/[method:deliverReplacesEmptyMarkerInMap()]
+      killingTest: org.jwcarman.substrate.hazelcast.mailbox.HazelcastMailboxTest.[engine:junit-jupiter]/[class:org.jwcarman.substrate.hazelcast.mailbox.HazelcastMailboxTest]/[method:deliverRunsOnTheMember()]
       killingTestClass: org.jwcarman.substrate.hazelcast.mailbox.HazelcastMailboxTest
-      coveringTestClasses: [org.jwcarman.substrate.hazelcast.mailbox.HazelcastMailboxIT,
+      coveringTestClasses: [org.jwcarman.substrate.hazelcast.HazelcastExpiryIT, org.jwcarman.substrate.hazelcast.mailbox.HazelcastMailboxIT,
         org.jwcarman.substrate.hazelcast.mailbox.HazelcastMailboxTest]
-    - line: 46
-      method: deliver
-      methodDesc: (Ljava/lang/String;[B)V
-      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
-      indexes: [16]
-      status: KILLED
-      killingTest: org.jwcarman.substrate.hazelcast.mailbox.HazelcastMailboxIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.hazelcast.mailbox.HazelcastMailboxIT]/[method:secondDeliveryThrowsMailboxFullException()]
-      killingTestClass: org.jwcarman.substrate.hazelcast.mailbox.HazelcastMailboxIT
-      coveringTestClasses: [org.jwcarman.substrate.hazelcast.mailbox.HazelcastMailboxIT,
-        org.jwcarman.substrate.hazelcast.mailbox.HazelcastMailboxTest]
-    - line: 46
-      method: deliver
-      methodDesc: (Ljava/lang/String;[B)V
-      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
-      indexes: [16]
-      status: KILLED
-      killingTest: org.jwcarman.substrate.hazelcast.mailbox.HazelcastMailboxTest.[engine:junit-jupiter]/[class:org.jwcarman.substrate.hazelcast.mailbox.HazelcastMailboxTest]/[method:deliverThrowsExpiredWhenKeyMissing()]
-      killingTestClass: org.jwcarman.substrate.hazelcast.mailbox.HazelcastMailboxTest
-      coveringTestClasses: [org.jwcarman.substrate.hazelcast.mailbox.HazelcastMailboxIT,
-        org.jwcarman.substrate.hazelcast.mailbox.HazelcastMailboxTest]
-    - line: 56
+    - line: 63
       method: get
       methodDesc: (Ljava/lang/String;)Ljava/util/Optional;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
@@ -1627,9 +1702,9 @@ files:
       status: KILLED
       killingTest: org.jwcarman.substrate.hazelcast.mailbox.HazelcastMailboxIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.hazelcast.mailbox.HazelcastMailboxIT]/[method:getThrowsWhenMailboxDoesNotExist()]
       killingTestClass: org.jwcarman.substrate.hazelcast.mailbox.HazelcastMailboxIT
-      coveringTestClasses: [org.jwcarman.substrate.hazelcast.mailbox.HazelcastMailboxIT,
+      coveringTestClasses: [org.jwcarman.substrate.hazelcast.HazelcastExpiryIT, org.jwcarman.substrate.hazelcast.mailbox.HazelcastMailboxIT,
         org.jwcarman.substrate.hazelcast.mailbox.HazelcastMailboxTest]
-    - line: 56
+    - line: 63
       method: get
       methodDesc: (Ljava/lang/String;)Ljava/util/Optional;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
@@ -1637,9 +1712,9 @@ files:
       status: KILLED
       killingTest: org.jwcarman.substrate.hazelcast.mailbox.HazelcastMailboxIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.hazelcast.mailbox.HazelcastMailboxIT]/[method:getReturnsEmptyWhenCreatedButNotDelivered()]
       killingTestClass: org.jwcarman.substrate.hazelcast.mailbox.HazelcastMailboxIT
-      coveringTestClasses: [org.jwcarman.substrate.hazelcast.mailbox.HazelcastMailboxIT,
+      coveringTestClasses: [org.jwcarman.substrate.hazelcast.HazelcastExpiryIT, org.jwcarman.substrate.hazelcast.mailbox.HazelcastMailboxIT,
         org.jwcarman.substrate.hazelcast.mailbox.HazelcastMailboxTest]
-    - line: 59
+    - line: 66
       method: get
       methodDesc: (Ljava/lang/String;)Ljava/util/Optional;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
@@ -1647,9 +1722,9 @@ files:
       status: KILLED
       killingTest: org.jwcarman.substrate.hazelcast.mailbox.HazelcastMailboxIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.hazelcast.mailbox.HazelcastMailboxIT]/[method:getReturnsEmptyWhenCreatedButNotDelivered()]
       killingTestClass: org.jwcarman.substrate.hazelcast.mailbox.HazelcastMailboxIT
-      coveringTestClasses: [org.jwcarman.substrate.hazelcast.mailbox.HazelcastMailboxIT,
+      coveringTestClasses: [org.jwcarman.substrate.hazelcast.HazelcastExpiryIT, org.jwcarman.substrate.hazelcast.mailbox.HazelcastMailboxIT,
         org.jwcarman.substrate.hazelcast.mailbox.HazelcastMailboxTest]
-    - line: 59
+    - line: 66
       method: get
       methodDesc: (Ljava/lang/String;)Ljava/util/Optional;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
@@ -1657,9 +1732,9 @@ files:
       status: KILLED
       killingTest: org.jwcarman.substrate.hazelcast.mailbox.HazelcastMailboxTest.[engine:junit-jupiter]/[class:org.jwcarman.substrate.hazelcast.mailbox.HazelcastMailboxTest]/[method:getReturnsValueWhenPresent()]
       killingTestClass: org.jwcarman.substrate.hazelcast.mailbox.HazelcastMailboxTest
-      coveringTestClasses: [org.jwcarman.substrate.hazelcast.mailbox.HazelcastMailboxIT,
+      coveringTestClasses: [org.jwcarman.substrate.hazelcast.HazelcastExpiryIT, org.jwcarman.substrate.hazelcast.mailbox.HazelcastMailboxIT,
         org.jwcarman.substrate.hazelcast.mailbox.HazelcastMailboxTest]
-    - line: 62
+    - line: 69
       method: get
       methodDesc: (Ljava/lang/String;)Ljava/util/Optional;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator
@@ -1667,9 +1742,9 @@ files:
       status: KILLED
       killingTest: org.jwcarman.substrate.hazelcast.mailbox.HazelcastMailboxTest.[engine:junit-jupiter]/[class:org.jwcarman.substrate.hazelcast.mailbox.HazelcastMailboxTest]/[method:getReturnsValueWhenPresent()]
       killingTestClass: org.jwcarman.substrate.hazelcast.mailbox.HazelcastMailboxTest
-      coveringTestClasses: [org.jwcarman.substrate.hazelcast.mailbox.HazelcastMailboxIT,
+      coveringTestClasses: [org.jwcarman.substrate.hazelcast.HazelcastExpiryIT, org.jwcarman.substrate.hazelcast.mailbox.HazelcastMailboxIT,
         org.jwcarman.substrate.hazelcast.mailbox.HazelcastMailboxTest]
-    - line: 72
+    - line: 79
       method: exists
       methodDesc: (Ljava/lang/String;)Z
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanFalseReturnValsMutator
@@ -1677,8 +1752,8 @@ files:
       status: KILLED
       killingTest: org.jwcarman.substrate.hazelcast.mailbox.HazelcastMailboxIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.hazelcast.mailbox.HazelcastMailboxIT]/[method:existsReturnsTrueAfterCreate()]
       killingTestClass: org.jwcarman.substrate.hazelcast.mailbox.HazelcastMailboxIT
-      coveringTestClasses: [org.jwcarman.substrate.hazelcast.mailbox.HazelcastMailboxIT]
-    - line: 72
+      coveringTestClasses: [org.jwcarman.substrate.hazelcast.HazelcastExpiryIT, org.jwcarman.substrate.hazelcast.mailbox.HazelcastMailboxIT]
+    - line: 79
       method: exists
       methodDesc: (Ljava/lang/String;)Z
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanTrueReturnValsMutator
@@ -1686,7 +1761,7 @@ files:
       status: KILLED
       killingTest: org.jwcarman.substrate.hazelcast.mailbox.HazelcastMailboxIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.hazelcast.mailbox.HazelcastMailboxIT]/[method:existsReturnsFalseForNeverCreatedKey()]
       killingTestClass: org.jwcarman.substrate.hazelcast.mailbox.HazelcastMailboxIT
-      coveringTestClasses: [org.jwcarman.substrate.hazelcast.mailbox.HazelcastMailboxIT]
+      coveringTestClasses: [org.jwcarman.substrate.hazelcast.HazelcastExpiryIT, org.jwcarman.substrate.hazelcast.mailbox.HazelcastMailboxIT]
 - name: HazelcastNotifierAutoConfiguration.java
   classes:
   - name: org.jwcarman.substrate.hazelcast.notifier.HazelcastNotifierAutoConfiguration
@@ -1781,6 +1856,54 @@ files:
       killingTestClass: org.jwcarman.substrate.hazelcast.notifier.HazelcastNotifierSpiTest
       coveringTestClasses: [org.jwcarman.substrate.hazelcast.notifier.HazelcastNotifierAutoConfigurationTest,
         org.jwcarman.substrate.hazelcast.notifier.HazelcastNotifierSpiIT, org.jwcarman.substrate.hazelcast.notifier.HazelcastNotifierSpiTest]
+- name: HazelcastTtl.java
+  classes:
+  - name: org.jwcarman.substrate.hazelcast.HazelcastTtl
+    mutants:
+    - line: 38
+      method: toMillis
+      methodDesc: (Ljava/time/Duration;)J
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.ConditionalsBoundaryMutator
+      indexes: [13]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.hazelcast.HazelcastTtlTest.[engine:junit-jupiter]/[class:org.jwcarman.substrate.hazelcast.HazelcastTtlTest]/[method:is_a_second_more_than_the_ttl_rounded_up()]
+      killingTestClass: org.jwcarman.substrate.hazelcast.HazelcastTtlTest
+      coveringTestClasses: [org.jwcarman.substrate.hazelcast.HazelcastExpiryIT, org.jwcarman.substrate.hazelcast.HazelcastTtlTest,
+        org.jwcarman.substrate.hazelcast.atom.HazelcastAtomIT, org.jwcarman.substrate.hazelcast.atom.HazelcastAtomSpiTest,
+        org.jwcarman.substrate.hazelcast.mailbox.HazelcastMailboxIT]
+    - line: 38
+      method: toMillis
+      methodDesc: (Ljava/time/Duration;)J
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_ORDER_ELSE
+      indexes: [13]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.hazelcast.HazelcastTtlTest.[engine:junit-jupiter]/[class:org.jwcarman.substrate.hazelcast.HazelcastTtlTest]/[method:of_any_length_does_not_overflow()]
+      killingTestClass: org.jwcarman.substrate.hazelcast.HazelcastTtlTest
+      coveringTestClasses: [org.jwcarman.substrate.hazelcast.HazelcastExpiryIT, org.jwcarman.substrate.hazelcast.HazelcastTtlTest,
+        org.jwcarman.substrate.hazelcast.atom.HazelcastAtomIT, org.jwcarman.substrate.hazelcast.atom.HazelcastAtomSpiTest,
+        org.jwcarman.substrate.hazelcast.mailbox.HazelcastMailboxIT]
+    - line: 38
+      method: toMillis
+      methodDesc: (Ljava/time/Duration;)J
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.MathMutator
+      indexes: [22]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.hazelcast.HazelcastTtlTest.[engine:junit-jupiter]/[class:org.jwcarman.substrate.hazelcast.HazelcastTtlTest]/[method:of_any_length_does_not_overflow()]
+      killingTestClass: org.jwcarman.substrate.hazelcast.HazelcastTtlTest
+      coveringTestClasses: [org.jwcarman.substrate.hazelcast.HazelcastExpiryIT, org.jwcarman.substrate.hazelcast.HazelcastTtlTest,
+        org.jwcarman.substrate.hazelcast.atom.HazelcastAtomIT, org.jwcarman.substrate.hazelcast.atom.HazelcastAtomSpiTest,
+        org.jwcarman.substrate.hazelcast.mailbox.HazelcastMailboxIT]
+    - line: 38
+      method: toMillis
+      methodDesc: (Ljava/time/Duration;)J
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.PrimitiveReturnsMutator
+      indexes: [25]
+      status: KILLED
+      killingTest: org.jwcarman.substrate.hazelcast.HazelcastTtlTest.[engine:junit-jupiter]/[class:org.jwcarman.substrate.hazelcast.HazelcastTtlTest]/[method:of_any_length_does_not_overflow()]
+      killingTestClass: org.jwcarman.substrate.hazelcast.HazelcastTtlTest
+      coveringTestClasses: [org.jwcarman.substrate.hazelcast.HazelcastExpiryIT, org.jwcarman.substrate.hazelcast.HazelcastTtlTest,
+        org.jwcarman.substrate.hazelcast.atom.HazelcastAtomIT, org.jwcarman.substrate.hazelcast.atom.HazelcastAtomSpiTest,
+        org.jwcarman.substrate.hazelcast.mailbox.HazelcastMailboxIT]
 - name: JournalMap.java
   classes:
   - name: org.jwcarman.substrate.hazelcast.journal.JournalMap
@@ -1818,7 +1941,8 @@ files:
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
       indexes: [26]
       status: KILLED
-      killingTest: org.jwcarman.substrate.hazelcast.journal.HazelcastJournalSpiContractIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.hazelcast.journal.HazelcastJournalSpiContractIT]
+      killingTest: org.jwcarman.substrate.hazelcast.journal.HazelcastJournalNodesIT.[engine:junit-jupiter]/[class:org.jwcarman.substrate.hazelcast.journal.HazelcastJournalNodesIT]/[method:a_stopped_instance_is_an_error()]
+      killingTestClass: org.jwcarman.substrate.hazelcast.journal.HazelcastJournalNodesIT
       coveringTestClasses: [org.jwcarman.substrate.hazelcast.journal.HazelcastJournalNodesIT,
         org.jwcarman.substrate.hazelcast.journal.HazelcastJournalSpiContractIT, org.jwcarman.substrate.hazelcast.journal.HazelcastJournalStorageIT,
         org.jwcarman.substrate.hazelcast.journal.HazelcastJournalSubscriberContractIT,
@@ -2300,7 +2424,7 @@ files:
       status: KILLED
       killingTest: org.jwcarman.substrate.hazelcast.atom.SetProcessorTest.[engine:junit-jupiter]/[class:org.jwcarman.substrate.hazelcast.atom.SetProcessorTest]/[method:returnsFalseWhenEntryHasNoValue()]
       killingTestClass: org.jwcarman.substrate.hazelcast.atom.SetProcessorTest
-      coveringTestClasses: [org.jwcarman.substrate.hazelcast.atom.HazelcastAtomIT,
+      coveringTestClasses: [org.jwcarman.substrate.hazelcast.HazelcastExpiryIT, org.jwcarman.substrate.hazelcast.atom.HazelcastAtomIT,
         org.jwcarman.substrate.hazelcast.atom.SetProcessorTest]
     - line: 54
       method: process
@@ -2310,7 +2434,7 @@ files:
       status: KILLED
       killingTest: org.jwcarman.substrate.hazelcast.atom.SetProcessorTest.[engine:junit-jupiter]/[class:org.jwcarman.substrate.hazelcast.atom.SetProcessorTest]/[method:throwsWhenEntryDoesNotSupportPerEntryTtl()]
       killingTestClass: org.jwcarman.substrate.hazelcast.atom.SetProcessorTest
-      coveringTestClasses: [org.jwcarman.substrate.hazelcast.atom.HazelcastAtomIT,
+      coveringTestClasses: [org.jwcarman.substrate.hazelcast.HazelcastExpiryIT, org.jwcarman.substrate.hazelcast.atom.HazelcastAtomIT,
         org.jwcarman.substrate.hazelcast.atom.SetProcessorTest]
     - line: 55
       method: process
@@ -2330,7 +2454,7 @@ files:
       status: KILLED
       killingTest: org.jwcarman.substrate.hazelcast.atom.SetProcessorTest.[engine:junit-jupiter]/[class:org.jwcarman.substrate.hazelcast.atom.SetProcessorTest]/[method:writesValueAndTtlAsASingleOperation()]
       killingTestClass: org.jwcarman.substrate.hazelcast.atom.SetProcessorTest
-      coveringTestClasses: [org.jwcarman.substrate.hazelcast.atom.HazelcastAtomIT,
+      coveringTestClasses: [org.jwcarman.substrate.hazelcast.HazelcastExpiryIT, org.jwcarman.substrate.hazelcast.atom.HazelcastAtomIT,
         org.jwcarman.substrate.hazelcast.atom.SetProcessorTest]
     - line: 57
       method: process
@@ -2340,7 +2464,7 @@ files:
       status: KILLED
       killingTest: org.jwcarman.substrate.hazelcast.atom.SetProcessorTest.[engine:junit-jupiter]/[class:org.jwcarman.substrate.hazelcast.atom.SetProcessorTest]/[method:throwsWhenEntryDoesNotSupportPerEntryTtl()]
       killingTestClass: org.jwcarman.substrate.hazelcast.atom.SetProcessorTest
-      coveringTestClasses: [org.jwcarman.substrate.hazelcast.atom.HazelcastAtomIT,
+      coveringTestClasses: [org.jwcarman.substrate.hazelcast.HazelcastExpiryIT, org.jwcarman.substrate.hazelcast.atom.HazelcastAtomIT,
         org.jwcarman.substrate.hazelcast.atom.SetProcessorTest]
     - line: 59
       method: process
@@ -2350,7 +2474,7 @@ files:
       status: KILLED
       killingTest: org.jwcarman.substrate.hazelcast.atom.SetProcessorTest.[engine:junit-jupiter]/[class:org.jwcarman.substrate.hazelcast.atom.SetProcessorTest]/[method:writesValueAndTtlAsASingleOperation()]
       killingTestClass: org.jwcarman.substrate.hazelcast.atom.SetProcessorTest
-      coveringTestClasses: [org.jwcarman.substrate.hazelcast.atom.HazelcastAtomIT,
+      coveringTestClasses: [org.jwcarman.substrate.hazelcast.HazelcastExpiryIT, org.jwcarman.substrate.hazelcast.atom.HazelcastAtomIT,
         org.jwcarman.substrate.hazelcast.atom.SetProcessorTest]
 - name: StoredEntry.java
   classes:
@@ -2969,8 +3093,8 @@ files:
       status: KILLED
       killingTest: org.jwcarman.substrate.hazelcast.journal.StoredJournalTest.[engine:junit-jupiter]/[class:org.jwcarman.substrate.hazelcast.journal.StoredJournalTest]/[nested-class:Ids]/[method:of_a_writer_are_forgotten_after_five_minutes()]
       killingTestClass: org.jwcarman.substrate.hazelcast.journal.StoredJournalTest
-      coveringTestClasses: [org.jwcarman.substrate.hazelcast.journal.HazelcastJournalStorageIT,
-        org.jwcarman.substrate.hazelcast.journal.StoredJournalTest]
+      coveringTestClasses: [org.jwcarman.substrate.hazelcast.journal.HazelcastJournalNodesIT,
+        org.jwcarman.substrate.hazelcast.journal.HazelcastJournalStorageIT, org.jwcarman.substrate.hazelcast.journal.StoredJournalTest]
     - line: 243
       method: idOf
       methodDesc: (Lorg/jwcarman/substrate/hazelcast/journal/AppendId;)Ljava/util/OptionalLong;
