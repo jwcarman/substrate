@@ -82,7 +82,7 @@ from your KMS or vault once and cache them; don't call a remote service per payl
    — at most your largest configured [ceiling](../concepts/index.md#upper-limits) — is enough,
    unless you append journal entries or complete journals with `Duration.ZERO`, which never
    expire, or you use a backend that keeps data past its TTL: DynamoDB (until AWS deletes it,
-   or forever without TTL enabled) and NATS buckets whose age is longer than your ceiling.
+   or forever without TTL enabled; journals until an hour after they end) and NATS buckets whose age is longer than your ceiling.
 
 !!! danger "A retired key makes its data unreadable"
     If `lookup` can no longer return a key that stored data was encrypted with, that data cannot

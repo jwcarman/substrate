@@ -50,11 +50,9 @@ as opaque strings.
 
 The `Duration` is the *entry TTL*: how long this entry is kept. `Duration.ZERO` means no TTL of
 its own. It may not be negative or exceed `substrate.journal.max-entry-ttl` (7 days by default).
-DynamoDB doesn't enforce it yet.
 
-Any number of nodes may append to the same journal at once. On PostgreSQL, Redis, NATS, Hazelcast,
-MongoDB and the in-memory backend, entries become visible in the order of their IDs. On DynamoDB and
-Cassandra they may not, as [Ordering with concurrent
+Any number of nodes may append to the same journal at once. Entries become visible in the
+order of their IDs, except on Cassandra, as [Ordering with concurrent
 appenders](#ordering-with-concurrent-appenders) explains.
 
 `append` throws:
@@ -198,23 +196,22 @@ On the other backends, a handle goes by the name alone and reaches whichever jou
 
 ## How backends differ
 
-!!! warning "The full lifecycle is enforced only by PostgreSQL, Redis, NATS, Hazelcast, MongoDB and the in-memory backend"
+!!! warning "Cassandra doesn't enforce the full lifecycle"
     The behaviour described above — name collisions on `create`, the inactivity TTL, rejecting
     `append` after `complete`, and ending subscriptions with `Expired` — is the Journal contract.
-    PostgreSQL, Redis, NATS, Hazelcast, MongoDB and the in-memory backend implement all of it. The other backends
-    store and replay entries in order and support `complete` and `delete`, but enforce less of the lifecycle. If
-    your code relies on one of these behaviours, check this table for your backend.
+    PostgreSQL, Redis, NATS, Hazelcast, MongoDB, DynamoDB and the in-memory backend implement all of it.
+    Cassandra stores and replays entries in order and supports `complete` and `delete`, but enforces less of
+    the lifecycle.
 
-    Redis, NATS, Hazelcast and MongoDB do so since 0.13.0. In 0.12.0 only PostgreSQL and the in-memory
-    backend do.
+    Redis, NATS, Hazelcast, MongoDB and DynamoDB do so since 0.13.0. In 0.12.0 only PostgreSQL and the
+    in-memory backend do.
 
 | Backend | `create` on a taken name | Inactivity TTL | `append` after `complete` | Entry TTL | Retention TTL | Expired or deleted journal |
 |---|---|---|---|---|---|---|
-| In-memory, [PostgreSQL](../backends/postgresql.md), [Redis](../backends/redis.md), [NATS](../backends/nats.md), [Hazelcast](../backends/hazelcast.md), [MongoDB](../backends/mongodb.md) | throws | enforced | throws | per entry | enforced | throws, and ends subscriptions |
-| [DynamoDB](../backends/dynamodb.md) | not checked | not enforced | accepted | stored but not enforced | completion marker only | reads as empty |
+| In-memory, [PostgreSQL](../backends/postgresql.md), [Redis](../backends/redis.md), [NATS](../backends/nats.md), [Hazelcast](../backends/hazelcast.md), [MongoDB](../backends/mongodb.md), [DynamoDB](../backends/dynamodb.md) | throws | enforced | throws | per entry | enforced | throws, and ends subscriptions |
 | [Cassandra](../backends/cassandra.md) | not checked | not enforced | accepted | per entry | completion marker only | reads as empty |
 
-What the differences mean in practice on the backends other than PostgreSQL, Redis, NATS, Hazelcast, MongoDB and in-memory:
+What the differences mean in practice on Cassandra:
 
 - A journal exists in storage only once something has been appended. Until then every operation on a
   `connect` handle but `delete` throws `JournalNotFoundException`, so append the first entry through the
@@ -231,18 +228,15 @@ What the differences mean in practice on the backends other than PostgreSQL, Red
 ## Ordering with concurrent appenders
 
 Subscribers read entries in ID order and remember the last ID they delivered. That is exact when
-entries become visible in the order of their IDs, which holds on PostgreSQL, Redis, NATS, Hazelcast, MongoDB
-and the in-memory backend.
+entries become visible in the order of their IDs, which holds on every backend but Cassandra.
 
-On the other backends an ID can be lower than one already visible:
-
-- **DynamoDB** generates the ID on the appending node, from its clock.
-- **Cassandra** uses a time-based UUID the same way.
+**Cassandra** generates the ID, a time-based UUID, on the appending node from its clock. So an ID can be
+lower than one already visible.
 
 With one appender per journal, which is the usual shape (one job, one producer), none of this
 matters. With several nodes appending to the same journal at the same moment, a subscriber can
 move past an entry that becomes visible a moment later with a lower ID, and never receive it. If you
-need concurrent appenders with no gaps, use PostgreSQL, Redis, NATS, Hazelcast or MongoDB.
+need concurrent appenders with no gaps, use another backend.
 
 ## Methods
 
