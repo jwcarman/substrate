@@ -55,10 +55,14 @@ public class HazelcastJournalSpi extends AbstractJournalSpi {
    * @param mapName the map that holds the journals. It should have the in-memory format {@code
    *     OBJECT}; with another one, appends get slower as their journal gets longer.
    * @param maxEntries how many entries to keep of each journal; the oldest go first
+   * @throws IllegalArgumentException if {@code maxEntries} is less than 1
    */
   public HazelcastJournalSpi(
       HazelcastInstance hazelcast, String prefix, String mapName, int maxEntries) {
     super(prefix);
+    if (maxEntries < 1) {
+      throw new IllegalArgumentException("maxEntries must be at least 1, not " + maxEntries);
+    }
     this.journals = hazelcast.getMap(mapName);
     this.maxEntries = maxEntries;
   }

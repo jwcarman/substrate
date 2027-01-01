@@ -24,7 +24,10 @@ import org.springframework.boot.autoconfigure.AutoConfiguration;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnClass;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnMissingBean;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
+import org.springframework.boot.context.properties.bind.Binder;
+import org.springframework.boot.context.properties.source.InvalidConfigurationPropertyValueException;
 import org.springframework.context.annotation.Bean;
+import org.springframework.core.env.Environment;
 
 @AutoConfiguration(
     after = HazelcastAutoConfiguration.class,
@@ -36,6 +39,29 @@ import org.springframework.context.annotation.Bean;
     havingValue = "true",
     matchIfMissing = true)
 public class HazelcastJournalAutoConfiguration {
+
+  private static final String PREFIX = "substrate.hazelcast.journal.";
+
+  HazelcastJournalAutoConfiguration(Environment environment) {
+    reject(
+        environment,
+        "ringbuffer-ttl",
+        "Journals on Hazelcast keep the TTLs that the application gives them, instead of one age"
+            + " for all. Remove the property.");
+    reject(
+        environment,
+        "ringbuffer-capacity",
+        "Journals on Hazelcast are no longer ring buffers. Use " + PREFIX + "max-entries instead.");
+  }
+
+  /** Without this, somebody who relied on a property would not notice that it does nothing. */
+  private static void reject(Environment environment, String name, String reason) {
+    Binder.get(environment)
+        .bind(PREFIX + name, String.class)
+        .ifBound(value -> {
+          throw new InvalidConfigurationPropertyValueException(PREFIX + name, value, reason);
+        });
+  }
 
   @Bean
   @ConditionalOnMissingBean(JournalSpi.class)

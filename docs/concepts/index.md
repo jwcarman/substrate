@@ -56,7 +56,7 @@ What `create` does when the name is taken depends on the primitive:
 | `JournalFactory.create` | throws `JournalAlreadyExistsException` |
 | `MailboxFactory.create` | replaces the existing mailbox, with the new TTL |
 
-A handle belongs to the primitive it was created for or first found. On PostgreSQL, Redis, NATS and the in-memory
+A handle belongs to the primitive it was created for or first found. On PostgreSQL, Redis, NATS, Hazelcast and the in-memory
 backend, a journal's handles and subscriptions never move on to another journal that uses the name
 later; see [Using a name again](../primitives/journal.md#using-a-name-again).
 
@@ -85,8 +85,7 @@ the lease. An atom lives as long as something keeps renewing it.
 - The *inactivity TTL*, given to `create`, ends the journal if nothing is appended for that long.
   Every `append` resets it.
 - The *entry TTL*, given to each `append`, is how long that entry is kept. `Duration.ZERO` means
-  no TTL. Some backends manage retention for the whole stream rather than per entry and ignore
-  it.
+  no TTL. DynamoDB doesn't enforce it yet.
 - The *retention TTL*, given to `complete`, is how long a completed journal stays readable.
   `Duration.ZERO` means no TTL.
 
@@ -138,7 +137,7 @@ Each primitive has a small state machine, and subscriptions report its end state
 
 `delete()` ends a journal in any state.
 
-PostgreSQL, Redis, NATS and the in-memory backend enforce this whole lifecycle; most other backends enforce
+PostgreSQL, Redis, NATS, Hazelcast and the in-memory backend enforce this whole lifecycle; most other backends enforce
 only part of it. [How backends differ](../primitives/journal.md#how-backends-differ) has the
 details.
 

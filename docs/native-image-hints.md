@@ -96,7 +96,7 @@ gap.
   via Java serialization. These are not covered by any hint today. Not a
   regression — `AtomEntry` has had this exposure since the module was written —
   but native-image support for the Hazelcast backend would need serialization
-  hints for all three.
+  hints for all three, and for the processors and the `StoredJournal` of its Journal.
 
 ## Verifying a change
 
