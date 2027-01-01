@@ -61,8 +61,7 @@ What `create` does when the name is taken depends on the primitive:
 | `JournalFactory.create` | throws `JournalAlreadyExistsException` |
 | `MailboxFactory.create` | replaces the existing mailbox, with the new TTL |
 
-A handle belongs to the primitive it was created for or first found. On PostgreSQL, Redis, NATS, Hazelcast, MongoDB and the in-memory
-backend, a journal's handles and subscriptions never move on to another journal that uses the name
+A handle belongs to the primitive it was created for or first found. On every backend but Cassandra, a journal's handles and subscriptions never move on to another journal that uses the name
 later; see [Using a name again](../primitives/journal.md#using-a-name-again).
 
 Only the name is compared: an existing atom with a different value or TTL is still a collision.
@@ -142,7 +141,7 @@ Each primitive has a small state machine, and subscriptions report its end state
 
 `delete()` ends a journal in any state.
 
-PostgreSQL, Redis, NATS, Hazelcast, MongoDB and the in-memory backend enforce this whole lifecycle; most other backends enforce
+Every backend but Cassandra enforces this whole lifecycle; Cassandra enforces
 only part of it. [How backends differ](../primitives/journal.md#how-backends-differ) has the
 details.
 

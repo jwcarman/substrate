@@ -29,6 +29,7 @@ import java.util.concurrent.Executors;
 import java.util.concurrent.Future;
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.atomic.AtomicInteger;
+import java.util.concurrent.locks.LockSupport;
 import java.util.stream.IntStream;
 import java.util.stream.LongStream;
 import java.util.stream.Stream;
@@ -199,6 +200,39 @@ class DynamoDbJournalStorageIT {
       Thread.sleep(600);
 
       assertThat(append(spi, journal)).isNotEmpty();
+    }
+
+    /** What took the number is not the newest, so it can't tell that the journal has ended. */
+    @Test
+    void that_append_slowly_do_not_take_a_live_journal_for_dead() {
+      JournalRef journal = spi.create(key, SHORT);
+      append(other, journal);
+      AtomicBoolean done = new AtomicBoolean();
+      tampering.beforeEach(request -> {
+        if (request instanceof PutItemRequest && done.compareAndSet(false, true)) {
+          sleep(600);
+          append(other, journal);
+          sleep(600);
+        }
+      });
+
+      assertThat(append(spi, journal)).isNotEmpty();
+      assertThat(done).isTrue();
+    }
+
+    @Test
+    void that_are_far_behind_do_not_try_every_number() {
+      JournalRef journal = spi.create(key, LONG);
+      IntStream.range(0, 30).forEach(_ -> append(other, journal));
+      tampering.requests().clear();
+
+      append(spi, journal);
+
+      assertThat(tampering.requests()).hasSize(3);
+    }
+
+    private void sleep(long millis) {
+      LockSupport.parkNanos(Duration.ofMillis(millis).toNanos());
     }
 
     /** A journal without its first link looks dead, so its name can be taken. */
@@ -434,6 +468,16 @@ class DynamoDbJournalStorageIT {
       assertThat(spi.readAfter(journal, id)).isEmpty();
 
       assertThat(tampering.requests()).hasSize(1).hasOnlyElementsOfType(QueryRequest.class);
+    }
+
+    @Test
+    void a_delete_does_not_depend_on_the_number_of_entries() {
+      IntStream.range(0, 60).forEach(_ -> append(spi, journal));
+      tampering.requests().clear();
+
+      spi.delete(journal);
+
+      assertThat(tampering.requests()).hasSize(2);
     }
 
     @Test

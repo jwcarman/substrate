@@ -125,6 +125,18 @@ class DynamoDbJournalSettingsTest {
     verify(client, never()).createTable(any(CreateTableRequest.class));
   }
 
+  @Test
+  void an_application_that_may_not_create_its_missing_table_does_not_start() {
+    answer(ResourceNotFoundException.builder().message("none").build());
+    when(client.createTable(any(CreateTableRequest.class))).thenThrow(denied());
+
+    contextRunner.run(context ->
+        assertThat(context)
+            .getFailure()
+            .hasStackTraceContaining("substrate_journals")
+            .hasStackTraceContaining("dynamodb:CreateTable"));
+  }
+
   private void answer(RuntimeException failure) {
     when(client.describeTable(any(DescribeTableRequest.class))).thenThrow(failure);
   }

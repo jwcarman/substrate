@@ -53,7 +53,7 @@ One table, default name `substrate_journals`, with partition key `p` (string) an
 
 | Item | `p` | `n` | Other attributes |
 |---|---|---|---|
-| Name | the journal's key | 0 | `token`, `start`, `inactivity`, `shard`, `due`, `swept` |
+| Name | the journal's key | 0 | `token`, `start`, `shard`, `due`, `swept` |
 | Link of a chain | `entries:` + token | its ID | `kind`, `mark`, `time`, `deadline`, `inactivity`, `expires`, `data`, `ttl` |
 | Leftover of a replaced journal | `leftover:` + token | 0 | `token`, `shard`, `due`, `swept` |
 

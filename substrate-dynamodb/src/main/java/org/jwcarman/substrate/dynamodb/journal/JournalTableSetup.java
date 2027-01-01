@@ -92,7 +92,7 @@ final class JournalTableSetup {
         JournalTable.pause(PAUSE);
       }
     } catch (DynamoDbException e) {
-      if (!"AccessDeniedException".equals(errorCode(e))) {
+      if (!isDenied(e)) {
         throw e;
       }
       warn(e);
@@ -101,8 +101,9 @@ final class JournalTableSetup {
     throw new IllegalStateException("DynamoDB table '" + name + "' isn't ready");
   }
 
-  private static String errorCode(DynamoDbException e) {
-    return e.awsErrorDetails() == null ? null : e.awsErrorDetails().errorCode();
+  private static boolean isDenied(DynamoDbException e) {
+    return e.awsErrorDetails() != null
+        && "AccessDeniedException".equals(e.awsErrorDetails().errorCode());
   }
 
   /** Checks the table. If that isn't possible, only a warning says so. */
@@ -156,6 +157,15 @@ final class JournalTableSetup {
               .build());
     } catch (ResourceInUseException _) {
       // Another node is creating it.
+    } catch (DynamoDbException e) {
+      if (!isDenied(e)) {
+        throw e;
+      }
+      throw new IllegalStateException(
+          "DynamoDB table '%s' for journals doesn't exist, and the application isn't allowed to create"
+                  .formatted(name)
+              + " it. Create it yourself, or allow dynamodb:CreateTable.",
+          e);
     }
   }
 

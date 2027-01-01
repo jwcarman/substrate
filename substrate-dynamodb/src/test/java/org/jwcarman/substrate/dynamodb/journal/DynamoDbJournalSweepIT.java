@@ -16,6 +16,7 @@
 package org.jwcarman.substrate.dynamodb.journal;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatException;
 import static org.assertj.core.api.Assertions.assertThatExceptionOfType;
 import static org.assertj.core.api.Assertions.within;
 
@@ -28,6 +29,8 @@ import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.Future;
 import java.util.concurrent.atomic.AtomicBoolean;
+import java.util.concurrent.atomic.AtomicInteger;
+import java.util.concurrent.atomic.AtomicReference;
 import java.util.stream.IntStream;
 import java.util.stream.Stream;
 import org.junit.jupiter.api.BeforeEach;
@@ -39,10 +42,14 @@ import org.jwcarman.substrate.core.journal.RawJournalEntry;
 import org.jwcarman.substrate.dynamodb.DynamoDbTestContainer;
 import org.jwcarman.substrate.dynamodb.Tampering;
 import org.jwcarman.substrate.journal.JournalExpiredException;
+import software.amazon.awssdk.core.SdkResponse;
 import software.amazon.awssdk.services.dynamodb.DynamoDbClient;
 import software.amazon.awssdk.services.dynamodb.model.AttributeValue;
 import software.amazon.awssdk.services.dynamodb.model.BatchWriteItemRequest;
 import software.amazon.awssdk.services.dynamodb.model.BatchWriteItemResponse;
+import software.amazon.awssdk.services.dynamodb.model.PutItemRequest;
+import software.amazon.awssdk.services.dynamodb.model.QueryResponse;
+import software.amazon.awssdk.services.dynamodb.model.WriteRequest;
 
 @DisplayNameGeneration(ReplaceUnderscores.class)
 class DynamoDbJournalSweepIT {
@@ -75,7 +82,9 @@ class DynamoDbJournalSweepIT {
 
     assertThat(spi.sweep(10)).isEqualTo(1);
 
-    assertThat(links(journal)).hasSize(1);
+    assertThat(links(journal))
+        .singleElement()
+        .satisfies(last -> assertThat(last.get("kind").s()).isEqualTo("gone"));
     assertThat(due(key)).isCloseTo(System.currentTimeMillis() + HOUR, within(5_000L));
     assertThat(spi.sweep(10)).isZero();
 
@@ -166,14 +175,17 @@ class DynamoDbJournalSweepIT {
     assertThat(due(key)).isEqualTo(before);
   }
 
+  /** Another node may remember an older link as the newest, and must not find its number free. */
   @Test
-  void a_delete_removes_what_is_not_young() {
+  void young_links_stay_until_the_second_step() {
     JournalRef journal = spi.create(key, LONG);
     append(journal, 60);
     age(journal);
     append(journal, 2);
-
     spi.delete(journal);
+    setDue(key, 0);
+
+    assertThat(spi.sweep(10)).isEqualTo(1);
 
     assertThat(links(journal)).hasSize(3);
   }
@@ -199,6 +211,8 @@ class DynamoDbJournalSweepIT {
     JournalRef journal = spi.create(key, LONG);
     append(journal, 3);
     age(journal);
+    spi.delete(journal);
+    setDue(key, 0);
     AtomicBoolean done = new AtomicBoolean();
     tampering.changeAnswers(answer ->
         answer instanceof BatchWriteItemResponse && done.compareAndSet(false, true)
@@ -207,30 +221,41 @@ class DynamoDbJournalSweepIT {
                 .build()
             : answer);
 
-    spi.delete(journal);
+    assertThat(spi.sweep(10)).isEqualTo(1);
 
     assertThat(batches()).hasSize(2);
     assertThat(batches().getFirst().requestItems()).isEqualTo(batches().getLast().requestItems());
   }
 
   @Test
-  void deletes_that_are_never_processed_are_an_error() {
-    JournalRef journal = spi.create(key, LONG);
-    append(journal, 1);
-    age(journal);
-    tampering.changeAnswers(answer ->
-        answer instanceof BatchWriteItemResponse
-            ? BatchWriteItemResponse.builder()
-                .unprocessedItems(batches().getLast().requestItems())
-                .build()
-            : answer);
+  void a_journal_that_cannot_be_removed_does_not_hold_up_the_others() {
+    for (String name : List.of("a", "b", "c")) {
+      JournalRef journal = spi.create(name, LONG);
+      append(journal, 1);
+      age(journal);
+      spi.delete(journal);
+      setDue(name, 0);
+    }
+    AtomicReference<Map<String, List<WriteRequest>>> stuck = new AtomicReference<>();
+    tampering.changeAnswers(answer -> {
+      if (answer instanceof BatchWriteItemResponse) {
+        Map<String, List<WriteRequest>> items = batches().getLast().requestItems();
+        stuck.compareAndSet(null, items);
+        if (items.equals(stuck.get())) {
+          return BatchWriteItemResponse.builder().unprocessedItems(items).build();
+        }
+      }
+      return answer;
+    });
 
-    assertThatExceptionOfType(IllegalStateException.class)
-        .isThrownBy(() -> spi.delete(journal))
-        .withMessageContaining(table);
+    assertThat(spi.sweep(10)).isEqualTo(2);
 
-    assertThat(batches()).hasSize(10);
-    assertThat(spi.find(key)).isEmpty();
+    assertThat(batches()).hasSize(12);
+    assertThat(List.of(due("a"), due("b"), due("c")))
+        .filteredOn(due -> due < System.currentTimeMillis() + HOUR / 2)
+        .singleElement()
+        .satisfies(
+            due -> assertThat(due).isCloseTo(System.currentTimeMillis() + 300_000, within(5_000L)));
   }
 
   @Test
@@ -256,6 +281,76 @@ class DynamoDbJournalSweepIT {
     }
 
     assertThat(swept.stream().mapToInt(Integer::intValue).sum()).isEqualTo(40);
+  }
+
+  @Test
+  void a_journal_whose_creator_died_halfway_goes() {
+    AtomicInteger puts = new AtomicInteger();
+    tampering.beforeEach(request -> {
+      if (request instanceof PutItemRequest && puts.incrementAndGet() == 2) {
+        throw new IllegalStateException("died");
+      }
+    });
+    assertThatException().isThrownBy(() -> spi.create(key, LONG));
+    tampering.beforeEach(_ -> {});
+    assertThat(items()).hasSize(1);
+
+    sweepEverything(key);
+
+    assertThat(items()).isEmpty();
+  }
+
+  /** Otherwise a journal would live again that was deleted before its deadline. */
+  @Test
+  void what_says_that_a_journal_is_gone_is_removed_last() {
+    JournalRef journal = spi.create(key, LONG);
+    append(journal, 3);
+    spi.delete(journal);
+    setDue(key, 0);
+    assertThat(spi.sweep(10)).isEqualTo(1);
+    setDue(key, 0);
+    tampering.beforeEach(request -> {
+      if (request instanceof BatchWriteItemRequest batch) {
+        assertThat(batch.requestItems().get(table).toString()).doesNotContain(last(journal));
+        throw new IllegalStateException("died");
+      }
+    });
+
+    assertThat(spi.sweep(10)).isZero();
+
+    assertThat(spi.find(key)).isEmpty();
+  }
+
+  /** The index follows the table with a delay. */
+  @Test
+  void a_journal_that_is_not_due_any_more_is_left_alone() {
+    spi.delete(spi.create(key, LONG));
+    setDue(key, 0);
+    AtomicReference<SdkResponse> old = new AtomicReference<>();
+    tampering.changeAnswers(answer -> {
+      if (answer instanceof QueryResponse response
+          && response.items().stream().anyMatch(item -> item.containsKey("shard"))) {
+        old.set(answer);
+      }
+      return answer;
+    });
+    assertThat(spi.sweep(10)).isEqualTo(1);
+    AtomicBoolean done = new AtomicBoolean();
+    tampering.changeAnswers(answer ->
+        answer instanceof QueryResponse && done.compareAndSet(false, true) ? old.get() : answer);
+
+    assertThat(spi.sweep(10)).isZero();
+
+    assertThat(done).isTrue();
+    assertThat(items()).hasSize(3);
+  }
+
+  private String last(JournalRef journal) {
+    return links(journal).stream()
+        .filter(link -> link.get("kind").s().equals("gone"))
+        .map(link -> link.get("n").n())
+        .findFirst()
+        .orElseThrow();
   }
 
   private void deadJournals(int count) {

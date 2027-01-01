@@ -19,6 +19,8 @@ import java.time.Duration;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Optional;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import software.amazon.awssdk.services.dynamodb.model.AttributeValue;
 import software.amazon.awssdk.services.dynamodb.model.ConditionalCheckFailedException;
 import software.amazon.awssdk.services.dynamodb.model.DeleteItemRequest;
@@ -34,6 +36,8 @@ import software.amazon.awssdk.services.dynamodb.model.UpdateItemRequest;
  * a journal can turn out to live.
  */
 final class JournalSweep {
+
+  private static final Logger log = LoggerFactory.getLogger(JournalSweep.class);
 
   private static final Duration SOONEST_NEXT_LOOK = Duration.ofMinutes(5);
   private static final Duration LATEST_NEXT_LOOK = Duration.ofDays(1);
@@ -70,14 +74,49 @@ final class JournalSweep {
   int sweep(int most) {
     int steps = 0;
     for (int shard = 0; shard < JournalNames.SHARDS && steps < most; shard++) {
-      for (Map<String, AttributeValue> key : due(shard)) {
-        steps += step(key) ? 1 : 0;
+      for (Map<String, AttributeValue> found : due(shard)) {
+        steps += tryStep(found) ? 1 : 0;
         if (steps == most) {
           break;
         }
       }
     }
     return steps;
+  }
+
+  /**
+   * A journal that can't be removed now, for example because it is large, must not stop the rest.
+   */
+  private boolean tryStep(Map<String, AttributeValue> found) {
+    Map<String, AttributeValue> key =
+        Map.of(
+            JournalTable.PARTITION, found.get(JournalTable.PARTITION),
+            JournalTable.NUMBER, found.get(JournalTable.NUMBER));
+    Map<String, AttributeValue> item = read(key);
+    // The index can be a little behind.
+    if (item.isEmpty()
+        || JournalTable.numberIn(item, JournalTable.DUE) > System.currentTimeMillis()) {
+      return false;
+    }
+    try {
+      return step(key, item);
+    } catch (RuntimeException e) {
+      log.warn(
+          "Removing what is left of journal '{}' failed; it is tried again later",
+          key.get(JournalTable.PARTITION).s(),
+          e);
+      // If this fails too, it isn't about one journal, and the sweep ends.
+      postpone(key, item, System.currentTimeMillis() + SOONEST_NEXT_LOOK.toMillis());
+      return false;
+    }
+  }
+
+  private Map<String, AttributeValue> read(Map<String, AttributeValue> key) {
+    return table
+        .client()
+        .getItem(
+            GetItemRequest.builder().tableName(table.name()).key(key).consistentRead(true).build())
+        .item();
   }
 
   private Iterable<Map<String, AttributeValue>> due(int shard) {
@@ -99,26 +138,7 @@ final class JournalSweep {
         .items();
   }
 
-  private boolean step(Map<String, AttributeValue> found) {
-    Map<String, AttributeValue> key =
-        Map.of(
-            JournalTable.PARTITION, found.get(JournalTable.PARTITION),
-            JournalTable.NUMBER, found.get(JournalTable.NUMBER));
-    Map<String, AttributeValue> item =
-        table
-            .client()
-            .getItem(
-                GetItemRequest.builder()
-                    .tableName(table.name())
-                    .key(key)
-                    .consistentRead(true)
-                    .build())
-            .item();
-    // The index can be a little behind.
-    if (item.isEmpty()
-        || JournalTable.numberIn(item, JournalTable.DUE) > System.currentTimeMillis()) {
-      return false;
-    }
+  private boolean step(Map<String, AttributeValue> key, Map<String, AttributeValue> item) {
     String token = JournalNames.tokenOf(item);
     if (item.containsKey(SWEPT)) {
       removeAll(token);
@@ -127,7 +147,7 @@ final class JournalSweep {
     JournalLink last = chain.bury(token, JournalNames.startOf(item));
     long now = System.currentTimeMillis();
     if (last.isLive()) {
-      postpone(key, item, last);
+      postpone(key, item, nextLook(last));
       return false;
     }
     table.removeLinks(token, last.number() - 1, now - JournalChain.YOUNG.toMillis());
@@ -141,17 +161,19 @@ final class JournalSweep {
             ":swept", JournalTable.number(now)));
   }
 
-  private void postpone(
-      Map<String, AttributeValue> key, Map<String, AttributeValue> item, JournalLink last) {
+  private static long nextLook(JournalLink last) {
     long now = System.currentTimeMillis();
-    long latest = now + LATEST_NEXT_LOOK.toMillis();
-    long end = last.deadline() == 0 ? latest : last.deadline();
-    long due = Math.max(now + SOONEST_NEXT_LOOK.toMillis(), end);
+    long end = last.deadline() == 0 ? now + LATEST_NEXT_LOOK.toMillis() : last.deadline();
+    return Math.max(now + SOONEST_NEXT_LOOK.toMillis(), end);
+  }
+
+  private void postpone(
+      Map<String, AttributeValue> key, Map<String, AttributeValue> item, long due) {
     update(
         key,
         JournalNames.tokenOf(item),
         "SET #due = :due",
-        NOT_SWEPT + " AND #due = :seen",
+        " AND #due = :seen",
         Map.of(":due", JournalTable.number(due), ":seen", item.get(JournalTable.DUE)));
   }
 
@@ -201,10 +223,12 @@ final class JournalSweep {
                   .updateExpression(change)
                   .conditionExpression(SAME_TOKEN + condition)
                   .expressionAttributeNames(
-                      Map.of(
-                          "#token", JournalNames.TOKEN,
-                          "#due", JournalTable.DUE,
-                          "#swept", SWEPT))
+                      (change + condition).contains("#swept")
+                          ? Map.of(
+                              "#token", JournalNames.TOKEN,
+                              "#due", JournalTable.DUE,
+                              "#swept", SWEPT)
+                          : Map.of("#token", JournalNames.TOKEN, "#due", JournalTable.DUE))
                   .expressionAttributeValues(all)
                   .build());
       return true;
