@@ -16,7 +16,6 @@
 package org.jwcarman.substrate.dynamodb;
 
 import static org.assertj.core.api.Assertions.assertThat;
-import static org.mockito.Mockito.mock;
 
 import org.junit.jupiter.api.Test;
 import org.jwcarman.substrate.dynamodb.atom.DynamoDbAtomAutoConfiguration;
@@ -101,7 +100,7 @@ class DynamoDbDisablePropertyTest {
 
     @Bean
     DynamoDbClient dynamoDbClient() {
-      return mock(DynamoDbClient.class);
+      return JournalTableMocks.clientWithTable();
     }
   }
 }

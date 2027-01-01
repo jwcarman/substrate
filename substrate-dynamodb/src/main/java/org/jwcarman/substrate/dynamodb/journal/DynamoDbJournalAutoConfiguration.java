@@ -23,7 +23,10 @@ import org.springframework.boot.autoconfigure.AutoConfiguration;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnClass;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnMissingBean;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
+import org.springframework.boot.context.properties.bind.Binder;
+import org.springframework.boot.context.properties.source.InvalidConfigurationPropertyValueException;
 import org.springframework.context.annotation.Bean;
+import org.springframework.core.env.Environment;
 import software.amazon.awssdk.services.dynamodb.DynamoDbClient;
 
 @AutoConfiguration(
@@ -37,6 +40,21 @@ import software.amazon.awssdk.services.dynamodb.DynamoDbClient;
     matchIfMissing = true)
 public class DynamoDbJournalAutoConfiguration {
 
+  private static final String TTL = "substrate.dynamodb.journal.ttl";
+
+  /** Without this, somebody who relied on the property would not notice that it does nothing. */
+  DynamoDbJournalAutoConfiguration(Environment environment) {
+    Binder.get(environment)
+        .bind(TTL, String.class)
+        .ifBound(value -> {
+          throw new InvalidConfigurationPropertyValueException(
+              TTL,
+              value,
+              "Journals on DynamoDB keep the TTLs that the application gives them."
+                  + " Remove the property.");
+        });
+  }
+
   @Bean
   @ConditionalOnMissingBean(JournalSpi.class)
   public DynamoDbJournalSpi dynamoDbJournal(
@@ -47,6 +65,8 @@ public class DynamoDbJournalAutoConfiguration {
 
     if (properties.journal().autoCreateTable()) {
       journal.createTable();
+    } else {
+      journal.checkTable();
     }
 
     return journal;

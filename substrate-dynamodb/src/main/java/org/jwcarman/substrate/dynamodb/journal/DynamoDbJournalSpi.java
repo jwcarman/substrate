@@ -44,6 +44,7 @@ public class DynamoDbJournalSpi extends AbstractJournalSpi {
   private final JournalNames names;
   private final JournalReader reader;
   private final JournalSweep sweep;
+  private final JournalTableSetup setup;
 
   /**
    * Creates the backend.
@@ -59,15 +60,18 @@ public class DynamoDbJournalSpi extends AbstractJournalSpi {
     this.names = new JournalNames(table, chain);
     this.reader = new JournalReader(table, chain);
     this.sweep = new JournalSweep(table, chain);
+    this.setup = new JournalTableSetup(client, tableName);
   }
 
   /** Creates the table and its index if they aren't there, and waits until they can be used. */
   public void createTable() {
-    table.create();
+    setup.create();
   }
 
   /** Checks that the table is there and has the right keys and index, without creating it. */
-  public void checkTable() {}
+  public void checkTable() {
+    setup.check();
+  }
 
   @Override
   public JournalRef create(String key, Duration inactivityTtl) {
