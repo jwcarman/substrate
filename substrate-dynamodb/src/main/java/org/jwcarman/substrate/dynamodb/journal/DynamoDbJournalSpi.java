@@ -156,17 +156,11 @@ public class DynamoDbJournalSpi extends AbstractJournalSpi {
         .isCompleted();
   }
 
+  /** Ends the journal. What is stored of it is left to the sweep, as it can take long to remove. */
   @Override
   public boolean delete(JournalRef journal) {
     sweep.lookAgain(journal.key(), journal.token(), System.currentTimeMillis());
-    Optional<JournalLink> gone =
-        chain.add(journal.token(), JournalLink::isLive, JournalLink::thenGone);
-    gone.ifPresent(last ->
-        table.removeLinks(
-            journal.token(),
-            last.number() - 1,
-            System.currentTimeMillis() - JournalChain.YOUNG.toMillis()));
-    return gone.isPresent();
+    return chain.add(journal.token(), JournalLink::isLive, JournalLink::thenGone).isPresent();
   }
 
   /**

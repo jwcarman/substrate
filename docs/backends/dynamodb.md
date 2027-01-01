@@ -74,10 +74,11 @@ days. Until then:
 - mailboxes are already treated as expired too. Their lifetime is rounded up to a whole second, so
   one can last up to a second longer than you asked for.
 
-Journals don't need it: [the sweeper](../guides/operating.md#sweeping) removes them. You can enable
-it on the journal table too. Then DynamoDB deletes the entries whose TTL has run out, free of charge,
-also in journals that go on. Without it, an entry whose TTL has run out is no longer returned, but it
-is stored until its journal ends.
+Journals don't need it: [the sweeper](../guides/operating.md#sweeping) removes them once they have
+ended. Until then, entries whose TTL has run out are no longer returned, but stay stored, and somebody who reads
+the journal from its start pays for reading past them. **Enable TTL on the journal table too if you have
+journals that go on for long.** DynamoDB then deletes such entries free of charge, some time after both
+their own TTL and the journal's inactivity TTL, counted from when they were appended, have run out.
 
 ## Journals
 
@@ -89,6 +90,9 @@ stored once.
 - **Appends to one journal take turns**, each as long as a request to DynamoDB. At 4 to 8 ms that
   makes some 120 to 250 a second for each journal, however many threads or nodes append. Journals
   don't wait for each other. To append more, use more journals or [another backend](index.md).
+- **One journal can take about 1 MB a second**, because DynamoDB limits a partition to 1,000 write units
+  a second. That makes some 100 entries of 10 kB, or 2 of 400 kB. Beyond that, `append` slows down and
+  then throws.
 - **An entry can have up to about 400 kB**, DynamoDB's limit for an item. `append` throws the client's
   `DynamoDbException` for a larger one, and the journal can still be used.
 - **Journals expire by the clocks of your application's nodes**, since DynamoDB has none to ask. The
@@ -99,20 +103,22 @@ stored once.
 
 | Operation | Requests |
 |---|---|
-| `append` | One write: 1 write unit for each kB. Each time that another node is faster, one more. |
+| `append` | One write: 1 write unit for each kB. Each time that another node is faster, one more and a query. |
 | Waiting for entries | One strongly consistent query each time that the journal is read, at least one read unit. Subscribers on one node share it. |
 | `create` | Two writes, and one for the index. |
 | `complete` | Two writes. |
-| `delete`, or the end of a journal | One write for each kB of each item, and a few more. |
+| `delete` | Two writes, and then what the end of a journal costs. |
+| The end of a journal | The sweeper reads all items that are still stored, and deletes them with one write for each kB. |
+| A journal that goes on | The sweeper of each node looks at it when its inactivity TTL has passed, but every 5 minutes at most: a read, a query and a write. |
 
 How often a journal is read while nothing happens depends on the notifier; see
 [what each subscription costs](../guides/operating.md#what-each-subscription-costs).
 
 ### Deleting
 
-A journal is gone for everybody as soon as `delete` returns. `delete` also removes the entries that are
-older than a minute. The newer ones and a last item that says that the journal is gone stay stored,
-but can't be read, until the sweeper removes them an hour later.
+A journal is gone for everybody as soon as `delete` returns. Its entries stay stored, but can't be read,
+until the sweeper removes them: most of them a minute or two later, and what was written in the last
+minute an hour later. For a large journal the sweeper may need several runs. If you turn it off, they stay.
 
 ## Configuration
 

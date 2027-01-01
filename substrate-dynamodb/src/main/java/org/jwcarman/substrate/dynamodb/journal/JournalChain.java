@@ -117,16 +117,17 @@ final class JournalChain {
             });
     turn.lock.lock();
     try {
-      // What was remembered is only good for a yes.
+      // What was remembered is only good for a yes. So is the link that has the wanted number, as
+      // there can be more after it.
       Optional<JournalLink> last = remembered(token).filter(allowed).or(() -> newest(token));
       while (last.filter(allowed).isPresent()) {
         JournalLink wanted = next.apply(last.get());
         JournalLink added = table.add(token, wanted);
-        remember(token, added);
-        last = Optional.of(added);
         if (added.mark().equals(wanted.mark())) {
-          return last;
+          remember(token, added);
+          return Optional.of(added);
         }
+        last = newest(token);
       }
       return Optional.empty();
     } finally {
