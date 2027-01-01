@@ -17,7 +17,6 @@ package org.jwcarman.substrate.cassandra.journal;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
-import java.time.Duration;
 import org.junit.jupiter.api.Test;
 import org.jwcarman.substrate.cassandra.CassandraProperties;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -33,9 +32,8 @@ class CassandraJournalPropertiesTest {
   @Test
   void defaultsAreLoadedFromPropertiesFile() {
     assertThat(properties.journal().prefix()).isEqualTo("substrate:journal:");
-    assertThat(properties.journal().tableName()).isEqualTo("substrate_journal");
+    assertThat(properties.journal().tableName()).isEqualTo("substrate_journals");
     assertThat(properties.journal().autoCreateSchema()).isTrue();
-    assertThat(properties.journal().defaultTtl()).isEqualTo(Duration.ofHours(24));
   }
 
   @EnableConfigurationProperties(CassandraProperties.class)

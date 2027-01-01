@@ -16,12 +16,10 @@
 package org.jwcarman.substrate.cassandra;
 
 import static org.assertj.core.api.Assertions.assertThat;
-import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.Mockito.RETURNS_DEEP_STUBS;
 import static org.mockito.Mockito.mock;
-import static org.mockito.Mockito.when;
 
 import com.datastax.oss.driver.api.core.CqlSession;
-import com.datastax.oss.driver.api.core.cql.PreparedStatement;
 import org.junit.jupiter.api.Test;
 import org.jwcarman.substrate.cassandra.atom.CassandraAtomAutoConfiguration;
 import org.jwcarman.substrate.cassandra.atom.CassandraAtomSpi;
@@ -62,9 +60,7 @@ class CassandraDisablePropertyTest {
 
     @Bean
     CqlSession cqlSession() {
-      CqlSession session = mock(CqlSession.class);
-      PreparedStatement ps = mock(PreparedStatement.class);
-      when(session.prepare(any(String.class))).thenReturn(ps);
+      CqlSession session = mock(CqlSession.class, RETURNS_DEEP_STUBS);
       return session;
     }
   }

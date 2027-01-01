@@ -24,7 +24,10 @@ import org.springframework.boot.autoconfigure.AutoConfiguration;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnClass;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnMissingBean;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
+import org.springframework.boot.context.properties.bind.Binder;
+import org.springframework.boot.context.properties.source.InvalidConfigurationPropertyValueException;
 import org.springframework.context.annotation.Bean;
+import org.springframework.core.env.Environment;
 
 @AutoConfiguration(
     after = CassandraAutoConfiguration.class,
@@ -36,6 +39,21 @@ import org.springframework.context.annotation.Bean;
     havingValue = "true",
     matchIfMissing = true)
 public class CassandraJournalAutoConfiguration {
+
+  private static final String DEFAULT_TTL = "substrate.cassandra.journal.default-ttl";
+
+  /** Without this, somebody who relied on the property would not notice that it is gone. */
+  CassandraJournalAutoConfiguration(Environment environment) {
+    Binder.get(environment)
+        .bind(DEFAULT_TTL, String.class)
+        .ifBound(value -> {
+          throw new InvalidConfigurationPropertyValueException(
+              DEFAULT_TTL,
+              value,
+              "Journals on Cassandra keep the TTLs that the application gives them."
+                  + " Remove the property.");
+        });
+  }
 
   @Bean
   @ConditionalOnMissingBean(JournalSpi.class)

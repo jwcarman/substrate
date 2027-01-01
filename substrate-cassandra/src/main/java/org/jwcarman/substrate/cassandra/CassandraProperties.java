@@ -15,17 +15,12 @@
  */
 package org.jwcarman.substrate.cassandra;
 
-import java.time.Duration;
 import org.springframework.boot.context.properties.ConfigurationProperties;
 
 @ConfigurationProperties(prefix = "substrate.cassandra")
 public record CassandraProperties(JournalProperties journal, AtomProperties atom) {
   public record JournalProperties(
-      boolean enabled,
-      String prefix,
-      String tableName,
-      boolean autoCreateSchema,
-      Duration defaultTtl) {}
+      boolean enabled, String prefix, String tableName, boolean autoCreateSchema) {}
 
   public record AtomProperties(
       boolean enabled, String prefix, String tableName, boolean autoCreateSchema) {}
