@@ -37,16 +37,17 @@ class StoredJournalTest {
   private static final int MANY = 100_000;
   private static final long ANY_SIZE = Long.MAX_VALUE;
   private static final byte[] DATA = {1, 2, 3};
+  private static final AppendId OTHER = new AppendId(8, 0);
 
   private static StoredJournal created(Duration inactivity) {
     return StoredJournal.created(1, inactivity, NOW, Optional.empty());
   }
 
-  /** Appends entries whose requests are numbered from 1,000 on. */
+  /** Appends entries of writer 7, numbered from 0 on. */
   private static StoredJournal withEntries(StoredJournal journal, int count, Duration ttl) {
     StoredJournal result = journal;
     for (int i = 0; i < count; i++) {
-      result = result.withEntry(1_000L + i, DATA, ttl, NOW, MANY);
+      result = result.withEntry(new AppendId(7, i), DATA, ttl, NOW, MANY);
     }
     return result;
   }
@@ -80,7 +81,7 @@ class StoredJournalTest {
     @Test
     void for_its_inactivity_ttl_after_an_entry_whatever_the_entrys_ttl() {
       for (Duration ttl : List.of(NONE, Duration.ofMillis(1), LONG)) {
-        StoredJournal journal = created(INACTIVITY).withEntry(2, DATA, ttl, NOW + 1_000, MANY);
+        StoredJournal journal = created(INACTIVITY).withEntry(OTHER, DATA, ttl, NOW + 1_000, MANY);
 
         assertLivesUntil(journal, NOW + 2_500);
       }
@@ -171,14 +172,28 @@ class StoredJournalTest {
     }
 
     @Test
-    void are_found_by_request_among_the_newest() {
-      StoredJournal journal = withEntries(created(NONE), 600, NONE);
+    void are_known_for_the_last_append_of_each_writer() {
+      StoredJournal journal = created(NONE).withEntry(OTHER, DATA, NONE, NOW, MANY);
+      assertThat(journal.idOf(OTHER)).hasValue(START + 1);
 
-      assertThat(journal.idOf(1_599)).hasValue(START + 600);
-      assertThat(journal.idOf(1_400)).hasValue(START + 401);
-      assertThat(journal.idOf(1_000)).isEmpty();
-      assertThat(journal.idOf(7)).isEmpty();
-      assertThat(created(NONE).idOf(7)).isEmpty();
+      journal = withEntries(journal, 2_000, NONE);
+
+      assertThat(journal.idOf(OTHER)).hasValue(START + 1);
+      assertThat(journal.idOf(new AppendId(7, 1_999))).hasValue(START + 2_001);
+      assertThat(journal.idOf(new AppendId(7, 1_998))).isEmpty();
+      assertThat(journal.idOf(OTHER.next())).isEmpty();
+      assertThat(journal.idOf(AppendId.ofNewWriter())).isEmpty();
+      assertThat(journal.completed(LONG, NOW).idOf(OTHER)).hasValue(START + 1);
+    }
+
+    @Test
+    void of_a_writer_are_forgotten_after_five_minutes() {
+      long later = NOW + Duration.ofMinutes(5).toMillis();
+      StoredJournal journal = created(NONE).withEntry(OTHER, DATA, NONE, NOW, MANY);
+
+      AppendId append = new AppendId(7, 0);
+      assertThat(journal.withEntry(append, DATA, NONE, later - 1, MANY).idOf(OTHER)).isPresent();
+      assertThat(journal.withEntry(append, DATA, NONE, later, MANY).idOf(OTHER)).isEmpty();
     }
   }
 
@@ -225,7 +240,7 @@ class StoredJournalTest {
     void leaves_out_expired_entries() {
       StoredJournal journal =
           withEntries(created(NONE), 300, Duration.ofMillis(10))
-              .withEntry(2, DATA, NONE, NOW, MANY);
+              .withEntry(OTHER, DATA, NONE, NOW, MANY);
 
       assertThat(all(journal, NOW + 9)).hasSize(301);
       assertThat(all(journal, NOW + 10)).containsExactly(START + 301);
@@ -236,7 +251,7 @@ class StoredJournalTest {
     @Test
     void an_entry_says_when_it_was_stored_and_what_it_holds() {
       StoredEntry entry =
-          created(NONE).withEntry(2, DATA, LONG, NOW + 7, MANY).after(0, NOW, 1, 1).getFirst();
+          created(NONE).withEntry(OTHER, DATA, LONG, NOW + 7, MANY).after(0, NOW, 1, 1).getFirst();
 
       assertThat(entry.time()).isEqualTo(NOW + 7);
       assertThat(entry.data()).isEqualTo(DATA);
@@ -251,7 +266,7 @@ class StoredJournalTest {
     void when_there_are_too_many() {
       StoredJournal journal = created(NONE);
       for (int i = 1; i <= 3_000; i++) {
-        journal = journal.withEntry(i, DATA, NONE, NOW, 1_000);
+        journal = journal.withEntry(new AppendId(8, i), DATA, NONE, NOW, 1_000);
 
         List<Long> left = all(journal, NOW);
         assertThat(left).hasSizeBetween(Math.min(i, 1_000), 1_255).endsWith(START + i);
@@ -263,7 +278,7 @@ class StoredJournalTest {
       StoredJournal journal = withEntries(created(NONE), 1_000, Duration.ofMillis(1));
       assertThat(journal.size()).isEqualTo(1_000);
 
-      assertThat(journal.withEntry(2, DATA, NONE, NOW + 1, MANY).size()).isEqualTo(1);
+      assertThat(journal.withEntry(OTHER, DATA, NONE, NOW + 1, MANY).size()).isEqualTo(1);
     }
 
     @Test
@@ -278,7 +293,7 @@ class StoredJournalTest {
   void a_write_leaves_the_journal_before_as_it_was() {
     StoredJournal before = withEntries(created(INACTIVITY), 255, NONE);
 
-    before.withEntry(2, DATA, NONE, NOW + 5, MANY).completed(LONG, NOW).deleted(5, NOW);
+    before.withEntry(OTHER, DATA, NONE, NOW + 5, MANY).completed(LONG, NOW).deleted(5, NOW);
 
     assertThat(all(before, NOW)).isEqualTo(idsFromTo(1, 255));
     assertThat(before.isCompleted()).isFalse();

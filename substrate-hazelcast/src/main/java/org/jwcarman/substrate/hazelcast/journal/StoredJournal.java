@@ -34,8 +34,7 @@ final class StoredJournal implements Serializable {
 
   private static final long serialVersionUID = 1L;
 
-  /** How many entries a chunk takes, and among how many an append looks for its request. */
-  static final int CHUNK = 256;
+  private static final int CHUNK = 256;
 
   private static final long NEVER = Long.MAX_VALUE;
 
@@ -50,6 +49,9 @@ final class StoredJournal implements Serializable {
 
   /** How long the last ID of a deleted journal is known, for the next one with its name. */
   private static final Duration DELETED_FOR = Duration.ofMinutes(1);
+
+  /** Hazelcast gives up sending an append again long before that. */
+  private static final long WRITER_KNOWN_FOR = Duration.ofMinutes(5).toMillis();
 
   private enum State {
     OPEN,
@@ -79,12 +81,21 @@ final class StoredJournal implements Serializable {
     }
   }
 
+  /** The last append of a writer, the ID that its entry got, and when. */
+  private record LastAppend(AppendId append, long id, long time) implements Serializable {
+
+    private static final long serialVersionUID = 1L;
+  }
+
+  private static final LastAppend[] NO_APPENDS = {};
+
   private final long start;
   private final long last;
   private final long request;
   private final Duration inactivity;
   private final long deadline;
   private final State state;
+  private final LastAppend[] appends;
   private final Chunk[] chunks;
 
   private StoredJournal(
@@ -94,6 +105,7 @@ final class StoredJournal implements Serializable {
       Duration inactivity,
       long deadline,
       State state,
+      LastAppend[] appends,
       Chunk... chunks) {
     this.start = start;
     this.last = last;
@@ -101,6 +113,7 @@ final class StoredJournal implements Serializable {
     this.inactivity = inactivity;
     this.deadline = deadline;
     this.state = state;
+    this.appends = appends;
     this.chunks = chunks;
   }
 
@@ -113,13 +126,14 @@ final class StoredJournal implements Serializable {
   static StoredJournal created(
       long request, Duration inactivity, long now, Optional<StoredJournal> before) {
     long start = Math.max(now * IDS_PER_MILLI, before.map(journal -> journal.last + 1).orElse(0L));
-    return new StoredJournal(start, start, request, inactivity, endOf(inactivity, now), State.OPEN);
+    return new StoredJournal(
+        start, start, request, inactivity, endOf(inactivity, now), State.OPEN, NO_APPENDS);
   }
 
   /** With one more entry, and without what has expired or is too much. */
-  StoredJournal withEntry(long entryRequest, byte[] data, Duration ttl, long now, int maxEntries) {
+  StoredJournal withEntry(AppendId append, byte[] data, Duration ttl, long now, int maxEntries) {
     long id = last + 1;
-    StoredEntry entry = new StoredEntry(id, entryRequest, now, endOf(ttl, now), data);
+    StoredEntry entry = new StoredEntry(id, now, endOf(ttl, now), data);
     List<Chunk> kept = new ArrayList<>(chunks.length + 1);
     for (Chunk chunk : chunks) {
       if (now < chunk.expires()) {
@@ -143,12 +157,26 @@ final class StoredJournal implements Serializable {
         inactivity,
         endOf(inactivity, now),
         State.OPEN,
+        appendsWith(new LastAppend(append, id, now)),
         kept.subList(excess, kept.size()).toArray(Chunk[]::new));
+  }
+
+  /** In place of the writer's append before, and without writers that have long been quiet. */
+  private LastAppend[] appendsWith(LastAppend latest) {
+    List<LastAppend> known = new ArrayList<>(appends.length + 1);
+    for (LastAppend other : appends) {
+      if (other.append().writer() != latest.append().writer()
+          && latest.time() - other.time() < WRITER_KNOWN_FOR) {
+        known.add(other);
+      }
+    }
+    known.add(latest);
+    return known.toArray(LastAppend[]::new);
   }
 
   StoredJournal completed(Duration retention, long now) {
     return new StoredJournal(
-        start, last, request, inactivity, endOf(retention, now), State.COMPLETED, chunks);
+        start, last, request, inactivity, endOf(retention, now), State.COMPLETED, appends, chunks);
   }
 
   /**
@@ -158,7 +186,7 @@ final class StoredJournal implements Serializable {
    */
   StoredJournal deleted(long deleteRequest, long now) {
     return new StoredJournal(
-        start, last, deleteRequest, inactivity, endOf(DELETED_FOR, now), State.DELETED);
+        start, last, deleteRequest, inactivity, endOf(DELETED_FOR, now), State.DELETED, NO_APPENDS);
   }
 
   /** Before its first ID, and different for each journal with its name. */
@@ -189,15 +217,11 @@ final class StoredJournal implements Serializable {
     return Arrays.stream(chunks).mapToInt(chunk -> chunk.entries().length).sum();
   }
 
-  /** The ID of the entry that a request has stored, if that is among the newest. */
-  OptionalLong idOf(long entryRequest) {
-    int left = CHUNK;
-    for (int c = chunks.length - 1; c >= 0; c--) {
-      StoredEntry[] entries = chunks[c].entries();
-      for (int e = entries.length - 1; e >= 0 && left > 0; e--, left--) {
-        if (entries[e].request() == entryRequest) {
-          return OptionalLong.of(entries[e].id());
-        }
+  /** The ID that an append got, if it is its writer's last one. */
+  OptionalLong idOf(AppendId append) {
+    for (LastAppend known : appends) {
+      if (known.append().equals(append)) {
+        return OptionalLong.of(known.id());
       }
     }
     return OptionalLong.empty();

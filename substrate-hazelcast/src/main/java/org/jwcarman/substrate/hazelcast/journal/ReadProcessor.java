@@ -48,7 +48,7 @@ final class ReadProcessor extends JournalProcessor<JournalProcessor.Page> implem
   }
 
   static ReadProcessor before(long start, long position, int count) {
-    return new ReadProcessor(start, position, Math.min(count, PAGE), false);
+    return new ReadProcessor(start, position, Math.clamp(count, 0, PAGE), false);
   }
 
   @Override

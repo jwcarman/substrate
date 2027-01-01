@@ -98,21 +98,23 @@ class HazelcastJournalStorageIT extends AbstractHazelcastIT {
   void an_append_sent_twice_is_stored_once() {
     JournalRef journal = spi.create(key, LONG);
     long start = Long.parseLong(journal.token());
-    AppendProcessor append = new AppendProcessor(start, 42, new byte[] {1}, LONG, 100);
+    AppendProcessor append =
+        new AppendProcessor(start, AppendId.ofNewWriter(), new byte[] {1}, LONG, 10_000);
 
     Outcome first = map.executeOnKey(key, append);
-    spi.append(journal, new byte[] {2}, LONG);
+    appendMany(spi, journal, 1_000, new byte[] {2}, LONG);
     Outcome second = map.executeOnKey(key, append);
 
     assertThat(second).isEqualTo(first);
-    assertThat(readAll(journal)).hasSize(2).startsWith(Long.toString(first.value()));
+    assertThat(readAll(journal)).hasSize(1_001).startsWith(Long.toString(first.value()));
   }
 
   @Test
   void an_append_sent_again_after_the_end_is_still_done() {
     JournalRef journal = spi.create(key, LONG);
     long start = Long.parseLong(journal.token());
-    AppendProcessor append = new AppendProcessor(start, 42, new byte[] {1}, LONG, 100);
+    AppendProcessor append =
+        new AppendProcessor(start, AppendId.ofNewWriter(), new byte[] {1}, LONG, 100);
     Outcome first = map.executeOnKey(key, append);
 
     spi.complete(journal, LONG);
@@ -175,6 +177,26 @@ class HazelcastJournalStorageIT extends AbstractHazelcastIT {
       assertThat(Duration.ofNanos(livedUntil - before)).isGreaterThan(Duration.ofMillis(ttl - 50));
       assertThat(Duration.ofNanos(livedUntil - after)).isLessThan(Duration.ofMillis(ttl + 100));
     }
+  }
+
+  @Test
+  void the_application_can_use_its_array_again() {
+    JournalRef journal = spi.create(key, LONG);
+    byte[] data = {1};
+    spi.append(journal, data, LONG);
+
+    data[0] = 9;
+
+    assertThat(spi.readAfter(journal, "0").getFirst().data()).containsExactly(1);
+  }
+
+  @ParameterizedTest
+  @ValueSource(ints = {0, -1})
+  void the_last_none_are_none(int count) {
+    JournalRef journal = spi.create(key, LONG);
+    spi.append(journal, new byte[] {1}, LONG);
+
+    assertThat(spi.readLast(journal, count)).isEmpty();
   }
 
   @Test

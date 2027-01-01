@@ -25,6 +25,7 @@ import java.util.Comparator;
 import java.util.Deque;
 import java.util.List;
 import java.util.Optional;
+import java.util.concurrent.ConcurrentLinkedDeque;
 import java.util.concurrent.ThreadLocalRandom;
 import org.jwcarman.substrate.core.journal.AbstractJournalSpi;
 import org.jwcarman.substrate.core.journal.JournalIdOrder;
@@ -46,6 +47,9 @@ public class HazelcastJournalSpi extends AbstractJournalSpi {
 
   private final IMap<String, StoredJournal> journals;
   private final int maxEntries;
+
+  /** The last appends of writers that have none under way. */
+  private final Deque<AppendId> idle = new ConcurrentLinkedDeque<>();
 
   /**
    * Creates the backend.
@@ -84,10 +88,14 @@ public class HazelcastJournalSpi extends AbstractJournalSpi {
 
   @Override
   public String append(JournalRef journal, byte[] data, Duration entryTtl) {
+    AppendId append =
+        Optional.ofNullable(idle.pollFirst()).map(AppendId::next).orElseGet(AppendId::ofNewWriter);
     Outcome appended =
         journals.executeOnKey(
             journal.key(),
-            new AppendProcessor(startOf(journal), newRequest(), data, entryTtl, maxEntries));
+            new AppendProcessor(startOf(journal), append, data.clone(), entryTtl, maxEntries));
+    // Not after an error: Hazelcast may still be sending the append.
+    idle.addFirst(append);
     requireLive(journal, appended.status());
     if (appended.status() == Status.COMPLETED) {
       throw new JournalCompletedException(journal.key());
@@ -159,8 +167,9 @@ public class HazelcastJournalSpi extends AbstractJournalSpi {
     return new JournalRef(key, Long.toString(found.value()));
   }
 
+  /** No journal starts at 0, so that is what a reference to none gets. */
   private static long startOf(JournalRef journal) {
-    return Long.parseLong(journal.token());
+    return journal.token().isEmpty() ? 0 : Long.parseLong(journal.token());
   }
 
   /** Tells one call from all others, in case Hazelcast sends it twice. */

@@ -36,12 +36,17 @@ makes it. Hazelcast expires map entries itself.
 
 Journals keep the whole [lifecycle](../primitives/journal.md#lifecycle-at-a-glance). Every operation
 runs on the member that owns the journal, one after the other, and then on its backups. An append
-that Hazelcast sends again because a member died is stored once, unless 256 others came in between.
+that Hazelcast sends again because a member died is stored once.
 
 A journal lives on one member, and as many others as there are backups, and has to fit in their
 memory. When it has more than `substrate.hazelcast.journal.max-entries` entries, the oldest go, in
 groups, so there can be up to 255 more. Entries whose TTL has run out are never read. They leave
 the memory in such groups too, when something is appended, or with the journal.
+
+When members join or leave, Hazelcast copies a journal as a whole. Meanwhile the journal needs its
+memory again, and the member does nothing else for the journals around it: about half a second for
+a journal of 1 GB. One of more than 2 GB can't be copied at all. So lower `max-entries` if your
+entries are large: 100,000 entries of 20 kB are 2 GB.
 
 ### Configuring the map
 
