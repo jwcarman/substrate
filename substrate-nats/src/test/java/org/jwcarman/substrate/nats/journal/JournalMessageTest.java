@@ -200,6 +200,25 @@ class JournalMessageTest {
   }
 
   @Test
+  void messages_with_the_same_content_are_equal() {
+    JournalMessage message = created(INACTIVITY).thenEntry(DATA, LONGER);
+    JournalMessage same = created(INACTIVITY).thenEntry(DATA.clone(), LONGER);
+
+    assertThat(same).isEqualTo(message).hasSameHashCodeAs(message).hasToString(message.toString());
+  }
+
+  @Test
+  void messages_that_differ_in_anything_are_not_equal() {
+    JournalMessage message = created(INACTIVITY).thenEntry(DATA, LONGER);
+
+    assertThat(message)
+        .isNotEqualTo(created(INACTIVITY).thenEntry(new byte[] {1, 3}, LONGER))
+        .isNotEqualTo(created(INACTIVITY).thenEntry(DATA, SHORTER))
+        .isNotEqualTo(created(LONGER).thenEntry(DATA, LONGER))
+        .isNotEqualTo(created(INACTIVITY).thenCompleted(LONGER, T0));
+  }
+
+  @Test
   void a_message_without_data_has_none() {
     JournalMessage message = JournalMessage.created(INACTIVITY);
 

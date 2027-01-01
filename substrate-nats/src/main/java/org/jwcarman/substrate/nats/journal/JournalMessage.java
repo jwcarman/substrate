@@ -18,7 +18,9 @@ package org.jwcarman.substrate.nats.journal;
 import io.nats.client.impl.Headers;
 import java.time.Duration;
 import java.time.Instant;
+import java.util.Arrays;
 import java.util.Locale;
+import java.util.Objects;
 
 /**
  * What a message of a journal says, apart from its place in the stream. The last message of a
@@ -51,13 +53,12 @@ record JournalMessage(
     DELETED
   }
 
-  private static final String KIND = "Substrate-Kind";
-  private static final String START = "Substrate-Start";
-  private static final String INACTIVITY = "Substrate-Inactivity";
-  private static final String TTL = "Substrate-Ttl";
-  private static final String SERVER_TTL = "Substrate-Server-Ttl";
-
-  private static final String DEADLINE = "Substrate-Deadline";
+  private static final String KIND_HEADER = "Substrate-Kind";
+  private static final String START_HEADER = "Substrate-Start";
+  private static final String INACTIVITY_HEADER = "Substrate-Inactivity";
+  private static final String TTL_HEADER = "Substrate-Ttl";
+  private static final String SERVER_TTL_HEADER = "Substrate-Server-Ttl";
+  private static final String DEADLINE_HEADER = "Substrate-Deadline";
 
   /** The deadline of a journal that never ends. */
   static final Instant NEVER = Instant.ofEpochMilli(Long.MAX_VALUE);
@@ -110,23 +111,23 @@ record JournalMessage(
 
   static JournalMessage from(Headers headers, byte[] data) {
     return new JournalMessage(
-        Kind.valueOf(headers.getFirst(KIND).toUpperCase(Locale.ROOT)),
-        Long.parseLong(headers.getFirst(START)),
-        millis(headers, INACTIVITY),
-        millis(headers, TTL),
-        millis(headers, SERVER_TTL),
-        Instant.ofEpochMilli(Long.parseLong(headers.getFirst(DEADLINE))),
+        Kind.valueOf(headers.getFirst(KIND_HEADER).toUpperCase(Locale.ROOT)),
+        Long.parseLong(headers.getFirst(START_HEADER)),
+        millis(headers, INACTIVITY_HEADER),
+        millis(headers, TTL_HEADER),
+        millis(headers, SERVER_TTL_HEADER),
+        Instant.ofEpochMilli(Long.parseLong(headers.getFirst(DEADLINE_HEADER))),
         data == null ? NOTHING : data);
   }
 
   Headers headers() {
     return new Headers()
-        .add(KIND, kind.name().toLowerCase(Locale.ROOT))
-        .add(START, Long.toString(start))
-        .add(INACTIVITY, Long.toString(inactivity.toMillis()))
-        .add(TTL, Long.toString(ttl.toMillis()))
-        .add(SERVER_TTL, Long.toString(serverTtl.toMillis()))
-        .add(DEADLINE, Long.toString(deadline.toEpochMilli()));
+        .add(KIND_HEADER, kind.name().toLowerCase(Locale.ROOT))
+        .add(START_HEADER, Long.toString(start))
+        .add(INACTIVITY_HEADER, Long.toString(inactivity.toMillis()))
+        .add(TTL_HEADER, Long.toString(ttl.toMillis()))
+        .add(SERVER_TTL_HEADER, Long.toString(serverTtl.toMillis()))
+        .add(DEADLINE_HEADER, Long.toString(deadline.toEpochMilli()));
   }
 
   private static Duration millis(Headers headers, String name) {
@@ -147,5 +148,29 @@ record JournalMessage(
       return Duration.ZERO;
     }
     return one.compareTo(other) > 0 ? one : other;
+  }
+
+  @Override
+  public boolean equals(Object other) {
+    return other instanceof JournalMessage that
+        && kind == that.kind
+        && start == that.start
+        && inactivity.equals(that.inactivity)
+        && ttl.equals(that.ttl)
+        && serverTtl.equals(that.serverTtl)
+        && deadline.equals(that.deadline)
+        && Arrays.equals(data, that.data);
+  }
+
+  @Override
+  public int hashCode() {
+    return Objects.hash(kind, start, inactivity, ttl, serverTtl, deadline, Arrays.hashCode(data));
+  }
+
+  /** Says how long the entry is, not what is in it. */
+  @Override
+  public String toString() {
+    return "JournalMessage[kind=%s, start=%d, inactivity=%s, ttl=%s, serverTtl=%s, deadline=%s, data=%d bytes]"
+        .formatted(kind, start, inactivity, ttl, serverTtl, deadline, data.length);
   }
 }

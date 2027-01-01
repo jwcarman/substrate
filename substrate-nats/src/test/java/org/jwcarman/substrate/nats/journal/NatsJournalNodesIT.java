@@ -84,8 +84,9 @@ class NatsJournalNodesIT {
       }
     }
 
-    assertThat(read).isSortedAccordingTo(reader.idOrder()).doesNotHaveDuplicates();
     assertThat(read)
+        .isSortedAccordingTo(reader.idOrder())
+        .doesNotHaveDuplicates()
         .containsExactlyInAnyOrderElementsOf(
             writers.stream().map(CompletableFuture::join).flatMap(List::stream).toList());
   }
@@ -156,6 +157,7 @@ class NatsJournalNodesIT {
             () -> node.sweep(10));
 
     assertThat(operations)
+        .isNotEmpty()
         .allSatisfy(operation ->
             assertThatExceptionOfType(RuntimeException.class)
                 .isThrownBy(operation::run)
