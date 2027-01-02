@@ -309,7 +309,7 @@ files:
       killingTestClass: org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT
       coveringTestClasses: [org.jwcarman.substrate.mongodb.journal.MongoDbJournalNodesIT,
         org.jwcarman.substrate.mongodb.journal.MongoDbJournalReplicaSetContractIT,
-        org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT]
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT, org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT]
     - line: 74
       method: addAll
       methodDesc: (Ljava/lang/String;Ljava/util/List;)V
@@ -318,7 +318,7 @@ files:
       status: TIMED_OUT
       coveringTestClasses: [org.jwcarman.substrate.mongodb.journal.MongoDbJournalNodesIT,
         org.jwcarman.substrate.mongodb.journal.MongoDbJournalReplicaSetContractIT,
-        org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT]
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT, org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT]
     - line: 76
       method: addAll
       methodDesc: (Ljava/lang/String;Ljava/util/List;)V
@@ -329,7 +329,7 @@ files:
       killingTestClass: org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT
       coveringTestClasses: [org.jwcarman.substrate.mongodb.journal.MongoDbJournalNodesIT,
         org.jwcarman.substrate.mongodb.journal.MongoDbJournalReplicaSetContractIT,
-        org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT]
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT, org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT]
     - line: 76
       method: addAll
       methodDesc: (Ljava/lang/String;Ljava/util/List;)V
@@ -340,7 +340,7 @@ files:
       killingTestClass: org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT
       coveringTestClasses: [org.jwcarman.substrate.mongodb.journal.MongoDbJournalNodesIT,
         org.jwcarman.substrate.mongodb.journal.MongoDbJournalReplicaSetContractIT,
-        org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT]
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT, org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT]
     - line: 76
       method: lambda$addAll$1
       methodDesc: (Lcom/mongodb/bulk/BulkWriteError;)Z
@@ -351,7 +351,7 @@ files:
       killingTestClass: org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT
       coveringTestClasses: [org.jwcarman.substrate.mongodb.journal.MongoDbJournalNodesIT,
         org.jwcarman.substrate.mongodb.journal.MongoDbJournalReplicaSetContractIT,
-        org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT]
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT, org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT]
     - line: 76
       method: lambda$addAll$1
       methodDesc: (Lcom/mongodb/bulk/BulkWriteError;)Z
@@ -362,7 +362,7 @@ files:
       killingTestClass: org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT
       coveringTestClasses: [org.jwcarman.substrate.mongodb.journal.MongoDbJournalNodesIT,
         org.jwcarman.substrate.mongodb.journal.MongoDbJournalReplicaSetContractIT,
-        org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT]
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT, org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT]
     - line: 76
       method: lambda$addAll$1
       methodDesc: (Lcom/mongodb/bulk/BulkWriteError;)Z
@@ -373,7 +373,7 @@ files:
       killingTestClass: org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT
       coveringTestClasses: [org.jwcarman.substrate.mongodb.journal.MongoDbJournalNodesIT,
         org.jwcarman.substrate.mongodb.journal.MongoDbJournalReplicaSetContractIT,
-        org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT]
+        org.jwcarman.substrate.mongodb.journal.MongoDbJournalSpiContractIT, org.jwcarman.substrate.mongodb.journal.MongoDbJournalStorageIT]
     - line: 87
       method: readInto
       methodDesc: (Lorg/jwcarman/substrate/mongodb/journal/JournalEntries$Page;Ljava/lang/String;JJ)V
