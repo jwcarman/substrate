@@ -22,6 +22,7 @@ import java.nio.ByteBuffer;
 import java.time.Duration;
 import java.util.Optional;
 import org.jwcarman.substrate.atom.AtomAlreadyExistsException;
+import org.jwcarman.substrate.cassandra.CassandraConsistency;
 import org.jwcarman.substrate.core.atom.AbstractAtomSpi;
 import org.jwcarman.substrate.core.atom.CasResult;
 import org.jwcarman.substrate.core.atom.RawAtom;
@@ -34,22 +35,34 @@ public class CassandraAtomSpi extends AbstractAtomSpi {
   private static final String APPLIED_COLUMN = "[applied]";
 
   private final CqlSession session;
-  private final String tableName;
+  private final CassandraConsistency consistency;
   private final PreparedStatement insertIfNotExists;
   private final PreparedStatement selectByKey;
   private final PreparedStatement updateIfExists;
   private final PreparedStatement updateIfToken;
   private final PreparedStatement deleteIfExists;
 
-  public CassandraAtomSpi(CqlSession session, String prefix, String tableName) {
+  /**
+   * Creates the table if asked to, and prepares the statements.
+   *
+   * @param session the session to use, connected to a keyspace
+   * @param prefix what the keys of atoms start with
+   * @param tableName the table that stores the atoms
+   * @param createTable whether to create the table if it doesn't exist
+   */
+  public CassandraAtomSpi(
+      CqlSession session, String prefix, String tableName, boolean createTable) {
     super(prefix);
     this.session = session;
-    this.tableName = tableName;
+    this.consistency = CassandraConsistency.of(session);
+    if (createTable) {
+      createTable(tableName);
+    }
 
     String quotedToken = q(FIELD_TOKEN);
 
     this.insertIfNotExists =
-        session.prepare(
+        prepare(
             "INSERT INTO "
                 + tableName
                 + " ("
@@ -60,8 +73,10 @@ public class CassandraAtomSpi extends AbstractAtomSpi {
                 + quotedToken
                 + ") VALUES (?, ?, ?) IF NOT EXISTS USING TTL ?");
 
+    // Reads are idempotent, so the driver asks another node when one fails. If it repeated a
+    // change that was made, the answer would be that it wasn't.
     this.selectByKey =
-        session.prepare(
+        prepareRead(
             "SELECT "
                 + FIELD_VALUE
                 + ", "
@@ -73,7 +88,7 @@ public class CassandraAtomSpi extends AbstractAtomSpi {
                 + " = ?");
 
     this.updateIfExists =
-        session.prepare(
+        prepare(
             "UPDATE "
                 + tableName
                 + " USING TTL ? SET "
@@ -85,7 +100,7 @@ public class CassandraAtomSpi extends AbstractAtomSpi {
                 + " = ? IF EXISTS");
 
     this.updateIfToken =
-        session.prepare(
+        prepare(
             "UPDATE "
                 + tableName
                 + " USING TTL ? SET "
@@ -99,10 +114,10 @@ public class CassandraAtomSpi extends AbstractAtomSpi {
                 + " = ?");
 
     this.deleteIfExists =
-        session.prepare("DELETE FROM " + tableName + " WHERE " + FIELD_KEY + " = ? IF EXISTS");
+        prepare("DELETE FROM " + tableName + " WHERE " + FIELD_KEY + " = ? IF EXISTS");
   }
 
-  public void createSchema() {
+  private void createTable(String tableName) {
     session.execute(
         "CREATE TABLE IF NOT EXISTS "
             + tableName
@@ -194,6 +209,14 @@ public class CassandraAtomSpi extends AbstractAtomSpi {
   public boolean exists(String key) {
     Row row = session.execute(selectByKey.bind(key)).one();
     return row != null && row.getByteBuffer(FIELD_VALUE) != null;
+  }
+
+  private PreparedStatement prepare(String cql) {
+    return session.prepare(consistency.statement(cql).setIdempotent(false));
+  }
+
+  private PreparedStatement prepareRead(String cql) {
+    return session.prepare(consistency.statement(cql).setIdempotent(true));
   }
 
   private static int ttlSeconds(Duration ttl) {

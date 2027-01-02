@@ -15,20 +15,17 @@
  */
 package org.jwcarman.substrate.cassandra.journal;
 
-import com.datastax.oss.driver.api.core.ConsistencyLevel;
 import com.datastax.oss.driver.api.core.CqlSession;
-import com.datastax.oss.driver.api.core.DefaultConsistencyLevel;
-import com.datastax.oss.driver.api.core.config.DefaultDriverOption;
 import com.datastax.oss.driver.api.core.cql.BatchStatement;
 import com.datastax.oss.driver.api.core.cql.BatchStatementBuilder;
 import com.datastax.oss.driver.api.core.cql.DefaultBatchType;
 import com.datastax.oss.driver.api.core.cql.PreparedStatement;
 import com.datastax.oss.driver.api.core.cql.Row;
-import com.datastax.oss.driver.api.core.cql.SimpleStatement;
 import com.datastax.oss.driver.api.core.servererrors.QueryValidationException;
 import java.util.List;
 import java.util.Objects;
 import java.util.UUID;
+import org.jwcarman.substrate.cassandra.CassandraConsistency;
 
 /**
  * The two tables and what is asked of them.
@@ -40,16 +37,14 @@ import java.util.UUID;
  * <p>The second table lists the journals that have rows without a TTL, so that the sweep finds
  * them. Going through the first table for that fails once many journals have ended.
  *
- * <p>Everything asks for a quorum, whatever the driver's default is. Otherwise a read could miss
- * what has been written.
+ * <p>Everything asks for a quorum: see {@link CassandraConsistency}.
  */
 final class JournalTables {
 
   static final int SHARDS = 16;
 
   private final CqlSession session;
-  private final ConsistencyLevel quorum;
-  private final ConsistencyLevel serial;
+  private final CassandraConsistency consistency;
 
   private final PreparedStatement readState;
   private final PreparedStatement writeState;
@@ -72,17 +67,7 @@ final class JournalTables {
    */
   JournalTables(CqlSession session, String table, boolean create) {
     this.session = session;
-    boolean local =
-        DefaultConsistencyLevel.LOCAL_SERIAL
-            .name()
-            .equals(
-                session
-                    .getContext()
-                    .getConfig()
-                    .getDefaultProfile()
-                    .getString(DefaultDriverOption.REQUEST_SERIAL_CONSISTENCY));
-    this.quorum = local ? ConsistencyLevel.LOCAL_QUORUM : ConsistencyLevel.QUORUM;
-    this.serial = local ? ConsistencyLevel.LOCAL_SERIAL : ConsistencyLevel.SERIAL;
+    this.consistency = CassandraConsistency.of(session);
     String cleanup = table + "_cleanup";
     if (create) {
       create(table, cleanup);
@@ -146,9 +131,8 @@ final class JournalTables {
 
   private PreparedStatement prepare(String cql) {
     return session.prepare(
-        SimpleStatement.newInstance(cql)
-            .setConsistencyLevel(quorum)
-            .setSerialConsistencyLevel(serial)
+        consistency
+            .statement(cql)
             .setIdempotent(true)); // So the driver asks another node when one fails.
   }
 
@@ -213,8 +197,8 @@ final class JournalTables {
     return session
         .execute(
             batch
-                .setConsistencyLevel(quorum)
-                .setSerialConsistencyLevel(serial)
+                .setConsistencyLevel(consistency.regular())
+                .setSerialConsistencyLevel(consistency.serial())
                 .setIdempotence(false)
                 .build())
         .wasApplied();

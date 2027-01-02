@@ -28,6 +28,7 @@ import com.datastax.oss.driver.api.core.cql.BoundStatement;
 import com.datastax.oss.driver.api.core.cql.PreparedStatement;
 import com.datastax.oss.driver.api.core.cql.ResultSet;
 import com.datastax.oss.driver.api.core.cql.Row;
+import com.datastax.oss.driver.api.core.cql.SimpleStatement;
 import java.nio.ByteBuffer;
 import java.nio.charset.StandardCharsets;
 import java.time.Duration;
@@ -35,6 +36,7 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.jwcarman.substrate.atom.AtomAlreadyExistsException;
+import org.mockito.Answers;
 import org.mockito.ArgumentCaptor;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
@@ -45,7 +47,9 @@ import org.mockito.quality.Strictness;
 @MockitoSettings(strictness = Strictness.LENIENT)
 class CassandraAtomSpiTest {
 
-  @Mock private CqlSession session;
+  @Mock(answer = Answers.RETURNS_DEEP_STUBS)
+  private CqlSession session;
+
   @Mock private PreparedStatement preparedStatement;
   @Mock private BoundStatement boundStatement;
   @Mock private ResultSet resultSet;
@@ -55,16 +59,16 @@ class CassandraAtomSpiTest {
 
   @BeforeEach
   void setUp() {
-    when(session.prepare(anyString())).thenReturn(preparedStatement);
+    when(session.prepare(any(SimpleStatement.class))).thenReturn(preparedStatement);
     when(preparedStatement.bind(any(Object[].class))).thenReturn(boundStatement);
     when(session.execute(any(BoundStatement.class))).thenReturn(resultSet);
 
-    atom = new CassandraAtomSpi(session, "substrate:atom:", "substrate_atoms");
+    atom = new CassandraAtomSpi(session, "substrate:atom:", "substrate_atoms", false);
   }
 
   @Test
   void preparesStatementsDuringConstruction() {
-    verify(session, atLeast(4)).prepare(anyString());
+    verify(session, atLeast(4)).prepare(any(SimpleStatement.class));
   }
 
   @Test
@@ -142,7 +146,7 @@ class CassandraAtomSpiTest {
   void createSchemaExecutesCql() {
     when(session.execute(anyString())).thenReturn(resultSet);
 
-    atom.createSchema();
+    new CassandraAtomSpi(session, "substrate:atom:", "substrate_atoms", true);
 
     ArgumentCaptor<String> captor = ArgumentCaptor.forClass(String.class);
     verify(session).execute(captor.capture());

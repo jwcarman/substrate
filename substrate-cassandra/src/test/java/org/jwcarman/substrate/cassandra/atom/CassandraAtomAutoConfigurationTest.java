@@ -16,12 +16,10 @@
 package org.jwcarman.substrate.cassandra.atom;
 
 import static org.assertj.core.api.Assertions.assertThat;
-import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.Mockito.RETURNS_DEEP_STUBS;
 import static org.mockito.Mockito.mock;
-import static org.mockito.Mockito.when;
 
 import com.datastax.oss.driver.api.core.CqlSession;
-import com.datastax.oss.driver.api.core.cql.PreparedStatement;
 import org.junit.jupiter.api.Test;
 import org.jwcarman.substrate.cassandra.CassandraAutoConfiguration;
 import org.jwcarman.substrate.core.atom.AtomSpi;
@@ -79,10 +77,7 @@ class CassandraAtomAutoConfigurationTest {
 
     @Bean
     CqlSession cqlSession() {
-      CqlSession session = mock(CqlSession.class);
-      PreparedStatement ps = mock(PreparedStatement.class);
-      when(session.prepare(any(String.class))).thenReturn(ps);
-      return session;
+      return mock(CqlSession.class, RETURNS_DEEP_STUBS);
     }
   }
 }
