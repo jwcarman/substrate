@@ -23,6 +23,7 @@ import java.time.Duration;
 import java.util.Optional;
 import org.jwcarman.substrate.atom.AtomAlreadyExistsException;
 import org.jwcarman.substrate.cassandra.CassandraConsistency;
+import org.jwcarman.substrate.cassandra.CassandraStatements;
 import org.jwcarman.substrate.core.atom.AbstractAtomSpi;
 import org.jwcarman.substrate.core.atom.CasResult;
 import org.jwcarman.substrate.core.atom.RawAtom;
@@ -35,7 +36,6 @@ public class CassandraAtomSpi extends AbstractAtomSpi {
   private static final String APPLIED_COLUMN = "[applied]";
 
   private final CqlSession session;
-  private final CassandraConsistency consistency;
   private final PreparedStatement insertIfNotExists;
   private final PreparedStatement selectByKey;
   private final PreparedStatement updateIfExists;
@@ -54,15 +54,16 @@ public class CassandraAtomSpi extends AbstractAtomSpi {
       CqlSession session, String prefix, String tableName, boolean createTable) {
     super(prefix);
     this.session = session;
-    this.consistency = CassandraConsistency.of(session);
+    CassandraStatements statements =
+        new CassandraStatements(session, CassandraConsistency.of(session));
     if (createTable) {
-      createTable(tableName);
+      createTable(statements, tableName);
     }
 
     String quotedToken = q(FIELD_TOKEN);
 
     this.insertIfNotExists =
-        prepare(
+        statements.prepare(
             "INSERT INTO "
                 + tableName
                 + " ("
@@ -71,12 +72,13 @@ public class CassandraAtomSpi extends AbstractAtomSpi {
                 + FIELD_VALUE
                 + ", "
                 + quotedToken
-                + ") VALUES (?, ?, ?) IF NOT EXISTS USING TTL ?");
+                + ") VALUES (?, ?, ?) IF NOT EXISTS USING TTL ?",
+            false);
 
     // Reads are idempotent, so the driver asks another node when one fails. If it repeated a
     // change that was made, the answer would be that it wasn't.
     this.selectByKey =
-        prepareRead(
+        statements.prepare(
             "SELECT "
                 + FIELD_VALUE
                 + ", "
@@ -85,10 +87,11 @@ public class CassandraAtomSpi extends AbstractAtomSpi {
                 + tableName
                 + " WHERE "
                 + FIELD_KEY
-                + " = ?");
+                + " = ?",
+            true);
 
     this.updateIfExists =
-        prepare(
+        statements.prepare(
             "UPDATE "
                 + tableName
                 + " USING TTL ? SET "
@@ -97,10 +100,11 @@ public class CassandraAtomSpi extends AbstractAtomSpi {
                 + quotedToken
                 + " = ? WHERE "
                 + FIELD_KEY
-                + " = ? IF EXISTS");
+                + " = ? IF EXISTS",
+            false);
 
     this.updateIfToken =
-        prepare(
+        statements.prepare(
             "UPDATE "
                 + tableName
                 + " USING TTL ? SET "
@@ -111,14 +115,16 @@ public class CassandraAtomSpi extends AbstractAtomSpi {
                 + FIELD_KEY
                 + " = ? IF "
                 + quotedToken
-                + " = ?");
+                + " = ?",
+            false);
 
     this.deleteIfExists =
-        prepare("DELETE FROM " + tableName + " WHERE " + FIELD_KEY + " = ? IF EXISTS");
+        statements.prepare(
+            "DELETE FROM " + tableName + " WHERE " + FIELD_KEY + " = ? IF EXISTS", false);
   }
 
-  private void createTable(String tableName) {
-    session.execute(
+  private static void createTable(CassandraStatements statements, String tableName) {
+    statements.createTable(
         "CREATE TABLE IF NOT EXISTS "
             + tableName
             + " ("
@@ -209,14 +215,6 @@ public class CassandraAtomSpi extends AbstractAtomSpi {
   public boolean exists(String key) {
     Row row = session.execute(selectByKey.bind(key)).one();
     return row != null && row.getByteBuffer(FIELD_VALUE) != null;
-  }
-
-  private PreparedStatement prepare(String cql) {
-    return session.prepare(consistency.statement(cql).setIdempotent(false));
-  }
-
-  private PreparedStatement prepareRead(String cql) {
-    return session.prepare(consistency.statement(cql).setIdempotent(true));
   }
 
   private static int ttlSeconds(Duration ttl) {

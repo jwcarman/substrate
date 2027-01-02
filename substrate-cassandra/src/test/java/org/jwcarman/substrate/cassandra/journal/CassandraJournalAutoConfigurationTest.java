@@ -22,6 +22,7 @@ import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.verify;
 
 import com.datastax.oss.driver.api.core.CqlSession;
+import com.datastax.oss.driver.api.core.cql.SimpleStatement;
 import java.util.List;
 import org.junit.jupiter.api.DisplayNameGeneration;
 import org.junit.jupiter.api.DisplayNameGenerator.ReplaceUnderscores;
@@ -92,9 +93,9 @@ class CassandraJournalAutoConfigurationTest {
             .withUserConfiguration(MockCqlSessionConfiguration.class);
 
     private static List<String> created(AssertableApplicationContext context) {
-      ArgumentCaptor<String> statements = ArgumentCaptor.forClass(String.class);
+      ArgumentCaptor<SimpleStatement> statements = ArgumentCaptor.forClass(SimpleStatement.class);
       verify(context.getBean(CqlSession.class), atLeast(0)).execute(statements.capture());
-      return statements.getAllValues();
+      return statements.getAllValues().stream().map(SimpleStatement::getQuery).toList();
     }
 
     @Test

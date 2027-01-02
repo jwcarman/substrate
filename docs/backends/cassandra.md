@@ -29,6 +29,9 @@ notifier; add another module for those (see [Combining modules](index.md#combini
 | Journal | One partition per journal in `substrate_journals`, with a row for its state and one for each entry, written `USING TTL`. Every change is a lightweight transaction. Journals with entries that have no TTL are also listed in `substrate_journals_cleanup`. |
 
 With `auto-create-schema` (the default) the tables are created at startup if they don't exist.
+Several instances can start at once. But in the first moments after a table is created, using an atom can fail,
+because some of Cassandra's nodes don't know the table yet. If your application uses atoms while it starts,
+[create the table](#creating-the-atom-table-yourself) before its first deployment, or start one instance first.
 
 ## Behaviour to know
 
@@ -103,10 +106,13 @@ Set `substrate.cassandra.atom.auto-create-schema=false`, and create the table:
 CREATE TABLE substrate_atoms (key text PRIMARY KEY, value blob, "token" text);
 ```
 
+The application doesn't start if the table or a column is missing.
+
 ## Several data centers
 
-By default reads and changes need a quorum of all data centers. If all application nodes that use an atom or a
-journal work with the same data center, a quorum there is enough, and much faster:
+By default reads and changes need a majority of all copies of the data, across all data centers. If all
+application nodes that use an atom or a journal work with the same data center, a majority of the copies there
+is enough, and much faster:
 
 ```yaml
 spring:

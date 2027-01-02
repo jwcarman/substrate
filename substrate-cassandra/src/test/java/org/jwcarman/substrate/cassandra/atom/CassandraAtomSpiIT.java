@@ -454,7 +454,7 @@ class CassandraAtomSpiIT {
     }
 
     @Test
-    void it_does_not_start_if_the_application_creates_the_table_itself() {
+    void it_does_not_start_if_it_should_have_created_the_table_itself() {
       application
           .withPropertyValues(
               "substrate.cassandra.atom.auto-create-schema=false",

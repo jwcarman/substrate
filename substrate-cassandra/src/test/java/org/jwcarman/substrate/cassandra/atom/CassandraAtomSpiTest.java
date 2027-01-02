@@ -18,7 +18,6 @@ package org.jwcarman.substrate.cassandra.atom;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.mockito.ArgumentMatchers.any;
-import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.Mockito.atLeast;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
@@ -143,15 +142,13 @@ class CassandraAtomSpiTest {
   }
 
   @Test
-  void createSchemaExecutesCql() {
-    when(session.execute(anyString())).thenReturn(resultSet);
-
+  void createsTheTableIfAskedTo() {
     new CassandraAtomSpi(session, "substrate:atom:", "substrate_atoms", true);
 
-    ArgumentCaptor<String> captor = ArgumentCaptor.forClass(String.class);
+    ArgumentCaptor<SimpleStatement> captor = ArgumentCaptor.forClass(SimpleStatement.class);
     verify(session).execute(captor.capture());
-    assertThat(captor.getValue()).contains("CREATE TABLE IF NOT EXISTS substrate_atoms");
-    assertThat(captor.getValue()).contains("text PRIMARY KEY");
-    assertThat(captor.getValue()).contains("blob");
+    assertThat(captor.getValue().getQuery()).contains("CREATE TABLE IF NOT EXISTS substrate_atoms");
+    assertThat(captor.getValue().getQuery()).contains("text PRIMARY KEY");
+    assertThat(captor.getValue().getQuery()).contains("blob");
   }
 }
