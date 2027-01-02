@@ -40,13 +40,10 @@ public class CassandraAtomAutoConfiguration {
   @Bean
   @ConditionalOnMissingBean(AtomSpi.class)
   public CassandraAtomSpi cassandraAtom(CqlSession cqlSession, CassandraProperties properties) {
-    CassandraAtomSpi atom =
-        new CassandraAtomSpi(cqlSession, properties.atom().prefix(), properties.atom().tableName());
-
-    if (properties.atom().autoCreateSchema()) {
-      atom.createSchema();
-    }
-
-    return atom;
+    return new CassandraAtomSpi(
+        cqlSession,
+        properties.atom().prefix(),
+        properties.atom().tableName(),
+        properties.atom().autoCreateSchema());
   }
 }

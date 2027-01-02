@@ -15,20 +15,18 @@
  */
 package org.jwcarman.substrate.cassandra.journal;
 
-import com.datastax.oss.driver.api.core.ConsistencyLevel;
 import com.datastax.oss.driver.api.core.CqlSession;
-import com.datastax.oss.driver.api.core.DefaultConsistencyLevel;
-import com.datastax.oss.driver.api.core.config.DefaultDriverOption;
 import com.datastax.oss.driver.api.core.cql.BatchStatement;
 import com.datastax.oss.driver.api.core.cql.BatchStatementBuilder;
 import com.datastax.oss.driver.api.core.cql.DefaultBatchType;
 import com.datastax.oss.driver.api.core.cql.PreparedStatement;
 import com.datastax.oss.driver.api.core.cql.Row;
-import com.datastax.oss.driver.api.core.cql.SimpleStatement;
 import com.datastax.oss.driver.api.core.servererrors.QueryValidationException;
 import java.util.List;
 import java.util.Objects;
 import java.util.UUID;
+import org.jwcarman.substrate.cassandra.CassandraConsistency;
+import org.jwcarman.substrate.cassandra.CassandraStatements;
 
 /**
  * The two tables and what is asked of them.
@@ -40,16 +38,14 @@ import java.util.UUID;
  * <p>The second table lists the journals that have rows without a TTL, so that the sweep finds
  * them. Going through the first table for that fails once many journals have ended.
  *
- * <p>Everything asks for a quorum, whatever the driver's default is. Otherwise a read could miss
- * what has been written.
+ * <p>Everything asks for a quorum: see {@link CassandraConsistency}.
  */
 final class JournalTables {
 
   static final int SHARDS = 16;
 
   private final CqlSession session;
-  private final ConsistencyLevel quorum;
-  private final ConsistencyLevel serial;
+  private final CassandraConsistency consistency;
 
   private final PreparedStatement readState;
   private final PreparedStatement writeState;
@@ -72,49 +68,48 @@ final class JournalTables {
    */
   JournalTables(CqlSession session, String table, boolean create) {
     this.session = session;
-    boolean local =
-        DefaultConsistencyLevel.LOCAL_SERIAL
-            .name()
-            .equals(
-                session
-                    .getContext()
-                    .getConfig()
-                    .getDefaultProfile()
-                    .getString(DefaultDriverOption.REQUEST_SERIAL_CONSISTENCY));
-    this.quorum = local ? ConsistencyLevel.LOCAL_QUORUM : ConsistencyLevel.QUORUM;
-    this.serial = local ? ConsistencyLevel.LOCAL_SERIAL : ConsistencyLevel.SERIAL;
+    this.consistency = CassandraConsistency.of(session);
+    CassandraStatements statements = new CassandraStatements(session, consistency);
     String cleanup = table + "_cleanup";
     if (create) {
-      create(table, cleanup);
+      create(statements, table, cleanup);
     }
     try {
       readState =
           prepare(
+              statements,
               "SELECT kind, mark, start, last, deadline, inactivity, longest, largest, listed FROM "
                   + table
                   + " WHERE key = ? AND n = 0");
       writeState =
           prepare(
+              statements,
               "UPDATE "
                   + table
                   + " USING TTL ? SET kind = ?, mark = ?, start = ?, last = ?, deadline = ?,"
                   + " inactivity = ?, longest = ?, largest = ?, listed = ?"
                   + " WHERE key = ? AND n = 0 IF mark = ?");
-      readMark = prepare("SELECT mark FROM " + table + " WHERE key = ? AND n = ?");
+      readMark = prepare(statements, "SELECT mark FROM " + table + " WHERE key = ? AND n = ?");
       writeEntry =
           prepare(
+              statements,
               "INSERT INTO "
                   + table
                   + " (key, n, mark, time, expires, data) VALUES (?, ?, ?, ?, ?, ?) USING TTL ?");
       String entries =
           "SELECT n, time, expires, data FROM " + table + " WHERE key = ? AND n > ? AND n <= ?";
-      readUp = prepare(entries + " ORDER BY n ASC");
-      readDown = prepare(entries + " ORDER BY n DESC");
-      removeRange = prepare("DELETE FROM " + table + " WHERE key = ? AND n >= ? AND n <= ?");
-      list = prepare("INSERT INTO " + cleanup + " (shard, key, start) VALUES (?, ?, ?)");
-      unlist = prepare("DELETE FROM " + cleanup + " WHERE shard = ? AND key = ? AND start = ?");
+      readUp = prepare(statements, entries + " ORDER BY n ASC");
+      readDown = prepare(statements, entries + " ORDER BY n DESC");
+      removeRange =
+          prepare(statements, "DELETE FROM " + table + " WHERE key = ? AND n >= ? AND n <= ?");
+      list =
+          prepare(statements, "INSERT INTO " + cleanup + " (shard, key, start) VALUES (?, ?, ?)");
+      unlist =
+          prepare(
+              statements, "DELETE FROM " + cleanup + " WHERE shard = ? AND key = ? AND start = ?");
       readList =
           prepare(
+              statements,
               "SELECT key, start FROM "
                   + cleanup
                   + " WHERE shard = ? AND (key, start) > (?, ?) LIMIT ?");
@@ -128,8 +123,8 @@ final class JournalTables {
     }
   }
 
-  private void create(String table, String cleanup) {
-    session.execute(
+  private static void create(CassandraStatements statements, String table, String cleanup) {
+    statements.createTable(
         "CREATE TABLE IF NOT EXISTS "
             + table
             + " (key text, n bigint, kind text, mark uuid, start bigint, last bigint,"
@@ -137,19 +132,16 @@ final class JournalTables {
             + " time bigint, expires bigint, data blob, PRIMARY KEY (key, n))");
     // With the usual grace period of ten days, reading past what was removed would fail. A removed
     // row that comes back does no harm here.
-    session.execute(
+    statements.createTable(
         "CREATE TABLE IF NOT EXISTS "
             + cleanup
             + " (shard int, key text, start bigint, PRIMARY KEY (shard, key, start))"
             + " WITH gc_grace_seconds = 3600");
   }
 
-  private PreparedStatement prepare(String cql) {
-    return session.prepare(
-        SimpleStatement.newInstance(cql)
-            .setConsistencyLevel(quorum)
-            .setSerialConsistencyLevel(serial)
-            .setIdempotent(true)); // So the driver asks another node when one fails.
+  /** All are idempotent, so the driver asks another node when one fails. */
+  private static PreparedStatement prepare(CassandraStatements statements, String cql) {
+    return statements.prepare(cql, true);
   }
 
   /** Reads a journal's state, which is {@link JournalState#NONE} if there is none. */
@@ -213,8 +205,8 @@ final class JournalTables {
     return session
         .execute(
             batch
-                .setConsistencyLevel(quorum)
-                .setSerialConsistencyLevel(serial)
+                .setConsistencyLevel(consistency.regular())
+                .setSerialConsistencyLevel(consistency.serial())
                 .setIdempotence(false)
                 .build())
         .wasApplied();

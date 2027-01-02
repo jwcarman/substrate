@@ -209,6 +209,14 @@ occur between minor versions. The 1.0.0 release will mark API stability.
   be thousands. Journals use `QUORUM` whatever the session's default is.
   `CassandraJournalSpi`'s constructor takes whether to create the tables instead of
   a TTL, and `createSchema()` is gone.
+- Atoms on Cassandra are read and written with `QUORUM`, or `LOCAL_QUORUM` if
+  `spring.cassandra.request.serial-consistency` is `local-serial`. They used the
+  session's own consistency, which is `LOCAL_ONE` unless you set it. Reads take a
+  little longer and need a majority of the copies, as writes already did. With
+  several data centers, that is a majority across all of them, unless you
+  [choose one](docs/backends/cassandra.md#several-data-centers).
+  `CassandraAtomSpi`'s constructor takes whether to create the table, and
+  `createSchema()` is gone.
 - A handle from `JournalFactory.connect` throws `JournalNotFoundException` until it
   finds the journal, not only the first time.
 - A journal's handles and subscriptions belong to that journal, not to its name.
@@ -329,6 +337,15 @@ occur between minor versions. The 1.0.0 release will mark API stability.
   a second before their time, so one with a TTL of less than a second could be
   gone at once. They can now last up to two seconds longer than asked for,
   because Hazelcast counts in whole seconds.
+- Atoms on Cassandra could be read as they were before a change that had been
+  confirmed, or as missing right after they were created, and `touch` could then
+  return `false` for a live atom. With three nodes, about one read in a hundred
+  that directly followed a write from another application node was wrong.
+- An application with atoms on Cassandra didn't start when the atom table was
+  missing, although `substrate.cassandra.atom.auto-create-schema` was on.
+- Several instances of an application can start at the same time while the tables
+  on Cassandra don't exist yet. An instance could fail because one of Cassandra's
+  nodes didn't know the new table yet.
 - Subscribing to an empty journal on DynamoDB or Cassandra ended the subscription
   with `Errored`. The read behind it asked the database for a negative number of
   entries, which both reject.

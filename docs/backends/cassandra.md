@@ -15,7 +15,8 @@ notifier; add another module for those (see [Combining modules](index.md#combini
 - **A `CqlSession` bean connected to a keyspace.** Spring Boot creates one from
   `spring.cassandra.*` (`substrate-cassandra` brings `spring-boot-starter-data-cassandra`). Set
   `spring.cassandra.keyspace-name`; the tables are created in that keyspace.
-- **Permission to create tables**, unless you [create them yourself](#creating-the-journal-tables-yourself).
+- **Permission to create tables**, unless you create [the journal tables](#creating-the-journal-tables-yourself) and
+  [the atom table](#creating-the-atom-table-yourself) yourself.
   Cassandra 4.1 is what Substrate's tests run against.
 - **For journals, clocks that agree** to within a second on the application's nodes and Cassandra's: a journal ends
   by the clock of the node that looks at it, and Cassandra removes rows by its own.
@@ -28,6 +29,9 @@ notifier; add another module for those (see [Combining modules](index.md#combini
 | Journal | One partition per journal in `substrate_journals`, with a row for its state and one for each entry, written `USING TTL`. Every change is a lightweight transaction. Journals with entries that have no TTL are also listed in `substrate_journals_cleanup`. |
 
 With `auto-create-schema` (the default) the tables are created at startup if they don't exist.
+Several instances can start at once. But in the first moments after a table is created, using an atom can fail,
+because some of Cassandra's nodes don't know the table yet. If your application uses atoms while it starts,
+[create the table](#creating-the-atom-table-yourself) before its first deployment, or start one instance first.
 
 ## Behaviour to know
 
@@ -37,8 +41,10 @@ With `auto-create-schema` (the default) the tables are created at startup if the
 - **TTLs are whole seconds.** Atom TTLs are rounded down to whole seconds, with a minimum of one.
 - **Lightweight transactions cost more.** Every atom write is a Paxos round, several times the
   latency of a plain write. Plan for that if atoms are written often.
-- **Journals use a quorum**, whatever consistency your session has by default: `QUORUM` with `SERIAL`. See
-  [Several data centers](#several-data-centers) for a cheaper setting. Atoms use your session's default.
+- **Atoms and journals use a quorum**, whatever consistency your session has by default: `QUORUM` with
+  `SERIAL`. A read sees every write that was confirmed before it, from any application node. With three
+  copies of the data, one Cassandra node can be down. See [Several data centers](#several-data-centers)
+  for a cheaper setting.
 
 ## Journals
 
@@ -74,21 +80,6 @@ ended. Keep it enabled if you have such entries. If all your entries have a TTL,
 
 `delete` removes the journal and all its entries at once.
 
-### Several data centers
-
-By default a change needs a quorum of all data centers. If all application nodes that use a journal work
-with the same data center, a quorum there is enough, and much faster:
-
-```yaml
-spring:
-  cassandra:
-    request:
-      serial-consistency: local-serial
-```
-
-Journals then use `LOCAL_SERIAL` and `LOCAL_QUORUM`. Don't set this if nodes in different data centers
-append to one journal: entries could be lost. The setting also applies to atoms.
-
 ### Creating the journal tables yourself
 
 Set `substrate.cassandra.journal.auto-create-schema=false`, and create both tables:
@@ -106,6 +97,32 @@ CREATE TABLE substrate_journals_cleanup (
 
 The application doesn't start if a table or a column is missing. It doesn't check the rest, so keep the types
 and the grace period as they are here.
+
+## Creating the atom table yourself
+
+Set `substrate.cassandra.atom.auto-create-schema=false`, and create the table:
+
+```sql
+CREATE TABLE substrate_atoms (key text PRIMARY KEY, value blob, "token" text);
+```
+
+The application doesn't start if the table or a column is missing.
+
+## Several data centers
+
+By default reads and changes need a majority of all copies of the data, across all data centers. If all
+application nodes that use an atom or a journal work with the same data center, a majority of the copies there
+is enough, and much faster:
+
+```yaml
+spring:
+  cassandra:
+    request:
+      serial-consistency: local-serial
+```
+
+Atoms and journals then use `LOCAL_SERIAL` and `LOCAL_QUORUM`. Don't set this if nodes in different data centers
+append to one journal or change one atom: entries and changes could be lost.
 
 ## Configuration
 

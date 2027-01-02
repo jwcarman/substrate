@@ -16,15 +16,22 @@
 package org.jwcarman.substrate.cassandra.atom;
 
 import static org.assertj.core.api.Assertions.assertThat;
-import static org.assertj.core.api.Assertions.assertThatNoException;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.awaitility.Awaitility.await;
+import static org.mockito.AdditionalAnswers.delegatesTo;
+import static org.mockito.Mockito.atLeast;
+import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.verify;
 
+import com.datastax.oss.driver.api.core.ConsistencyLevel;
 import com.datastax.oss.driver.api.core.CqlIdentifier;
 import com.datastax.oss.driver.api.core.CqlSession;
+import com.datastax.oss.driver.api.core.cql.BoundStatement;
+import com.datastax.oss.driver.api.core.cql.Statement;
 import java.net.InetSocketAddress;
 import java.nio.charset.StandardCharsets;
 import java.time.Duration;
+import java.util.List;
 import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
@@ -32,10 +39,18 @@ import java.util.concurrent.atomic.AtomicInteger;
 import org.junit.jupiter.api.AfterAll;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.DisplayNameGeneration;
+import org.junit.jupiter.api.DisplayNameGenerator.ReplaceUnderscores;
+import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
 import org.jwcarman.substrate.atom.AtomAlreadyExistsException;
+import org.jwcarman.substrate.cassandra.CassandraAutoConfiguration;
 import org.jwcarman.substrate.cassandra.CassandraTestContainer;
 import org.jwcarman.substrate.core.atom.CasResult;
+import org.mockito.ArgumentCaptor;
+import org.springframework.beans.factory.support.AbstractBeanDefinition;
+import org.springframework.boot.autoconfigure.AutoConfigurations;
+import org.springframework.boot.test.context.runner.ApplicationContextRunner;
 
 class CassandraAtomSpiIT {
 
@@ -53,7 +68,7 @@ class CassandraAtomSpiIT {
             .withLocalDatacenter("datacenter1")
             .withKeyspace(CqlIdentifier.fromCql("substrate_test"))
             .build();
-    atom = new CassandraAtomSpi(session, "substrate:atom:", "substrate_atoms");
+    atom = new CassandraAtomSpi(session, "substrate:atom:", "substrate_atoms", false);
   }
 
   @AfterAll
@@ -343,12 +358,110 @@ class CassandraAtomSpiIT {
     assertThat(atom.sweep(100)).isZero();
   }
 
-  @Test
-  void schemaAutoCreationHandlesExistingTable() {
-    assertThatNoException()
-        .isThrownBy(() -> {
-          atom.createSchema();
-          atom.createSchema();
-        });
+  @Nested
+  @DisplayNameGeneration(ReplaceUnderscores.class)
+  class What_is_asked_of_Cassandra {
+
+    private List<Statement<?>> useEverything(CqlSession real) {
+      CqlSession watched = mock(CqlSession.class, delegatesTo(real));
+      CassandraAtomSpi spi = new CassandraAtomSpi(watched, "", "substrate_atoms", false);
+      Duration ttl = Duration.ofMinutes(5);
+      spi.create("used", new byte[] {1}, "tok1", ttl);
+      spi.read("used");
+      spi.exists("used");
+      spi.set("used", new byte[] {2}, "tok2", ttl);
+      spi.compareAndSet("used", "tok2", new byte[] {3}, "tok3", ttl);
+      spi.touch("used", ttl);
+      spi.delete("used");
+      ArgumentCaptor<BoundStatement> statements = ArgumentCaptor.forClass(BoundStatement.class);
+      verify(watched, atLeast(1)).execute(statements.capture());
+      return List.copyOf(statements.getAllValues());
+    }
+
+    /** With less, a read can miss what was written just before. */
+    @Test
+    void everything_uses_a_quorum() {
+      assertThat(useEverything(session))
+          .hasSize(8)
+          .allSatisfy(statement -> {
+            assertThat(statement.getConsistencyLevel()).isEqualTo(ConsistencyLevel.QUORUM);
+            assertThat(statement.getSerialConsistencyLevel()).isEqualTo(ConsistencyLevel.SERIAL);
+          });
+    }
+
+    @Test
+    void one_data_center_is_enough_if_the_driver_says_so() {
+      try (CqlSession local = CassandraTestContainer.session("LOCAL_SERIAL")) {
+        assertThat(useEverything(local))
+            .hasSize(8)
+            .allSatisfy(statement -> {
+              assertThat(statement.getConsistencyLevel()).isEqualTo(ConsistencyLevel.LOCAL_QUORUM);
+              assertThat(statement.getSerialConsistencyLevel())
+                  .isEqualTo(ConsistencyLevel.LOCAL_SERIAL);
+            });
+      }
+    }
+
+    /** The answer to a repeated change would be that it wasn't made. */
+    @Test
+    void the_driver_repeats_reads_but_not_changes() {
+      assertThat(useEverything(session))
+          .extracting(Statement::isIdempotent)
+          .containsExactly(false, true, true, false, false, true, false, false);
+    }
+  }
+
+  @Nested
+  @DisplayNameGeneration(ReplaceUnderscores.class)
+  class When_an_application_starts_without_the_table {
+
+    private static final String TABLE = "atoms_of_a_new_application";
+
+    private final ApplicationContextRunner application =
+        new ApplicationContextRunner()
+            .withConfiguration(
+                AutoConfigurations.of(
+                    CassandraAutoConfiguration.class, CassandraAtomAutoConfiguration.class))
+            .withBean(
+                CqlSession.class,
+                () -> session,
+                definition -> ((AbstractBeanDefinition) definition).setDestroyMethodName(""))
+            .withPropertyValues("substrate.cassandra.atom.table-name=" + TABLE);
+
+    @BeforeEach
+    void dropTable() {
+      session.execute("DROP TABLE IF EXISTS " + TABLE);
+    }
+
+    @Test
+    void the_table_is_created() {
+      application.run(context -> {
+        CassandraAtomSpi spi = context.getBean(CassandraAtomSpi.class);
+        spi.create("first", new byte[] {1}, "tok1", Duration.ofMinutes(5));
+        assertThat(spi.read("first")).isPresent();
+      });
+    }
+
+    @Test
+    void the_next_start_keeps_the_table() {
+      application.run(context ->
+          context
+              .getBean(CassandraAtomSpi.class)
+              .create("kept", new byte[] {1}, "tok1", Duration.ofMinutes(5)));
+
+      application.run(
+          context -> assertThat(context.getBean(CassandraAtomSpi.class).read("kept")).isPresent());
+    }
+
+    @Test
+    void it_does_not_start_if_it_should_have_created_the_table_itself() {
+      application
+          .withPropertyValues(
+              "substrate.cassandra.atom.auto-create-schema=false",
+              // The driver would still have the statements of the other tests' table.
+              "substrate.cassandra.atom.table-name=never_created")
+          .run(
+              context -> assertThat(context).getFailure().hasStackTraceContaining("never_created"));
+    }
   }
 }
